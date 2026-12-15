@@ -1,0 +1,15 @@
+name = "volt-sync"
+main = "src/worker.ts"
+compatibility_date = "2026-12-15"
+
+# Set this to your Pages origin (for example "https://volt.pages.dev").
+# "*" is fine while testing, but tightening it after deploy is better.
+[vars]
+ALLOWED_ORIGIN = "*"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "volt-sync"
+# Replace with the id printed by: wrangler d1 create volt-sync
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"

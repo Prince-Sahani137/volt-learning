@@ -234,3 +234,25 @@ export const useFeedbackStore = create<FeedbackStore>()(
     },
   ),
 );
+
+interface SyncStore {
+  key: string | null;
+  lastSyncedAt: string | null;
+  setKey: (key: string | null) => void;
+  setLastSyncedAt: (at: string | null) => void;
+}
+
+export const useSyncStore = create<SyncStore>()(
+  persist(
+    (set) => ({
+      key: null,
+      lastSyncedAt: null,
+      setKey: (key) => set({ key }),
+      setLastSyncedAt: (lastSyncedAt) => set({ lastSyncedAt }),
+    }),
+    {
+      name: "volt.sync.v1",
+      version: 1,
+    },
+  ),
+);

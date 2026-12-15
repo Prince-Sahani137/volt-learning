@@ -6,6 +6,7 @@ import { unlockAudio } from "@/lib/sound";
 import { useSettingsStore } from "@/lib/store";
 import { HomePage } from "@/screens/HomePage";
 import { LessonPage } from "@/screens/LessonPage";
+import { SyncPage } from "@/screens/SyncPage";
 
 function NotFoundPage() {
   return (
@@ -46,6 +47,7 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/lesson/:lessonId" element={<LessonPage />} />
+        <Route path="/data" element={<SyncPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

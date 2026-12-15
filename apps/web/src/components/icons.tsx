@@ -157,3 +157,49 @@ export function FlagIcon(props: IconProps) {
     </Base>
   );
 }
+
+export function KeyIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <circle cx="7.5" cy="15.5" r="4.5" />
+      <path d="m11 12 9-9M16 4l4 4M13 7l4 4" />
+    </Base>
+  );
+}
+
+export function CloudIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17.2 8.5 4.5 4.5 0 0 1 17.5 18z" />
+    </Base>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M4 20h16" />
+    </Base>
+  );
+}
+
+export function UploadIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M12 17V5" />
+      <path d="m7 10 5-5 5 5" />
+      <path d="M4 20h16" />
+    </Base>
+  );
+}
+
+export function TrashIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+      <path d="M10 10v6M14 10v6" />
+    </Base>
+  );
+}

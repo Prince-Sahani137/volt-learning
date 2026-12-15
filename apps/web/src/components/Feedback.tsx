@@ -201,7 +201,7 @@ export function ConfusingButton({
             className="mt-2 w-full resize-none rounded-2xl border-2 border-ink/15 bg-white px-3 py-2.5 text-base font-bold outline-none transition placeholder:font-bold placeholder:text-ink/30 focus:border-volt-deep focus:ring-4 focus:ring-volt/40 dark:border-white/15 dark:bg-ink/40 dark:placeholder:text-cream/30"
           />
           <div className="mt-1 flex items-center justify-between gap-2 text-xs font-bold text-ink/45 dark:text-cream/45">
-            <span>Saved only on this device. No account, no tracking.</span>
+            <span>Stored on this device. If sync is on, this note goes with your progress.</span>
             <span>
               {note.length}/{FEEDBACK_NOTE_MAX}
             </span>

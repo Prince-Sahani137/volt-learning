@@ -303,10 +303,19 @@ export function HomePage() {
                 Code is licensed AGPL-3.0; lessons are CC BY-SA 4.0. Adapted from CBSE board-pattern questions — never copied verbatim.
               </p>
               {hasProgress ? (
-                <Button variant="danger" size="sm" onClick={handleReset} className="mt-4">
-                  Reset my progress
-                </Button>
-              ) : null}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <ButtonLink to="/data" variant="secondary" size="sm">
+                    Your data &amp; sync
+                  </ButtonLink>
+                  <Button variant="danger" size="sm" onClick={handleReset}>
+                    Reset my progress
+                  </Button>
+                </div>
+              ) : (
+                <ButtonLink to="/data" variant="secondary" size="sm" className="mt-4">
+                  Your data &amp; sync
+                </ButtonLink>
+              )}
             </div>
           </div>
         </section>
