@@ -20,6 +20,7 @@ export function NumericQuestion({
   onSolved,
   onNext,
   setMood,
+  teacherMode = false,
 }: {
   prompt: string;
   unit?: string;
@@ -173,6 +174,7 @@ export function NumericQuestion({
             }
             actionLabel="Try again"
             onAction={tryAgain}
+            hideMessage={teacherMode}
           />
         ) : (
           <FeedbackPanel
@@ -182,6 +184,7 @@ export function NumericQuestion({
             actionLabel="Continue"
             onAction={onNext}
             xp={reward?.xpGained}
+            hideMessage={teacherMode}
           />
         )}
       </ActionBar>

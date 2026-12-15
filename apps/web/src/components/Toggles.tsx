@@ -30,7 +30,7 @@ export function IconToggleButton({
   );
 }
 
-export function SoundThemeToggles() {
+export function SoundThemeToggles({ showSound = true }: { showSound?: boolean }) {
   const soundEnabled = useSettingsStore((state) => state.soundEnabled);
   const setSoundEnabled = useSettingsStore((state) => state.setSoundEnabled);
   const theme = useSettingsStore((state) => state.theme);
@@ -38,13 +38,15 @@ export function SoundThemeToggles() {
 
   return (
     <div className="flex items-center gap-2">
-      <IconToggleButton
-        label={soundEnabled ? "Turn sound off" : "Turn sound on"}
-        onClick={() => setSoundEnabled(!soundEnabled)}
-        pressed={soundEnabled}
-      >
-        {soundEnabled ? <VolumeOnIcon className="h-5 w-5" /> : <VolumeOffIcon className="h-5 w-5" />}
-      </IconToggleButton>
+      {showSound ? (
+        <IconToggleButton
+          label={soundEnabled ? "Turn sound off" : "Turn sound on"}
+          onClick={() => setSoundEnabled(!soundEnabled)}
+          pressed={soundEnabled}
+        >
+          {soundEnabled ? <VolumeOnIcon className="h-5 w-5" /> : <VolumeOffIcon className="h-5 w-5" />}
+        </IconToggleButton>
+      ) : null}
       <IconToggleButton
         label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
         onClick={toggleTheme}

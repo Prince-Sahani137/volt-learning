@@ -25,12 +25,13 @@ export function unlockAudio(): void {
 }
 
 function soundOn(): boolean {
-  return useSettingsStore.getState().soundEnabled;
+  const state = useSettingsStore.getState();
+  return state.soundEnabled && !state.teacherMode;
 }
 
 function voiceOn(): boolean {
   const state = useSettingsStore.getState();
-  return state.soundEnabled && state.voiceEnabled;
+  return state.soundEnabled && state.voiceEnabled && !state.teacherMode;
 }
 
 function tone(frequency: number, startOffset: number, duration: number, type: OscillatorType = "sine", volume = 0.07): void {

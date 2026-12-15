@@ -16,6 +16,7 @@ export function McqQuestion({
   onSolved,
   onNext,
   setMood,
+  teacherMode = false,
 }: {
   prompt: string;
   options: PredictOption[];
@@ -142,6 +143,7 @@ export function McqQuestion({
             message={wrongOption?.explanation}
             actionLabel="Try again"
             onAction={tryAgain}
+            hideMessage={teacherMode}
           />
         ) : (
           <FeedbackPanel
@@ -151,6 +153,7 @@ export function McqQuestion({
             actionLabel="Continue"
             onAction={onNext}
             xp={reward?.xpGained}
+            hideMessage={teacherMode}
           />
         )}
       </ActionBar>

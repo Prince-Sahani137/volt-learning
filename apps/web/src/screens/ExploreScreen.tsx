@@ -24,7 +24,13 @@ function compare(value: number, op: TaskOp, target: number): boolean {
   }
 }
 
-export function ExploreScreen({ screen, onSolved, onNext, setMood }: { screen: ExploreScreenType } & ScreenActions) {
+export function ExploreScreen({
+  screen,
+  onSolved,
+  onNext,
+  setMood,
+  teacherMode = false,
+}: { screen: ExploreScreenType } & ScreenActions) {
   const [metrics, setMetrics] = useState<Record<string, number>>({});
   const [interacted, setInteracted] = useState(false);
   const [solved, setSolved] = useState(false);
@@ -100,6 +106,7 @@ export function ExploreScreen({ screen, onSolved, onNext, setMood }: { screen: E
             actionLabel="Continue"
             onAction={onNext}
             xp={reward?.xpGained}
+            hideMessage={teacherMode}
           />
         ) : (
           <p className="text-center text-sm font-bold text-ink/55 dark:text-cream/55">

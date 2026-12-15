@@ -27,7 +27,13 @@ function scramble(items: Array<{ id: string; text: string }>, correctOrder: stri
   return copy;
 }
 
-export function OrderScreen({ screen, onSolved, onNext, setMood }: { screen: OrderScreenType } & ScreenActions) {
+export function OrderScreen({
+  screen,
+  onSolved,
+  onNext,
+  setMood,
+  teacherMode = false,
+}: { screen: OrderScreenType } & ScreenActions) {
   const [poolOrder] = useState(() => scramble(screen.items, screen.correctOrder));
   const [selected, setSelected] = useState<string[]>([]);
   const [attempts, setAttempts] = useState(0);
@@ -179,6 +185,7 @@ export function OrderScreen({ screen, onSolved, onNext, setMood }: { screen: Ord
             message="That order isn't right yet. Tap Try again and rearrange the steps."
             actionLabel="Try again"
             onAction={tryAgain}
+            hideMessage={teacherMode}
           />
         ) : (
           <FeedbackPanel
@@ -188,6 +195,7 @@ export function OrderScreen({ screen, onSolved, onNext, setMood }: { screen: Ord
             actionLabel="Continue"
             onAction={onNext}
             xp={reward?.xpGained}
+            hideMessage={teacherMode}
           />
         )}
       </ActionBar>

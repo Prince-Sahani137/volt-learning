@@ -139,3 +139,21 @@ export function HomeIcon(props: IconProps) {
     </Base>
   );
 }
+
+export function PresentationIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <rect x="3" y="4" width="18" height="11" rx="2" />
+      <path d="M12 15v4M8.5 21h7" />
+    </Base>
+  );
+}
+
+export function FlagIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M5 21V4" />
+      <path d="M5 5h11l-2 3 2 3H5" />
+    </Base>
+  );
+}

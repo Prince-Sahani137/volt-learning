@@ -2,7 +2,7 @@
 
 Free, open-source, interactive CBSE learning in the browser. Predict → explore → solve → understand. No login required.
 
-**Status:** Phase 2 complete — all six CBSE Class 12 Electrostatics lessons are playable end to end and published after review. The player has five physics widgets (`coulombGraph`, `chargeSandbox`, `vectorAdder`, `fluxCanvas`, `gaussSheet`), Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, and installable offline PWA support. See `docs/lesson-schema.md` for the lesson format.
+**Status:** Phase 3 build complete — all six CBSE Class 12 Electrostatics lessons are published and playable, with teacher mode and per-screen classroom feedback added. The player has five physics widgets (`coulombGraph`, `chargeSandbox`, `vectorAdder`, `fluxCanvas`, `gaussSheet`), Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, installable offline PWA support, and a silent projector mode with arrow-key navigation. See `docs/lesson-schema.md` for the lesson format.
 
 ## Scope (v1)
 
@@ -20,11 +20,11 @@ Free, open-source, interactive CBSE learning in the browser. Predict → explore
 ## Repo layout
 
 ```
-apps/web/                                              Vite + React + TS + Tailwind player + PWA (phase 1)
+apps/web/                                              Vite + React + TS + Tailwind player + PWA
   plugins/volt-content.ts                              serves content/*.json at /lessons/... in dev and build
-  src/screens/                                         Explain, Explore, Predict (MCQ), Order, Numeric, Exam
+  src/screens/                                         Explain, Explore, Predict (MCQ), Order, Numeric, Exam + teacher navigation
   src/components/widgets/                              coulombGraph, chargeSandbox, vectorAdder, fluxCanvas, gaussSheet
-  src/lib/                                             content loader, Zustand stores, gamification, sound, numeric parser
+  src/lib/                                             content loader, Zustand stores, gamification, sound, numeric parser, feedback
 packages/schema/                                       zod schema, types, content validator
 content/cbse/class12/physics/electrostatics/*.json     lesson data
 workers/sync/                                          Worker + D1 sync API (phase 4)
@@ -49,11 +49,24 @@ pnpm preview        # serve the production build locally
 - **One idea per screen.** Volt (inline SVG lightning mascot) speaks each screen's `say` line in a bubble. Screens: `explain`, `explore` (widget + task metric unlock), `predict` (one-tap MCQ), `order` (tap-to-order), `numeric` (friendly parser: decimals, `2.7e6`, `2.7 × 10^-17`, superscripts; tolerance checking + common-slip feedback), `exam` (Exam Corner).
 - **Gamification.** XP per screen (explain 5, explore/predict/order 10, numeric 15, exam 20), ×1.5 for first try with no hints, +25 lesson completion bonus. 8 Indian-flavoured levels (`Curious` → `Legend of Volt`), 15 badges including one per lesson topic, IST day streaks with one automatic weekly freeze. No public leaderboard.
 - **Sound.** WebAudio synth SFX (tap, correct, wrong, lesson complete) + optional Web Speech read-aloud (prefers `en-IN`). On by default, persistent mute; voice is silently skipped where unavailable. Audio unlocks on the first user gesture.
-- **Local-first progress.** `localStorage` keys `volt.progress.v1` (lessons, activity dates, badges, XP) and `volt.settings.v1` (sound, voice, theme). Reset from the home page. No analytics, no PII, no network calls beyond loading static files.
+- **Local-first progress.** `localStorage` keys `volt.progress.v1` (lessons, activity dates, badges, XP), `volt.settings.v1` (sound, voice, theme) and `volt.feedback.v1` (classroom flags). Reset progress from the home page. No analytics, no PII, no network calls beyond loading static files.
+- **Classroom feedback.** Every student screen has a quiet **“😕 Something confusing?”** button. A student picks a reason (explanation, wording, widget, checking, other) and can add a short note; it is saved on that device only. No account, no analytics.
+
+## Teacher mode (projector)
+
+Tap **Teach** in a lesson header. It is a click, not a keyboard shortcut, so it cannot be triggered by accident while typing.
+
+- **Silent by default.** SFX and read-aloud are force-muted while teacher mode is on; the header shows a *Silent* pill. Turning teacher mode off restores the normal sound setting.
+- **Projector layout.** Wider canvas, larger headings and body text, and a compact teacher bar that stays out of the way.
+- **Arrow-key navigation.** `←` / `→` move between screens without solving them. Typing in a numeric answer or a feedback note never triggers navigation.
+- **Step-through reveal.** Explain screens show one paragraph at a time with **Show next line**; the widget appears once the whole explanation is visible.
+- **Hidden answers.** Correct/wrong feedback shows the verdict first; the explanation sits behind a **Reveal explanation** disclosure so the class can discuss before the answer is given away.
+- **Class feedback inbox.** The teacher bar shows how many screens were flagged on this device. Open it to read each reason and note, remove one, or clear the lesson. Feedback is local-only; export/sync is planned for phase 4.
+- Teacher mode is **session-only** — reloading the page returns to the student view, so a shared classroom device is not left muted.
 
 ## Deploying to Cloudflare Pages
 
-Static SPA, no server needed in phase 1.
+Static SPA, no server needed in v1.
 
 | Setting | Value |
 | --- | --- |

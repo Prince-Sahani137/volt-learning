@@ -1,10 +1,11 @@
 import type { Lesson, Screen } from "@volt/schema";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { ArrowLeftIcon, CheckIcon, FlameIcon, PlayIcon, RotateIcon, SparkleIcon } from "@/components/icons";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, FlameIcon, PlayIcon, PresentationIcon, RotateIcon, SparkleIcon, VolumeOffIcon } from "@/components/icons";
 import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Confetti } from "@/components/Confetti";
+import { ConfusingButton, TeacherFeedbackButton } from "@/components/Feedback";
 import { ProgressSegments } from "@/components/ProgressSegments";
 import { SoundThemeToggles } from "@/components/Toggles";
 import { Volt, type VoltMood } from "@/components/Volt";
@@ -23,7 +24,18 @@ import { OrderScreen } from "@/screens/OrderScreen";
 
 const FALLBACK_SAY = "Let's go — one idea at a time.";
 
-function renderScreen(screen: Screen, actions: { onSolved: (outcome: SolveOutcome) => Reward; onNext: () => void; setMood: (mood: VoltMood) => void }) {
+function screenHeading(screen: Screen): string {
+  switch (screen.type) {
+    case "explain":
+      return screen.title ?? "Explanation";
+    case "exam":
+      return screen.question.prompt;
+    default:
+      return screen.prompt;
+  }
+}
+
+function renderScreen(screen: Screen, actions: { onSolved: (outcome: SolveOutcome) => Reward; onNext: () => void; setMood: (mood: VoltMood) => void; teacherMode: boolean }) {
   switch (screen.type) {
     case "explain":
       return <ExplainScreen key={screen.id} screen={screen} {...actions} />;
@@ -76,6 +88,8 @@ export function LessonPage() {
   const activity = useProgressStore((state) => state.activity);
   const soundEnabled = useSettingsStore((state) => state.soundEnabled);
   const voiceEnabled = useSettingsStore((state) => state.voiceEnabled);
+  const teacherMode = useSettingsStore((state) => state.teacherMode);
+  const toggleTeacherMode = useSettingsStore((state) => state.toggleTeacherMode);
 
   useEffect(() => {
     let cancelled = false;
@@ -118,14 +132,14 @@ export function LessonPage() {
 
   const sayText = current?.say ?? FALLBACK_SAY;
 
-  // Volt reads each screen's line aloud, when sound + voice are on.
+  // Volt reads each screen's line aloud, when sound + voice are on. Teacher mode is always silent.
   useEffect(() => {
-    if (!lesson || finished) return;
+    if (!lesson || finished || teacherMode) return;
     if (soundEnabled && voiceEnabled) speak(sayText);
     return () => {
       stopSpeaking();
     };
-  }, [lesson, index, finished, sayText, soundEnabled, voiceEnabled]);
+  }, [lesson, index, finished, sayText, soundEnabled, voiceEnabled, teacherMode]);
 
   useEffect(() => {
     if (!finished) return;
@@ -178,6 +192,41 @@ export function LessonPage() {
     setIndex(index + 1);
     window.scrollTo({ top: 0 });
   }, [lesson, index]);
+
+  /** Teacher mode can jump screens without solving them. */
+  const goToScreen = useCallback(
+    (target: number) => {
+      if (!lesson) return;
+      setLastReward(null);
+      setMood("idle");
+      if (target >= lesson.screens.length) {
+        setFinished(true);
+        return;
+      }
+      setIndex(Math.max(0, target));
+      window.scrollTo({ top: 0 });
+    },
+    [lesson],
+  );
+
+  // Projector navigation: ← and → move between screens.
+  useEffect(() => {
+    if (!teacherMode || finished) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true'], [role='dialog']")) return;
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goToScreen(index + 1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goToScreen(index - 1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [teacherMode, finished, index, goToScreen]);
 
   const replaySay = () => {
     unlockAudio();
@@ -233,32 +282,95 @@ export function LessonPage() {
   if (!current) return null;
 
   return (
-    <div className="min-h-dvh pb-40">
+    <div className="min-h-dvh pb-40" data-teacher={teacherMode ? "true" : undefined}>
       <header className="sticky top-0 z-20 border-b border-ink/10 bg-cream/90 backdrop-blur dark:border-white/10 dark:bg-ink/90">
-        <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-3">
-          <Link
-            to="/"
-            aria-label="Back to all lessons"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink/10 bg-white text-ink transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/50 dark:border-white/10 dark:bg-ink-soft dark:text-cream"
-          >
-            <ArrowLeftIcon className="h-5 w-5" />
-          </Link>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-extrabold sm:text-base">{lesson.title}</p>
-            <ProgressSegments total={screens.length} done={doneCount} current={index} className="mt-1.5" />
+        <div className={cn("mx-auto w-full px-4 py-3", teacherMode ? "max-w-5xl" : "max-w-3xl")}>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              aria-label="Back to all lessons"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink/10 bg-white text-ink transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/50 dark:border-white/10 dark:bg-ink-soft dark:text-cream"
+            >
+              <ArrowLeftIcon className="h-5 w-5" />
+            </Link>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-extrabold sm:text-base">{lesson.title}</p>
+              <ProgressSegments total={screens.length} done={doneCount} current={index} className="mt-1.5" />
+            </div>
+            <span className="hidden shrink-0 rounded-full bg-ink px-2.5 py-1 text-xs font-extrabold text-volt sm:inline-block dark:bg-volt dark:text-ink">
+              {index + 1} / {screens.length}
+            </span>
+            {teacherMode ? (
+              <span
+                title="Teacher mode is always silent"
+                className="hidden items-center gap-1 rounded-full bg-ink/10 px-2.5 py-1 text-xs font-extrabold text-ink/60 dark:bg-white/10 dark:text-cream/60 sm:inline-flex"
+              >
+                <VolumeOffIcon className="h-3.5 w-3.5" /> Silent
+              </span>
+            ) : null}
+            <button
+              type="button"
+              onClick={toggleTeacherMode}
+              aria-pressed={teacherMode}
+              aria-label={teacherMode ? "Exit teacher mode" : "Enter teacher mode"}
+              title={teacherMode ? "Exit teacher mode" : "Teacher mode: projector layout, silent, arrow-key navigation"}
+              className={cn(
+                "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-2 px-2.5 text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/50 sm:px-3",
+                teacherMode
+                  ? "border-ink bg-ink text-volt dark:border-volt dark:bg-volt dark:text-ink"
+                  : "border-ink/10 bg-white text-ink hover:border-ink/30 dark:border-white/10 dark:bg-ink-soft dark:text-cream dark:hover:border-white/30",
+              )}
+            >
+              <PresentationIcon className="h-4 w-4" />
+              <span className="hidden sm:inline">{teacherMode ? "Exit" : "Teach"}</span>
+            </button>
+            <SoundThemeToggles showSound={!teacherMode} />
           </div>
-          <span className="hidden shrink-0 rounded-full bg-ink px-2.5 py-1 text-xs font-extrabold text-volt sm:inline-block dark:bg-volt dark:text-ink">
-            {index + 1} / {screens.length}
-          </span>
-          <SoundThemeToggles />
+
+          {teacherMode ? (
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-2 dark:border-white/10">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-ink/45 dark:text-cream/45">
+                Teacher mode
+                <span className="hidden sm:inline"> · ← → to move · explanations hidden until revealed</span>
+              </p>
+              <div className="flex items-center gap-2">
+                <TeacherFeedbackButton lessonId={lesson.id} />
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => goToScreen(index - 1)}
+                  disabled={index === 0}
+                  aria-label="Previous screen"
+                >
+                  <ArrowLeftIcon className="h-4 w-4" /> Prev
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => goToScreen(index + 1)}
+                  aria-label="Next screen"
+                >
+                  Next <ArrowRightIcon className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          ) : null}
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl px-4 pt-5 sm:pt-7">
-        <VoltBubble text={sayText} mood={mood} onReplay={voiceEnabled ? replaySay : undefined} />
+      <main className={cn("mx-auto w-full px-4 pt-5 sm:pt-7", teacherMode ? "teacher-canvas max-w-5xl" : "max-w-3xl")}>
+        <VoltBubble text={sayText} mood={mood} onReplay={!teacherMode && voiceEnabled ? replaySay : undefined} />
         <div key={current.id} className="anim-fade">
-          {renderScreen(current, { onSolved: handleSolved, onNext: handleNext, setMood: setMoodSafe })}
+          {renderScreen(current, { onSolved: handleSolved, onNext: handleNext, setMood: setMoodSafe, teacherMode })}
         </div>
+        {!teacherMode ? (
+          <ConfusingButton
+            lessonId={lesson.id}
+            screenId={current.id}
+            screenType={current.type}
+            screenTitle={screenHeading(current)}
+          />
+        ) : null}
       </main>
 
       {toast ? (

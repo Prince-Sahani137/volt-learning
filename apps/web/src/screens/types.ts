@@ -5,4 +5,6 @@ export interface ScreenActions {
   onSolved: (outcome: SolveOutcome) => Reward;
   onNext: () => void;
   setMood: (mood: VoltMood) => void;
+  /** Teacher / projector mode: reveal explanations only when asked. */
+  teacherMode?: boolean;
 }

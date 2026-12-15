@@ -1,6 +1,7 @@
 import type { ScreenType, WidgetKind } from "@volt/schema";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { feedbackKey, type FeedbackEntry } from "./feedback";
 import {
   LESSON_BONUS_XP,
   badgeById,
@@ -163,9 +164,13 @@ interface SettingsStore {
   soundEnabled: boolean;
   voiceEnabled: boolean;
   theme: Theme;
+  /** Teacher mode is session-only (never persisted) so a shared device is not left muted. */
+  teacherMode: boolean;
   setSoundEnabled: (enabled: boolean) => void;
   setVoiceEnabled: (enabled: boolean) => void;
   toggleTheme: () => void;
+  setTeacherMode: (enabled: boolean) => void;
+  toggleTeacherMode: () => void;
 }
 
 export const useSettingsStore = create<SettingsStore>()(
@@ -174,9 +179,12 @@ export const useSettingsStore = create<SettingsStore>()(
       soundEnabled: true,
       voiceEnabled: true,
       theme: "light",
+      teacherMode: false,
       setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
       setVoiceEnabled: (voiceEnabled) => set({ voiceEnabled }),
       toggleTheme: () => set((state) => ({ theme: state.theme === "dark" ? "light" : "dark" })),
+      setTeacherMode: (teacherMode) => set({ teacherMode }),
+      toggleTeacherMode: () => set((state) => ({ teacherMode: !state.teacherMode })),
     }),
     {
       name: "volt.settings.v1",
@@ -186,6 +194,43 @@ export const useSettingsStore = create<SettingsStore>()(
         voiceEnabled: state.voiceEnabled,
         theme: state.theme,
       }),
+    },
+  ),
+);
+
+interface FeedbackStore {
+  entries: Record<string, FeedbackEntry>;
+  save: (entry: FeedbackEntry) => void;
+  remove: (lessonId: string, screenId: string) => void;
+  clearLesson: (lessonId: string) => void;
+  clearAll: () => void;
+}
+
+export const useFeedbackStore = create<FeedbackStore>()(
+  persist(
+    (set) => ({
+      entries: {},
+      save: (entry) =>
+        set((state) => ({
+          entries: { ...state.entries, [feedbackKey(entry.lessonId, entry.screenId)]: entry },
+        })),
+      remove: (lessonId, screenId) =>
+        set((state) => {
+          const entries = { ...state.entries };
+          delete entries[feedbackKey(lessonId, screenId)];
+          return { entries };
+        }),
+      clearLesson: (lessonId) =>
+        set((state) => ({
+          entries: Object.fromEntries(
+            Object.entries(state.entries).filter(([, entry]) => entry.lessonId !== lessonId),
+          ),
+        })),
+      clearAll: () => set({ entries: {} }),
+    }),
+    {
+      name: "volt.feedback.v1",
+      version: 1,
     },
   ),
 );

@@ -10,7 +10,13 @@ const SOURCE_LABELS: Record<ExamScreenType["meta"]["source"], string> = {
   "pyq-inspired": "PYQ-inspired",
 };
 
-export function ExamScreen({ screen, onSolved, onNext, setMood }: { screen: ExamScreenType } & ScreenActions) {
+export function ExamScreen({
+  screen,
+  onSolved,
+  onNext,
+  setMood,
+  teacherMode,
+}: { screen: ExamScreenType } & ScreenActions) {
   const { meta, question } = screen;
 
   return (
@@ -36,6 +42,7 @@ export function ExamScreen({ screen, onSolved, onNext, setMood }: { screen: Exam
           onSolved={onSolved}
           onNext={onNext}
           setMood={setMood}
+          teacherMode={teacherMode}
         />
       ) : (
         <NumericQuestion
@@ -49,6 +56,7 @@ export function ExamScreen({ screen, onSolved, onNext, setMood }: { screen: Exam
           onSolved={onSolved}
           onNext={onNext}
           setMood={setMood}
+          teacherMode={teacherMode}
         />
       )}
     </>

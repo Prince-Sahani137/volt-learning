@@ -24,6 +24,7 @@ export function FeedbackPanel({
   onAction,
   xp,
   secondaryAction,
+  hideMessage = false,
 }: {
   tone: "correct" | "wrong";
   title: string;
@@ -32,6 +33,8 @@ export function FeedbackPanel({
   onAction: () => void;
   xp?: number;
   secondaryAction?: { label: string; onClick: () => void };
+  /** Teacher mode: keep the explanation behind a deliberate reveal. */
+  hideMessage?: boolean;
 }) {
   const correct = tone === "correct";
   return (
@@ -61,7 +64,18 @@ export function FeedbackPanel({
               <span className="rounded-full bg-volt px-2 py-0.5 text-xs font-extrabold text-ink">+{xp} XP</span>
             ) : null}
           </div>
-          {message ? <div className="mt-1 text-sm leading-relaxed sm:text-[15px]">{message}</div> : null}
+          {message ? (
+            hideMessage ? (
+              <details className="mt-1">
+                <summary className="cursor-pointer text-sm font-extrabold underline decoration-ink/30 underline-offset-2 hover:decoration-ink dark:decoration-cream/30 dark:hover:decoration-cream">
+                  Reveal explanation
+                </summary>
+                <div className="mt-1.5 text-sm leading-relaxed sm:text-[15px]">{message}</div>
+              </details>
+            ) : (
+              <div className="mt-1 text-sm leading-relaxed sm:text-[15px]">{message}</div>
+            )
+          ) : null}
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2">
