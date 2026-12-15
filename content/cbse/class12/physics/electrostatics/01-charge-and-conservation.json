@@ -170,7 +170,11 @@
     }
   ],
   "review": {
-    "status": "draft",
-    "reviewers": []
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-15",
+    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
   }
 }

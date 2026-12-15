@@ -177,7 +177,7 @@ Always the final screen. Holds a board-pattern / PYQ-inspired question plus attr
 - `question.kind`: `"mcq"` (same fields as `predict`: `prompt`, `options`, optional `hint`) or `"numeric"` (same fields as `numeric` without `id`/`type`/`say`).
 - **Never paste exam questions verbatim.** Reword the problem, attribute the pattern, link the paper/syllabus when available.
 
-## Widgets (phase 0)
+## Widgets
 
 `explore` and `explain` screens reference a widget by `kind` with an optional `config`.
 
@@ -186,13 +186,15 @@ Always the final screen. Holds a board-pattern / PYQ-inspired question plus attr
 | `coulombGraph` | `q1Range`, `q2Range`, `rRange` (`{ min, max, step? }`); `initial: { q1?, q2?, r? }` | `q1`, `q2` (µC), `r` (m), `F` (N) |
 | `chargeSandbox` | `initialQ1`, `initialQ2` (−10 to 10 µC), `draggable` | `q1`, `q2`, `sameSign` (1 or 0), `distance` |
 | `vectorAdder` | `initialAngle` (0–180°) | `resultant` (0–2), `angle` (0–180°) |
+| `fluxCanvas` | `initialE` (50–1000 N/C), `initialA` (0.5–5 m²), `initialAngle` (0–180°) | `E`, `A`, `angle`, `flux` (N m²/C) |
+| `gaussSheet` | `initialQ` (−10 to 10 nC), `initialRadius` (0.4–1.5 m), `initialEnclosed` | `q` (nC), `enclosed` (1 or 0), `radius` (m), `flux` (N m²/C) |
 
-Planned widget kinds (`fieldLineExplorer`, `fluxCanvas`, `gaussSheet`, `tapDiagram`) will be added to the union as their components are built — additive, no breaking change to `schemaVersion: 1`.
+Planned widget kinds (`fieldLineExplorer`, `tapDiagram`) will be added to the union as their components are built — additive, no breaking change to `schemaVersion: 1`.
 
 ## Authoring conventions
 
 - Write in clear Indian English using NCERT symbols and SI units.
 - Numbers in scientific notation with Unicode superscripts are fine for display; numeric answers are plain JSON numbers in SI units.
 - Keep a lesson to one concept per screen; the workspace should dominate, text should be minimal.
-- Drafts start with `review.status: "draft"` and `reviewers: []`. Only `published` lessons are visible to students.
+- Drafts start with `review.status: "draft"` and `reviewers: []`. The production build ships only `published` lessons; `pnpm dev` still lists drafts so authors can preview them.
 - Sources must link to official/authoritative material (e.g. NCERT). No copied textbook text, diagrams or verbatim exam questions.

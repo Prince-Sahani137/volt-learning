@@ -109,7 +109,7 @@ export function OrderScreen({ screen, onSolved, onNext, setMood }: { screen: Ord
         </div>
         {selected.length === 0 ? (
           <p className="py-3 text-sm font-bold text-ink/50 dark:text-cream/50">
-            Tap the steps below in the order they should happen.
+            Tap the items below in the order they should go.
           </p>
         ) : (
           <ol className="space-y-2">
@@ -138,7 +138,7 @@ export function OrderScreen({ screen, onSolved, onNext, setMood }: { screen: Ord
 
       {remaining.length > 0 ? (
         <section className="space-y-2">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-ink/55 dark:text-cream/55">Steps to place</h2>
+          <h2 className="text-sm font-extrabold uppercase tracking-wide text-ink/55 dark:text-cream/55">Items to place</h2>
           {remaining.map((item) => (
             <button
               key={item.id}

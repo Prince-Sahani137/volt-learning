@@ -26,29 +26,33 @@ function walkJsonFiles(dir: string): string[] {
   return files;
 }
 
-function buildManifest(contentDir: string): { lessons: ContentLessonMeta[] } {
+function buildManifest(contentDir: string, options: { publishedOnly?: boolean } = {}): { lessons: ContentLessonMeta[] } {
   const files = walkJsonFiles(contentDir);
   const seen = new Set<string>();
-  const lessons = files.map((file) => {
+  const entries = files.map((file) => {
     const raw = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
     const rel = relative(contentDir, file).split(sep).join("/");
     const id = String(raw.id);
     if (seen.has(id)) throw new Error(`Duplicate lesson id '${id}' in content.`);
     seen.add(id);
+    const review = raw.review as { status?: unknown } | undefined;
     return {
-      id,
-      board: String(raw.board),
-      class: Number(raw.class),
-      subject: String(raw.subject),
-      chapter: String(raw.chapter),
-      title: String(raw.title),
-      language: String(raw.language),
-      estimatedMinutes: Number(raw.estimatedMinutes),
-      screenCount: Array.isArray(raw.screens) ? raw.screens.length : 0,
-      path: `/lessons/${rel}`,
+      published: review?.status === "published",
+      meta: {
+        id,
+        board: String(raw.board),
+        class: Number(raw.class),
+        subject: String(raw.subject),
+        chapter: String(raw.chapter),
+        title: String(raw.title),
+        language: String(raw.language),
+        estimatedMinutes: Number(raw.estimatedMinutes),
+        screenCount: Array.isArray(raw.screens) ? raw.screens.length : 0,
+        path: `/lessons/${rel}`,
+      },
     };
   });
-  return { lessons };
+  return { lessons: entries.filter((entry) => !options.publishedOnly || entry.published).map((entry) => entry.meta) };
 }
 
 /**
@@ -86,7 +90,7 @@ export function voltContent(options: { contentDir: string; outDir: string }): Pl
       });
     },
     generateBundle() {
-      const manifest = buildManifest(contentRoot);
+      const manifest = buildManifest(contentRoot, { publishedOnly: true });
       for (const lesson of manifest.lessons) {
         const rel = lesson.path.replace(/^\/lessons\//, "");
         const source = readFileSync(join(contentRoot, rel), "utf8");

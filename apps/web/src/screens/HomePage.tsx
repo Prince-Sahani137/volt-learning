@@ -269,7 +269,7 @@ export function HomePage() {
                       {badge.emoji}
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-extrabold leading-tight">{badge.title}</p>
+                      <p className="text-sm font-extrabold leading-tight">{badge.title}</p>
                       <p className="truncate text-[11px] font-bold text-ink/55 dark:text-cream/55">{badge.description}</p>
                     </div>
                   </div>

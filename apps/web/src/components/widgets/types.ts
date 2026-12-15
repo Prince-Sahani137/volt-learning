@@ -8,6 +8,8 @@ export interface WidgetProps<W extends Widget = Widget> {
 export type CoulombGraphWidget = Extract<Widget, { kind: "coulombGraph" }>;
 export type ChargeSandboxWidget = Extract<Widget, { kind: "chargeSandbox" }>;
 export type VectorAdderWidget = Extract<Widget, { kind: "vectorAdder" }>;
+export type FluxCanvasWidget = Extract<Widget, { kind: "fluxCanvas" }>;
+export type GaussSheetWidget = Extract<Widget, { kind: "gaussSheet" }>;
 
 export function formatForce(newtons: number): string {
   if (newtons === 0) return "0 N";

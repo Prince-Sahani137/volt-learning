@@ -4,6 +4,7 @@ import {
   LEVELS,
   addDaysToKey,
   computeStreak,
+  evaluateBadges,
   getLevelInfo,
   screenXp,
   type ProgressData,
@@ -113,6 +114,53 @@ describe("badges", () => {
   it("ships 15 unique badges", () => {
     expect(BADGES.length).toBe(15);
     expect(new Set(BADGES.map((badge) => badge.id)).size).toBe(15);
+  });
+
+  it("awards the flux and Gauss badges only when those lessons are finished", () => {
+    const outcome: ScreenOutcome = {
+      type: "explain",
+      attempts: 1,
+      hintsUsed: 0,
+      firstTry: true,
+      xp: 8,
+      completedAt: "2026-12-15T10:00:00.000Z",
+    };
+    const lesson = (id: string) => ({
+      lessonId: id,
+      screens: { a: outcome },
+      completedAt: "2026-12-15T10:00:00.000Z",
+      bonusAwarded: true,
+    });
+    const context = { firstTry: true, hintsUsed: 0, screenType: "explain" as const, hourIST: 12 };
+
+    const withoutGauss = evaluateBadges(
+      {
+        lessons: {
+          flux: lesson("cbse-12-physics-electrostatics-04-field-lines-and-flux"),
+          gauss1: lesson("cbse-12-physics-electrostatics-05-gauss-law-1"),
+        },
+        activity: {},
+        badges: {},
+        totalXp: 100,
+      },
+      context,
+    );
+    expect(withoutGauss).toContain("flux-finder");
+    expect(withoutGauss).not.toContain("gauss-guru");
+
+    const withGauss = evaluateBadges(
+      {
+        lessons: {
+          gauss1: lesson("cbse-12-physics-electrostatics-05-gauss-law-1"),
+          gauss2: lesson("cbse-12-physics-electrostatics-06-gauss-law-2"),
+        },
+        activity: {},
+        badges: {},
+        totalXp: 100,
+      },
+      context,
+    );
+    expect(withGauss).toContain("gauss-guru");
   });
 
   it("progress shape accepts recorded outcomes", () => {

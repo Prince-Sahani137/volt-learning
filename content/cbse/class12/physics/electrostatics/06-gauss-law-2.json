@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electrostatics-06-gauss-law-2",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatics",
+  "title": "Gauss's law II",
+  "language": "en",
+  "estimatedMinutes": 10,
+  "screens": [
+    {
+      "id": "choosing-a-surface",
+      "type": "explain",
+      "say": "Gauss's law is always true. It becomes a calculator only when the surface matches the symmetry.",
+      "title": "Choosing a Gaussian surface",
+      "body": "Gauss's law holds for every closed surface, but we can use it to find E only when we choose a surface where the flux is easy to write: E is either parallel to the surface (so E · dA = 0) or perpendicular to it with the same magnitude everywhere (so the flux is simply EA).\n\nMatch the surface to the symmetry: a sphere for a point charge or a spherical shell, a coaxial cylinder for an infinite line charge, and a pillbox for an infinite sheet or a charged conductor."
+    },
+    {
+      "id": "shrink-the-surface",
+      "type": "explore",
+      "say": "Keep the +2 nC charge inside and shrink the surface. Watch the flux meter as the radius changes.",
+      "prompt": "With the charge inside, reduce the radius of the Gaussian surface. What happens to the electric flux?",
+      "widget": {
+        "kind": "gaussSheet",
+        "config": {
+          "initialQ": 2,
+          "initialRadius": 1.0,
+          "initialEnclosed": true
+        }
+      },
+      "task": {
+        "description": "Shrink the surface until its radius is 0.5 m or less.",
+        "metric": "radius",
+        "op": "<=",
+        "value": 0.5
+      },
+      "successText": "Halving the radius makes E four times stronger on the surface, but the area becomes four times smaller. The flux stays q/ε₀ ≈ 226 N m² C⁻¹."
+    },
+    {
+      "id": "sphere-of-charge",
+      "type": "explain",
+      "say": "For a sphere of radius r around a charge q, the flux is E times 4πr², so E = q/(4πε₀r²).",
+      "title": "A point charge with Gauss's law",
+      "body": "Draw a spherical Gaussian surface of radius r around an isolated point charge q. By symmetry E points radially outwards and has the same magnitude everywhere on the sphere.\n\nSo the flux is E × 4πr² = q/ε₀, which gives E = q/(4πε₀r²) = kq/r² — Coulomb's law, derived from Gauss's law. The same r² appears in the field and in the area: double r and E falls to one quarter while the area becomes four times larger, so the flux stays q/ε₀."
+    },
+    {
+      "id": "inside-a-shell",
+      "type": "predict",
+      "say": "A charge q is spread evenly on a thin spherical shell. Use a Gaussian sphere inside it — what is E?",
+      "prompt": "A thin spherical shell of radius R carries a charge q spread uniformly over its surface. What is the electric field at a point inside the shell, at distance r from the centre (r < R)?",
+      "options": [
+        {
+          "id": "zero",
+          "text": "Zero",
+          "correct": true,
+          "explanation": "A spherical Gaussian surface of radius r < R encloses no charge. Its flux is E(4πr²) = 0, so E = 0 everywhere inside the shell."
+        },
+        {
+          "id": "outward-kq-r2",
+          "text": "kq/r², directed radially outwards",
+          "correct": false,
+          "explanation": "kq/r² is the field outside the shell (r > R). Inside, the Gaussian surface encloses none of the shell's charge, so E = 0."
+        },
+        {
+          "id": "inward-kq-r2",
+          "text": "kq/r², directed radially inwards",
+          "correct": false,
+          "explanation": "The shell's field inside has no direction — it is zero. A Gaussian surface inside the shell encloses no charge."
+        },
+        {
+          "id": "inside-solid-sphere",
+          "text": "kqr/R³, directed radially outwards",
+          "correct": false,
+          "explanation": "That is the field inside a uniformly charged solid sphere (charge spread through the volume). Here all the charge sits on the shell, so none is enclosed inside."
+        }
+      ]
+    },
+    {
+      "id": "field-on-a-gaussian-sphere",
+      "type": "numeric",
+      "say": "Use Gauss's law: the flux is q/ε₀, spread over the surface of the sphere.",
+      "prompt": "A point charge of +8 nC is at the centre of an imaginary spherical surface of radius 20 cm. Find the electric field at a point on this surface.",
+      "unit": "N/C",
+      "answer": 1800,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Gauss's law gives q/ε₀ = E × 4πr², so E = kq/r².",
+        "Use q = 8 × 10⁻⁹ C and r = 0.20 m.",
+        "Numerator: 9 × 10⁹ × 8 × 10⁻⁹ = 72. Divide by (0.20)²."
+      ],
+      "commonSlips": [
+        {
+          "value": 360,
+          "explanation": "You divided by r once (72 ÷ 0.20). The field obeys an inverse-square law: divide by r² = 0.040."
+        },
+        {
+          "value": 0.18,
+          "explanation": "You left r in centimetres. Convert 20 cm to 0.20 m before squaring."
+        }
+      ],
+      "explanation": "E = kq/r² = (9 × 10⁹ × 8 × 10⁻⁹)/(0.20)² = 72/0.04 = 1800 N C⁻¹, directed radially outwards."
+    },
+    {
+      "id": "line-and-sheet",
+      "type": "explain",
+      "say": "Two results worth remembering: a line charge gives E ∝ 1/r, and an infinite sheet gives a constant field.",
+      "title": "Line charges and sheets",
+      "body": "Infinite line charge with charge per unit length λ: a coaxial cylindrical Gaussian surface of radius r and length ℓ encloses λℓ. Flux passes only through the curved surface, giving E(2πrℓ) = λℓ/ε₀, so E = λ/(2πε₀r).\n\nInfinite plane sheet with surface charge density σ: a pillbox with caps of area A encloses σA. Both caps contribute EA, so 2EA = σA/ε₀ and E = σ/(2ε₀). This field is uniform — the same at every distance from the sheet."
+    },
+    {
+      "id": "field-near-line-charge",
+      "type": "numeric",
+      "say": "Now a line charge. The factor 2 in the formula is easy to forget.",
+      "prompt": "An infinite line charge has a linear charge density of 2 × 10⁻⁶ C m⁻¹. Find the magnitude of the electric field at a distance of 10 cm from it.",
+      "unit": "N/C",
+      "answer": 360000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "For an infinite line charge, E = λ/(2πε₀r) = 2kλ/r.",
+        "2kλ = 2 × 9 × 10⁹ × 2 × 10⁻⁶ = 3.6 × 10⁴ N C⁻¹ m.",
+        "Divide by r = 0.10 m."
+      ],
+      "commonSlips": [
+        {
+          "value": 180000,
+          "explanation": "You used E = kλ/r and missed the factor 2. For an infinite line charge, E = λ/(2πε₀r) = 2kλ/r."
+        },
+        {
+          "value": 3600,
+          "explanation": "You left r in centimetres. Convert 10 cm to 0.10 m before dividing."
+        }
+      ],
+      "explanation": "E = 2kλ/r = (2 × 9 × 10⁹ × 2 × 10⁻⁶)/0.10 = 3.6 × 10⁴/0.10 = 3.6 × 10⁵ N C⁻¹, directed radially away from the line."
+    },
+    {
+      "id": "charged-conductor",
+      "type": "explain",
+      "say": "Inside a conductor at rest the field is zero. Just outside, it is σ/ε₀, perpendicular to the surface.",
+      "title": "Charged conductors",
+      "body": "In electrostatic equilibrium the field inside a conductor is zero and any excess charge resides on its outer surface. A Gaussian pillbox straddling a small patch of the surface then has only one cap contributing flux: EA = σA/ε₀, so just outside the surface E = σ/ε₀, perpendicular to it.\n\nFor a charged conducting sphere of radius R: E = 0 inside, E = σ/ε₀ = kq/R² at the surface, and E = kq/r² outside — as if all the charge sat at the centre."
+    },
+    {
+      "id": "gauss-recipe",
+      "type": "order",
+      "say": "Which field fades fastest with distance? Rank the three charge distributions.",
+      "prompt": "Arrange these charge distributions from the fastest-falling field to the slowest-falling field.",
+      "items": [
+        {
+          "id": "point",
+          "text": "A point charge — E ∝ 1/r²"
+        },
+        {
+          "id": "line",
+          "text": "An infinite line charge — E ∝ 1/r"
+        },
+        {
+          "id": "sheet",
+          "text": "An infinite charged sheet — E is constant"
+        }
+      ],
+      "correctOrder": [
+        "point",
+        "line",
+        "sheet"
+      ],
+      "hint": "Look at the power of r in each field: r⁻², r⁻¹ and r⁰.",
+      "explanation": "A point charge's field falls as 1/r², a line charge's as 1/r, and a sheet's field does not fall at all. That is why the sheet produces a uniform field."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. A conductor is not the same as a thin sheet — pick the right formula.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on Gauss's law applications and charged conductors."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "The surface charge density on a charged conductor is 2.0 × 10⁻⁶ C m⁻². Find the magnitude of the electric field just outside its surface. Take ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻².",
+        "unit": "N/C",
+        "answer": 226000,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "Just outside a charged conductor, E = σ/ε₀.",
+          "The field is perpendicular to the conductor's surface.",
+          "Divide 2.0 × 10⁻⁶ by 8.85 × 10⁻¹²."
+        ],
+        "commonSlips": [
+          {
+            "value": 113000,
+            "explanation": "You used E = σ/(2ε₀), the field of an infinite charged sheet. A conductor has E = 0 inside, so its pillbox has only one cap contributing flux and E = σ/ε₀ outside."
+          }
+        ],
+        "explanation": "E = σ/ε₀ = (2.0 × 10⁻⁶)/(8.85 × 10⁻¹²) ≈ 2.26 × 10⁵ N C⁻¹, directed perpendicular to the surface."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 1: Electric Charges and Fields",
+      "url": "https://ncert.nic.in/textbook/pdf/leph101.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-15",
+    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+  }
+}

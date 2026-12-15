@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electrostatics-04-field-lines-and-flux",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatics",
+  "title": "Field lines and flux",
+  "language": "en",
+  "estimatedMinutes": 9,
+  "screens": [
+    {
+      "id": "mapping-the-field",
+      "type": "explain",
+      "say": "Field lines map an invisible electric field: which way it points, and where it is strong.",
+      "title": "Mapping the field",
+      "body": "An electric field line is a curve whose tangent at each point gives the direction of E. Field lines start on positive charges and end on negative charges (or come from / go to infinity).\n\nWhere the lines are crowded together, the field is strong; where they spread apart, it is weak. Field lines never cross, because at a crossing point E would have two directions at once."
+    },
+    {
+      "id": "electric-flux",
+      "type": "explain",
+      "say": "Electric flux counts how much of the field passes through a surface.",
+      "title": "What is electric flux?",
+      "body": "Electric flux measures how much of an electric field passes through a surface. For a uniform field and a flat surface, Φ = E · A = EA cos θ, where θ is the angle between E and the area vector A (the normal to the surface).\n\nThe flux is a scalar, measured in N m² C⁻¹ (also written V·m). It is largest when the field is along the normal (θ = 0°) and zero when the field runs along the surface (θ = 90°)."
+    },
+    {
+      "id": "tilt-the-surface",
+      "type": "explore",
+      "say": "Tilt the surface in a uniform field. Only the lines that actually pass through count.",
+      "prompt": "Electric flux counts the field lines passing through a surface. Adjust the surface and watch the flux change.",
+      "widget": {
+        "kind": "fluxCanvas",
+        "config": {
+          "initialE": 200,
+          "initialA": 2,
+          "initialAngle": 30
+        }
+      },
+      "task": {
+        "description": "Turn the surface until no field lines pass through it.",
+        "metric": "flux",
+        "op": "<=",
+        "value": 0.01
+      },
+      "successText": "At θ = 90° the normal is perpendicular to E, so Φ = EA cos 90° = 0 — no field lines cross the surface. At θ = 0° the normal is along E and the flux is maximum, Φ = EA."
+    },
+    {
+      "id": "flux-tilted-sheet",
+      "type": "predict",
+      "say": "One quick dot-product check. The angle is given with the normal, not the surface.",
+      "prompt": "A uniform electric field E passes through a flat sheet of area A. The angle between E and the normal to the sheet is 60°. What is the electric flux through the sheet?",
+      "hint": "Flux uses the angle between E and the area vector (the normal).",
+      "options": [
+        {
+          "id": "ea-by-two",
+          "text": "EA/2",
+          "correct": true,
+          "explanation": "Φ = EA cos 60° = EA × 1/2 = EA/2. Only the component of E along the normal passes through the sheet."
+        },
+        {
+          "id": "ea",
+          "text": "EA",
+          "correct": false,
+          "explanation": "EA is the flux only when E lies along the normal (θ = 0°). Here the normal is tilted by 60°, so you must multiply by cos 60° = 1/2."
+        },
+        {
+          "id": "root-three-ea-by-two",
+          "text": "√3 EA/2",
+          "correct": false,
+          "explanation": "That is EA cos 30°. The angle is given between E and the normal, so use cos 60° = 1/2."
+        },
+        {
+          "id": "zero",
+          "text": "Zero",
+          "correct": false,
+          "explanation": "The flux is zero only when E is perpendicular to the normal (θ = 90°), i.e. when the field runs along the sheet. At 60° the flux is EA/2."
+        }
+      ]
+    },
+    {
+      "id": "flux-through-square",
+      "type": "numeric",
+      "say": "Now plug in numbers. Convert centimetres to metres before squaring.",
+      "prompt": "A uniform electric field of 500 N/C passes perpendicularly through a flat square surface of side 20 cm. Find the electric flux through the surface.",
+      "unit": "N m²/C",
+      "answer": 20,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Area of a square of side 20 cm is (0.20 m)².",
+        "The field is perpendicular to the surface, so E is along the normal and cos θ = 1.",
+        "Φ = EA = 500 × 0.040."
+      ],
+      "commonSlips": [
+        {
+          "value": 100,
+          "explanation": "You used A = 0.20 m, the side of the square, instead of its area (0.20)² = 0.040 m²."
+        },
+        {
+          "value": 200000,
+          "explanation": "You multiplied 500 by 400 cm² without converting to m². 400 cm² = 0.040 m², which gives 20 N m² C⁻¹."
+        }
+      ],
+      "explanation": "Φ = EA cos 0° = 500 × (0.20)² = 500 × 0.040 = 20 N m² C⁻¹."
+    },
+    {
+      "id": "signs-and-closed-surfaces",
+      "type": "explain",
+      "say": "Outward is positive on a closed surface. Lines leaving add positive flux; lines entering add negative flux.",
+      "title": "Signs and closed surfaces",
+      "body": "For an open surface, either side can be taken as positive; flipping the normal reverses the sign of Φ. For a closed surface we always choose the outward normal.\n\nField lines leaving a closed surface contribute positive flux, and lines entering contribute negative flux. Flux is additive: split a surface into small patches and add dΦ = E · dA for each patch to get the total flux."
+    },
+    {
+      "id": "closed-bag-in-uniform-field",
+      "type": "predict",
+      "say": "A closed bag sits in a uniform field. Lines enter it — but what happens next?",
+      "prompt": "An empty closed bag is placed in a uniform electric field. What is the net electric flux through the bag?",
+      "hint": "Trace each field line that enters the bag.",
+      "options": [
+        {
+          "id": "zero",
+          "text": "Zero",
+          "correct": true,
+          "explanation": "Every field line that enters the bag must also leave it. Entering (negative) and leaving (positive) fluxes cancel, so the net flux is zero."
+        },
+        {
+          "id": "ea",
+          "text": "EA, where A is the area of the bag",
+          "correct": false,
+          "explanation": "A closed bag has no single flat area facing the field. Lines enter on one side and leave on the other, so the net flux is zero."
+        },
+        {
+          "id": "minus-ea",
+          "text": "−EA",
+          "correct": false,
+          "explanation": "Entering flux is negative, but the same lines leave the bag and add an equal positive flux. They cancel to zero."
+        },
+        {
+          "id": "needs-charge",
+          "text": "It depends on the charge on the bag",
+          "correct": false,
+          "explanation": "An empty bag encloses no charge. In a uniform field every line that enters also leaves, whatever the bag's shape."
+        }
+      ]
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Check the angle: it is measured from the normal.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on electric flux through a plane surface."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A uniform electric field of 400 N/C passes through a square sheet of side 10 cm. The field makes an angle of 60° with the normal to the sheet. Find the electric flux through the sheet.",
+        "unit": "N m²/C",
+        "answer": 2,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "The area of a square of side 10 cm is (0.10 m)² = 0.010 m².",
+          "Use Φ = EA cos θ with θ = 60° between E and the normal.",
+          "Φ = 400 × 0.010 × 0.5."
+        ],
+        "commonSlips": [
+          {
+            "value": 4,
+            "explanation": "You used Φ = EA and forgot cos 60°. Only the component of E along the normal, E cos 60° = 0.5E, passes through the sheet."
+          },
+          {
+            "value": 3.46,
+            "explanation": "You used cos 30° instead of cos 60°. The angle is given between the field and the normal, so use cos 60° = 0.5."
+          },
+          {
+            "value": 20,
+            "explanation": "You used A = 0.10 m (the side of the square) instead of its area (0.10)² = 0.010 m²."
+          }
+        ],
+        "explanation": "Φ = EA cos 60° = 400 × 0.010 × 0.5 = 2.0 N m² C⁻¹."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 1: Electric Charges and Fields",
+      "url": "https://ncert.nic.in/textbook/pdf/leph101.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-15",
+    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+  }
+}

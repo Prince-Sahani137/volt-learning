@@ -80,16 +80,16 @@ export const BADGES: BadgeDef[] = [
   { id: "charge-master", title: "Charge Master", description: "Finish Charge and conservation.", emoji: "⚛️" },
   { id: "coulomb-crusher", title: "Coulomb Crusher", description: "Finish Coulomb's law.", emoji: "🧲" },
   { id: "field-finder", title: "Field Finder", description: "Finish Superposition and electric fields.", emoji: "🧭" },
+  { id: "flux-finder", title: "Flux Finder", description: "Finish Field lines and flux.", emoji: "🌊" },
+  { id: "gauss-guru", title: "Gauss Guru", description: "Finish Gauss's law I and II.", emoji: "📦" },
   { id: "flawless", title: "Flawless", description: "Finish a lesson with every screen solved first try.", emoji: "💎" },
   { id: "exam-ready", title: "Exam Ready", description: "Answer an Exam Corner question correctly.", emoji: "🏆" },
   { id: "no-hints-needed", title: "No Hints Needed", description: "Solve a numeric question without revealing a hint.", emoji: "🧠" },
-  { id: "explorer", title: "Explorer", description: "Complete explore screens with all three widgets.", emoji: "🧪" },
+  { id: "explorer", title: "Explorer", description: "Complete explore screens with every widget.", emoji: "🧪" },
   { id: "streak-3", title: "Three in a Row", description: "Reach a 3-day streak.", emoji: "🔥" },
   { id: "streak-7", title: "Week Warrior", description: "Reach a 7-day streak.", emoji: "🚀" },
   { id: "night-owl", title: "Night Owl", description: "Study after 10 pm IST.", emoji: "🦉" },
   { id: "early-bird", title: "Early Bird", description: "Study before 7 am IST.", emoji: "🌅" },
-  { id: "level-5", title: "Board Boss", description: "Reach Level 5.", emoji: "🎖️" },
-  { id: "xp-400", title: "XP Collector", description: "Earn 400 XP.", emoji: "💫" },
 ];
 
 export function badgeById(id: string): BadgeDef | undefined {
@@ -199,6 +199,13 @@ export function evaluateBadges(data: ProgressData, ctx: BadgeContext): string[] 
   if (completed.some((lesson) => lesson.lessonId.includes("01-charge-and-conservation"))) earned.add("charge-master");
   if (completed.some((lesson) => lesson.lessonId.includes("02-coulombs-law"))) earned.add("coulomb-crusher");
   if (completed.some((lesson) => lesson.lessonId.includes("03-superposition-and-fields"))) earned.add("field-finder");
+  if (completed.some((lesson) => lesson.lessonId.includes("04-field-lines-and-flux"))) earned.add("flux-finder");
+  if (
+    completed.some((lesson) => lesson.lessonId.includes("05-gauss-law-1")) &&
+    completed.some((lesson) => lesson.lessonId.includes("06-gauss-law-2"))
+  ) {
+    earned.add("gauss-guru");
+  }
   if (
     completed.some((lesson) => {
       const screens = Object.values(lesson.screens);
@@ -221,9 +228,6 @@ export function evaluateBadges(data: ProgressData, ctx: BadgeContext): string[] 
 
   if (ctx.hourIST >= 22 || ctx.hourIST < 4) earned.add("night-owl");
   if (ctx.hourIST >= 4 && ctx.hourIST < 7) earned.add("early-bird");
-
-  if (getLevelInfo(data.totalXp).index >= 4) earned.add("level-5");
-  if (data.totalXp >= 400) earned.add("xp-400");
 
   return [...earned];
 }

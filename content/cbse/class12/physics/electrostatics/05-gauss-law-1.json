@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electrostatics-05-gauss-law-1",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatics",
+  "title": "Gauss's law I",
+  "language": "en",
+  "estimatedMinutes": 9,
+  "screens": [
+    {
+      "id": "closed-surface-flux",
+      "type": "explain",
+      "say": "Picture a closed surface. Field lines leaving add positive flux; lines entering add negative flux.",
+      "title": "Flux through a closed surface",
+      "body": "A closed surface has an inside and an outside. We choose the outward normal at every point, so lines leaving the surface contribute positive flux and lines entering contribute negative flux.\n\nIn a uniform field, every line that enters a closed surface must also come out somewhere. The entering and leaving fluxes cancel, so the net flux is zero. A charge inside is different: its lines begin or end inside the surface."
+    },
+    {
+      "id": "move-the-charge",
+      "type": "explore",
+      "say": "Drag the charge in and out of the closed surface. Watch the flux meter as you resize the surface too.",
+      "prompt": "This closed surface is a Gaussian surface. Move the charge around it, flip its sign and change the surface's radius.",
+      "widget": {
+        "kind": "gaussSheet",
+        "config": {
+          "initialQ": 2,
+          "initialRadius": 1.2,
+          "initialEnclosed": false
+        }
+      },
+      "task": {
+        "description": "Move the charge inside the closed surface.",
+        "metric": "enclosed",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Inside, the flux is q/ε₀: about +226 N m² C⁻¹ for +2 nC and −226 for −2 nC. Move the charge outside and it drops to zero, however large the surface."
+    },
+    {
+      "id": "gauss-law",
+      "type": "explain",
+      "say": "Gauss's law: the net flux through any closed surface equals the enclosed charge divided by ε₀.",
+      "title": "Gauss's law",
+      "body": "Gauss's law: ∮ E · dA = q_enclosed / ε₀, where ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻² is the permittivity of free space.\n\nThe law holds for every closed surface, whatever its size or shape. Charges outside contribute nothing to the net flux because every line that enters also leaves. Only the net charge enclosed matters — and remember that 1/(4πε₀) = k ≈ 9 × 10⁹ N m² C⁻²."
+    },
+    {
+      "id": "bigger-surface",
+      "type": "predict",
+      "say": "Double the enclosed charge and make the surface bigger. Predict the new flux first.",
+      "prompt": "A closed surface encloses a charge q and the flux through it is Φ. If the enclosed charge is doubled and the surface is replaced by a larger one of twice the area, the new flux is:",
+      "hint": "Does Gauss's law mention the area of the surface anywhere?",
+      "options": [
+        {
+          "id": "two-phi",
+          "text": "2Φ",
+          "correct": true,
+          "explanation": "Φ = q_enclosed/ε₀. Doubling q doubles the flux, and the size of the closed surface does not appear in the law."
+        },
+        {
+          "id": "phi",
+          "text": "Φ",
+          "correct": false,
+          "explanation": "The flux would stay Φ only if the charge stayed the same. Doubling the enclosed charge doubles the flux; the larger area changes nothing."
+        },
+        {
+          "id": "four-phi",
+          "text": "4Φ",
+          "correct": false,
+          "explanation": "You let the doubled area change the flux. The area of the surface does not affect the net flux; only the enclosed charge does."
+        },
+        {
+          "id": "phi-by-two",
+          "text": "Φ/2",
+          "correct": false,
+          "explanation": "A larger surface does not weaken the net flux. Every extra patch simply carries the same lines through; doubling q doubles Φ."
+        }
+      ]
+    },
+    {
+      "id": "charge-outside-box",
+      "type": "predict",
+      "say": "A charge sits just outside a closed box. What net flux does the box feel?",
+      "prompt": "A point charge q is kept just outside a closed box. What is the net electric flux through the box?",
+      "hint": "Do any field lines start or end inside the box?",
+      "options": [
+        {
+          "id": "zero",
+          "text": "Zero",
+          "correct": true,
+          "explanation": "The box encloses no charge. Any field line from the outside charge that enters the box also leaves it, so the net flux is q_enclosed/ε₀ = 0."
+        },
+        {
+          "id": "q-by-epsilon",
+          "text": "q/ε₀",
+          "correct": false,
+          "explanation": "q/ε₀ is the flux only when the charge is inside the box. Outside, the lines pass through and the net flux is zero."
+        },
+        {
+          "id": "minus-q-by-epsilon",
+          "text": "−q/ε₀",
+          "correct": false,
+          "explanation": "The charge is not enclosed, so Gauss's law gives zero. Entering lines and leaving lines cancel in pairs."
+        },
+        {
+          "id": "q-by-two-epsilon",
+          "text": "q/(2ε₀)",
+          "correct": false,
+          "explanation": "This is not a Gauss's-law result. Because the charge lies outside, q_enclosed = 0 and the net flux is zero."
+        }
+      ]
+    },
+    {
+      "id": "flux-enclosed-charge",
+      "type": "numeric",
+      "say": "Try Gauss's law with numbers. Convert nanocoulombs to coulombs first.",
+      "prompt": "A closed surface encloses a net charge of +5 nC. Find the net electric flux through the surface. Take ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻².",
+      "unit": "N m²/C",
+      "answer": 565,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Gauss's law gives Φ = q_enclosed / ε₀.",
+        "Convert 5 nC to 5 × 10⁻⁹ C.",
+        "Divide 5 × 10⁻⁹ by 8.85 × 10⁻¹²."
+      ],
+      "commonSlips": [
+        {
+          "value": 565000000000.0,
+          "explanation": "You forgot to convert nanocoulombs to coulombs. 5 nC = 5 × 10⁻⁹ C, not 5 C."
+        },
+        {
+          "value": 44.96,
+          "explanation": "You divided by 4πε₀ instead of ε₀. Gauss's law is Φ = q_enclosed/ε₀; the 4π appears only in k = 1/(4πε₀)."
+        }
+      ],
+      "explanation": "Φ = (5 × 10⁻⁹)/(8.85 × 10⁻¹²) ≈ 565 N m² C⁻¹. It is positive because the enclosed charge is positive."
+    },
+    {
+      "id": "zero-flux-not-zero-field",
+      "type": "explain",
+      "say": "Zero net flux does not mean zero field. Positive and negative fluxes simply cancel.",
+      "title": "Zero flux is not zero field",
+      "body": "Add the charges inside a closed surface algebraically. A surface enclosing +3 nC and −3 nC has q_enclosed = 0, so the net flux is zero — but E is not zero at every point. Field lines still leave the +3 nC and end on the −3 nC; the positive and negative fluxes cancel.\n\nGauss's law always connects flux to enclosed charge. Turning it around to find E itself needs symmetry in the charge distribution — that is the craft in the next lesson."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Use the net enclosed charge, signs included.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on Gauss's law and net enclosed charge."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A closed surface encloses two point charges, +4 nC and −4 nC. What is the net electric flux through the surface?",
+        "unit": "N m²/C",
+        "answer": 0,
+        "tolerance": {
+          "mode": "absolute",
+          "value": 0.01
+        },
+        "hints": [
+          "Gauss's law uses the net (algebraic) charge enclosed.",
+          "Add +4 nC and −4 nC before dividing by ε₀."
+        ],
+        "commonSlips": [
+          {
+            "value": 452,
+            "explanation": "You used only the +4 nC charge. Both charges are inside, so add them with signs: +4 nC + (−4 nC) = 0."
+          },
+          {
+            "value": 904,
+            "explanation": "You added the magnitudes, 4 + 4 = 8 nC. Charges add algebraically with their signs, so the net enclosed charge is zero."
+          }
+        ],
+        "explanation": "q_enclosed = +4 nC + (−4 nC) = 0, so Φ = 0/ε₀ = 0. Positive and negative fluxes cancel."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 1: Electric Charges and Fields",
+      "url": "https://ncert.nic.in/textbook/pdf/leph101.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-15",
+    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+  }
+}

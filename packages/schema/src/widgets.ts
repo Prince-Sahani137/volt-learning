@@ -44,10 +44,32 @@ const VectorAdderConfigSchema = z
     "Two unit vectors with an adjustable angle between them. Emits metrics: resultant (0-2), angle (degrees between the vectors, 0-180).",
   );
 
+const FluxCanvasConfigSchema = z
+  .strictObject({
+    initialE: z.number().min(50).max(1000).optional(),
+    initialA: z.number().min(0.5).max(5).optional(),
+    initialAngle: z.number().min(0).max(180).optional(),
+  })
+  .describe(
+    "Uniform field E (N/C) through a flat surface of area A (m²). Angle is between E and the surface normal (degrees, 0-180). Emits metrics: E, A, angle, flux (N m²/C).",
+  );
+
+const GaussSheetConfigSchema = z
+  .strictObject({
+    initialQ: z.number().int().min(-10).max(10).optional(),
+    initialRadius: z.number().min(0.4).max(1.5).optional(),
+    initialEnclosed: z.boolean().optional(),
+  })
+  .describe(
+    "A point charge q in nanocoulombs and a circular Gaussian surface of radius R in metres. Emits metrics: q (nC), enclosed (1 or 0), radius (m), flux (N m²/C).",
+  );
+
 export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("coulombGraph"), config: CoulombGraphConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("chargeSandbox"), config: ChargeSandboxConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("vectorAdder"), config: VectorAdderConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("fluxCanvas"), config: FluxCanvasConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("gaussSheet"), config: GaussSheetConfigSchema.optional() }),
 ]);
 
 export type Widget = z.infer<typeof WidgetSchema>;
@@ -58,6 +80,8 @@ export const WIDGET_METRICS = {
   coulombGraph: ["q1", "q2", "r", "F"],
   chargeSandbox: ["q1", "q2", "sameSign", "distance"],
   vectorAdder: ["resultant", "angle"],
+  fluxCanvas: ["E", "A", "angle", "flux"],
+  gaussSheet: ["q", "enclosed", "radius", "flux"],
 } as const satisfies Record<WidgetKind, readonly string[]>;
 
 export const TaskOpSchema = z.enum([">=", "<=", ">", "<", "==", "!="]);

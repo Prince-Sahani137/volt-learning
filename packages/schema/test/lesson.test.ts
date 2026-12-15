@@ -239,6 +239,52 @@ describe("explore screens", () => {
   });
 });
 
+describe("fluxCanvas and gaussSheet widgets", () => {
+  const exploreWith = (widget: unknown, task: unknown) => ({
+    id: "explore-new",
+    type: "explore",
+    prompt: "Explore.",
+    widget,
+    task,
+  });
+
+  it("accepts a flux task using a metric emitted by fluxCanvas", () => {
+    const screen = exploreWith(
+      { kind: "fluxCanvas", config: { initialE: 200, initialA: 2, initialAngle: 30 } },
+      { description: "Make the flux zero.", metric: "flux", op: "<=", value: 0.01 },
+    );
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+  });
+
+  it("rejects a task metric from another widget on fluxCanvas", () => {
+    const screen = exploreWith(
+      { kind: "fluxCanvas" },
+      { description: "Enclose the charge.", metric: "enclosed", op: "==", value: 1 },
+    );
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+
+  it("accepts a gaussSheet task using any emitted metric", () => {
+    for (const metric of ["enclosed", "radius", "flux", "q"]) {
+      const screen = exploreWith(
+        { kind: "gaussSheet", config: { initialQ: 2, initialRadius: 1.2, initialEnclosed: false } },
+        { description: "Try it.", metric, op: ">=", value: 0 },
+      );
+      expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+    }
+  });
+
+  it("rejects unknown config keys and out-of-range initial config", () => {
+    expect(LessonSchema.safeParse(withScreen(exploreWith({ kind: "fluxCanvas", config: { E: 200 } }, undefined))).success).toBe(false);
+    expect(
+      LessonSchema.safeParse(withScreen(exploreWith({ kind: "gaussSheet", config: { initialRadius: 5 } }, undefined))).success,
+    ).toBe(false);
+    expect(
+      LessonSchema.safeParse(withScreen(exploreWith({ kind: "fluxCanvas", config: { initialAngle: 200 } }, undefined))).success,
+    ).toBe(false);
+  });
+});
+
 describe("withinTolerance", () => {
   it("handles absolute tolerance", () => {
     const tolerance = { mode: "absolute" as const, value: 0.5 };
@@ -270,8 +316,8 @@ describe("sample content", () => {
     return { file, result };
   });
 
-  it("has three phase-0 sample lessons", () => {
-    expect(files.length).toBe(3);
+  it("has six Electrostatics lessons", () => {
+    expect(files.length).toBe(6);
   });
 
   it("validates every lesson", () => {
@@ -293,7 +339,7 @@ describe("sample content", () => {
     expect([...types].sort()).toEqual(["exam", "explain", "explore", "numeric", "order", "predict"]);
   });
 
-  it("exercises every phase-0 widget kind across the samples", () => {
+  it("exercises every widget kind across the samples", () => {
     const kinds = new Set<string>();
     for (const { result } of parsed) {
       if (!result.success) continue;
@@ -302,6 +348,16 @@ describe("sample content", () => {
         if (screen.type === "explain" && screen.widget) kinds.add(screen.widget.kind);
       }
     }
-    expect([...kinds].sort()).toEqual(["chargeSandbox", "coulombGraph", "vectorAdder"]);
+    expect([...kinds].sort()).toEqual(["chargeSandbox", "coulombGraph", "fluxCanvas", "gaussSheet", "vectorAdder"]);
+  });
+
+  it("has all six lessons published with a review date", () => {
+    const statuses = parsed.map(({ result }) => (result.success ? result.data.review.status : null));
+    expect(statuses).toEqual(Array(6).fill("published"));
+    for (const { result } of parsed) {
+      if (!result.success) continue;
+      expect(result.data.review.lastReviewed).toBeTruthy();
+      expect(result.data.review.reviewers.length).toBeGreaterThan(0);
+    }
   });
 });
