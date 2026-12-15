@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electrostatics-03-superposition-and-fields",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatics",
+  "title": "Superposition and electric fields",
+  "language": "en",
+  "estimatedMinutes": 9,
+  "screens": [
+    {
+      "id": "what-is-a-field",
+      "type": "explain",
+      "say": "A charge changes the space around it. That change is what we call an electric field.",
+      "title": "The electric field",
+      "body": "A charge alters the space around it. Place a tiny positive test charge q₀ at a point and measure the force on it; the electric field there is E = F/q₀.\n\nE is a vector: it points the way a positive test charge would be pushed, and its SI unit is N/C. For a point charge Q, E = k|Q|/r², directed away from positive charge and toward negative charge."
+    },
+    {
+      "id": "vector-addition",
+      "type": "explore",
+      "say": "Two field vectors meet at a point. Turn one of them and watch the resultant change.",
+      "prompt": "At a point P, two field vectors each of size 1 unit point in different directions. Turn the second vector and find the largest possible resultant.",
+      "widget": {
+        "kind": "vectorAdder",
+        "config": {
+          "initialAngle": 90
+        }
+      },
+      "task": {
+        "description": "Line the two vectors up in the same direction so the resultant reaches its maximum.",
+        "metric": "resultant",
+        "op": ">=",
+        "value": 1.99
+      },
+      "successText": "When both vectors point the same way, their magnitudes add: 1 + 1 = 2. At 90° the resultant is only √2 ≈ 1.41."
+    },
+    {
+      "id": "field-at-twice-distance",
+      "type": "predict",
+      "say": "The field falls off with distance. By how much when you double r?",
+      "prompt": "The electric field due to a point charge at distance r is E. What is the field at distance 2r?",
+      "options": [
+        {
+          "id": "e-over-four",
+          "text": "E/4",
+          "correct": true,
+          "explanation": "E ∝ 1/r², so doubling r divides the field by 2² = 4."
+        },
+        {
+          "id": "e-over-two",
+          "text": "E/2",
+          "correct": false,
+          "explanation": "You divided by 2 once, but the field follows an inverse-square law: use 2² = 4."
+        },
+        {
+          "id": "two-e",
+          "text": "2E",
+          "correct": false,
+          "explanation": "The field gets weaker as you move farther away, not stronger."
+        },
+        {
+          "id": "four-e",
+          "text": "4E",
+          "correct": false,
+          "explanation": "Moving farther from the charge reduces the field; it does not increase it."
+        }
+      ]
+    },
+    {
+      "id": "field-of-three-microcoulomb",
+      "type": "numeric",
+      "say": "Find the field at a point 10 cm from a 3 µC charge.",
+      "prompt": "A point charge of +3 µC is placed in air. Find the magnitude of the electric field at a point 10 cm from it.",
+      "unit": "N/C",
+      "answer": 2700000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "E = k|Q|/r² with r = 0.10 m.",
+        "Numerator: 9 × 10⁹ × 3 × 10⁻⁶ = 2.7 × 10⁴.",
+        "Divide by (0.10)² = 0.01."
+      ],
+      "commonSlips": [
+        {
+          "value": 270000,
+          "explanation": "You divided by r instead of r². The electric field obeys an inverse-square law."
+        },
+        {
+          "value": 270,
+          "explanation": "You left r in centimetres. Convert 10 cm to 0.10 m before squaring."
+        }
+      ],
+      "explanation": "E = 2.7 × 10⁴ / 0.01 = 2.7 × 10⁶ N/C, directed away from the positive charge."
+    },
+    {
+      "id": "superposition",
+      "type": "explain",
+      "say": "With several charges, each one makes its own field — and fields add as vectors.",
+      "title": "Superposition",
+      "body": "When several charges are present, each creates its own electric field as if the others were not there. The net field at a point is the vector sum: E = E₁ + E₂ + E₃ + …\n\nNever add magnitudes blindly. Resolve each field into x and y components, add components separately, then recombine."
+    },
+    {
+      "id": "two-equal-charges",
+      "type": "predict",
+      "say": "Two equal positive charges sit on either side of the origin. What is the field at the centre?",
+      "prompt": "Two equal positive charges are placed at x = −a and x = +a on the x-axis. What is the electric field at the origin?",
+      "options": [
+        {
+          "id": "zero",
+          "text": "Zero",
+          "correct": true,
+          "explanation": "The two fields have equal magnitude kq/a² but opposite directions, so their vector sum is zero."
+        },
+        {
+          "id": "plus-x",
+          "text": "kq/a², pointing toward +x",
+          "correct": false,
+          "explanation": "The charge at +a pushes a positive test charge toward −x, and the charge at −a pushes it toward +x. The two pushes cancel."
+        },
+        {
+          "id": "minus-x",
+          "text": "kq/a², pointing toward −x",
+          "correct": false,
+          "explanation": "The charge at +a pushes toward −x while the charge at −a pushes toward +x with the same magnitude, so the fields cancel."
+        },
+        {
+          "id": "two-kq-by-a-squared",
+          "text": "2kq/a², pointing toward +x",
+          "correct": false,
+          "explanation": "You added the magnitudes as if the fields pointed the same way. At the origin they point in opposite directions."
+        }
+      ]
+    },
+    {
+      "id": "steps-for-net-field",
+      "type": "order",
+      "say": "Put the steps for finding a net electric field in the right order.",
+      "prompt": "Arrange the steps for finding the net electric field at a point due to several point charges.",
+      "items": [
+        {
+          "id": "choose-axes",
+          "text": "Choose axes and locate the point and all the charges"
+        },
+        {
+          "id": "magnitudes",
+          "text": "Compute E_i = k|q_i|/r_i² for each charge"
+        },
+        {
+          "id": "directions",
+          "text": "Find the direction of each E_i from the sign of q_i"
+        },
+        {
+          "id": "components",
+          "text": "Resolve each field into x and y components"
+        },
+        {
+          "id": "add-components",
+          "text": "Add the x components and the y components separately"
+        },
+        {
+          "id": "resultant",
+          "text": "Combine the components to get the magnitude and direction of E_net"
+        }
+      ],
+      "correctOrder": [
+        "choose-axes",
+        "magnitudes",
+        "directions",
+        "components",
+        "add-components",
+        "resultant"
+      ],
+      "hint": "Start with the geometry, then magnitudes, then directions, then components.",
+      "explanation": "Components turn a vector sum into simple algebra — the same recipe works for any number of charges."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Find the field at 20 cm from a +5 µC charge.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on electric field due to point charges."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A point charge of +5 µC is placed in air. Find the electric field at a point 20 cm away from it.",
+        "unit": "N/C",
+        "answer": 1125000,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "E = k|Q|/r² with r = 0.20 m.",
+          "kQ = 9 × 10⁹ × 5 × 10⁻⁶ = 4.5 × 10⁴.",
+          "Divide by (0.20)² = 0.04."
+        ],
+        "commonSlips": [
+          {
+            "value": 225000,
+            "explanation": "You divided by r instead of r². The field obeys an inverse-square law."
+          },
+          {
+            "value": 112.5,
+            "explanation": "You left r in centimetres. Convert 20 cm to 0.20 m before squaring."
+          }
+        ],
+        "explanation": "E = (4.5 × 10⁴) / 0.04 = 1.125 × 10⁶ N/C, directed away from the positive charge."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 1: Electric Charges and Fields",
+      "url": "https://ncert.nic.in/textbook/pdf/leph101.pdf"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewers": []
+  }
+}

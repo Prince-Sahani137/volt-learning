@@ -1,0 +1,15 @@
+{
+  "name": "volt",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Free, open-source, interactive CBSE learning in the browser.",
+  "type": "module",
+  "scripts": {
+    "validate": "pnpm --filter @volt/schema validate",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

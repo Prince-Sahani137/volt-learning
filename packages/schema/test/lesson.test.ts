@@ -1,0 +1,307 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { LessonSchema, withinTolerance } from "../src/index";
+
+const repoRoot = resolve(import.meta.dirname, "../../..");
+const contentDir = join(repoRoot, "content");
+
+function explain(id: string) {
+  return { id, type: "explain", body: "A short explanation." };
+}
+
+function baseLesson(): any {
+  return {
+    schemaVersion: 1,
+    id: "test-lesson",
+    board: "cbse",
+    class: 12,
+    subject: "physics",
+    chapter: "electrostatics",
+    title: "Test lesson",
+    language: "en",
+    estimatedMinutes: 5,
+    screens: [
+      explain("s1"),
+      explain("s2"),
+      explain("s3"),
+      explain("s4"),
+      explain("s5"),
+      explain("s6"),
+      explain("s7"),
+      {
+        id: "exam",
+        type: "exam",
+        meta: { source: "pyq-inspired", note: "Adapted practice question." },
+        question: {
+          kind: "numeric",
+          prompt: "What is 2 + 2?",
+          answer: 4,
+          tolerance: { mode: "absolute", value: 0.01 },
+        },
+      },
+    ],
+    sources: [{ label: "NCERT Class 12 Physics", url: "https://ncert.nic.in/textbook/pdf/leph101.pdf" }],
+    review: { status: "draft", reviewers: [] },
+  };
+}
+
+function withScreen(screen: Record<string, unknown>, index = 0) {
+  const lesson = baseLesson();
+  lesson.screens[index] = screen;
+  return lesson;
+}
+
+function predictScreen(overrides: Record<string, unknown> = {}) {
+  return {
+    id: "predict-1",
+    type: "predict",
+    prompt: "Pick the correct statement.",
+    options: [
+      { id: "opt-a", text: "Option A", correct: true, explanation: "A is right." },
+      { id: "opt-b", text: "Option B", correct: false, explanation: "B is wrong because of physics." },
+    ],
+    ...overrides,
+  };
+}
+
+describe("base lesson", () => {
+  it("accepts a minimal valid lesson", () => {
+    expect(LessonSchema.safeParse(baseLesson()).success).toBe(true);
+  });
+
+  it("enforces 8 to 12 screens", () => {
+    const short = baseLesson();
+    short.screens = short.screens.slice(0, 7);
+    expect(LessonSchema.safeParse(short).success).toBe(false);
+
+    const long = baseLesson();
+    while (long.screens.length < 13) {
+      long.screens.splice(long.screens.length - 1, 0, explain(`extra-${long.screens.length}`));
+    }
+    expect(LessonSchema.safeParse(long).success).toBe(false);
+  });
+
+  it("rejects duplicate screen ids", () => {
+    const lesson = baseLesson();
+    lesson.screens[1].id = "s1";
+    expect(LessonSchema.safeParse(lesson).success).toBe(false);
+  });
+
+  it("requires the last screen to be an exam screen", () => {
+    const lesson = baseLesson();
+    lesson.screens[7] = explain("not-exam");
+    expect(LessonSchema.safeParse(lesson).success).toBe(false);
+  });
+
+  it("rejects unknown keys", () => {
+    const lesson = baseLesson();
+    lesson.extra = true;
+    expect(LessonSchema.safeParse(lesson).success).toBe(false);
+  });
+});
+
+describe("predict screens", () => {
+  it("accepts exactly one correct option with explanations", () => {
+    expect(LessonSchema.safeParse(withScreen(predictScreen())).success).toBe(true);
+  });
+
+  it("requires every option to have a non-empty explanation", () => {
+    const screen = predictScreen();
+    screen.options[1]!.explanation = "   ";
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+
+  it("requires exactly one correct option", () => {
+    const zeroCorrect = predictScreen();
+    zeroCorrect.options[0]!.correct = false;
+    expect(LessonSchema.safeParse(withScreen(zeroCorrect)).success).toBe(false);
+
+    const twoCorrect = predictScreen();
+    twoCorrect.options[1]!.correct = true;
+    expect(LessonSchema.safeParse(withScreen(twoCorrect)).success).toBe(false);
+  });
+
+  it("rejects duplicate option ids", () => {
+    const screen = predictScreen();
+    screen.options[1]!.id = "opt-a";
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+});
+
+describe("order screens", () => {
+  const orderScreen = (overrides: Record<string, unknown> = {}) => ({
+    id: "order-1",
+    type: "order",
+    prompt: "Put these in order.",
+    items: [
+      { id: "first", text: "First" },
+      { id: "second", text: "Second" },
+      { id: "third", text: "Third" },
+    ],
+    correctOrder: ["first", "second", "third"],
+    ...overrides,
+  });
+
+  it("accepts a valid permutation", () => {
+    expect(LessonSchema.safeParse(withScreen(orderScreen())).success).toBe(true);
+  });
+
+  it("rejects a missing, duplicate or unknown id in correctOrder", () => {
+    expect(LessonSchema.safeParse(withScreen(orderScreen({ correctOrder: ["first", "second"] }))).success).toBe(false);
+    expect(
+      LessonSchema.safeParse(withScreen(orderScreen({ correctOrder: ["first", "first", "third"] }))).success,
+    ).toBe(false);
+    expect(
+      LessonSchema.safeParse(withScreen(orderScreen({ correctOrder: ["first", "second", "nope"] }))).success,
+    ).toBe(false);
+  });
+
+  it("rejects duplicate item ids", () => {
+    const screen = orderScreen();
+    screen.items[1]!.id = "first";
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+});
+
+describe("numeric screens", () => {
+  const numericScreen = (overrides: Record<string, unknown> = {}) => ({
+    id: "numeric-1",
+    type: "numeric",
+    prompt: "Compute the answer.",
+    answer: 10,
+    tolerance: { mode: "relative", value: 0.01 },
+    hints: ["Try the formula."],
+    ...overrides,
+  });
+
+  it("accepts valid numeric screens", () => {
+    expect(LessonSchema.safeParse(withScreen(numericScreen())).success).toBe(true);
+  });
+
+  it("rejects non-positive tolerance", () => {
+    expect(
+      LessonSchema.safeParse(withScreen(numericScreen({ tolerance: { mode: "absolute", value: 0 } }))).success,
+    ).toBe(false);
+  });
+
+  it("rejects common slips that would actually be marked correct", () => {
+    const screen = numericScreen({ commonSlips: [{ value: 10.05, explanation: "A slip." }] });
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+
+  it("accepts common slips outside tolerance", () => {
+    const screen = numericScreen({ commonSlips: [{ value: 5, explanation: "You forgot to square r." }] });
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+  });
+
+  it("rejects relative tolerance when the answer is zero", () => {
+    const screen = numericScreen({ answer: 0 });
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+
+  it("rejects duplicate common slip values", () => {
+    const screen = numericScreen({
+      commonSlips: [
+        { value: 5, explanation: "First slip." },
+        { value: 5, explanation: "Second slip." },
+      ],
+    });
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+});
+
+describe("explore screens", () => {
+  const exploreScreen = (overrides: Record<string, unknown> = {}) => ({
+    id: "explore-1",
+    type: "explore",
+    prompt: "Explore the widget.",
+    widget: { kind: "coulombGraph" },
+    task: { description: "Reach 9 mN.", metric: "F", op: ">=", value: 0.009 },
+    ...overrides,
+  });
+
+  it("accepts a task whose metric is emitted by the widget", () => {
+    expect(LessonSchema.safeParse(withScreen(exploreScreen())).success).toBe(true);
+  });
+
+  it("rejects a task metric the widget does not emit", () => {
+    const screen = exploreScreen({
+      task: { description: "Reach 9 mN.", metric: "sameSign", op: "==", value: 1 },
+    });
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+
+  it("allows explore screens without a task", () => {
+    const screen: Record<string, unknown> = exploreScreen();
+    delete screen.task;
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+  });
+});
+
+describe("withinTolerance", () => {
+  it("handles absolute tolerance", () => {
+    const tolerance = { mode: "absolute" as const, value: 0.5 };
+    expect(withinTolerance(10, 10.5, tolerance)).toBe(true);
+    expect(withinTolerance(10, 10.51, tolerance)).toBe(false);
+  });
+
+  it("handles relative tolerance", () => {
+    const tolerance = { mode: "relative" as const, value: 0.01 };
+    expect(withinTolerance(200, 202, tolerance)).toBe(true);
+    expect(withinTolerance(200, 203, tolerance)).toBe(false);
+  });
+});
+
+describe("sample content", () => {
+  function findJsonFiles(dir: string): string[] {
+    const files: string[] = [];
+    for (const entry of readdirSync(dir).sort()) {
+      const full = join(dir, entry);
+      if (statSync(full).isDirectory()) files.push(...findJsonFiles(full));
+      else if (entry.endsWith(".json")) files.push(full);
+    }
+    return files;
+  }
+
+  const files = findJsonFiles(contentDir);
+  const parsed = files.map((file) => {
+    const result = LessonSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+    return { file, result };
+  });
+
+  it("has three phase-0 sample lessons", () => {
+    expect(files.length).toBe(3);
+  });
+
+  it("validates every lesson", () => {
+    for (const { file, result } of parsed) {
+      expect(result.success, `${file} should be valid`).toBe(true);
+    }
+  });
+
+  it("has unique lesson ids", () => {
+    const ids = parsed.map(({ result }) => (result.success ? result.data.id : null));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("exercises every screen type across the samples", () => {
+    const types = new Set<string>();
+    for (const { result } of parsed) {
+      if (result.success) result.data.screens.forEach((screen) => types.add(screen.type));
+    }
+    expect([...types].sort()).toEqual(["exam", "explain", "explore", "numeric", "order", "predict"]);
+  });
+
+  it("exercises every phase-0 widget kind across the samples", () => {
+    const kinds = new Set<string>();
+    for (const { result } of parsed) {
+      if (!result.success) continue;
+      for (const screen of result.data.screens) {
+        if (screen.type === "explore") kinds.add(screen.widget.kind);
+        if (screen.type === "explain" && screen.widget) kinds.add(screen.widget.kind);
+      }
+    }
+    expect([...kinds].sort()).toEqual(["chargeSandbox", "coulombGraph", "vectorAdder"]);
+  });
+});

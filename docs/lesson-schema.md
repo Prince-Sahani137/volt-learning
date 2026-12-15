@@ -1,0 +1,198 @@
+# Volt lesson schema — v1 (frozen 2026-12-15)
+
+Defined in `packages/schema/src/lesson.ts` (zod). Import the validator:
+
+```ts
+import { LessonSchema, withinTolerance } from "@volt/schema";
+
+const result = LessonSchema.safeParse(json);
+if (!result.success) console.error(result.error.issues);
+```
+
+Run `pnpm validate` from the repo root to check every JSON file under `content/`.
+
+All objects are **strict**: unknown keys are rejected so typos in lesson files fail fast.
+
+## Top-level `Lesson`
+
+| Field | Type | Notes |
+|---|---|---|
+| `schemaVersion` | `1` | Literal; bump only for breaking changes |
+| `id` | kebab-case slug, 2–64 chars | Globally unique; prefix with board/class/subject/chapter |
+| `board` | `"cbse"` | More boards are added as enum values (non-breaking) |
+| `class` | `9 \| 10 \| 11 \| 12` | |
+| `subject` | `"physics" \| "chemistry" \| "maths" \| "biology"` | |
+| `chapter` | kebab-case slug | e.g. `electrostatics` |
+| `title` | 3–80 chars | |
+| `language` | `"en" \| "hi"` | |
+| `estimatedMinutes` | integer 3–30 | |
+| `screens` | array of **8–12** screens | Last screen must be `exam`; screen ids unique |
+| `sources` | 1–6 `{ label, url }` | Link to NCERT chapter; never paste textbook text |
+| `review` | `{ status, reviewers[], lastReviewed?, notes? }` | `status`: `draft` → `in-review` → `published` |
+
+XP, streaks and badges are computed by the player — they are **not** fields in lesson data.
+
+## Common screen fields
+
+Every screen has `id` (kebab-case, unique in the lesson) and an optional `say` — Volt's speech bubble line (max 220 chars). If `say` is omitted the player may read the prompt instead.
+
+## Screen types
+
+### `explain`
+
+Teaches one idea in 1–2 short paragraphs.
+
+```json
+{
+  "id": "two-kinds",
+  "type": "explain",
+  "say": "Rub a plastic scale on your hair — it pulls bits of paper.",
+  "title": "Two kinds of charge",
+  "body": "There are two kinds of charge, positive and negative...",
+  "cta": "Continue",
+  "widget": { "kind": "chargeSandbox" }
+}
+```
+
+`title`, `cta` and `widget` are optional. `body` max 900 chars.
+
+### `predict`
+
+Multiple choice with a specific explanation for **every** option.
+
+```json
+{
+  "id": "rod-and-silk",
+  "type": "predict",
+  "prompt": "A glass rod rubbed with silk becomes positively charged. What happened to the silk?",
+  "hint": "Think about what is transferred when you rub.",
+  "options": [
+    { "id": "gained-electrons", "text": "It gained electrons from the rod.", "correct": true, "explanation": "..." },
+    { "id": "lost-electrons", "text": "It lost electrons to the rod.", "correct": false, "explanation": "..." }
+  ]
+}
+```
+
+- 2–6 options, unique option ids, exactly **one** `correct: true`.
+- Every option needs a non-empty `explanation` (max 400 chars).
+- `hint` optional (max 240 chars).
+
+### `explore`
+
+An interactive widget plus an optional declarative completion task.
+
+```json
+{
+  "id": "coulomb-explorer",
+  "type": "explore",
+  "prompt": "Explore how the force depends on the charges and their separation.",
+  "widget": { "kind": "coulombGraph" },
+  "task": {
+    "description": "Set both charges to 1 µC and move them close enough that the force reaches at least 9 mN.",
+    "metric": "F",
+    "op": ">=",
+    "value": 0.009
+  },
+  "successText": "At q₁ = q₂ = 1 µC and r = 1 m, F = 9 mN..."
+}
+```
+
+A task is evaluated as `metric <op> value` using the live values emitted by the widget. `op` is one of `>=`, `<=`, `>`, `<`, `==`, `!=`. The metric must be one the widget emits (checked by the schema). Without a task, the screen completes after the student interacts with the widget.
+
+### `order` (tap-to-order)
+
+```json
+{
+  "id": "steps-for-net-field",
+  "type": "order",
+  "prompt": "Arrange the steps in the right order.",
+  "items": [
+    { "id": "choose-axes", "text": "Choose axes and locate the point and all charges" },
+    { "id": "magnitudes", "text": "Compute E_i = k|q_i|/r_i² for each charge" }
+  ],
+  "correctOrder": ["choose-axes", "magnitudes"],
+  "hint": "Start with the geometry.",
+  "explanation": "Components turn a vector sum into simple algebra."
+}
+```
+
+2–7 items with unique ids. `correctOrder` must contain every item id exactly once.
+
+### `numeric`
+
+Typed answer checked by code, never by an LLM.
+
+```json
+{
+  "id": "count-electrons",
+  "type": "numeric",
+  "prompt": "A body carries a charge of −3.2 × 10⁻¹⁷ C. How many excess electrons does it carry?",
+  "unit": "electrons",
+  "answer": 200,
+  "tolerance": { "mode": "relative", "value": 0.01 },
+  "hints": [
+    "Use Q = ne, so n = |Q| / e.",
+    "Divide 3.2 × 10⁻¹⁷ C by 1.6 × 10⁻¹⁹ C."
+  ],
+  "commonSlips": [
+    { "value": -200, "explanation": "Electron count cannot be negative..." }
+  ],
+  "explanation": "3.2 × 10⁻¹⁷ ÷ 1.6 × 10⁻¹⁹ = 200 electrons."
+}
+```
+
+- **Tolerance:**
+  - `{ "mode": "absolute", "value": 0.01 }` → accepts `answer ± 0.01`
+  - `{ "mode": "relative", "value": 0.01 }` → accepts `answer ± 1%` (value is a fraction, max 1)
+  - Relative tolerance is rejected when `answer` is `0`; use absolute.
+- `hints`: 1–4 step-by-step hints (max 200 chars each), revealed one at a time.
+- `commonSlips`: up to 6 `{ value, explanation }` entries for known wrong answers (e.g. forgetting to square `r`, forgetting cm → m). A slip value **must not** fall within tolerance of the answer, and values must be unique.
+- `unit`, `hints`, `commonSlips`, `explanation` are optional; `answer` and `tolerance` are required.
+- The check helper is exported as `withinTolerance(answer, submitted, tolerance)`.
+
+### `exam` (Exam Corner)
+
+Always the final screen. Holds a board-pattern / PYQ-inspired question plus attribution.
+
+```json
+{
+  "id": "exam-corner",
+  "type": "exam",
+  "meta": {
+    "source": "pyq-inspired",
+    "note": "Adapted from CBSE board-pattern questions on quantisation of charge."
+  },
+  "question": {
+    "kind": "numeric",
+    "prompt": "How many electrons must be removed ...?",
+    "unit": "electrons",
+    "answer": 300,
+    "tolerance": { "mode": "relative", "value": 0.01 }
+  }
+}
+```
+
+- `meta.source`: `cbse-board` | `cbse-compartment` | `cbse-sample` | `pyq-inspired`
+- `meta.year` optional (2000–2100); `meta.note` required (max 240 chars); `meta.link` optional http(s) URL.
+- `question.kind`: `"mcq"` (same fields as `predict`: `prompt`, `options`, optional `hint`) or `"numeric"` (same fields as `numeric` without `id`/`type`/`say`).
+- **Never paste exam questions verbatim.** Reword the problem, attribute the pattern, link the paper/syllabus when available.
+
+## Widgets (phase 0)
+
+`explore` and `explain` screens reference a widget by `kind` with an optional `config`.
+
+| `kind` | Config (all optional) | Emits metrics |
+|---|---|---|
+| `coulombGraph` | `q1Range`, `q2Range`, `rRange` (`{ min, max, step? }`); `initial: { q1?, q2?, r? }` | `q1`, `q2` (µC), `r` (m), `F` (N) |
+| `chargeSandbox` | `initialQ1`, `initialQ2` (−10 to 10 µC), `draggable` | `q1`, `q2`, `sameSign` (1 or 0), `distance` |
+| `vectorAdder` | `initialAngle` (0–180°) | `resultant` (0–2), `angle` (0–180°) |
+
+Planned widget kinds (`fieldLineExplorer`, `fluxCanvas`, `gaussSheet`, `tapDiagram`) will be added to the union as their components are built — additive, no breaking change to `schemaVersion: 1`.
+
+## Authoring conventions
+
+- Write in clear Indian English using NCERT symbols and SI units.
+- Numbers in scientific notation with Unicode superscripts are fine for display; numeric answers are plain JSON numbers in SI units.
+- Keep a lesson to one concept per screen; the workspace should dominate, text should be minimal.
+- Drafts start with `review.status: "draft"` and `reviewers: []`. Only `published` lessons are visible to students.
+- Sources must link to official/authoritative material (e.g. NCERT). No copied textbook text, diagrams or verbatim exam questions.

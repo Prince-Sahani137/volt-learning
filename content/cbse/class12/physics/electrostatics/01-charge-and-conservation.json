@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electrostatics-01-charge-and-conservation",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatics",
+  "title": "Charge and conservation",
+  "language": "en",
+  "estimatedMinutes": 8,
+  "screens": [
+    {
+      "id": "two-kinds",
+      "type": "explain",
+      "say": "Rub a plastic scale on your hair — it pulls bits of paper. Where did that pull come from?",
+      "title": "Two kinds of charge",
+      "body": "Rub a plastic scale on your hair and it pulls tiny bits of paper. Nothing new was created — charge simply moved from one body to the other.\n\nThere are two kinds of charge, positive and negative. Like charges repel; unlike charges attract. Charge is measured in coulombs (C)."
+    },
+    {
+      "id": "flip-the-signs",
+      "type": "explore",
+      "say": "Flip the signs and watch what the two charges do to each other.",
+      "prompt": "Make both charges have the same sign and watch them push apart.",
+      "widget": {
+        "kind": "chargeSandbox",
+        "config": {
+          "initialQ1": -2,
+          "initialQ2": 3
+        }
+      },
+      "task": {
+        "description": "Give both charges the same sign so they repel.",
+        "metric": "sameSign",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Same sign → repel. Opposite sign → attract. That single rule is the heart of electrostatics."
+    },
+    {
+      "id": "rod-and-silk",
+      "type": "predict",
+      "say": "A glass rod becomes positive when rubbed with silk. What happened to the silk?",
+      "prompt": "A glass rod rubbed with silk becomes positively charged. What happened to the silk?",
+      "options": [
+        {
+          "id": "gained-electrons",
+          "text": "It gained electrons from the rod.",
+          "correct": true,
+          "explanation": "The rod lost electrons to the silk, so the silk gained negative charge. Opposite charges appear on the two bodies."
+        },
+        {
+          "id": "lost-electrons",
+          "text": "It lost electrons to the rod.",
+          "correct": false,
+          "explanation": "If the silk lost electrons, it would become positive too. Rubbing transfers electrons from one body to the other, making them oppositely charged."
+        },
+        {
+          "id": "gained-protons",
+          "text": "It gained protons from the rod.",
+          "correct": false,
+          "explanation": "Protons are locked inside nuclei and are not transferred by rubbing. Only electrons move between the bodies."
+        },
+        {
+          "id": "lost-protons",
+          "text": "It lost protons to the rod.",
+          "correct": false,
+          "explanation": "Protons stay in the nucleus. Rubbing moves electrons, not protons, so the silk must have gained electrons."
+        }
+      ]
+    },
+    {
+      "id": "quantised-charge",
+      "type": "explain",
+      "say": "Charge comes in whole packets of e — you can never have half an electron's worth.",
+      "title": "Charge is quantised",
+      "body": "Every charge is a whole-number multiple of the elementary charge: Q = ne, where e = 1.6 × 10⁻¹⁹ C and n is an integer. A body cannot carry 0.5e of charge.\n\nCharge is also conserved. Charging only transfers electrons from one body to another; the total charge before and after stays the same."
+    },
+    {
+      "id": "count-electrons",
+      "type": "numeric",
+      "say": "Try it with a real number. Use Q = ne.",
+      "prompt": "A body carries a charge of −3.2 × 10⁻¹⁷ C. How many excess electrons does it carry?",
+      "unit": "electrons",
+      "answer": 200,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Use Q = ne, so n = |Q| / e.",
+        "Divide 3.2 × 10⁻¹⁷ C by 1.6 × 10⁻¹⁹ C."
+      ],
+      "commonSlips": [
+        {
+          "value": -200,
+          "explanation": "The number of electrons is a count, so it cannot be negative. The minus sign on Q only tells you the body is negatively charged."
+        }
+      ],
+      "explanation": "3.2 × 10⁻¹⁷ ÷ 1.6 × 10⁻¹⁹ = 200 electrons. Those excess electrons give the body its negative charge."
+    },
+    {
+      "id": "two-spheres",
+      "type": "predict",
+      "say": "Two identical metal spheres touch and share their charge. What does each one get?",
+      "prompt": "Two identical metal spheres carry charges +5 µC and −1 µC. They are touched together and then separated. What is the final charge on each sphere?",
+      "hint": "Charge is conserved: find the total charge first.",
+      "options": [
+        {
+          "id": "plus-2-each",
+          "text": "+2 µC on each sphere",
+          "correct": true,
+          "explanation": "Total charge = +5 + (−1) = +4 µC. Identical spheres share it equally, so each gets +2 µC."
+        },
+        {
+          "id": "plus-3-each",
+          "text": "+3 µC on each sphere",
+          "correct": false,
+          "explanation": "Subtracting 1 from 5 ignores that the −1 µC charge must also be shared. Use the total charge: 5 + (−1) = 4 µC, then divide by 2."
+        },
+        {
+          "id": "plus-2-minus-2",
+          "text": "+2 µC on one and −2 µC on the other",
+          "correct": false,
+          "explanation": "Charge is conserved, so the total must stay +4 µC. +2 and −2 add to zero, which would lose charge."
+        },
+        {
+          "id": "plus-4-each",
+          "text": "+4 µC on each sphere",
+          "correct": false,
+          "explanation": "The total of +4 µC is shared between the two spheres, not given to each one."
+        }
+      ]
+    },
+    {
+      "id": "three-ways",
+      "type": "explain",
+      "say": "Rubbing, touching and induction — three ways to move charge around.",
+      "title": "Three ways to charge",
+      "body": "Charging by friction (rubbing) transfers electrons between insulators.\n\nCharging by conduction lets charge share between conductors in contact.\n\nCharging by induction brings a charged rod near a neutral conductor. Charges separate inside the conductor; grounding the far side leaves it with the opposite charge to the rod."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner time. This one is board-pattern — try it without hints first.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on quantisation of charge."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "How many electrons must be removed from a neutral body so that it acquires a charge of +4.8 × 10⁻¹⁷ C?",
+        "unit": "electrons",
+        "answer": 300,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "Removing electrons leaves the body positively charged.",
+          "n = Q / e = (4.8 × 10⁻¹⁷) / (1.6 × 10⁻¹⁹)."
+        ],
+        "explanation": "n = 4.8 × 10⁻¹⁷ ÷ 1.6 × 10⁻¹⁹ = 300 electrons."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 1: Electric Charges and Fields",
+      "url": "https://ncert.nic.in/textbook/pdf/leph101.pdf"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewers": []
+  }
+}

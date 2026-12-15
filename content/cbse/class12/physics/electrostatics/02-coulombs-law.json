@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electrostatics-02-coulombs-law",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatics",
+  "title": "Coulomb's law",
+  "language": "en",
+  "estimatedMinutes": 9,
+  "screens": [
+    {
+      "id": "force-between-charges",
+      "type": "explain",
+      "say": "Two point charges push or pull each other. How hard? Coulomb's law tells us.",
+      "title": "Coulomb's law",
+      "body": "Two point charges attract or repel with a force that grows with each charge and falls with the square of the distance between them:\n\nF = k q₁ q₂ / r², where k ≈ 9 × 10⁹ N m² C⁻².\n\nThe force acts along the line joining the charges. Use magnitudes in the formula and decide attraction or repulsion from the signs."
+    },
+    {
+      "id": "coulomb-explorer",
+      "type": "explore",
+      "say": "Slide the charges and the distance. Watch what happens to the force.",
+      "prompt": "Explore how the force depends on the charges and their separation. Then take the challenge.",
+      "widget": {
+        "kind": "coulombGraph"
+      },
+      "task": {
+        "description": "Set both charges to 1 µC and move them close enough that the force reaches at least 9 mN.",
+        "metric": "F",
+        "op": ">=",
+        "value": 0.009
+      },
+      "successText": "At q₁ = q₂ = 1 µC and r = 1 m, F = 9 × 10⁹ × (10⁻⁶)² / 1² = 9 × 10⁻³ N. Halve r and the force becomes four times larger."
+    },
+    {
+      "id": "doubling-both",
+      "type": "predict",
+      "say": "Predict first. What if you double both charges and the distance too?",
+      "prompt": "Two point charges are at a fixed separation. If both charges are doubled and the separation is also doubled, the force becomes:",
+      "options": [
+        {
+          "id": "unchanged",
+          "text": "Unchanged",
+          "correct": true,
+          "explanation": "F ∝ q₁q₂/r². Doubling both charges multiplies F by 4; doubling r divides it by 4. The net factor is 4 ÷ 4 = 1."
+        },
+        {
+          "id": "doubled",
+          "text": "Doubled",
+          "correct": false,
+          "explanation": "Doubling r alone would divide the force by 4, which cancels the ×4 from doubling both charges. The force is unchanged."
+        },
+        {
+          "id": "halved",
+          "text": "Halved",
+          "correct": false,
+          "explanation": "Check the factors: q₁q₂ contributes 2² = 4 and r² contributes 2² = 4, so they cancel exactly."
+        },
+        {
+          "id": "quadrupled",
+          "text": "Four times larger",
+          "correct": false,
+          "explanation": "The ×4 from doubling both charges is cancelled by the ÷4 from doubling the distance, leaving the force unchanged."
+        }
+      ]
+    },
+    {
+      "id": "two-microcoulomb",
+      "type": "numeric",
+      "say": "Now compute one yourself. Convert units before you substitute.",
+      "prompt": "Two point charges of +2 µC and +3 µC are placed 30 cm apart in air. Find the magnitude of the electrostatic force between them.",
+      "unit": "N",
+      "answer": 0.6,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Convert 30 cm to 0.30 m before substituting.",
+        "F = k q₁ q₂ / r² = (9 × 10⁹)(2 × 10⁻⁶)(3 × 10⁻⁶) / (0.30)².",
+        "The numerator is 5.4 × 10⁻². Divide by 0.09."
+      ],
+      "commonSlips": [
+        {
+          "value": 0.00006,
+          "explanation": "You squared 30 cm instead of converting it to metres. Always use r = 0.30 m in Coulomb's law."
+        },
+        {
+          "value": 0.18,
+          "explanation": "You divided by r once instead of r². Coulomb's law is an inverse-square law."
+        }
+      ],
+      "explanation": "F = (9 × 10⁹ × 2 × 10⁻⁶ × 3 × 10⁻⁶) / (0.30)² = 0.054 / 0.09 = 0.6 N. The force is repulsive."
+    },
+    {
+      "id": "force-is-a-vector",
+      "type": "explain",
+      "say": "The formula gives the size. The signs of the charges give the direction.",
+      "title": "Force is a vector",
+      "body": "Coulomb's law gives a magnitude; the direction follows the signs. Like signs push the charges apart along the line joining them; opposite signs pull them together.\n\nThe two forces form an action–reaction pair: each charge feels the same magnitude of force, whatever its mass or charge."
+    },
+    {
+      "id": "halve-and-triple",
+      "type": "predict",
+      "say": "One more scaling test. Halve one charge and triple the other.",
+      "prompt": "Charge A attracts charge B with a force F. If the charge on A is halved and the charge on B is tripled, the force becomes:",
+      "options": [
+        {
+          "id": "three-halves",
+          "text": "3F/2",
+          "correct": true,
+          "explanation": "F ∝ q₁q₂. Halving one charge multiplies F by 1/2 and tripling the other multiplies it by 3, giving 3F/2."
+        },
+        {
+          "id": "six-f",
+          "text": "6F",
+          "correct": false,
+          "explanation": "You multiplied 2 × 3, but halving A divides the force by 2. The factor is 3/2, not 6."
+        },
+        {
+          "id": "two-f",
+          "text": "2F",
+          "correct": false,
+          "explanation": "Multiplying by 3 and dividing by 2 gives 3/2 F, not 2F."
+        },
+        {
+          "id": "f-over-six",
+          "text": "F/6",
+          "correct": false,
+          "explanation": "Halving A reduces F by a factor of 2 while tripling B raises it by a factor of 3. The net change is 3/2 F."
+        }
+      ]
+    },
+    {
+      "id": "using-it-well",
+      "type": "explain",
+      "say": "Three habits that stop most mistakes in Coulomb's law problems.",
+      "title": "Using Coulomb's law well",
+      "body": "Three habits prevent most errors:\n\n1. Convert microcoulombs to 10⁻⁶ C and centimetres to metres before substituting.\n2. Substitute magnitudes only; decide direction from the signs.\n3. Measure r from the centres for point charges or spherically symmetric bodies.\n\nIn a medium of dielectric constant ε_r, replace k by k/ε_r."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Use magnitudes, then decide whether the force is attractive or repulsive.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern numericals on Coulomb's law."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "Two point charges of +2 µC and −2 µC are placed 20 cm apart in air. Find the magnitude of the force between them.",
+        "unit": "N",
+        "answer": 0.9,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "Use magnitudes in Coulomb's law; the signs only tell you the force is attractive.",
+          "F = (9 × 10⁹ × 2 × 10⁻⁶ × 2 × 10⁻⁶) / (0.20)².",
+          "The numerator is 0.036. Divide by 0.04."
+        ],
+        "commonSlips": [
+          {
+            "value": 0.18,
+            "explanation": "You divided by r once instead of r². The force obeys an inverse-square law."
+          },
+          {
+            "value": 0.00009,
+            "explanation": "You squared 20 cm instead of converting it to 0.20 m. Always use metres."
+          }
+        ],
+        "explanation": "F = 0.036 / 0.04 = 0.9 N. The force is attractive because the charges have opposite signs."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 1: Electric Charges and Fields",
+      "url": "https://ncert.nic.in/textbook/pdf/leph101.pdf"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewers": []
+  }
+}
