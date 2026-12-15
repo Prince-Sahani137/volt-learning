@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Nunito Variable", ui-rounded, "Segoe UI", system-ui, sans-serif;
+
+  --color-ink: #0e1b2c;
+  --color-ink-soft: #1b2d44;
+  --color-cream: #f7f5ef;
+  --color-cloud: #eef4fb;
+  --color-volt: #ffd23f;
+  --color-volt-deep: #f4b400;
+  --color-coral: #ff6b5e;
+  --color-mint: #2ec4a6;
+  --color-sky: #4da8ff;
+
+  --radius-4xl: 2rem;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased dark:bg-ink dark:text-cream;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: var(--color-ink);
+  }
+}
+
+input[type="range"].volt-range {
+  width: 100%;
+  height: 1.75rem;
+  cursor: pointer;
+  accent-color: var(--color-volt-deep);
+}
+
+@keyframes volt-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes volt-pop {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes volt-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes volt-slide-up {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes volt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes volt-confetti {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0) rotate(720deg);
+    opacity: 0.85;
+  }
+}
+
+.anim-float {
+  animation: volt-float 4s ease-in-out infinite;
+}
+
+.anim-pop {
+  animation: volt-pop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.anim-shake {
+  animation: volt-shake 0.32s ease;
+}
+
+.anim-slide-up {
+  animation: volt-slide-up 0.25s ease-out both;
+}
+
+.anim-fade {
+  animation: volt-fade-in 0.25s ease both;
+}
+
+.confetti-piece {
+  position: fixed;
+  top: 0;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 50;
+  animation: volt-confetti linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .confetti-piece {
+    display: none;
+  }
+}

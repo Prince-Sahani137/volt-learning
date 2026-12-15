@@ -5,6 +5,9 @@
   "description": "Free, open-source, interactive CBSE learning in the browser.",
   "type": "module",
   "scripts": {
+    "dev": "pnpm --filter @volt/web dev",
+    "build": "pnpm validate && pnpm --filter @volt/web build",
+    "preview": "pnpm --filter @volt/web preview",
     "validate": "pnpm --filter @volt/schema validate",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"

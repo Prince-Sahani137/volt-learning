@@ -2,14 +2,14 @@
 
 Free, open-source, interactive CBSE learning in the browser. Predict → explore → solve → understand. No login required.
 
-**Status:** Phase 0 complete — lesson schema v1 frozen, three sample Electrostatics lessons written (draft), validation + tests passing. Player and accounts not built yet. See `docs/lesson-schema.md`.
+**Status:** Phase 1 complete — the React player is live: interactive screens, three physics widgets, Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, installable PWA with offline lessons, and Cloudflare Pages deploy files. Three sample Electrostatics lessons are playable end to end (still `review.status: "draft"`). See `docs/lesson-schema.md` for the lesson format.
 
 ## Scope (v1)
 
 - **CBSE Class 12 Physics → Electrostatics**, 6 lessons × 8–12 screens:
-  1. Charge and conservation *(sample drafted)*
-  2. Coulomb's law *(sample drafted)*
-  3. Superposition and electric fields *(sample drafted)*
+  1. Charge and conservation *(playable sample)*
+  2. Coulomb's law *(playable sample)*
+  3. Superposition and electric fields *(playable sample)*
   4. Field lines and flux intuition
   5. Gauss's law I
   6. Gauss's law II
@@ -20,7 +20,11 @@ Free, open-source, interactive CBSE learning in the browser. Predict → explore
 ## Repo layout
 
 ```
-apps/web/                                              player + teacher mode (phase 1)
+apps/web/                                              Vite + React + TS + Tailwind player + PWA (phase 1)
+  plugins/volt-content.ts                              serves content/*.json at /lessons/... in dev and build
+  src/screens/                                         Explain, Explore, Predict (MCQ), Order, Numeric, Exam
+  src/components/widgets/                              coulombGraph, chargeSandbox, vectorAdder
+  src/lib/                                             content loader, Zustand stores, gamification, sound, numeric parser
 packages/schema/                                       zod schema, types, content validator
 content/cbse/class12/physics/electrostatics/*.json     lesson data
 workers/sync/                                          Worker + D1 sync API (phase 4)
@@ -31,10 +35,33 @@ docs/                                                  schema reference
 
 ```bash
 pnpm install        # Node >= 22, pnpm >= 10
+pnpm dev            # player at http://localhost:5173 (hot reload, lessons from content/)
 pnpm validate       # validate every lesson JSON file in content/
-pnpm test           # schema unit tests + sample content checks
+pnpm test           # schema + web unit tests
 pnpm typecheck
+pnpm build          # validate + production build into apps/web/dist (emits lessons + service worker)
+pnpm preview        # serve the production build locally
 ```
+
+## How the player works
+
+- **Lesson data stays data.** Lessons live in `content/` and are served as static JSON at `/lessons/...`; the Vite plugin emits them plus `/lessons/manifest.json` into the build and workbox precaches them so installed copies work offline.
+- **One idea per screen.** Volt (inline SVG lightning mascot) speaks each screen's `say` line in a bubble. Screens: `explain`, `explore` (widget + task metric unlock), `predict` (one-tap MCQ), `order` (tap-to-order), `numeric` (friendly parser: decimals, `2.7e6`, `2.7 × 10^-17`, superscripts; tolerance checking + common-slip feedback), `exam` (Exam Corner).
+- **Gamification.** XP per screen (explain 5, explore/predict/order 10, numeric 15, exam 20), ×1.5 for first try with no hints, +25 lesson completion bonus. 8 Indian-flavoured levels (`Curious` → `Legend of Volt`), 15 badges, IST day streaks with one automatic weekly freeze. No public leaderboard.
+- **Sound.** WebAudio synth SFX (tap, correct, wrong, lesson complete) + optional Web Speech read-aloud (prefers `en-IN`). On by default, persistent mute; voice is silently skipped where unavailable. Audio unlocks on the first user gesture.
+- **Local-first progress.** `localStorage` keys `volt.progress.v1` (lessons, activity dates, badges, XP) and `volt.settings.v1` (sound, voice, theme). Reset from the home page. No analytics, no PII, no network calls beyond loading static files.
+
+## Deploying to Cloudflare Pages
+
+Static SPA, no server needed in phase 1.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm build` |
+| Output directory | `apps/web/dist` |
+| Node version | 22 or newer |
+
+`apps/web/public/_redirects` (`/* /index.html 200`) provides SPA fallback; `_headers` sets long-lived caching for hashed assets and a short revalidate window for `/lessons/*`. The service worker, web manifest, icons and all lessons are generated into `apps/web/dist`.
 
 ## Lesson authoring in one minute
 
