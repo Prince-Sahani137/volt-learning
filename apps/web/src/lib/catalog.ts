@@ -56,10 +56,18 @@ const CHAPTER_COPY: Record<string, ChapterCopy> = {
     title: "Electric Charges and Fields",
     blurb: "Charge, Coulomb's law, electric fields, field lines, flux and Gauss's law.",
   },
+  "electrostatic-potential": {
+    title: "Electrostatic Potential and Capacitance",
+    blurb: "Potential, potential energy, equipotentials, capacitors and dielectrics.",
+  },
+  "current-electricity": {
+    title: "Current Electricity",
+    blurb: "Ohm's law, resistance, series and parallel circuits, EMF and internal resistance.",
+  },
 };
 
 const CHAPTER_ORDER: Record<SubjectId, string[]> = {
-  physics: ["electrostatics"],
+  physics: ["electrostatics", "electrostatic-potential", "current-electricity"],
   chemistry: [],
   maths: [],
   biology: [],

@@ -51,8 +51,22 @@ describe("catalog", () => {
   });
 
   it("falls back to a humanised chapter title", () => {
-    expect(chapterCopy("physics", "current-electricity").title).toBe("Current electricity");
+    expect(chapterCopy("physics", "moving-charges").title).toBe("Moving charges");
+    expect(chapterCopy("physics", "current-electricity").title).toBe("Current Electricity");
     expect(buildSubjectGroup("physics", []).chapters).toHaveLength(0);
+  });
+
+  it("orders chapters by the curriculum, not alphabetically", () => {
+    const ordered = buildSubjectGroup("physics", [
+      lesson({ id: "c", chapter: "current-electricity", title: "Current electricity" }),
+      lesson({ id: "a", chapter: "electrostatics" }),
+      lesson({ id: "b", chapter: "electrostatic-potential", title: "Potential" }),
+    ]);
+    expect(ordered.chapters.map((chapter) => chapter.id)).toEqual([
+      "electrostatics",
+      "electrostatic-potential",
+      "current-electricity",
+    ]);
   });
 
   it("parses only supported classes and subjects", () => {

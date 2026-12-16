@@ -1,12 +1,15 @@
 import type { Widget } from "@volt/schema";
+import { CapacitorLab } from "./CapacitorLab";
 import { ChargeSandbox } from "./ChargeSandbox";
 import { ChargeShare } from "./ChargeShare";
+import { CircuitLab } from "./CircuitLab";
 import { CoulombGraph } from "./CoulombGraph";
 import { FluxCanvas } from "./FluxCanvas";
 import { FluxTilt } from "./FluxTilt";
 import { ForceBalance } from "./ForceBalance";
 import { GaussSheet } from "./GaussSheet";
 import { NullPoint } from "./NullPoint";
+import { PotentialMap } from "./PotentialMap";
 import { VectorAdder } from "./VectorAdder";
 
 export function WidgetRenderer({
@@ -35,5 +38,11 @@ export function WidgetRenderer({
       return <NullPoint widget={widget} onChange={onChange} />;
     case "fluxTilt":
       return <FluxTilt widget={widget} onChange={onChange} />;
+    case "potentialMap":
+      return <PotentialMap widget={widget} onChange={onChange} />;
+    case "capacitorLab":
+      return <CapacitorLab widget={widget} onChange={onChange} />;
+    case "circuitLab":
+      return <CircuitLab widget={widget} onChange={onChange} />;
   }
 }

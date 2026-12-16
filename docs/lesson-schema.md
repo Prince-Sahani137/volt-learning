@@ -192,8 +192,13 @@ Always the final screen. Holds a board-pattern / PYQ-inspired question plus attr
 | `chargeShare` | `initialA`, `initialB`, `targetB` (−10 to 10 µC), `tolerance`, `allowGround` | `qA`, `qB`, `total` (µC), `moves`, `solved` (1 or 0) |
 | `nullPoint` | `q1`, `q2` (−10 to 10 µC), `separation` (m), `initialX` (m), `tolerance` | `x` (m), `netForce` (N, signed), `leftForce`, `rightForce` (N), `solved` (1 or 0) |
 | `fluxTilt` | `E` (N/C), `A` (m²), `targetFlux` (N m²/C), `initialAngle` (0–90°), `tolerance` | `flux` (N m²/C), `angle` (°), `solved` (1 or 0), `E`, `A` |
+| `potentialMap` | `q1`, `q2` (−10 to 10 µC, `q2 = 0` for a single charge), `separation` (m), `initialX`, `initialY` (m), `targetV` (V), `tolerance` (V), `showEquipotentials` | `x`, `y` (m), `V` (V), `r` (m), `solved` (1 or 0) |
+| `capacitorLab` | `initialA` (m²), `initialD` (mm), `initialK`, `initialV` (V), `targetMetric` (`C`, `Q` or `U`), `targetValue`, `tolerance` | `C` (pF), `Q` (pC), `U` (pJ), `E` (kV/m), `K`, `A`, `d`, `V`, `solved` (1 or 0) |
+| `circuitLab` | `mode` (`single`, `series` or `parallel`), `allowModeSwitch`, `initialR1`, `initialR2` (Ω), `initialV` (V), `internalResistance`, `showInternal`, `targetMetric` (`I`, `Req`, `P` or `terminalV`), `targetValue`, `tolerance` | `I` (A), `Req` (Ω, external), `V1`, `V2` (V), `P` (W, external), `terminalV` (V), `solved` (1 or 0) |
 
 `forceBalance` is the learn-by-doing widget: a two-pan balance where the student levels the beam by dragging a separation (`distance` mode) or sliding a charge (`charge` mode). Exact force values stay hidden until the beam is level, so the puzzle teaches the inverse-square and charge-product rules before the formula appears.
+
+`potentialMap` works the same way with a draggable probe: the student hunts for a target potential (or the zero-potential line of a dipole) before the scalar-addition explanation appears. `capacitorLab` and `circuitLab` put the sliders in the student's hands and hide the target relation until the readout hits it.
 
 `chargeShare`, `nullPoint` and `fluxTilt` follow the same pattern: the student manipulates the diagram until the target is reached, and only then does the explanation appear. Pair each with a task on `solved` (or on the quantity itself):
 

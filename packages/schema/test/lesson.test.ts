@@ -316,8 +316,8 @@ describe("sample content", () => {
     return { file, result };
   });
 
-  it("has six Electrostatics lessons", () => {
-    expect(files.length).toBe(6);
+  it("has ten Class 12 Physics lessons across three chapters", () => {
+    expect(files.length).toBe(10);
   });
 
   it("validates every lesson", () => {
@@ -349,21 +349,24 @@ describe("sample content", () => {
       }
     }
     expect([...kinds].sort()).toEqual([
+      "capacitorLab",
       "chargeSandbox",
       "chargeShare",
+      "circuitLab",
       "coulombGraph",
       "fluxCanvas",
       "fluxTilt",
       "forceBalance",
       "gaussSheet",
       "nullPoint",
+      "potentialMap",
       "vectorAdder",
     ]);
   });
 
-  it("has all six lessons published with a review date", () => {
+  it("has all ten lessons published with a review date", () => {
     const statuses = parsed.map(({ result }) => (result.success ? result.data.review.status : null));
-    expect(statuses).toEqual(Array(6).fill("published"));
+    expect(statuses).toEqual(Array(10).fill("published"));
     for (const { result } of parsed) {
       if (!result.success) continue;
       expect(result.data.review.lastReviewed).toBeTruthy();

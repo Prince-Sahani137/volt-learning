@@ -120,6 +120,52 @@ const FluxTiltConfigSchema = z
     "Uniform field E (N/C) through a flat surface of area A (m²) tilted by theta degrees from perpendicular. Emits metrics: flux, angle, solved (1 or 0), E, A.",
   );
 
+const PotentialMapConfigSchema = z
+  .strictObject({
+    q1: z.number().min(-10).max(10).optional(),
+    q2: z.number().min(-10).max(10).optional(),
+    separation: z.number().min(0.5).max(5).optional(),
+    initialX: z.number().min(-2.9).max(2.9).optional(),
+    initialY: z.number().min(-1.5).max(1.5).optional(),
+    targetV: z.number().min(-1000000).max(1000000).optional(),
+    tolerance: z.number().min(1).max(100000).optional(),
+    showEquipotentials: z.boolean().optional(),
+  })
+  .describe(
+    "One or two point charges (microcoulombs) with a draggable probe. Shows the electric potential V at the probe in volts. Emits metrics: x, y (m), V (V), r (m), solved (1 or 0).",
+  );
+
+const CapacitorLabConfigSchema = z
+  .strictObject({
+    initialA: z.number().min(0.001).max(0.2).optional(),
+    initialD: z.number().min(0.1).max(10).optional(),
+    initialK: z.number().min(1).max(8).optional(),
+    initialV: z.number().min(0).max(24).optional(),
+    targetMetric: z.enum(["C", "Q", "U"]).optional(),
+    targetValue: z.number().positive().optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "Parallel-plate capacitor with area A (m²), separation d (mm), dielectric constant K and battery voltage V. Emits metrics: C (pF), Q (pC), U (pJ), E (kV/m), K, A, d, V, solved (1 or 0).",
+  );
+
+const CircuitLabConfigSchema = z
+  .strictObject({
+    mode: z.enum(["single", "series", "parallel"]).optional(),
+    allowModeSwitch: z.boolean().optional(),
+    initialR1: z.number().min(0.1).max(100).optional(),
+    initialR2: z.number().min(0.1).max(100).optional(),
+    initialV: z.number().min(0).max(24).optional(),
+    internalResistance: z.number().min(0).max(10).optional(),
+    showInternal: z.boolean().optional(),
+    targetMetric: z.enum(["I", "Req", "P", "terminalV"]).optional(),
+    targetValue: z.number().optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "Cell and resistors in single, series or parallel mode. Optional internal resistance. Emits metrics: I (A), Req (Ω, external), V1, V2 (V), P (W, external), terminalV (V), solved (1 or 0).",
+  );
+
 export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("coulombGraph"), config: CoulombGraphConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("chargeSandbox"), config: ChargeSandboxConfigSchema.optional() }),
@@ -130,6 +176,9 @@ export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("chargeShare"), config: ChargeShareConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("nullPoint"), config: NullPointConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("fluxTilt"), config: FluxTiltConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("potentialMap"), config: PotentialMapConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("capacitorLab"), config: CapacitorLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("circuitLab"), config: CircuitLabConfigSchema.optional() }),
 ]);
 
 export type Widget = z.infer<typeof WidgetSchema>;
@@ -146,6 +195,9 @@ export const WIDGET_METRICS = {
   chargeShare: ["qA", "qB", "total", "moves", "solved"],
   nullPoint: ["x", "netForce", "leftForce", "rightForce", "solved"],
   fluxTilt: ["flux", "angle", "solved", "E", "A"],
+  potentialMap: ["x", "y", "V", "r", "solved"],
+  capacitorLab: ["C", "Q", "U", "E", "K", "A", "d", "V", "solved"],
+  circuitLab: ["I", "Req", "V1", "V2", "P", "terminalV", "solved"],
 } as const satisfies Record<WidgetKind, readonly string[]>;
 
 export const TaskOpSchema = z.enum([">=", "<=", ">", "<", "==", "!="]);

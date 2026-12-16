@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-current-electricity-02",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "current-electricity",
+  "title": "Series, parallel and internal resistance",
+  "language": "en",
+  "estimatedMinutes": 9,
+  "screens": [
+    {
+      "id": "series-current",
+      "type": "explore",
+      "say": "Two resistors in a row. Set the current to 2 A.",
+      "prompt": "Two resistors are in series across a 12 V cell. Adjust them until the ammeter reads 2.0 A.",
+      "widget": {
+        "kind": "circuitLab",
+        "config": {
+          "mode": "series",
+          "initialR1": 10,
+          "initialR2": 10,
+          "initialV": 12,
+          "targetMetric": "I",
+          "targetValue": 2,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach I = 2.0 A.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "R1 + R2 = 6 Ω gives 2.0 A. In series the current is the same through both resistors, and the resistances add."
+    },
+    {
+      "id": "series-rules",
+      "type": "explain",
+      "say": "Series means one path, so one current.",
+      "title": "Series circuits",
+      "body": "In series, the same current passes through every component. The supply voltage splits in direct proportion to resistance: V₁/V₂ = R₁/R₂. The equivalent resistance is R_eq = R₁ + R₂ + …, always larger than the biggest resistor. A break anywhere stops the current everywhere."
+    },
+    {
+      "id": "parallel-six",
+      "type": "predict",
+      "say": "Equal resistors in parallel. Do the algebra in your head.",
+      "prompt": "Two 6 Ω resistors are connected in parallel. What is their equivalent resistance?",
+      "hint": "1/R = 1/6 + 1/6.",
+      "options": [
+        {
+          "id": "three",
+          "text": "3 Ω",
+          "correct": true,
+          "explanation": "1/R = 1/6 + 1/6 = 2/6, so R = 3 Ω. Two equal resistors in parallel give half of one."
+        },
+        {
+          "id": "twelve",
+          "text": "12 Ω",
+          "correct": false,
+          "explanation": "That is the series value. Parallel resistance is always smaller than the smallest branch."
+        },
+        {
+          "id": "six",
+          "text": "6 Ω",
+          "correct": false,
+          "explanation": "Parallel branches provide extra paths, so the equivalent resistance must fall below 6 Ω."
+        },
+        {
+          "id": "third",
+          "text": "0.33 Ω",
+          "correct": false,
+          "explanation": "That is 1/R, not R. Invert 2/6 to get 3 Ω."
+        }
+      ]
+    },
+    {
+      "id": "parallel-current",
+      "type": "explore",
+      "say": "Now give the current two paths.",
+      "prompt": "R1 = 6 Ω and R2 = 3 Ω are in parallel. Raise the cell voltage until the ammeter reads 6.0 A. Switch to series and compare.",
+      "widget": {
+        "kind": "circuitLab",
+        "config": {
+          "mode": "parallel",
+          "allowModeSwitch": true,
+          "initialR1": 6,
+          "initialR2": 3,
+          "initialV": 6,
+          "targetMetric": "I",
+          "targetValue": 6,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach I = 6.0 A in parallel.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Parallel: 1/R = 1/6 + 1/3, so R = 2 Ω and 12 V drives 6 A. The same pair in series would need 54 V for 6 A."
+    },
+    {
+      "id": "parallel-rules",
+      "type": "explain",
+      "say": "Parallel means the same voltage across every branch.",
+      "title": "Parallel circuits",
+      "body": "In parallel, every branch has the same potential difference. The current splits so that 1/R_eq = 1/R₁ + 1/R₂ + …, and R_eq is smaller than the smallest branch. A parallel branch can fail without stopping the others. Household wiring is parallel for exactly this reason: one blown lamp does not switch off the house."
+    },
+    {
+      "id": "parallel-numeric",
+      "type": "numeric",
+      "say": "Find the equivalent resistance first, then the current.",
+      "prompt": "A 6 Ω and a 3 Ω resistor are connected in parallel across a 12 V cell of negligible internal resistance. Find the current drawn from the cell.",
+      "unit": "A",
+      "answer": 6,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "For parallel resistors, 1/R = 1/6 + 1/3.",
+        "R = 2 Ω, then use I = V/R."
+      ],
+      "commonSlips": [
+        {
+          "value": 1.33,
+          "explanation": "That is the series current, 12/9. These resistors are in parallel."
+        },
+        {
+          "value": 2,
+          "explanation": "2 Ω is the equivalent resistance, not the current. Divide 12 V by it."
+        }
+      ],
+      "explanation": "1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω and I = 12/2 = 6 A."
+    },
+    {
+      "id": "emf-internal",
+      "type": "explain",
+      "say": "Real cells have resistance inside them.",
+      "title": "EMF and internal resistance",
+      "body": "A real cell has an emf ε and an internal resistance r. The terminal voltage is V = ε − Ir. When the current is small, V is close to ε. When a large current flows, the lost volts Ir grow and the terminal voltage sags. That is why car headlights dim when the starter motor draws a surge of current."
+    },
+    {
+      "id": "terminal-4v",
+      "type": "explore",
+      "say": "Watch the terminal voltage drop as current flows.",
+      "prompt": "The cell has an emf of 6 V. Add internal resistance and adjust the resistor until the terminal voltage is 4.0 V.",
+      "widget": {
+        "kind": "circuitLab",
+        "config": {
+          "mode": "single",
+          "initialR1": 10,
+          "initialR2": 10,
+          "initialV": 6,
+          "internalResistance": 0,
+          "showInternal": true,
+          "targetMetric": "terminalV",
+          "targetValue": 4,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach a terminal voltage of 4.0 V.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "With r = 2 Ω and R = 4 Ω, I = 1 A, so V = 6 − 1×2 = 4 V. The missing 2 V is dissipated inside the cell."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - no hints unless you need them.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on cells with internal resistance."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A cell of emf 6.0 V and internal resistance 2.0 Ω is connected to a 4.0 Ω resistor. Find the current in the circuit.",
+        "unit": "A",
+        "answer": 1,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "The total resistance is R + r.",
+          "I = ε / (R + r) = 6.0 / (4.0 + 2.0)."
+        ],
+        "commonSlips": [
+          {
+            "value": 1.5,
+            "explanation": "That uses only the external 4 Ω. The internal resistance is in series too."
+          },
+          {
+            "value": 3,
+            "explanation": "That is 6/2, using r alone. Use the total resistance R + r."
+          }
+        ],
+        "explanation": "I = ε/(R + r) = 6.0/6.0 = 1.0 A."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 3: Current Electricity",
+      "url": "https://ncert.nic.in/textbook/pdf/leph103.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with discovery widgets; physics, targets and numeric answers rechecked by hand."
+  }
+}

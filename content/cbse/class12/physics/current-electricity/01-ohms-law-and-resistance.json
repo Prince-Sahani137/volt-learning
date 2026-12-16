@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-current-electricity-01",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "current-electricity",
+  "title": "Ohm's law and resistance",
+  "language": "en",
+  "estimatedMinutes": 8,
+  "screens": [
+    {
+      "id": "half-amp",
+      "type": "explore",
+      "say": "Current is charge flowing per second. Make the ammeter read half an amp.",
+      "prompt": "Keep the cell at 6 V and change only the resistance until the ammeter reads 0.50 A.",
+      "widget": {
+        "kind": "circuitLab",
+        "config": {
+          "mode": "single",
+          "initialR1": 20,
+          "initialR2": 10,
+          "initialV": 6,
+          "targetMetric": "I",
+          "targetValue": 0.5,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach I = 0.50 A.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "6 V across 12 Ω gives 0.50 A. More resistance means less current for the same voltage."
+    },
+    {
+      "id": "ohms-law",
+      "type": "explain",
+      "say": "Ohm's law links voltage, current and resistance.",
+      "title": "I = V/R",
+      "body": "For a conductor at constant temperature, the current is proportional to the potential difference: V = IR, or I = V/R. Resistance R is measured in ohms (Ω); 1 Ω carries 1 A when 1 V is across it. A resistor obeying this straight-line relation is called ohmic. Diodes and filament lamps are not ohmic."
+    },
+    {
+      "id": "double-voltage",
+      "type": "predict",
+      "say": "Resistance stays fixed. Reason with I = V/R.",
+      "prompt": "You double the cell voltage while the resistance stays fixed. What happens to the current?",
+      "hint": "Current is directly proportional to voltage when R is constant.",
+      "options": [
+        {
+          "id": "doubles",
+          "text": "It doubles",
+          "correct": true,
+          "explanation": "I = V/R. Doubling V at fixed R doubles I."
+        },
+        {
+          "id": "halves",
+          "text": "It halves",
+          "correct": false,
+          "explanation": "Current rises with voltage. Halving would need the voltage to drop."
+        },
+        {
+          "id": "quarters",
+          "text": "It becomes one quarter",
+          "correct": false,
+          "explanation": "That would need the resistance to rise by a factor of 4 at fixed V."
+        },
+        {
+          "id": "same",
+          "text": "It stays the same",
+          "correct": false,
+          "explanation": "Current changes when voltage changes, because I = V/R."
+        }
+      ]
+    },
+    {
+      "id": "set-voltage",
+      "type": "explore",
+      "say": "Now hold the resistance fixed and change the voltage.",
+      "prompt": "Keep R = 24 Ω. Change only the cell voltage until the current is 0.50 A.",
+      "widget": {
+        "kind": "circuitLab",
+        "config": {
+          "mode": "single",
+          "initialR1": 24,
+          "initialR2": 10,
+          "initialV": 6,
+          "targetMetric": "I",
+          "targetValue": 0.5,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach I = 0.50 A.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "12 V across 24 Ω gives 0.50 A. The current-voltage graph is a straight line through the origin."
+    },
+    {
+      "id": "resistance-shape",
+      "type": "explain",
+      "say": "Resistance is a property of the object, not just the material.",
+      "title": "What sets resistance",
+      "body": "For a wire of length L and cross-sectional area A, R = ρL/A, where ρ is the resistivity of the material. A longer wire has more resistance; a thicker wire has less. Resistivity falls in metals as temperature rises only slightly, but rises strongly in semiconductors. Current direction is taken as the flow of positive charge."
+    },
+    {
+      "id": "resistivity-numeric",
+      "type": "numeric",
+      "say": "Substitute in SI units; the answer will be small.",
+      "prompt": "A wire is 2.0 m long and has cross-sectional area 1.0 × 10⁻⁶ m². Its material has resistivity 1.6 × 10⁻⁸ Ω m. Find its resistance.",
+      "unit": "Ω",
+      "answer": 0.032,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Use R = ρL/A.",
+        "R = (1.6 × 10⁻⁸ × 2.0) / (1.0 × 10⁻⁶)."
+      ],
+      "commonSlips": [
+        {
+          "value": 0.016,
+          "explanation": "That is ρL/A with L = 1 m. The wire is 2.0 m long."
+        },
+        {
+          "value": 3.2,
+          "explanation": "Check the area power: dividing by 10⁻⁶ multiplies by 10⁶, not 10⁷."
+        }
+      ],
+      "explanation": "R = (1.6 × 10⁻⁸)(2.0)/(1.0 × 10⁻⁶) = 3.2 × 10⁻² Ω."
+    },
+    {
+      "id": "two-wires",
+      "type": "predict",
+      "say": "Two changes at once. Compare the ratios.",
+      "prompt": "Wire A is twice as long as wire B and has twice the cross-sectional area. Both are made of the same material. Which wire has the greater resistance?",
+      "hint": "R = ρL/A. Double L doubles R; double A halves it.",
+      "options": [
+        {
+          "id": "same",
+          "text": "They have the same resistance",
+          "correct": true,
+          "explanation": "R ∝ L/A. Both L and A double, so the two effects cancel and the resistances are equal."
+        },
+        {
+          "id": "a-four",
+          "text": "A has four times the resistance",
+          "correct": false,
+          "explanation": "That would happen if A stayed the same while L doubled twice over. Here A also doubles."
+        },
+        {
+          "id": "a-two",
+          "text": "A has twice the resistance",
+          "correct": false,
+          "explanation": "Doubling the length doubles R, but doubling the area halves it again."
+        },
+        {
+          "id": "b-two",
+          "text": "B has twice the resistance",
+          "correct": false,
+          "explanation": "A is longer but also thicker. The two effects cancel exactly."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "type": "explain",
+      "say": "Resistance also sets how much energy is converted each second.",
+      "title": "Electrical power",
+      "body": "The power converted in a resistor is P = VI = I²R = V²/R. A 12 V supply driving 2 A delivers 24 W. In a series circuit the largest resistance dissipates the most power, because the current is the same. In a parallel circuit the smallest resistance draws the most current and dissipates the most power, because the voltage is the same."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - no hints unless you need them.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on Ohm's law and resistance."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A 12 V battery drives a current of 0.40 A through a resistor. Find the resistance of the resistor.",
+        "unit": "Ω",
+        "answer": 30,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "Rearrange V = IR for R.",
+          "R = V/I = 12 / 0.40."
+        ],
+        "commonSlips": [
+          {
+            "value": 4.8,
+            "explanation": "That is V × I, which gives power in watts, not resistance."
+          },
+          {
+            "value": 0.033,
+            "explanation": "That is I/V. Ohm's law gives R = V/I, not I/V."
+          }
+        ],
+        "explanation": "R = V/I = 12 / 0.40 = 30 Ω."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 3: Current Electricity",
+      "url": "https://ncert.nic.in/textbook/pdf/leph103.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with discovery widgets; physics, targets and numeric answers rechecked by hand."
+  }
+}

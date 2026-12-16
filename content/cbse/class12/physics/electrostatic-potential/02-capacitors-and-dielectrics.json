@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electrostatic-potential-02",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatic-potential",
+  "title": "Capacitors and dielectrics",
+  "language": "en",
+  "estimatedMinutes": 8,
+  "screens": [
+    {
+      "id": "double-capacitance",
+      "type": "explore",
+      "say": "A capacitor stores charge. Make this one about twice as good at it.",
+      "prompt": "Make the capacitance about 177 pF. There is more than one way, but start by halving the gap between the plates.",
+      "widget": {
+        "kind": "capacitorLab",
+        "config": {
+          "initialA": 0.02,
+          "initialD": 2,
+          "initialK": 1,
+          "initialV": 10,
+          "targetMetric": "C",
+          "targetValue": 177,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach C = 177 pF.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Halving d doubles C: 88.5 pF becomes 177 pF. Doubling the area or adding a dielectric with K = 2 would do the same."
+    },
+    {
+      "id": "capacitance-formula",
+      "type": "explain",
+      "say": "For parallel plates, capacitance comes from geometry.",
+      "title": "C = ε₀A/d",
+      "body": "A parallel-plate capacitor stores charge on two plates separated by a gap. Its capacitance is C = ε₀A/d for air, or C = ε₀KA/d with a dielectric of constant K. Bigger plates and a smaller gap mean more capacitance. The unit is the farad (F); 1 pF = 10⁻¹² F."
+    },
+    {
+      "id": "pull-plates-apart",
+      "type": "predict",
+      "say": "The battery stays connected, so V is fixed.",
+      "prompt": "With the battery still connected, you pull the plates twice as far apart. What happens to the capacitance and the charge stored?",
+      "hint": "With V fixed, use Q = CV.",
+      "options": [
+        {
+          "id": "both-halve",
+          "text": "C halves and Q halves",
+          "correct": true,
+          "explanation": "C ∝ 1/d, so doubling d halves C. The battery keeps V fixed, so Q = CV also halves."
+        },
+        {
+          "id": "c-halves-q-same",
+          "text": "C halves and Q stays the same",
+          "correct": false,
+          "explanation": "Q is not frozen while the battery is connected. Q = CV changes when C changes."
+        },
+        {
+          "id": "both-double",
+          "text": "C doubles and Q doubles",
+          "correct": false,
+          "explanation": "Moving the plates apart decreases C. Capacitance grows when the gap shrinks."
+        },
+        {
+          "id": "c-same-q-halves",
+          "text": "C stays the same and Q halves",
+          "correct": false,
+          "explanation": "The gap directly sets the capacitance, so C cannot stay the same when d doubles."
+        }
+      ]
+    },
+    {
+      "id": "charge-to-1771",
+      "type": "explore",
+      "say": "Now set the charge instead of the capacitance.",
+      "prompt": "Charge the capacitor to 1771 pC. Keep the battery connected and change the plates or the dielectric. Two different settings can get you there.",
+      "widget": {
+        "kind": "capacitorLab",
+        "config": {
+          "initialA": 0.02,
+          "initialD": 2,
+          "initialK": 1,
+          "initialV": 10,
+          "targetMetric": "Q",
+          "targetValue": 1771,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach Q = 1771 pC.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Q = CV. At 10 V the capacitance must be 177 pF, so halving the gap works. Doubling the voltage at 88.5 pF gives the same charge."
+    },
+    {
+      "id": "q-equals-cv",
+      "type": "explain",
+      "say": "The battery fixes voltage; the capacitor stores charge.",
+      "title": "Q = CV",
+      "body": "For a capacitor of capacitance C held at voltage V, the charge on the positive plate is Q = CV. While the battery stays connected, V is fixed and Q follows C. If you disconnect the battery first, Q stays fixed instead and V changes when C changes. That difference decides most exam questions."
+    },
+    {
+      "id": "plate-area-numeric",
+      "type": "numeric",
+      "say": "Keep the units straight: metres, then picofarads.",
+      "prompt": "A parallel-plate capacitor has plate area 0.010 m² and plate separation 1.0 mm, with air between the plates. Find its capacitance in picofarads. Use ε₀ = 8.854 × 10⁻¹² F m⁻¹.",
+      "unit": "pF",
+      "answer": 88.5,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "hints": [
+        "Convert the gap to metres: 1.0 mm = 1.0 × 10⁻³ m.",
+        "C = ε₀A/d = (8.854 × 10⁻¹² × 0.010) / (1.0 × 10⁻³)."
+      ],
+      "commonSlips": [
+        {
+          "value": 8.85e-11,
+          "explanation": "That is the capacitance in farads. The question asks for picofarads, so multiply by 10¹²."
+        },
+        {
+          "value": 177,
+          "explanation": "That would be the value for a 0.5 mm gap. Here d = 1.0 mm."
+        }
+      ],
+      "explanation": "C = (8.854 × 10⁻¹²)(0.010)/(1.0 × 10⁻³) = 8.85 × 10⁻¹¹ F = 88.5 pF."
+    },
+    {
+      "id": "insert-dielectric",
+      "type": "predict",
+      "say": "A dielectric is an insulator that polarises inside the gap.",
+      "prompt": "A dielectric with K = 3 fills the gap while the battery stays connected. What happens?",
+      "hint": "The battery keeps V fixed. A dielectric multiplies C by K.",
+      "options": [
+        {
+          "id": "c-and-q-triple",
+          "text": "C triples and Q triples; V stays the same",
+          "correct": true,
+          "explanation": "C = ε₀KA/d grows by a factor of 3. Since the battery holds V fixed, Q = CV also triples."
+        },
+        {
+          "id": "c-and-v-triple",
+          "text": "C triples and V triples; Q stays the same",
+          "correct": false,
+          "explanation": "The battery fixes V. It is Q that rises when C rises."
+        },
+        {
+          "id": "only-q",
+          "text": "C stays the same and Q triples",
+          "correct": false,
+          "explanation": "The dielectric raises C directly; Q triples only because C tripled at fixed V."
+        },
+        {
+          "id": "c-thirds",
+          "text": "C falls to one third",
+          "correct": false,
+          "explanation": "A dielectric increases capacitance. K = 3 multiplies C by 3, not by 1/3."
+        }
+      ]
+    },
+    {
+      "id": "stored-energy",
+      "type": "explain",
+      "say": "A charged capacitor is a small energy store.",
+      "title": "Energy stored",
+      "body": "A charged capacitor stores energy U = ½CV² = ½QV = Q²/(2C). With the battery connected, inserting a dielectric raises C, so Q and U rise. With the battery disconnected, Q is fixed, so inserting a dielectric lowers V and lowers U. Energy density in a uniform field is ½ε₀E² (or ½ε₀KE² in a dielectric)."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - no hints unless you need them.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on energy stored in a capacitor."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A 100 pF capacitor is charged to 12 V. Find the energy stored in it.",
+        "unit": "J",
+        "answer": 7.2e-09,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.02
+        },
+        "hints": [
+          "Convert 100 pF to farads: 100 pF = 1.0 × 10⁻¹⁰ F.",
+          "U = ½CV² = ½ × 1.0 × 10⁻¹⁰ × 12²."
+        ],
+        "commonSlips": [
+          {
+            "value": 1.44e-08,
+            "explanation": "That is CV². The stored energy has a factor of ½, so divide by 2."
+          },
+          {
+            "value": 1.2e-09,
+            "explanation": "That is ½CV with V = 12 treated as 12, not squared. Energy goes as V²."
+          }
+        ],
+        "explanation": "U = ½CV² = ½(1.0 × 10⁻¹⁰)(144) = 7.2 × 10⁻⁹ J."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 2: Electrostatic Potential and Capacitance",
+      "url": "https://ncert.nic.in/textbook/pdf/leph102.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with discovery widgets; physics, targets and numeric answers rechecked by hand."
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electrostatic-potential-01",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatic-potential",
+  "title": "Potential and potential energy",
+  "language": "en",
+  "estimatedMinutes": 8,
+  "screens": [
+    {
+      "id": "find-9kv",
+      "type": "explore",
+      "say": "Potential is just a number at every point. Drag the probe until it reads 9 kV.",
+      "prompt": "A +2 µC charge sits at the origin. Move the probe (or use the arrow keys) until the potential is 9 kV. Watch the distance reading while you move.",
+      "widget": {
+        "kind": "potentialMap",
+        "config": {
+          "q1": 2,
+          "q2": 0,
+          "initialX": 0.8,
+          "initialY": 0,
+          "targetV": 9000,
+          "tolerance": 300
+        }
+      },
+      "task": {
+        "description": "Make the probe read 9 kV.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At r = 2 m, V = kq/r = (9×10⁹)(2×10⁻⁶)/2 = 9000 V. Every point on that circle is at 9 kV."
+    },
+    {
+      "id": "potential-is-scalar",
+      "type": "explain",
+      "say": "Potential is energy per unit charge. It has a sign, but no direction.",
+      "title": "Potential is a scalar",
+      "body": "The electric potential V at a point is the work needed to bring +1 C from infinity to that point without accelerating it. For a point charge, V = kq/r. V is a scalar: it is a single signed number, so potentials add like ordinary numbers. The unit is the volt (V), and 1 V = 1 J/C."
+    },
+    {
+      "id": "double-distance",
+      "type": "predict",
+      "say": "No calculator yet. Reason with the formula.",
+      "prompt": "You double your distance from an isolated point charge. What happens to the electric potential at your new position?",
+      "hint": "V is proportional to 1/r. The field falls faster, as 1/r².",
+      "options": [
+        {
+          "id": "halves",
+          "text": "It becomes half as large",
+          "correct": true,
+          "explanation": "V = kq/r, so doubling r halves V. The potential is proportional to 1/r."
+        },
+        {
+          "id": "quarters",
+          "text": "It becomes one quarter as large",
+          "correct": false,
+          "explanation": "That is what happens to the electric field, which falls as 1/r². Potential falls as 1/r."
+        },
+        {
+          "id": "same",
+          "text": "It stays the same",
+          "correct": false,
+          "explanation": "Potential depends on distance from the charge. Moving farther away lowers it."
+        },
+        {
+          "id": "doubles",
+          "text": "It doubles",
+          "correct": false,
+          "explanation": "Potential decreases as you move away from a positive charge; it does not grow."
+        }
+      ]
+    },
+    {
+      "id": "zero-potential",
+      "type": "explore",
+      "say": "Two equal and opposite charges. Somewhere the potential is exactly zero.",
+      "prompt": "A +2 µC and a −2 µC charge are 2 m apart. Drag the probe until the potential reads 0 V. Find more than one such point.",
+      "widget": {
+        "kind": "potentialMap",
+        "config": {
+          "q1": 2,
+          "q2": -2,
+          "separation": 2,
+          "initialX": 0.9,
+          "initialY": 0.5,
+          "targetV": 0,
+          "tolerance": 200
+        }
+      },
+      "task": {
+        "description": "Find a point where V = 0.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Every point on the perpendicular bisector is at 0 V: the two contributions cancel. Zero potential does not mean zero field there."
+    },
+    {
+      "id": "add-scalars",
+      "type": "explain",
+      "say": "Potentials add like numbers, because they are scalars.",
+      "title": "Add potentials, not vectors",
+      "body": "At any point, add the potential from each charge: V = kq₁/r₁ + kq₂/r₂. Each term keeps its sign, so a positive and a negative charge can cancel. The set of points with the same V is an equipotential surface. Equipotentials are always perpendicular to the electric field lines."
+    },
+    {
+      "id": "potential-at-30cm",
+      "type": "numeric",
+      "say": "One calculation. Convert units before you substitute.",
+      "prompt": "Find the electric potential at a point 0.30 m from a +3 µC point charge. Use k = 9 × 10⁹ N m² C⁻².",
+      "unit": "V",
+      "answer": 90000,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Convert microcoulombs to coulombs: 3 µC = 3 × 10⁻⁶ C.",
+        "V = kq/r = (9 × 10⁹ × 3 × 10⁻⁶) / 0.30."
+      ],
+      "commonSlips": [
+        {
+          "value": 27000,
+          "explanation": "That is kq. You still have to divide by the distance r = 0.30 m."
+        },
+        {
+          "value": 30000,
+          "explanation": "Check the powers of ten. kq = 2.7 × 10⁴, and dividing by 0.30 gives 9 × 10⁴ V."
+        }
+      ],
+      "explanation": "V = (9 × 10⁹)(3 × 10⁻⁶) / 0.30 = 9 × 10⁴ V."
+    },
+    {
+      "id": "which-way",
+      "type": "predict",
+      "say": "Link potential to energy and motion.",
+      "prompt": "A positive charge is released from rest in a uniform electric field. Which statement about its motion is correct?",
+      "hint": "The field does positive work on a positive charge, so its potential energy falls.",
+      "options": [
+        {
+          "id": "lower-potential",
+          "text": "It moves towards lower potential and gains kinetic energy",
+          "correct": true,
+          "explanation": "A positive charge feels a force along the field, towards lower V. Potential energy qV falls and kinetic energy rises by the same amount."
+        },
+        {
+          "id": "higher-potential",
+          "text": "It moves towards higher potential and gains kinetic energy",
+          "correct": false,
+          "explanation": "A positive charge is pushed along the field, which points from high to low potential."
+        },
+        {
+          "id": "along-equipotential",
+          "text": "It moves along an equipotential surface",
+          "correct": false,
+          "explanation": "The field is perpendicular to equipotentials, so the charge accelerates across them, not along them."
+        },
+        {
+          "id": "stays",
+          "text": "It stays at rest because potential is a scalar",
+          "correct": false,
+          "explanation": "The scalar nature of V does not remove the force. The electric field still pushes the charge."
+        }
+      ]
+    },
+    {
+      "id": "potential-energy",
+      "type": "explain",
+      "say": "Potential becomes energy once you put a charge there.",
+      "title": "Potential energy",
+      "body": "A charge q at a point with potential V has potential energy U = qV. For two point charges, U = kq₁q₂/r. A positive charge naturally moves to lower V; a negative charge moves to higher V. When a charge moves through a potential difference, the change in kinetic energy equals q(V_start − V_end), if no other forces act."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - no hints unless you need them.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on work done in moving a charge through a potential difference."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A +4 µC charge is moved from infinity to a point at a potential of 2 × 10⁴ V. Find the work done by the external agent.",
+        "unit": "J",
+        "answer": 0.08,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "At infinity the potential is taken as zero.",
+          "Work done by the external agent = qV."
+        ],
+        "commonSlips": [
+          {
+            "value": 80000,
+            "explanation": "That is qV before converting microcoulombs to coulombs. 4 µC = 4 × 10⁻⁶ C."
+          },
+          {
+            "value": 0.02,
+            "explanation": "Check the arithmetic: 4 × 10⁻⁶ × 2 × 10⁴ = 8 × 10⁻² J."
+          }
+        ],
+        "explanation": "W = qV = (4 × 10⁻⁶)(2 × 10⁴) = 0.08 J."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 2: Electrostatic Potential and Capacitance",
+      "url": "https://ncert.nic.in/textbook/pdf/leph102.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with discovery widgets; physics, targets and numeric answers rechecked by hand."
+  }
+}
