@@ -19,7 +19,11 @@
         "An electromagnetic wave is a travelling pair of electric and magnetic fields; it needs no medium.",
         "E is measured in V/m (or N/C) and B in tesla (T).",
         "Changing B makes E (Faraday) and changing E makes B (Ampere-Maxwell)."
-      ]
+      ],
+      "animation": {
+        "kind": "emWave",
+        "caption": "A changing electric field makes a magnetic field, which makes an electric field, travelling as a wave."
+      }
     },
     {
       "id": "missing-current",
@@ -43,7 +47,11 @@
         "Displacement current I_d = ε0 dΦ_E/dt, measured in amperes.",
         "Electric flux Φ_E = EA cos θ, in N m²/C.",
         "The conduction current in the wire is matched by the displacement current in the gap."
-      ]
+      ],
+      "animation": {
+        "kind": "capacitorCharge",
+        "caption": "Between charging plates the electric field changes, and that changing field acts like a current."
+      }
     },
     {
       "id": "steady-flux",
@@ -99,7 +107,11 @@
         "A changing E creates B and a changing B creates E, so the wave sustains itself.",
         "E, B and the direction of travel are mutually perpendicular; the fields oscillate in phase.",
         "In vacuum c = 1/√(μ0ε0) = 3.00 × 10⁸ m/s."
-      ]
+      ],
+      "animation": {
+        "kind": "emWave",
+        "caption": "E and B keep regenerating each other; they oscillate in phase, perpendicular to travel."
+      }
     },
     {
       "id": "field-ratio",
@@ -123,7 +135,11 @@
         "E0/B0 = c, so B0 = E0/c and E0 = cB0.",
         "Average energy density u = ½ε0E0², split equally between the E and B fields.",
         "Intensity I = ½ε0cE0², measured in W/m²."
-      ]
+      ],
+      "animation": {
+        "kind": "emWave",
+        "caption": "E₀ and B₀ are locked in the ratio E₀/B₀ = c for every electromagnetic wave."
+      }
     },
     {
       "id": "set-b0",
@@ -188,7 +204,7 @@
       ],
       "commonSlips": [
         {
-          "value": 0.000003,
+          "value": 3e-06,
           "explanation": "That is 3 × 10⁻⁶ T left in tesla. The question asks for microtesla, so multiply by 10⁶ to get 3 µT."
         },
         {
@@ -219,7 +235,11 @@
         "Momentum of a wave: p = U/c.",
         "Radiation pressure is I/c for total absorption and 2I/c for total reflection.",
         "The effect is tiny on Earth but important for dust, comet tails and solar sails."
-      ]
+      ],
+      "animation": {
+        "kind": "emWave",
+        "caption": "Carrying energy at speed c means carrying momentum, which pushes on a surface."
+      }
     },
     {
       "id": "propagation-axis",

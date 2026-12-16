@@ -19,7 +19,11 @@
         "A magnet has two poles, N and S; like poles repel and unlike poles attract.",
         "Magnetic field B is a vector; its SI unit is the tesla (T), with 1 µT = 10⁻⁶ T.",
         "A compass needle or a Hall probe measures B at a point."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticField",
+        "caption": "Field lines run from north to south outside a bar magnet, pulling compass needles into line."
+      }
     },
     {
       "id": "what-is-magnetic-moment",
@@ -31,7 +35,11 @@
         "Magnetic moment M = m × 2l, measured in A m²; inside the magnet it points from S to N.",
         "A current loop of N turns, area A and current I has M = NIA.",
         "Dipole formulas assume a short magnet measured at r much larger than its length."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticField",
+        "caption": "Magnetic moment m points from south to north and measures the magnet's strength."
+      }
     },
     {
       "id": "cut-the-magnet",
@@ -88,7 +96,11 @@
         "Axial: B = (μ0/4π)(2M/r³); equatorial: B = (μ0/4π)(M/r³), with μ0/4π = 10⁻⁷ T m A⁻¹.",
         "Both fields fall as 1/r³, and the axial field is twice the equatorial field at the same r.",
         "The formulas hold only for a short magnet with r much larger than its length."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticField",
+        "caption": "A bar magnet's field falls with 1/r³ far away, like an electric dipole."
+      }
     },
     {
       "id": "axial-target",
@@ -191,7 +203,11 @@
         "Declination D is the angle between geographic and magnetic north; dip δ is the angle of B below the horizontal.",
         "BH = B cos δ, BV = B sin δ, tan δ = BV/BH and B = √(BH² + BV²).",
         "δ = 0° at the magnetic equator and δ = 90° at the magnetic poles."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticField",
+        "caption": "Compass needles line up with Earth's field, pointing roughly north."
+      }
     },
     {
       "id": "dip-target",

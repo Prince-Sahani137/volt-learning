@@ -19,7 +19,11 @@
         "Electric current is the rate of flow of charge: I = Q/t, measured in amperes (A).",
         "Conventional current points from + to - outside the cell, opposite to electron flow.",
         "An ammeter is connected in series so the same current passes through it."
-      ]
+      ],
+      "animation": {
+        "kind": "circuitFlow",
+        "caption": "Charges already in the wire drift around the loop when a cell pushes them."
+      }
     },
     {
       "id": "what-is-voltage",
@@ -31,7 +35,11 @@
         "Potential difference is work per unit charge: V = W/Q, measured in volts (V).",
         "A cell maintains a potential difference; it does not supply charge.",
         "A voltmeter is connected in parallel across a component."
-      ]
+      ],
+      "animation": {
+        "kind": "circuitFlow",
+        "caption": "The cell gives energy per coulomb, maintaining a potential difference around the loop."
+      }
     },
     {
       "id": "charge-in-five-seconds",
@@ -87,7 +95,11 @@
         "Ohm's law: V = IR for an ohmic conductor at constant temperature.",
         "Unit: 1 Ω = 1 V/A.",
         "V and I are directly proportional only when R stays constant."
-      ]
+      ],
+      "animation": {
+        "kind": "circuitFlow",
+        "caption": "For an ohmic conductor, doubling V doubles I: the ratio V/I is the resistance R."
+      }
     },
     {
       "id": "half-amp",
@@ -168,7 +180,11 @@
         "R = ρL/A: resistance grows with length and shrinks with area.",
         "Resistivity ρ is a material property measured in Ω m.",
         "Dust or corrosion changes the effective area; temperature changes resistivity."
-      ]
+      ],
+      "animation": {
+        "kind": "circuitFlow",
+        "caption": "A longer or thinner wire has more resistance, so less current flows at the same voltage."
+      }
     },
     {
       "id": "resistivity-numeric",
@@ -218,7 +234,11 @@
         "Power: P = VI = I²R = V²/R, measured in watts (W).",
         "Series: same I, so larger R dissipates more power.",
         "Parallel: same V, so smaller R dissipates more power."
-      ]
+      ],
+      "animation": {
+        "kind": "circuitFlow",
+        "caption": "Moving charges lose energy in a resistor; that energy appears as heat and light."
+      }
     },
     {
       "id": "two-wires",

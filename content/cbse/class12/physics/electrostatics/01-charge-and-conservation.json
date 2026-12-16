@@ -19,7 +19,11 @@
         "Charge is a property of matter that makes objects attract or repel.",
         "There are two kinds, positive and negative; like charges repel, unlike attract.",
         "Charge has the symbol Q and is measured in coulombs (C)."
-      ]
+      ],
+      "animation": {
+        "kind": "fieldLines",
+        "caption": "Two kinds of charge: like charges push apart, opposites pull together."
+      }
     },
     {
       "id": "how-things-get-charged",
@@ -31,7 +35,11 @@
         "Rubbing transfers electrons; it never creates or destroys charge.",
         "Losing electrons leaves a body positive; gaining electrons makes it negative.",
         "Protons stay in the nucleus, so rubbing does not transfer them."
-      ]
+      ],
+      "animation": {
+        "kind": "fieldLines",
+        "caption": "Rubbing transfers electrons, leaving one body positive and the other equally negative."
+      }
     },
     {
       "id": "rod-and-silk",
@@ -108,6 +116,10 @@
           "Q = −4.0 × 10⁻⁹ C, that is, −4.0 nC."
         ],
         "answer": "Q = −4.0 × 10⁻⁹ C"
+      },
+      "animation": {
+        "kind": "fieldLines",
+        "caption": "Charge comes in whole multiples of e: you add or remove electrons, never split them."
       }
     },
     {
@@ -143,7 +155,11 @@
         "Total charge of an isolated system stays constant; add charges with their signs.",
         "Identical conductors in contact share the total equally: each gets (Q₁ + Q₂)/2.",
         "Earthing lets charge flow to or from the ground, leaving the conductor neutral."
-      ]
+      ],
+      "animation": {
+        "kind": "fieldLines",
+        "caption": "Total charge is conserved; identical conducting spheres share it equally."
+      }
     },
     {
       "id": "share-to-two",

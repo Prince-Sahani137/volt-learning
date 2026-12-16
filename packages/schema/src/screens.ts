@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AnimationSchema } from "./animations";
 import { IdSchema } from "./primitives";
 import { TaskSchema, WidgetSchema, WIDGET_METRICS } from "./widgets";
 
@@ -50,6 +51,7 @@ export const ExplainScreenSchema = z.strictObject({
   type: z.literal("explain"),
   title: z.string().trim().min(2).max(80).optional(),
   body: z.string().trim().min(1).max(1800),
+  animation: AnimationSchema.optional(),
   keyPoints: z.array(z.string().trim().min(1).max(220)).min(1).max(5).optional(),
   workedExample: WorkedExampleSchema.optional(),
   cta: z.string().trim().min(1).max(30).optional(),

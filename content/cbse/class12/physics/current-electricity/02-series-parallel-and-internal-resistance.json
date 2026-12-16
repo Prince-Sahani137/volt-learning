@@ -19,7 +19,11 @@
         "Series: one path, the same current everywhere, resistances add.",
         "Parallel: branches share the same voltage, and each branch takes its own current.",
         "A real cell has internal resistance r, so its terminal voltage is V = ε − Ir."
-      ]
+      ],
+      "animation": {
+        "kind": "parallelFlow",
+        "caption": "One wire gives current a single path; a junction splits it into branches."
+      }
     },
     {
       "id": "series-adding",
@@ -44,7 +48,11 @@
         "R_eq = R₁ + R₂ + …; the total is larger than the largest resistor.",
         "The same current flows through every series component, and the voltages add to the supply voltage.",
         "The larger resistance takes the larger share of the voltage."
-      ]
+      ],
+      "animation": {
+        "kind": "circuitFlow",
+        "caption": "In series the same current passes through each resistor and the voltages add."
+      }
     },
     {
       "id": "series-split",
@@ -127,7 +135,11 @@
         "1/R_eq = 1/R₁ + 1/R₂ + …; the equivalent resistance is smaller than any branch.",
         "Every parallel branch has the same voltage; the branch currents add to the cell current.",
         "The smallest branch carries the largest current, because I = V/R."
-      ]
+      ],
+      "animation": {
+        "kind": "parallelFlow",
+        "caption": "Each parallel branch shares the full voltage; the currents add at the junction."
+      }
     },
     {
       "id": "parallel-six",
@@ -238,7 +250,11 @@
         "emf ε is the energy per coulomb supplied by the source, in volts; r is the cell's internal resistance, in ohms.",
         "Terminal voltage V = ε − Ir, where Ir is the lost volts inside the cell.",
         "The current is I = ε/(R + r): the internal resistance is in series with the external circuit."
-      ]
+      ],
+      "animation": {
+        "kind": "circuitFlow",
+        "caption": "Internal resistance eats some emf, so the terminal voltage is lower than E."
+      }
     },
     {
       "id": "terminal-4v",

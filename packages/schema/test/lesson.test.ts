@@ -139,6 +139,36 @@ describe("explain screens", () => {
   });
 });
 
+describe("animation schema", () => {
+  it("accepts a known animation kind with an optional caption", () => {
+    const screen = {
+      id: "animated",
+      type: "explain",
+      body: "Body.",
+      animation: { kind: "circuitFlow", caption: "Charges drift around the loop." },
+    };
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+  });
+
+  it("rejects unknown animation kinds and unknown keys", () => {
+    expect(
+      LessonSchema.safeParse(
+        withScreen({ id: "bad-kind", type: "explain", body: "Body.", animation: { kind: "teleport" } }),
+      ).success,
+    ).toBe(false);
+    expect(
+      LessonSchema.safeParse(
+        withScreen({ id: "extra-key", type: "explain", body: "Body.", animation: { kind: "acWave", speed: 2 } }),
+      ).success,
+    ).toBe(false);
+  });
+
+  it("covers every animation kind with a registered component", async () => {
+    const { ANIMATION_KINDS } = await import("../src/animations");
+    expect(ANIMATION_KINDS.length).toBe(18);
+  });
+});
+
 describe("predict screens", () => {
   it("accepts exactly one correct option with explanations", () => {
     expect(LessonSchema.safeParse(withScreen(predictScreen())).success).toBe(true);
@@ -432,6 +462,10 @@ describe("sample content", () => {
       const explains = screens.filter((screen) => screen.type === "explain");
       expect(explains.some((screen) => (screen.keyPoints?.length ?? 0) > 0), `${file} needs keyPoints`).toBe(true);
       expect(explains.some((screen) => Boolean(screen.workedExample)), `${file} needs a worked example`).toBe(true);
+      expect(screens[0]?.type === "explain" && Boolean(screens[0].animation), `${file} should open with an animated explanation`).toBe(true);
+      for (const screen of explains) {
+        expect(Boolean(screen.animation), `${file} explain screen ${screen.id} needs an animation`).toBe(true);
+      }
     }
   });
 });

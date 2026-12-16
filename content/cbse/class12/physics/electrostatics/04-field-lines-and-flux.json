@@ -19,7 +19,11 @@
         "A field line's tangent gives the direction of E; arrows point the way a positive charge is pushed.",
         "Lines start on positive charge, end on negative charge, and never cross.",
         "Crowded lines mean a strong field; spread-out lines mean a weak field."
-      ]
+      ],
+      "animation": {
+        "kind": "fieldLines",
+        "caption": "Field lines start on positive charge and end on negative, showing the field direction."
+      }
     },
     {
       "id": "what-flux-means",
@@ -43,6 +47,10 @@
           "Φ = 50 N m²/C."
         ],
         "answer": "Φ = 50 N m²/C"
+      },
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "Flux counts the field lines passing through a surface area."
       }
     },
     {
@@ -146,6 +154,10 @@
           "initialA": 1.5,
           "initialAngle": 45
         }
+      },
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "Use the angle from the normal to the surface: Φ = EA cos θ."
       }
     },
     {
@@ -213,7 +225,11 @@
         "For a closed surface the outward normal is positive.",
         "Lines leaving count positive; lines entering count negative.",
         "In a uniform field every entering line also leaves, so the net flux is zero."
-      ]
+      ],
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "Lines leaving a closed surface count positive, lines entering negative."
+      }
     },
     {
       "id": "exam-corner",

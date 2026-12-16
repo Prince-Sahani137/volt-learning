@@ -19,7 +19,11 @@
         "A force perpendicular to v turns the path without changing the speed.",
         "The magnetic force points to the centre of the circle, so it supplies the centripetal force mv²/r.",
         "Velocity along B is unaffected, so an angled entry gives a helix rather than a circle."
-      ]
+      ],
+      "animation": {
+        "kind": "chargeDeflect",
+        "caption": "A sideways force at right angles to velocity bends a moving charge into a circle."
+      }
     },
     {
       "id": "radius-formula",
@@ -43,7 +47,11 @@
         "r = mv/(qB) for motion perpendicular to a uniform field.",
         "Faster or heavier means a wider circle; stronger field or larger charge means a tighter one.",
         "Derived by equating qvB to the centripetal force mv²/r."
-      ]
+      ],
+      "animation": {
+        "kind": "chargeDeflect",
+        "caption": "A stronger field or larger charge gives a tighter circle; faster charge gives a wider one."
+      }
     },
     {
       "id": "parallel-path",
@@ -149,7 +157,11 @@
       "keyPoints": [
         "T = 2πm/(qB): the period depends on mass, charge and field, not on speed or radius.",
         "f = qB/(2πm) is the cyclotron frequency; a heavier particle or weaker field gives a longer period."
-      ]
+      ],
+      "animation": {
+        "kind": "chargeDeflect",
+        "caption": "The time for one circle is T = 2πm/(qB), independent of speed."
+      }
     },
     {
       "id": "double-speed",
@@ -194,7 +206,11 @@
         "The dees and the gap give the particle two energy kicks per turn, 2qV in total.",
         "The fixed period lets one fixed frequency keep the kicks in step as the radius grows.",
         "Maximum energy q²B²R²/(2m) is set by the dee radius and field, not by the voltage."
-      ]
+      ],
+      "animation": {
+        "kind": "chargeDeflect",
+        "caption": "A cyclotron uses a magnetic field to bend the path and a changing voltage to speed it up each turn."
+      }
     },
     {
       "id": "period-numeric",

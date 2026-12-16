@@ -19,7 +19,11 @@
         "The electrostatic force acts along the line joining two charges and is measured in newtons (N).",
         "Its size depends on both charges and on the distance between them.",
         "Like charges repel; unlike charges attract."
-      ]
+      ],
+      "animation": {
+        "kind": "coulombForce",
+        "caption": "Like charges repel and unlike attract; changing charge or distance changes the force."
+      }
     },
     {
       "id": "level-the-beam",
@@ -30,7 +34,11 @@
         "kind": "forceBalance",
         "config": {
           "mode": "distance",
-          "left": { "q1": 2, "q2": 2, "r": 1 },
+          "left": {
+            "q1": 2,
+            "q2": 2,
+            "r": 1
+          },
           "rightCharge": 1,
           "initial": 2.6
         }
@@ -58,7 +66,11 @@
       "widget": {
         "kind": "coulombGraph",
         "config": {
-          "initial": { "q1": 1, "q2": 1, "r": 1 }
+          "initial": {
+            "q1": 1,
+            "q2": 1,
+            "r": 1
+          }
         }
       },
       "workedExample": {
@@ -72,6 +84,10 @@
           "F = 9 × 10⁻³ / 1.0 = 9 × 10⁻³ N."
         ],
         "answer": "F = 9 × 10⁻³ N, repulsive"
+      },
+      "animation": {
+        "kind": "coulombForce",
+        "caption": "F = kq₁q₂/r² falls with the square of the distance between the charges."
       }
     },
     {
@@ -157,6 +173,10 @@
           "The signs are opposite, so each charge is pulled towards the other."
         ],
         "answer": "F = 5.4 N, attractive"
+      },
+      "animation": {
+        "kind": "coulombForce",
+        "caption": "Keep the signs in mind: they decide attraction or repulsion along the joining line."
       }
     },
     {
@@ -168,7 +188,11 @@
         "kind": "forceBalance",
         "config": {
           "mode": "charge",
-          "left": { "q1": 2, "q2": 3, "r": 1 },
+          "left": {
+            "q1": 2,
+            "q2": 3,
+            "r": 1
+          },
           "rightCharge": 1,
           "rightR": 1,
           "initial": 1.5
@@ -224,7 +248,11 @@
         "Convert µC to C and cm to m before substituting.",
         "Substitute magnitudes, then decide the direction from the signs.",
         "Square the converted distance, and add pair forces as vectors."
-      ]
+      ],
+      "animation": {
+        "kind": "coulombForce",
+        "caption": "Substitute magnitudes first, then add direction from the signs."
+      }
     },
     {
       "id": "exam-corner",
@@ -270,7 +298,9 @@
   ],
   "review": {
     "status": "published",
-    "reviewers": ["Volt content team (AI-assisted self-review)"],
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
     "lastReviewed": "2026-12-16",
     "notes": "Rebuilt as a from-scratch lesson: introduces the force and its measurement before the formula, derives Coulomb's law with its conditions, adds two worked examples and key points, then applies it in balance labs."
   }

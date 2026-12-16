@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ActionBar } from "@/components/ActionBar";
 import { Button } from "@/components/Button";
 import { ArrowRightIcon } from "@/components/icons";
+import { AnimationFigure } from "@/components/animations/AnimationFigure";
 import { WidgetRenderer } from "@/components/widgets/WidgetRenderer";
 import { playTap } from "@/lib/sound";
 import type { ScreenActions } from "./types";
@@ -47,6 +48,8 @@ export function ExplainScreen({
       {screen.title ? (
         <h1 className="mb-3 text-balance text-2xl font-black leading-tight sm:text-3xl">{screen.title}</h1>
       ) : null}
+
+      {screen.animation ? <AnimationFigure animation={screen.animation} /> : null}
 
       <div className="space-y-4 text-base font-semibold leading-relaxed sm:text-lg">
         {paragraphs.slice(0, revealed).map((paragraph, index) => (

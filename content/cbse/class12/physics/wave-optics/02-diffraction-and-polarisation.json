@@ -19,7 +19,11 @@
         "Diffraction is the spreading of a wave after it passes an obstacle or a narrow gap.",
         "It is noticeable when the gap is comparable to the wavelength.",
         "A single slit gives a wide central maximum with weaker bands on each side."
-      ]
+      ],
+      "animation": {
+        "kind": "doubleSlit",
+        "caption": "Light bends around narrow edges and spreads into the shadow."
+      }
     },
     {
       "id": "single-slit-minima",
@@ -43,7 +47,11 @@
         "First minimum: a sin θ = λ; general minima: a sin θ = nλ.",
         "The central maximum is twice as wide as the side bands and much brighter.",
         "Narrower slit a or longer wavelength λ gives a wider pattern."
-      ]
+      ],
+      "animation": {
+        "kind": "doubleSlit",
+        "caption": "Minima occur where a sin θ = mλ, with m a non-zero integer."
+      }
     },
     {
       "id": "diffraction-vs-interference",
@@ -88,7 +96,11 @@
         "Longer wavelengths diffract more, so white light gives coloured fringes.",
         "A larger aperture gives a narrower diffraction pattern and better resolution.",
         "Diffraction comes from one wavefront; interference compares separate sources."
-      ]
+      ],
+      "animation": {
+        "kind": "doubleSlit",
+        "caption": "Diffraction limits detail in cameras and explains coloured rings around lights."
+      }
     },
     {
       "id": "slit-width-numeric",
@@ -167,7 +179,11 @@
         "Light is a transverse wave: its vibration is perpendicular to the direction of travel.",
         "A polariser transmits only vibrations along its pass axis.",
         "Unpolarised light loses half its intensity at the first polariser; the output is plane-polarised."
-      ]
+      ],
+      "animation": {
+        "kind": "polariserFilter",
+        "caption": "Polarisation means the electric field vibrates in one direction only."
+      }
     },
     {
       "id": "malus-law",
@@ -191,7 +207,11 @@
         "I = I₀ cos²θ for plane-polarised light through an analyser.",
         "θ is the angle between the vibration direction and the analyser axis.",
         "Unpolarised light is halved by the first polariser before Malus's law applies."
-      ]
+      ],
+      "animation": {
+        "kind": "polariserFilter",
+        "caption": "A second polariser at angle θ transmits intensity I = I₀ cos²θ."
+      }
     },
     {
       "id": "malus-25",

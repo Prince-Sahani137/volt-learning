@@ -224,6 +224,17 @@ Always the final screen. Holds a board-pattern / PYQ-inspired question plus attr
 
 Planned widget kinds (`fieldLineExplorer`, `tapDiagram`) will be added to the union as their components are built — additive, no breaking change to `schemaVersion: 1`.
 
+## Explanatory animations
+
+Each `explain` screen includes an `animation` rendered above the body as an inline SVG loop. Motion is CSS-driven and stops under `prefers-reduced-motion`. The 18 kinds are:
+
+- Electricity and circuits: `circuitFlow`, `parallelFlow`, `acWave`, `lcrResonance`, `capacitorCharge`
+- Electrostatics: `coulombForce`, `fieldLines`, `fluxSurface`, `potentialHill`
+- Magnetism and induction: `magneticField`, `magneticDomains`, `chargeDeflect`, `magnetCoil`
+- Waves and optics: `emWave`, `spectrumBands`, `lensRays`, `doubleSlit`, `polariserFilter`
+
+Animations are illustrative concept pictures, not interactive labs; widgets remain the place for exploration and practice.
+
 ## Authoring conventions
 
 - Write in clear Indian English using NCERT symbols and SI units.
@@ -237,7 +248,7 @@ Planned widget kinds (`fieldLineExplorer`, `tapDiagram`) will be added to the un
 Every lesson must teach a student who has not seen the topic before, not revise it. Follow this arc:
 
 1. **Start with an `explain` screen, never a cold task.** Anchor the topic in a concrete everyday phenomenon and state the question the lesson answers. Define every new word in plain language before using its symbol.
-2. **Build vocabulary and the mental model first.** Explain what the quantity means physically, its SI unit and how it is measured, using an analogy where useful. Only then write the formula and state its conditions.
+2. **Build vocabulary and the mental model first.** Explain what the quantity means physically, its SI unit and how it is measured, using an analogy where useful. Only then write the formula and state its conditions. Every `explain` screen should also carry an `animation` (`{ kind, caption }`) chosen from the animation kinds below, so the idea is shown as well as told; captions should add a point, not repeat the body.
 3. **Show a worked example.** Derive or apply the formula with every arithmetic step written out in `workedExample`, including units.
 4. **Then practise.** Use `predict` checks after a concept is taught, `explore` labs once the student knows what the controls mean, and `numeric` questions only after a worked example. Every `screens` sequence should alternate teaching and doing.
 5. **Finish the teaching before Exam Corner.** The final `exam` screen is board-pattern practice, not the first place a method appears.

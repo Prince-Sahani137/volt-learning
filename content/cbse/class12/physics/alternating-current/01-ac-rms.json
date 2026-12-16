@@ -19,7 +19,11 @@
         "Alternating current reverses direction periodically; 50 Hz means 50 complete cycles each second.",
         "Current is charge per second (A); voltage is energy per coulomb (V).",
         "In AC the electrons only oscillate; the energy is carried by the changing field."
-      ]
+      ],
+      "animation": {
+        "kind": "acWave",
+        "caption": "AC reverses 50 times a second: the voltage keeps rising, falling and changing sign."
+      }
     },
     {
       "id": "sine-shape",
@@ -42,7 +46,11 @@
         "v = V0 sin(2πft): peak V0 in volts, frequency f in hertz.",
         "T = 1/f is the period; ω = 2πf is the angular frequency in rad/s.",
         "At t = T/4 the voltage is at its peak; at T/2 it is back to zero."
-      ]
+      ],
+      "animation": {
+        "kind": "acWave",
+        "caption": "One full cycle takes time T; the waveform repeats every period."
+      }
     },
     {
       "id": "find-first-peak",
@@ -86,7 +94,11 @@
         "V_rms = V0/√2 ≈ 0.707 V0 for a sine wave; the peak is √2 times the RMS value.",
         "RMS is the DC value that gives the same heating in a resistor.",
         "Meters and appliance ratings quote RMS, not peak."
-      ]
+      ],
+      "animation": {
+        "kind": "acWave",
+        "caption": "RMS is the steady DC voltage that would heat a resistor at the same rate."
+      }
     },
     {
       "id": "mains-rms",
@@ -166,7 +178,11 @@
         "Reactance is AC opposition measured in ohms: X_L = 2πfL, X_C = 1/(2πfC).",
         "X_L grows with frequency; X_C shrinks with frequency.",
         "Current lags voltage in an inductor and leads it in a capacitor by 90 degrees."
-      ]
+      ],
+      "animation": {
+        "kind": "acWave",
+        "caption": "Inductors and capacitors oppose AC differently as the frequency changes."
+      }
     },
     {
       "id": "instant-value",
@@ -216,7 +232,11 @@
         "Average AC power: P = V_rms I_rms cos φ, with cos φ the power factor.",
         "A pure resistor has cos φ = 1; a pure L or C has cos φ = 0 and zero average power.",
         "V_rms I_rms is apparent power (VA); only the cos φ part is real power (W)."
-      ]
+      ],
+      "animation": {
+        "kind": "acWave",
+        "caption": "Power oscillates with the wave; its average decides what an appliance draws."
+      }
     },
     {
       "id": "frequency-effect",

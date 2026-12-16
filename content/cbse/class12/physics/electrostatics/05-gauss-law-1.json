@@ -19,7 +19,11 @@
         "For a closed surface, flux is counted with the outward normal.",
         "Outward lines are positive, inward lines negative; add them algebraically.",
         "The net flux does not depend on the size or shape of the closed surface."
-      ]
+      ],
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "Every line leaving an enclosed charge crosses the closed surface exactly once."
+      }
     },
     {
       "id": "gauss-law-statement",
@@ -43,6 +47,10 @@
           "Φ ≈ 0.226 × 10³ = 226 N m²/C."
         ],
         "answer": "Φ ≈ 2.3 × 10² N m²/C"
+      },
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "Gauss's law: net flux through a closed surface equals q_enclosed/ε₀."
       }
     },
     {
@@ -137,7 +145,11 @@
         "Lines from an outside charge enter and leave, so their fluxes cancel.",
         "Net flux depends only on the charge enclosed, not on outside charges.",
         "The field at the surface may be large even when the net flux is zero."
-      ]
+      ],
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "An outside charge's lines enter and leave, so its net flux through the surface is zero."
+      }
     },
     {
       "id": "remove-the-charge",
@@ -203,7 +215,11 @@
         "Net flux zero means net enclosed charge is zero, not that E is zero.",
         "A surface enclosing +q and −q has zero net flux but a strong field between them.",
         "Using Gauss's law to find E requires a symmetric charge distribution."
-      ]
+      ],
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "Zero net flux does not mean zero field: lines may enter and leave equally."
+      }
     },
     {
       "id": "exam-corner",

@@ -19,7 +19,11 @@
         "A changing magnetic situation induces an EMF in a coil even with no battery.",
         "EMF ε is measured in volts: energy per unit charge, 1 V = 1 J/C.",
         "Steady field and steady flux give no induced EMF - only change counts."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "Move a magnet near a coil and the galvanometer kicks, even with no battery."
+      }
     },
     {
       "id": "magnetic-flux",
@@ -43,7 +47,11 @@
         "Φ = BA cos θ, with θ measured from the normal to the loop.",
         "Unit: 1 Wb = 1 T m².",
         "Flux changes if B, A or θ changes."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "Flux counts the field lines passing through the coil loop; moving the magnet changes it."
+      }
     },
     {
       "id": "tilted-loop",
@@ -100,7 +108,11 @@
         "ε = −N ΔΦ/Δt; for magnitudes |ε| = N |ΔΦ|/Δt.",
         "Unit: 1 Wb/s = 1 V.",
         "More turns, a bigger flux change or a shorter time all raise the EMF."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "Induced emf equals the rate at which magnetic flux through the coil changes."
+      }
     },
     {
       "id": "reach-emf",
@@ -203,7 +215,11 @@
         "Motional EMF: ε = Blv, with l, v and B mutually perpendicular.",
         "Current I = Blv/R, and the magnetic force BIl opposes the motion.",
         "Mechanical power Fv equals the electrical power I²R: induction converts energy, it never creates it."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "Pushing a rod through a field sweeps out flux and drives a current."
+      }
     },
     {
       "id": "double-speed",
@@ -275,7 +291,11 @@
         "Eddy currents are induced currents circulating inside a bulk conductor when the flux through it changes.",
         "They heat the metal (I²R): useful in induction cooking and brakes, wasteful in transformer cores.",
         "Laminating the core with insulated sheets breaks the current loops and reduces the loss."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "Changing flux in a solid metal induces swirls of current that oppose the motion."
+      }
     },
     {
       "id": "exam-corner",

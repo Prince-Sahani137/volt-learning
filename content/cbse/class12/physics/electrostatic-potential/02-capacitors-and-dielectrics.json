@@ -19,7 +19,11 @@
         "A capacitor stores equal and opposite charge on two conductors separated by an insulator.",
         "C = Q/V, measured in farads (1 F = 1 C/V).",
         "1 µF = 10⁻⁶ F and 1 pF = 10⁻¹² F."
-      ]
+      ],
+      "animation": {
+        "kind": "capacitorCharge",
+        "caption": "Opposite charges on two plates store energy in the field between them."
+      }
     },
     {
       "id": "parallel-plate-formula",
@@ -44,6 +48,10 @@
           "Convert to picofarads: 8.854 × 10⁻¹¹ × 10¹² = 88.5 pF."
         ],
         "answer": "C ≈ 8.9 × 10⁻¹¹ F = 88.5 pF"
+      },
+      "animation": {
+        "kind": "capacitorCharge",
+        "caption": "Closer, larger plates hold more charge for the same voltage."
       }
     },
     {
@@ -126,6 +134,10 @@
           "Convert to picocoulombs: Q = 885 pC."
         ],
         "answer": "Q = 8.85 × 10⁻¹⁰ C = 885 pC"
+      },
+      "animation": {
+        "kind": "capacitorCharge",
+        "caption": "Connected to a battery, charge builds until the plate voltage matches the supply."
       }
     },
     {
@@ -190,7 +202,11 @@
         "A dielectric polarises and reduces the field inside the capacitor.",
         "C becomes K times larger: C = ε₀KA/d.",
         "Battery connected: Q rises. Battery disconnected: V and U fall."
-      ]
+      ],
+      "animation": {
+        "kind": "capacitorCharge",
+        "caption": "A dielectric weakens the field inside, allowing more charge at the same voltage."
+      }
     },
     {
       "id": "insert-dielectric",
@@ -247,6 +263,10 @@
           "Halve it: U = 7.2 × 10⁻⁹ J."
         ],
         "answer": "U = 7.2 × 10⁻⁹ J"
+      },
+      "animation": {
+        "kind": "capacitorCharge",
+        "caption": "Charging stores energy; releasing it discharges through the circuit."
       }
     },
     {

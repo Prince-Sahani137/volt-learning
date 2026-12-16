@@ -30,7 +30,11 @@
         "All electromagnetic waves are E and B fields travelling at c = 3.00 × 10⁸ m/s in vacuum.",
         "c = fλ: a shorter wavelength means a higher frequency.",
         "λ is measured in metres (often nm or pm); f is measured in hertz."
-      ]
+      ],
+      "animation": {
+        "kind": "spectrumBands",
+        "caption": "Radio, light, X-rays and gamma rays are the same wave at different wavelengths."
+      }
     },
     {
       "id": "seven-bands",
@@ -42,7 +46,11 @@
         "Order: radio, microwave, infrared, visible, ultraviolet, X-rays, gamma.",
         "Wavelength falls while frequency and photon energy rise.",
         "Visible light is only about 400-700 nm wide, from violet to red."
-      ]
+      ],
+      "animation": {
+        "kind": "spectrumBands",
+        "caption": "The bands sit in order of wavelength, from radio waves to gamma rays."
+      }
     },
     {
       "id": "find-visible",
@@ -118,7 +126,11 @@
         "Photon energy E = hf = hc/λ, with h = 6.63 × 10⁻³⁴ J s.",
         "Handy form: E in eV ≈ 1240/λ in nm.",
         "Short wavelength means high photon energy and more ionising power."
-      ]
+      ],
+      "animation": {
+        "kind": "spectrumBands",
+        "caption": "Shorter wavelength means higher frequency and higher photon energy E = hf."
+      }
     },
     {
       "id": "energy-calc",
@@ -157,7 +169,11 @@
         "Radio and microwave: oscillating currents; communication, radar, heating.",
         "Infrared: warm objects; remotes and thermal imaging. Visible: vision and photosynthesis.",
         "UV, X-rays and gamma rays: high photon energy; sterilising, imaging, therapy - and biological damage."
-      ]
+      ],
+      "animation": {
+        "kind": "spectrumBands",
+        "caption": "Each band comes from a different source and is used in its own way."
+      }
     },
     {
       "id": "order-bands",
@@ -166,15 +182,44 @@
       "prompt": "Arrange the electromagnetic bands from longest wavelength to shortest wavelength.",
       "hint": "Long wavelength means low frequency. Start with radio and finish with gamma.",
       "items": [
-        { "id": "radio", "text": "Radio waves" },
-        { "id": "microwave", "text": "Microwaves" },
-        { "id": "infrared", "text": "Infrared" },
-        { "id": "visible", "text": "Visible light" },
-        { "id": "ultraviolet", "text": "Ultraviolet" },
-        { "id": "xray", "text": "X-rays" },
-        { "id": "gamma", "text": "Gamma rays" }
+        {
+          "id": "radio",
+          "text": "Radio waves"
+        },
+        {
+          "id": "microwave",
+          "text": "Microwaves"
+        },
+        {
+          "id": "infrared",
+          "text": "Infrared"
+        },
+        {
+          "id": "visible",
+          "text": "Visible light"
+        },
+        {
+          "id": "ultraviolet",
+          "text": "Ultraviolet"
+        },
+        {
+          "id": "xray",
+          "text": "X-rays"
+        },
+        {
+          "id": "gamma",
+          "text": "Gamma rays"
+        }
       ],
-      "correctOrder": ["radio", "microwave", "infrared", "visible", "ultraviolet", "xray", "gamma"],
+      "correctOrder": [
+        "radio",
+        "microwave",
+        "infrared",
+        "visible",
+        "ultraviolet",
+        "xray",
+        "gamma"
+      ],
       "explanation": "Wavelength decreases from radio (kilometres) down to gamma (picometres or less), while frequency and photon energy increase."
     },
     {
@@ -185,7 +230,7 @@
       "widget": {
         "kind": "spectrumLab",
         "config": {
-          "initialWavelength": 5.5e-7,
+          "initialWavelength": 5.5e-07,
           "targetBand": "xray"
         }
       },

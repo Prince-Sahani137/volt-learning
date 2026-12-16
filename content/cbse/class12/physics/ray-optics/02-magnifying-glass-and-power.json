@@ -19,7 +19,11 @@
         "A magnifying glass is a converging lens of focal length f.",
         "Object distance u is measured from the optical centre and is negative on the incoming side.",
         "A clear magnified view needs the object inside the focal length."
-      ]
+      ],
+      "animation": {
+        "kind": "lensRays",
+        "caption": "A convex lens held close to an object produces an enlarged virtual image."
+      }
     },
     {
       "id": "virtual-image",
@@ -31,7 +35,11 @@
         "Inside F the refracted rays diverge; their backward extensions form a virtual image on the object side.",
         "A virtual image is upright and cannot be caught on a screen.",
         "At F the rays emerge parallel and the image is at infinity."
-      ]
+      ],
+      "animation": {
+        "kind": "lensRays",
+        "caption": "When the object is inside the focus, rays diverge and the image forms behind the object."
+      }
     },
     {
       "id": "at-focus",
@@ -88,7 +96,11 @@
         "Use 1/v − 1/u = 1/f with u negative and v negative for a virtual image.",
         "m = v/u; both distances negative gives positive m, so the image is upright.",
         "Inside F the image is virtual and magnified; at F it moves to infinity."
-      ]
+      ],
+      "animation": {
+        "kind": "lensRays",
+        "caption": "The same lens formula works; the negative image distance marks a virtual image."
+      }
     },
     {
       "id": "magnify-2x",
@@ -123,7 +135,11 @@
         "For an object x cm in front of a converging lens, m = f/(f − x).",
         "As x approaches f, the magnification and image distance grow without limit.",
         "Practical viewing places the object just inside F, often with the image at the near point."
-      ]
+      ],
+      "animation": {
+        "kind": "lensRays",
+        "caption": "Magnification m = v/u grows as the object moves close to the focal point."
+      }
     },
     {
       "id": "power",
@@ -146,7 +162,11 @@
         "P = 1/f with f in metres; the unit is the dioptre, 1 D = 1 m⁻¹.",
         "Converging lenses have positive power, diverging lenses negative power.",
         "Shorter f means higher power; power is not the same as magnification."
-      ]
+      ],
+      "animation": {
+        "kind": "lensRays",
+        "caption": "Opticians measure power P = 1/f in dioptres; stronger curves mean shorter f."
+      }
     },
     {
       "id": "power-4d",
@@ -189,7 +209,11 @@
         "In contact: P = P₁ + P₂, equivalently 1/f = 1/f₁ + 1/f₂.",
         "Add signed powers; a diverging lens reduces the total power.",
         "Equal and opposite powers cancel, leaving a plane glass plate."
-      ]
+      ],
+      "animation": {
+        "kind": "lensRays",
+        "caption": "Lenses in contact add powers: P = P₁ + P₂, with no gap between them."
+      }
     },
     {
       "id": "combined-power",

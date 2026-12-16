@@ -19,7 +19,11 @@
         "Light is a wave with wavelength λ; visible λ is roughly 400–700 nm.",
         "Two narrow slits produce alternating bright and dark fringes on a screen.",
         "The pattern comes from superposition of the two waves, not from the slit edges."
-      ]
+      ],
+      "animation": {
+        "kind": "doubleSlit",
+        "caption": "Two slits split one wave into two, overlapping to make bright and dark fringes."
+      }
     },
     {
       "id": "path-difference",
@@ -31,7 +35,11 @@
         "Constructive interference: Δ = nλ, giving a bright fringe.",
         "Destructive interference: Δ = (n + ½)λ, giving a dark fringe.",
         "Coherent sources have the same frequency and a fixed phase difference; monochromatic means one wavelength."
-      ]
+      ],
+      "animation": {
+        "kind": "doubleSlit",
+        "caption": "Bright fringes appear where the path difference is nλ; dark where it is (n+½)λ."
+      }
     },
     {
       "id": "whole-wavelengths",
@@ -89,7 +97,11 @@
         "β = λD/d; with λ, d and D in metres, β comes out in metres.",
         "Bright: d sin θ = nλ. Dark: d sin θ = (n + ½)λ.",
         "Valid for coherent monochromatic light, narrow slits, D ≫ d and small angles."
-      ]
+      ],
+      "animation": {
+        "kind": "doubleSlit",
+        "caption": "Fringe width β = λD/d: wider slit spacing narrows the fringes."
+      }
     },
     {
       "id": "fringe-2mm",
@@ -200,7 +212,11 @@
         "λ = βd/D rearranges the same relation.",
         "Measure across several fringes and divide by the number of gaps for a better β.",
         "Keep lengths in metres; multiply by 10⁹ to report nanometres."
-      ]
+      ],
+      "animation": {
+        "kind": "doubleSlit",
+        "caption": "Measure β, D and d, then rearrange β = λD/d for λ."
+      }
     },
     {
       "id": "equal-spacing",
@@ -212,7 +228,11 @@
         "Near the centre, path difference is proportional to distance y, so fringes are evenly spaced.",
         "Coherent, monochromatic light and suitable slit geometry are needed for a clear pattern.",
         "White light gives a white central fringe with coloured fringes on either side."
-      ]
+      ],
+      "animation": {
+        "kind": "doubleSlit",
+        "caption": "For small angles the fringes are evenly spaced on the screen."
+      }
     },
     {
       "id": "experiment-order",

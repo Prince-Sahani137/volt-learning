@@ -19,7 +19,11 @@
         "H (A/m) is the applied magnetising field; M (A/m) is the magnetic moment per unit volume the material develops.",
         "χ = M/H is dimensionless, and the relative permeability is μr = 1 + χ.",
         "χ > 0 means the material is drawn into the field; χ < 0 means it is pushed out."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticDomains",
+        "caption": "Every material responds slightly to a magnet; ferromagnets respond strongly."
+      }
     },
     {
       "id": "reading-susceptibility",
@@ -43,7 +47,11 @@
         "M = χH; H in A/m gives M in A/m because χ has no unit.",
         "For a paramagnet χ is of order 10⁻⁵, so M is far smaller than H.",
         "The sign of χ decides attraction (χ > 0) or repulsion (χ < 0)."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticDomains",
+        "caption": "Susceptibility χ_m = M/H tells how strongly a material magnetises in a field."
+      }
     },
     {
       "id": "which-repelled",
@@ -88,7 +96,11 @@
         "Diamagnetic: χ small and negative (≈ −10⁻⁵), weakly repelled, μr slightly below 1.",
         "Paramagnetic: χ small and positive, weakly attracted, μr slightly above 1.",
         "Ferromagnetic: χ huge and positive, strongly attracted, μr in the hundreds or thousands."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticDomains",
+        "caption": "Diamagnetic, paramagnetic and ferromagnetic materials respond in different ways."
+      }
     },
     {
       "id": "dip-at-equator",
@@ -158,7 +170,11 @@
         "A domain is a region where atomic moments point the same way; aligned domains make a ferromagnet strong.",
         "Above the Curie temperature the domains break up and the material becomes paramagnetic.",
         "For a paramagnet χ = C/T, so the response weakens as temperature rises."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticDomains",
+        "caption": "Heating past the Curie point shakes domains out of order, so the magnet weakens."
+      }
     },
     {
       "id": "heated-iron",
@@ -203,7 +219,11 @@
         "Retentivity is the magnetism left at H = 0; coercivity is the reverse field that erases it.",
         "The area of the hysteresis loop is the energy lost as heat per cycle.",
         "Soft magnets (narrow loop) suit transformer cores; hard magnets (wide loop) suit permanent magnets."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticDomains",
+        "caption": "A ferromagnet keeps some alignment after the field is removed: that is hysteresis."
+      }
     },
     {
       "id": "magnetisation",

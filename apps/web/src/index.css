@@ -162,6 +162,181 @@ input[type="range"].volt-range:focus-visible {
   animation: volt-confetti linear forwards;
 }
 
+@keyframes anim-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes anim-drift {
+  0% {
+    transform: translateX(-12px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(52px);
+    opacity: 0;
+  }
+}
+
+@keyframes anim-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes anim-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes anim-swing {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes anim-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes anim-wave {
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+
+@keyframes anim-ripple {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes anim-oscillate {
+  0%,
+  100% {
+    transform: translateX(-14px);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes anim-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes anim-sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(282px);
+  }
+}
+
+@keyframes anim-beam {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-dash {
+  animation: anim-dash 1.1s linear infinite;
+}
+
+.anim-drift {
+  animation: anim-drift 2.4s linear infinite;
+}
+
+.anim-pulse-soft {
+  animation: anim-pulse-soft 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-glow {
+  animation: anim-glow 1.6s ease-in-out infinite;
+}
+
+.anim-orbit {
+  animation: anim-orbit 4.5s linear infinite;
+}
+
+.anim-sweep {
+  animation: anim-sweep 5.5s ease-in-out infinite alternate;
+}
+
+.anim-needle {
+  animation: anim-swing 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.anim-compass {
+  animation: anim-swing 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.anim-spin {
+  animation: anim-spin 7s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-wave {
+  animation: anim-wave 2s linear infinite;
+}
+
+.anim-ripple {
+  animation: anim-ripple 2.2s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-oscillate {
+  animation: anim-oscillate 2.4s ease-in-out infinite;
+}
+
+.anim-beam {
+  animation: anim-beam 1.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

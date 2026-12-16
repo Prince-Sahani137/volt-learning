@@ -19,7 +19,11 @@
         "A magnetic field B pushes only moving charges (and magnets and currents).",
         "B is a vector measured in tesla (T); field lines show its direction, their spacing its strength.",
         "The force is zero when the charge moves along B and largest when it moves across B."
-      ]
+      ],
+      "animation": {
+        "kind": "chargeDeflect",
+        "caption": "A stationary charge ignores a magnet; a moving charge feels a sideways force."
+      }
     },
     {
       "id": "reading-the-field",
@@ -31,7 +35,11 @@
         "Crosses mean B into the page; dots mean B out of the page.",
         "1 T = 1 N/(A m): one tesla gives one newton on each ampere-metre of wire held across it.",
         "Earth ≈ 5 × 10⁻⁵ T, fridge magnet ≈ 5 × 10⁻³ T, MRI ≈ 1.5 T."
-      ]
+      ],
+      "animation": {
+        "kind": "magneticField",
+        "caption": "Field lines show B's direction; a compass needle's north end points along B."
+      }
     },
     {
       "id": "force-formula",
@@ -55,7 +63,11 @@
         "F = qvB sin θ, where θ is the angle between v and B.",
         "F = 0 along the field, F = qvB when the motion is across the field.",
         "The force is proportional to q, v and B separately."
-      ]
+      ],
+      "animation": {
+        "kind": "chargeDeflect",
+        "caption": "F = qvB sin θ is maximum when velocity is perpendicular to the field."
+      }
     },
     {
       "id": "parallel-field",
@@ -100,7 +112,11 @@
         "F ⊥ v and F ⊥ B: the force is perpendicular to both vectors.",
         "Right-hand rule: fingers along v, curl towards B, thumb gives F for a positive charge.",
         "For a negative charge, keep the magnitude and reverse the direction."
-      ]
+      ],
+      "animation": {
+        "kind": "chargeDeflect",
+        "caption": "Use the right-hand rule: F is perpendicular to both v and B."
+      }
     },
     {
       "id": "right-hand-order",
@@ -143,7 +159,11 @@
       "keyPoints": [
         "W = Fd cos φ = 0 because F ⊥ v, so speed and kinetic energy stay constant.",
         "Only the direction of v changes: a circle when v ⊥ B, a helix when v has a component along B."
-      ]
+      ],
+      "animation": {
+        "kind": "chargeDeflect",
+        "caption": "The magnetic force is always perpendicular to motion, so it changes direction but not speed."
+      }
     },
     {
       "id": "electron-direction",

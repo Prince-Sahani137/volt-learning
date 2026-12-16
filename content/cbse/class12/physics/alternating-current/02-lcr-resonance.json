@@ -19,7 +19,11 @@
         "A series LCR circuit has one current but three voltages that peak at different times.",
         "X_L = 2πfL rises with f; X_C = 1/(2πfC) falls with f; both are in ohms.",
         "Tuning a receiver means finding the frequency where the circuit passes the most current."
-      ]
+      ],
+      "animation": {
+        "kind": "lcrResonance",
+        "caption": "A tuned circuit responds strongly to one frequency and damps the rest."
+      }
     },
     {
       "id": "adding-out-of-step",
@@ -43,7 +47,11 @@
         "Z = √(R² + (X_L − X_C)²) in ohms; reactances subtract, they do not add.",
         "I_rms = V_rms/Z, the AC version of Ohm's law.",
         "tan φ = (X_L − X_C)/R; positive φ means voltage leads current."
-      ]
+      ],
+      "animation": {
+        "kind": "lcrResonance",
+        "caption": "XL and XC point opposite ways on the phasor diagram, leaving only R and Z."
+      }
     },
     {
       "id": "off-resonance-current",
@@ -93,7 +101,11 @@
         "At resonance X_L = X_C, so Z = R (minimum) and the current is maximum.",
         "f0 = 1/(2π√(LC)) depends only on L and C.",
         "At resonance voltage and current are in phase and the power factor is 1."
-      ]
+      ],
+      "animation": {
+        "kind": "lcrResonance",
+        "caption": "At f₀ the reactances cancel: Z = R and the current peaks."
+      }
     },
     {
       "id": "resonant-frequency",
@@ -203,7 +215,11 @@
         "P = I_rms² R = V_rms I_rms cos φ, with cos φ = R/Z.",
         "At resonance Z = R, so cos φ = 1 and the power is maximum.",
         "Q = ω0L/R = f0/Δf; higher Q means a sharper, narrower resonance."
-      ]
+      ],
+      "animation": {
+        "kind": "lcrResonance",
+        "caption": "A sharp resonance peak means high Q and a power factor near 1 only at f₀."
+      }
     },
     {
       "id": "lcr-current",

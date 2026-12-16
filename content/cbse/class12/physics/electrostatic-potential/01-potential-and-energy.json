@@ -19,7 +19,11 @@
         "Potential is work per unit charge: V = W/q, measured in volts (1 V = 1 J/C).",
         "Zero potential is taken at infinity.",
         "Potential is a scalar: it has a sign but no direction."
-      ]
+      ],
+      "animation": {
+        "kind": "potentialHill",
+        "caption": "Positive charge rolls from high potential to low; lifting it uphill needs work."
+      }
     },
     {
       "id": "potential-of-a-point-charge",
@@ -43,6 +47,10 @@
           "V = 9.0 × 10³ V = 9000 V = 9.0 kV."
         ],
         "answer": "V = 9.0 × 10³ V"
+      },
+      "animation": {
+        "kind": "fieldLines",
+        "caption": "Potential falls with distance like 1/r; field lines point downhill in potential."
       }
     },
     {
@@ -112,7 +120,11 @@
         "Add potentials as signed scalars: V = Σ kqᵢ/rᵢ.",
         "Equipotential surfaces are perpendicular to field lines; no work is done along them.",
         "Zero potential does not imply zero electric field."
-      ]
+      ],
+      "animation": {
+        "kind": "potentialHill",
+        "caption": "Potentials are scalars: just add the numbers with their signs."
+      }
     },
     {
       "id": "potential-at-30cm",
@@ -188,6 +200,10 @@
           "4.0 × 2.0 = 8.0 and 10⁻⁶ × 10⁴ = 10⁻², so W = 8.0 × 10⁻² J."
         ],
         "answer": "W = 8.0 × 10⁻² J = 0.080 J"
+      },
+      "animation": {
+        "kind": "potentialHill",
+        "caption": "Moving a charge along an equipotential needs no work; moving across one needs work."
       }
     },
     {

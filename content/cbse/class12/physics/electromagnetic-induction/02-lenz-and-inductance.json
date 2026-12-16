@@ -19,7 +19,11 @@
         "A changing flux induces a current whose own field opposes the change.",
         "Faster motion means a larger EMF and stronger opposition, so the falling magnet reaches a steady slow speed.",
         "Lenz's law fixes the direction; Faraday's law fixes only the size."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "A falling magnet induces currents whose field pushes back, slowing its fall."
+      }
     },
     {
       "id": "lenzs-law",
@@ -44,7 +48,11 @@
         "Receding magnet → unlike pole on the near face (attraction).",
         "Viewed from a face, an anticlockwise current makes that face north.",
         "Lenz's law is a restatement of conservation of energy."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "The induced current always opposes the change in flux that created it."
+      }
     },
     {
       "id": "north-face",
@@ -145,7 +153,11 @@
         "Back-EMF ε = −L dI/dt; the unit of L is the henry, 1 H = 1 V s/A.",
         "Long solenoid: L = μ0 N² A/l, scaling as N².",
         "Magnetic energy stored in an inductor: U = ½LI²."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "A changing current in a coil induces a back-emf in the same coil."
+      }
     },
     {
       "id": "solenoid-inductance",
@@ -196,7 +208,11 @@
         "ε₂ = −M dI₁/dt; mutual inductance M is measured in henries.",
         "M depends on geometry, separation, orientation and core, not on the currents.",
         "M = k√(L₁L₂) with 0 ≤ k ≤ 1; k = 1 is perfect coupling."
-      ]
+      ],
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "A changing current in one coil drives an emf in a neighbouring coil."
+      }
     },
     {
       "id": "energy-scaling",

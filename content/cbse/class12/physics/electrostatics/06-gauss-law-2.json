@@ -19,7 +19,11 @@
         "A Gaussian surface is an imaginary closed surface chosen to make the flux easy to calculate.",
         "Choose a surface where E is constant in size and parallel or perpendicular to the normal.",
         "Sphere for a point charge, cylinder for a line charge, pillbox for a sheet."
-      ]
+      ],
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "Pick a surface where the field is constant and parallel to the area vector."
+      }
     },
     {
       "id": "field-of-a-point-charge-from-gauss",
@@ -44,6 +48,10 @@
           "The charge is positive, so E points radially outwards."
         ],
         "answer": "E = 1.8 × 10³ N/C, radially outwards"
+      },
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "A sphere around a point charge: E × 4πr² = q/ε₀ gives E ∝ 1/r²."
       }
     },
     {
@@ -137,7 +145,11 @@
         "λ is charge per unit length, measured in C/m.",
         "For an infinite line charge, E = λ/(2πε₀r) = 2kλ/r.",
         "The field falls as 1/r, slower than the 1/r² of a point charge."
-      ]
+      ],
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "A cylindrical Gaussian surface gives E = λ/(2πε₀r) for a line charge."
+      }
     },
     {
       "id": "field-near-line-charge",
@@ -189,6 +201,10 @@
           "E ≈ 0.226 × 10⁶ = 2.26 × 10⁵ N/C, perpendicular to the surface."
         ],
         "answer": "E ≈ 2.3 × 10⁵ N/C"
+      },
+      "animation": {
+        "kind": "fluxSurface",
+        "caption": "A pillbox around a sheet gives E = σ/2ε₀, or σ/ε₀ on a conductor."
       }
     },
     {
