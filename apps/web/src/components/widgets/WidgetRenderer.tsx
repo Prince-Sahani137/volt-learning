@@ -1,9 +1,12 @@
 import type { Widget } from "@volt/schema";
 import { ChargeSandbox } from "./ChargeSandbox";
+import { ChargeShare } from "./ChargeShare";
 import { CoulombGraph } from "./CoulombGraph";
 import { FluxCanvas } from "./FluxCanvas";
+import { FluxTilt } from "./FluxTilt";
 import { ForceBalance } from "./ForceBalance";
 import { GaussSheet } from "./GaussSheet";
+import { NullPoint } from "./NullPoint";
 import { VectorAdder } from "./VectorAdder";
 
 export function WidgetRenderer({
@@ -26,5 +29,11 @@ export function WidgetRenderer({
       return <GaussSheet widget={widget} onChange={onChange} />;
     case "forceBalance":
       return <ForceBalance widget={widget} onChange={onChange} />;
+    case "chargeShare":
+      return <ChargeShare widget={widget} onChange={onChange} />;
+    case "nullPoint":
+      return <NullPoint widget={widget} onChange={onChange} />;
+    case "fluxTilt":
+      return <FluxTilt widget={widget} onChange={onChange} />;
   }
 }

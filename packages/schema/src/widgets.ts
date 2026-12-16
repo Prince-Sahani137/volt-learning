@@ -84,6 +84,42 @@ const ForceBalanceConfigSchema = z
     "A two-pan balance comparing two Coulomb forces. Left pan: charges q1, q2 (µC) at separation r (m). Right pan: in 'distance' mode the separation is the unknown; in 'charge' mode the right charge is the unknown and rightR is fixed. Emits metrics: r, q, leftForce, rightForce, tilt, balanced (1 or 0).",
   );
 
+const ChargeShareConfigSchema = z
+  .strictObject({
+    initialA: z.number().min(-10).max(10).optional(),
+    initialB: z.number().min(-10).max(10).optional(),
+    targetB: z.number().min(-10).max(10).optional(),
+    tolerance: z.number().min(0.01).max(1).optional(),
+    allowGround: z.boolean().optional(),
+  })
+  .describe(
+    "Two identical conducting spheres A and B holding charges in microcoulombs. Touching them shares the charge equally; grounding drains one. Emits metrics: qA, qB, total, moves, solved (1 or 0).",
+  );
+
+const NullPointConfigSchema = z
+  .strictObject({
+    q1: z.number().min(-10).max(10).optional(),
+    q2: z.number().min(-10).max(10).optional(),
+    separation: z.number().min(0.5).max(5).optional(),
+    initialX: z.number().min(0).max(5).optional(),
+    tolerance: z.number().min(0.001).max(0.2).optional(),
+  })
+  .describe(
+    "Two fixed charges q1 and q2 (microcoulombs) separated by L metres. A +1 microcoulomb probe slides between them. Emits metrics: x (m), netForce (N, signed), leftForce, rightForce, solved (1 or 0).",
+  );
+
+const FluxTiltConfigSchema = z
+  .strictObject({
+    E: z.number().min(1).max(1000).optional(),
+    A: z.number().min(0.1).max(5).optional(),
+    targetFlux: z.number().min(0).max(5000).optional(),
+    initialAngle: z.number().min(0).max(90).optional(),
+    tolerance: z.number().min(0.001).max(0.3).optional(),
+  })
+  .describe(
+    "Uniform field E (N/C) through a flat surface of area A (m²) tilted by theta degrees from perpendicular. Emits metrics: flux, angle, solved (1 or 0), E, A.",
+  );
+
 export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("coulombGraph"), config: CoulombGraphConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("chargeSandbox"), config: ChargeSandboxConfigSchema.optional() }),
@@ -91,6 +127,9 @@ export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("fluxCanvas"), config: FluxCanvasConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("gaussSheet"), config: GaussSheetConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("forceBalance"), config: ForceBalanceConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("chargeShare"), config: ChargeShareConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("nullPoint"), config: NullPointConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("fluxTilt"), config: FluxTiltConfigSchema.optional() }),
 ]);
 
 export type Widget = z.infer<typeof WidgetSchema>;
@@ -104,6 +143,9 @@ export const WIDGET_METRICS = {
   fluxCanvas: ["E", "A", "angle", "flux"],
   gaussSheet: ["q", "enclosed", "radius", "flux"],
   forceBalance: ["r", "q", "leftForce", "rightForce", "tilt", "balanced"],
+  chargeShare: ["qA", "qB", "total", "moves", "solved"],
+  nullPoint: ["x", "netForce", "leftForce", "rightForce", "solved"],
+  fluxTilt: ["flux", "angle", "solved", "E", "A"],
 } as const satisfies Record<WidgetKind, readonly string[]>;
 
 export const TaskOpSchema = z.enum([">=", "<=", ">", "<", "==", "!="]);

@@ -7,20 +7,13 @@
   "chapter": "electrostatics",
   "title": "Gauss's law I",
   "language": "en",
-  "estimatedMinutes": 9,
+  "estimatedMinutes": 8,
   "screens": [
     {
-      "id": "closed-surface-flux",
-      "type": "explain",
-      "say": "Picture a closed surface. Field lines leaving add positive flux; lines entering add negative flux.",
-      "title": "Flux through a closed surface",
-      "body": "A closed surface has an inside and an outside. We choose the outward normal at every point, so lines leaving the surface contribute positive flux and lines entering contribute negative flux.\n\nIn a uniform field, every line that enters a closed surface must also come out somewhere. The entering and leaving fluxes cancel, so the net flux is zero. A charge inside is different: its lines begin or end inside the surface."
-    },
-    {
-      "id": "move-the-charge",
+      "id": "enclose-the-charge",
       "type": "explore",
-      "say": "Drag the charge in and out of the closed surface. Watch the flux meter as you resize the surface too.",
-      "prompt": "This closed surface is a Gaussian surface. Move the charge around it, flip its sign and change the surface's radius.",
+      "say": "Drag the charge inside the closed surface. Watch the flux jump.",
+      "prompt": "A +2 nC charge sits outside a spherical Gaussian surface. Move it inside and see what the flux becomes.",
       "widget": {
         "kind": "gaussSheet",
         "config": {
@@ -30,19 +23,12 @@
         }
       },
       "task": {
-        "description": "Move the charge inside the closed surface.",
-        "metric": "enclosed",
-        "op": "==",
-        "value": 1
+        "description": "Enclose the charge and reach a flux above 200 N m²/C.",
+        "metric": "flux",
+        "op": ">=",
+        "value": 200
       },
-      "successText": "Inside, the flux is q/ε₀: about +226 N m² C⁻¹ for +2 nC and −226 for −2 nC. Move the charge outside and it drops to zero, however large the surface."
-    },
-    {
-      "id": "gauss-law",
-      "type": "explain",
-      "say": "Gauss's law: the net flux through any closed surface equals the enclosed charge divided by ε₀.",
-      "title": "Gauss's law",
-      "body": "Gauss's law: ∮ E · dA = q_enclosed / ε₀, where ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻² is the permittivity of free space.\n\nThe law holds for every closed surface, whatever its size or shape. Charges outside contribute nothing to the net flux because every line that enters also leaves. Only the net charge enclosed matters — and remember that 1/(4πε₀) = k ≈ 9 × 10⁹ N m² C⁻²."
+      "successText": "Φ = q/ε₀ = 2 × 10⁻⁹ / 8.854 × 10⁻¹² ≈ 226 N m²/C. The radius did not matter — only the enclosed charge did."
     },
     {
       "id": "bigger-surface",
@@ -78,6 +64,62 @@
       ]
     },
     {
+      "id": "gauss-law",
+      "type": "explain",
+      "say": "Gauss's law: the net flux through any closed surface equals the enclosed charge divided by ε₀.",
+      "title": "Gauss's law",
+      "body": "Gauss's law: ∮ E · dA = q_enclosed / ε₀, where ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻² is the permittivity of free space.\n\nThe law holds for every closed surface, whatever its size or shape. Charges outside contribute nothing to the net flux because every line that enters also leaves. Only the net charge enclosed matters — and remember that 1/(4πε₀) = k ≈ 9 × 10⁹ N m² C⁻²."
+    },
+    {
+      "id": "remove-the-charge",
+      "type": "explore",
+      "say": "The charge is inside. Drag it out without touching the surface.",
+      "prompt": "A +3 nC charge is enclosed by the Gaussian surface. Move the charge outside and watch the net flux.",
+      "widget": {
+        "kind": "gaussSheet",
+        "config": {
+          "initialQ": 3,
+          "initialRadius": 1.2,
+          "initialEnclosed": true
+        }
+      },
+      "task": {
+        "description": "Get the net flux back to zero.",
+        "metric": "flux",
+        "op": "<=",
+        "value": 0.1
+      },
+      "successText": "Flux fell to zero without the surface moving. A charge outside sends in as many field lines as it sends out."
+    },
+    {
+      "id": "flux-enclosed-charge",
+      "type": "numeric",
+      "say": "Try Gauss's law with numbers. Convert nanocoulombs to coulombs first.",
+      "prompt": "A closed surface encloses a net charge of +5 nC. Find the net electric flux through the surface. Take ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻².",
+      "unit": "N m²/C",
+      "answer": 565,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Gauss's law gives Φ = q_enclosed / ε₀.",
+        "Convert 5 nC to 5 × 10⁻⁹ C.",
+        "Divide 5 × 10⁻⁹ by 8.85 × 10⁻¹²."
+      ],
+      "commonSlips": [
+        {
+          "value": 565000000000.0,
+          "explanation": "You forgot to convert nanocoulombs to coulombs. 5 nC = 5 × 10⁻⁹ C, not 5 C."
+        },
+        {
+          "value": 44.96,
+          "explanation": "You divided by 4πε₀ instead of ε₀. Gauss's law is Φ = q_enclosed/ε₀; the 4π appears only in k = 1/(4πε₀)."
+        }
+      ],
+      "explanation": "Φ = (5 × 10⁻⁹)/(8.85 × 10⁻¹²) ≈ 565 N m² C⁻¹. It is positive because the enclosed charge is positive."
+    },
+    {
       "id": "charge-outside-box",
       "type": "predict",
       "say": "A charge sits just outside a closed box. What net flux does the box feel?",
@@ -109,34 +151,6 @@
           "explanation": "This is not a Gauss's-law result. Because the charge lies outside, q_enclosed = 0 and the net flux is zero."
         }
       ]
-    },
-    {
-      "id": "flux-enclosed-charge",
-      "type": "numeric",
-      "say": "Try Gauss's law with numbers. Convert nanocoulombs to coulombs first.",
-      "prompt": "A closed surface encloses a net charge of +5 nC. Find the net electric flux through the surface. Take ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻².",
-      "unit": "N m²/C",
-      "answer": 565,
-      "tolerance": {
-        "mode": "relative",
-        "value": 0.01
-      },
-      "hints": [
-        "Gauss's law gives Φ = q_enclosed / ε₀.",
-        "Convert 5 nC to 5 × 10⁻⁹ C.",
-        "Divide 5 × 10⁻⁹ by 8.85 × 10⁻¹²."
-      ],
-      "commonSlips": [
-        {
-          "value": 565000000000.0,
-          "explanation": "You forgot to convert nanocoulombs to coulombs. 5 nC = 5 × 10⁻⁹ C, not 5 C."
-        },
-        {
-          "value": 44.96,
-          "explanation": "You divided by 4πε₀ instead of ε₀. Gauss's law is Φ = q_enclosed/ε₀; the 4π appears only in k = 1/(4πε₀)."
-        }
-      ],
-      "explanation": "Φ = (5 × 10⁻⁹)/(8.85 × 10⁻¹²) ≈ 565 N m² C⁻¹. It is positive because the enclosed charge is positive."
     },
     {
       "id": "zero-flux-not-zero-field",
@@ -191,7 +205,7 @@
     "reviewers": [
       "Volt content team (AI-assisted self-review)"
     ],
-    "lastReviewed": "2026-12-15",
-    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+    "lastReviewed": "2026-12-16",
+    "notes": "Learn-by-doing rollout: drag-the-charge Gauss puzzles replace the sandbox task; numeric and exam answers rechecked."
   }
 }

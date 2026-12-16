@@ -7,42 +7,28 @@
   "chapter": "electrostatics",
   "title": "Gauss's law II",
   "language": "en",
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 11,
   "screens": [
-    {
-      "id": "choosing-a-surface",
-      "type": "explain",
-      "say": "Gauss's law is always true. It becomes a calculator only when the surface matches the symmetry.",
-      "title": "Choosing a Gaussian surface",
-      "body": "Gauss's law holds for every closed surface, but we can use it to find E only when we choose a surface where the flux is easy to write: E is either parallel to the surface (so E · dA = 0) or perpendicular to it with the same magnitude everywhere (so the flux is simply EA).\n\nMatch the surface to the symmetry: a sphere for a point charge or a spherical shell, a coaxial cylinder for an infinite line charge, and a pillbox for an infinite sheet or a charged conductor."
-    },
     {
       "id": "shrink-the-surface",
       "type": "explore",
-      "say": "Keep the +2 nC charge inside and shrink the surface. Watch the flux meter as the radius changes.",
-      "prompt": "With the charge inside, reduce the radius of the Gaussian surface. What happens to the electric flux?",
+      "say": "The charge stays inside. Shrink the surface and watch the flux.",
+      "prompt": "A +5 nC charge is enclosed. Shrink the Gaussian surface to a radius of 0.6 m or less. What happens to the flux?",
       "widget": {
         "kind": "gaussSheet",
         "config": {
-          "initialQ": 2,
-          "initialRadius": 1.0,
+          "initialQ": 5,
+          "initialRadius": 1.4,
           "initialEnclosed": true
         }
       },
       "task": {
-        "description": "Shrink the surface until its radius is 0.5 m or less.",
+        "description": "Shrink the surface to radius 0.6 m or less.",
         "metric": "radius",
         "op": "<=",
-        "value": 0.5
+        "value": 0.6
       },
-      "successText": "Halving the radius makes E four times stronger on the surface, but the area becomes four times smaller. The flux stays q/ε₀ ≈ 226 N m² C⁻¹."
-    },
-    {
-      "id": "sphere-of-charge",
-      "type": "explain",
-      "say": "For a sphere of radius r around a charge q, the flux is E times 4πr², so E = q/(4πε₀r²).",
-      "title": "A point charge with Gauss's law",
-      "body": "Draw a spherical Gaussian surface of radius r around an isolated point charge q. By symmetry E points radially outwards and has the same magnitude everywhere on the sphere.\n\nSo the flux is E × 4πr² = q/ε₀, which gives E = q/(4πε₀r²) = kq/r² — Coulomb's law, derived from Gauss's law. The same r² appears in the field and in the area: double r and E falls to one quarter while the area becomes four times larger, so the flux stays q/ε₀."
+      "successText": "Flux stayed at 565 N m²/C. A smaller surface has less area, but the same charge is enclosed — Gauss's law cares only about q_enclosed."
     },
     {
       "id": "inside-a-shell",
@@ -75,6 +61,34 @@
           "explanation": "That is the field inside a uniformly charged solid sphere (charge spread through the volume). Here all the charge sits on the shell, so none is enclosed inside."
         }
       ]
+    },
+    {
+      "id": "choosing-a-surface",
+      "type": "explain",
+      "say": "Gauss's law works for any closed surface. Pick one that makes the sum easy.",
+      "title": "Choosing a Gaussian surface",
+      "body": "Gauss's law holds for every closed surface, but to find E we pick one where the flux is easy to write: E is constant in size and either parallel or perpendicular to the surface.\n\nA sphere works for a point charge, a cylinder for a line charge, and a pillbox for a sheet."
+    },
+    {
+      "id": "negative-flux",
+      "type": "explore",
+      "say": "Same surface, opposite sign. What does the flux do?",
+      "prompt": "A −3 nC charge sits outside the surface. Move it inside and make the net flux negative.",
+      "widget": {
+        "kind": "gaussSheet",
+        "config": {
+          "initialQ": -3,
+          "initialRadius": 1.2,
+          "initialEnclosed": false
+        }
+      },
+      "task": {
+        "description": "Enclose the charge and reach a flux below −300 N m²/C.",
+        "metric": "flux",
+        "op": "<=",
+        "value": -300
+      },
+      "successText": "Φ = −3 × 10⁻⁹ / ε₀ ≈ −339 N m²/C. The sign of the flux follows the sign of the enclosed charge."
     },
     {
       "id": "field-on-a-gaussian-sphere",
@@ -216,7 +230,7 @@
     "reviewers": [
       "Volt content team (AI-assisted self-review)"
     ],
-    "lastReviewed": "2026-12-15",
-    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+    "lastReviewed": "2026-12-16",
+    "notes": "Learn-by-doing rollout: two Gauss puzzles (radius independence, negative flux) replace reading screens; numeric, order and exam answers rechecked."
   }
 }

@@ -10,39 +10,26 @@
   "estimatedMinutes": 9,
   "screens": [
     {
-      "id": "mapping-the-field",
-      "type": "explain",
-      "say": "Field lines map an invisible electric field: which way it points, and where it is strong.",
-      "title": "Mapping the field",
-      "body": "An electric field line is a curve whose tangent at each point gives the direction of E. Field lines start on positive charges and end on negative charges (or come from / go to infinity).\n\nWhere the lines are crowded together, the field is strong; where they spread apart, it is weak. Field lines never cross, because at a crossing point E would have two directions at once."
-    },
-    {
-      "id": "electric-flux",
-      "type": "explain",
-      "say": "Electric flux counts how much of the field passes through a surface.",
-      "title": "What is electric flux?",
-      "body": "Electric flux measures how much of an electric field passes through a surface. For a uniform field and a flat surface, Φ = E · A = EA cos θ, where θ is the angle between E and the area vector A (the normal to the surface).\n\nThe flux is a scalar, measured in N m² C⁻¹ (also written V·m). It is largest when the field is along the normal (θ = 0°) and zero when the field runs along the surface (θ = 90°)."
-    },
-    {
-      "id": "tilt-the-surface",
+      "id": "flux-half",
       "type": "explore",
-      "say": "Tilt the surface in a uniform field. Only the lines that actually pass through count.",
-      "prompt": "Electric flux counts the field lines passing through a surface. Adjust the surface and watch the flux change.",
+      "say": "Tilt the surface until the flux meter reads half its maximum.",
+      "prompt": "A uniform field of 100 N/C crosses a surface of area 2 m². Rotate the surface until the flux is 100 N m²/C.",
       "widget": {
-        "kind": "fluxCanvas",
+        "kind": "fluxTilt",
         "config": {
-          "initialE": 200,
-          "initialA": 2,
-          "initialAngle": 30
+          "E": 100,
+          "A": 2,
+          "targetFlux": 100,
+          "initialAngle": 20
         }
       },
       "task": {
-        "description": "Turn the surface until no field lines pass through it.",
-        "metric": "flux",
-        "op": "<=",
-        "value": 0.01
+        "description": "Match a flux of 100 N m²/C.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
       },
-      "successText": "At θ = 90° the normal is perpendicular to E, so Φ = EA cos 90° = 0 — no field lines cross the surface. At θ = 0° the normal is along E and the flux is maximum, Φ = EA."
+      "successText": "At θ = 60°, Φ = EA cos θ = 100 × 2 × 0.5 = 100. Only the component of E along the normal pushes through."
     },
     {
       "id": "flux-tilted-sheet",
@@ -78,6 +65,38 @@
       ]
     },
     {
+      "id": "flux-and-field-lines",
+      "type": "explain",
+      "say": "Flux counts field lines. The angle decides how many get through.",
+      "title": "Flux and field lines",
+      "body": "Field lines start on positive charges and end on negative charges; their density shows how strong the field is.\n\nFor a flat surface in a uniform field, Φ = E · A = EA cos θ, where θ is the angle between E and the normal. Tilt the surface and fewer lines pass through.",
+      "widget": {
+        "kind": "fluxCanvas"
+      }
+    },
+    {
+      "id": "flux-zero",
+      "type": "explore",
+      "say": "Now make the flux zero without changing E or A.",
+      "prompt": "The field is 200 N/C and the area is 1 m². Rotate the surface until no field lines pass through it.",
+      "widget": {
+        "kind": "fluxTilt",
+        "config": {
+          "E": 200,
+          "A": 1,
+          "targetFlux": 0,
+          "initialAngle": 30
+        }
+      },
+      "task": {
+        "description": "Make the flux zero.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At θ = 90° the surface is edge-on to the field. No lines cross it, so Φ = 0 — even though E is not zero."
+    },
+    {
       "id": "flux-through-square",
       "type": "numeric",
       "say": "Now plug in numbers. Convert centimetres to metres before squaring.",
@@ -104,13 +123,6 @@
         }
       ],
       "explanation": "Φ = EA cos 0° = 500 × (0.20)² = 500 × 0.040 = 20 N m² C⁻¹."
-    },
-    {
-      "id": "signs-and-closed-surfaces",
-      "type": "explain",
-      "say": "Outward is positive on a closed surface. Lines leaving add positive flux; lines entering add negative flux.",
-      "title": "Signs and closed surfaces",
-      "body": "For an open surface, either side can be taken as positive; flipping the normal reverses the sign of Φ. For a closed surface we always choose the outward normal.\n\nField lines leaving a closed surface contribute positive flux, and lines entering contribute negative flux. Flux is additive: split a surface into small patches and add dΦ = E · dA for each patch to get the total flux."
     },
     {
       "id": "closed-bag-in-uniform-field",
@@ -144,6 +156,13 @@
           "explanation": "An empty bag encloses no charge. In a uniform field every line that enters also leaves, whatever the bag's shape."
         }
       ]
+    },
+    {
+      "id": "signs-and-closed-surfaces",
+      "type": "explain",
+      "say": "Closed surfaces need one rule for signs.",
+      "title": "Signs and closed surfaces",
+      "body": "For an open surface, either side can be called positive; flipping the normal reverses the sign of Φ.\n\nFor a closed surface we always take the outward normal. Lines leaving count positive, lines entering count negative. In a uniform field every line that enters must also leave, so the net flux through an empty closed surface is zero."
     },
     {
       "id": "exam-corner",
@@ -196,7 +215,7 @@
     "reviewers": [
       "Volt content team (AI-assisted self-review)"
     ],
-    "lastReviewed": "2026-12-15",
-    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+    "lastReviewed": "2026-12-16",
+    "notes": "Learn-by-doing rollout: tilt-to-target flux puzzles replace reading screens; numeric and exam answers rechecked."
   }
 }

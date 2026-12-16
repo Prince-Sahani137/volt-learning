@@ -11,6 +11,9 @@ export type VectorAdderWidget = Extract<Widget, { kind: "vectorAdder" }>;
 export type FluxCanvasWidget = Extract<Widget, { kind: "fluxCanvas" }>;
 export type GaussSheetWidget = Extract<Widget, { kind: "gaussSheet" }>;
 export type ForceBalanceWidget = Extract<Widget, { kind: "forceBalance" }>;
+export type ChargeShareWidget = Extract<Widget, { kind: "chargeShare" }>;
+export type NullPointWidget = Extract<Widget, { kind: "nullPoint" }>;
+export type FluxTiltWidget = Extract<Widget, { kind: "fluxTilt" }>;
 
 export function formatForce(newtons: number): string {
   if (newtons === 0) return "0 N";

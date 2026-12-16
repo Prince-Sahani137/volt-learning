@@ -10,30 +10,36 @@
   "estimatedMinutes": 9,
   "screens": [
     {
-      "id": "what-is-a-field",
-      "type": "explain",
-      "say": "A charge changes the space around it. That change is what we call an electric field.",
-      "title": "The electric field",
-      "body": "A charge alters the space around it. Place a tiny positive test charge q₀ at a point and measure the force on it; the electric field there is E = F/q₀.\n\nE is a vector: it points the way a positive test charge would be pushed, and its SI unit is N/C. For a point charge Q, E = k|Q|/r², directed away from positive charge and toward negative charge."
-    },
-    {
-      "id": "vector-addition",
+      "id": "null-point-four-one",
       "type": "explore",
-      "say": "Two field vectors meet at a point. Turn one of them and watch the resultant change.",
-      "prompt": "At a point P, two field vectors each of size 1 unit point in different directions. Turn the second vector and find the largest possible resultant.",
+      "say": "Two positive charges. Slide the probe until the net force on it is zero.",
+      "prompt": "A +4 µC charge sits at x = 0 and a +1 µC charge at x = 3 m. Find the point between them where a test charge feels no net force.",
       "widget": {
-        "kind": "vectorAdder",
+        "kind": "nullPoint",
         "config": {
-          "initialAngle": 90
+          "q1": 4,
+          "q2": 1,
+          "separation": 3,
+          "initialX": 0.5
         }
       },
       "task": {
-        "description": "Line the two vectors up in the same direction so the resultant reaches its maximum.",
-        "metric": "resultant",
-        "op": ">=",
-        "value": 1.99
+        "description": "Find the null point between the two charges.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
       },
-      "successText": "When both vectors point the same way, their magnitudes add: 1 + 1 = 2. At 90° the resultant is only √2 ≈ 1.41."
+      "successText": "At x = 2 m the probe is twice as far from the +4 µC as from the +1 µC, so k×4/2² equals k×1/1². The fields cancel."
+    },
+    {
+      "id": "field-and-superposition",
+      "type": "explain",
+      "say": "Each charge makes its own field. At a point, the fields add as vectors.",
+      "title": "Field and superposition",
+      "body": "The electric field at a point is the force per unit positive charge: E = F/q₀.\n\nEach charge creates its field as if the others were absent. The net field is the vector sum E = E₁ + E₂ + …, which is why a third charge can sit where the fields cancel.",
+      "widget": {
+        "kind": "vectorAdder"
+      }
     },
     {
       "id": "field-at-twice-distance",
@@ -68,6 +74,28 @@
       ]
     },
     {
+      "id": "null-point-nine-four",
+      "type": "explore",
+      "say": "Stronger charges, wider spacing. Find the new null point.",
+      "prompt": "+9 µC sits at x = 0 and +4 µC at x = 5 m. Where is the point where a test charge feels no net force?",
+      "widget": {
+        "kind": "nullPoint",
+        "config": {
+          "q1": 9,
+          "q2": 4,
+          "separation": 5,
+          "initialX": 1
+        }
+      },
+      "task": {
+        "description": "Find the null point between the two charges.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At x = 3 m the distances are 3 m and 2 m — the ratio 3:2, the square roots of 9 and 4. Equal fields cancel."
+    },
+    {
       "id": "field-of-three-microcoulomb",
       "type": "numeric",
       "say": "Find the field at a point 10 cm from a 3 µC charge.",
@@ -94,13 +122,6 @@
         }
       ],
       "explanation": "E = 2.7 × 10⁴ / 0.01 = 2.7 × 10⁶ N/C, directed away from the positive charge."
-    },
-    {
-      "id": "superposition",
-      "type": "explain",
-      "say": "With several charges, each one makes its own field — and fields add as vectors.",
-      "title": "Superposition",
-      "body": "When several charges are present, each creates its own electric field as if the others were not there. The net field at a point is the vector sum: E = E₁ + E₂ + E₃ + …\n\nNever add magnitudes blindly. Resolve each field into x and y components, add components separately, then recombine."
     },
     {
       "id": "two-equal-charges",
@@ -223,7 +244,7 @@
     "reviewers": [
       "Volt content team (AI-assisted self-review)"
     ],
-    "lastReviewed": "2026-12-15",
-    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+    "lastReviewed": "2026-12-16",
+    "notes": "Learn-by-doing rollout: null-point puzzles replace reading screens; numeric and exam answers rechecked."
   }
 }

@@ -10,31 +10,32 @@
   "estimatedMinutes": 8,
   "screens": [
     {
-      "id": "two-kinds",
-      "type": "explain",
-      "say": "Rub a plastic scale on your hair — it pulls bits of paper. Where did that pull come from?",
-      "title": "Two kinds of charge",
-      "body": "Rub a plastic scale on your hair and it pulls tiny bits of paper. Nothing new was created — charge simply moved from one body to the other.\n\nThere are two kinds of charge, positive and negative. Like charges repel; unlike charges attract. Charge is measured in coulombs (C)."
-    },
-    {
-      "id": "flip-the-signs",
+      "id": "share-to-two",
       "type": "explore",
-      "say": "Flip the signs and watch what the two charges do to each other.",
-      "prompt": "Make both charges have the same sign and watch them push apart.",
+      "say": "Two identical metal spheres. Move the charge until B reads +2 µC.",
+      "prompt": "A starts with +8 µC and B is neutral. Touching shares the charge equally; earthing drains a sphere. Make B equal +2 µC.",
       "widget": {
-        "kind": "chargeSandbox",
+        "kind": "chargeShare",
         "config": {
-          "initialQ1": -2,
-          "initialQ2": 3
+          "initialA": 8,
+          "initialB": 0,
+          "targetB": 2
         }
       },
       "task": {
-        "description": "Give both charges the same sign so they repel.",
-        "metric": "sameSign",
+        "description": "Get sphere B to +2 µC.",
+        "metric": "solved",
         "op": "==",
         "value": 1
       },
-      "successText": "Same sign → repel. Opposite sign → attract. That single rule is the heart of electrostatics."
+      "successText": "Touch, earth A, touch again: 8→4 and 4, then 0 and 4, then 2 and 2. Charge moved, and some left for earth."
+    },
+    {
+      "id": "charge-only-moves",
+      "type": "explain",
+      "say": "Rubbing moves electrons. It never creates charge.",
+      "title": "Charge only moves",
+      "body": "The total charge of an isolated system is constant. Rubbing transfers electrons from one body to the other, leaving equal and opposite charges behind.\n\nIdentical conductors in contact share their total charge equally. Earthing a conductor lets charge flow to or from the ground."
     },
     {
       "id": "rod-and-silk",
@@ -67,6 +68,44 @@
           "explanation": "Protons stay in the nucleus. Rubbing moves electrons, not protons, so the silk must have gained electrons."
         }
       ]
+    },
+    {
+      "id": "share-negatives",
+      "type": "explore",
+      "say": "No earthing this time. One touch has to finish the job.",
+      "prompt": "A carries +6 µC and B carries −2 µC. After one touch, what charge does each identical sphere hold? Make B equal +2 µC.",
+      "widget": {
+        "kind": "chargeShare",
+        "config": {
+          "initialA": 6,
+          "initialB": -2,
+          "targetB": 2,
+          "allowGround": false
+        }
+      },
+      "task": {
+        "description": "Get sphere B to +2 µC with one touch.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "The total is +6 + (−2) = +4 µC, shared as +2 µC each. The negative charge reduced the total; it did not disappear."
+    },
+    {
+      "id": "flip-the-signs",
+      "type": "explore",
+      "say": "Turn both charges the same sign. Do they still pull together?",
+      "prompt": "Flip the signs on the two charges until they push each other apart.",
+      "widget": {
+        "kind": "chargeSandbox"
+      },
+      "task": {
+        "description": "Give both charges the same sign so they repel.",
+        "metric": "sameSign",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Same sign repels, opposite sign attracts. That is all 'two kinds of charge' means — no other behaviour is needed."
     },
     {
       "id": "quantised-charge",
@@ -132,13 +171,6 @@
       ]
     },
     {
-      "id": "three-ways",
-      "type": "explain",
-      "say": "Rubbing, touching and induction — three ways to move charge around.",
-      "title": "Three ways to charge",
-      "body": "Charging by friction (rubbing) transfers electrons between insulators.\n\nCharging by conduction lets charge share between conductors in contact.\n\nCharging by induction brings a charged rod near a neutral conductor. Charges separate inside the conductor; grounding the far side leaves it with the opposite charge to the rod."
-    },
-    {
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner time. This one is board-pattern — try it without hints first.",
@@ -174,7 +206,7 @@
     "reviewers": [
       "Volt content team (AI-assisted self-review)"
     ],
-    "lastReviewed": "2026-12-15",
-    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+    "lastReviewed": "2026-12-16",
+    "notes": "Learn-by-doing rollout: charge-sharing puzzles replace reading screens; physics and numeric answers rechecked."
   }
 }

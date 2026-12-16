@@ -189,11 +189,18 @@ Always the final screen. Holds a board-pattern / PYQ-inspired question plus attr
 | `fluxCanvas` | `initialE` (50–1000 N/C), `initialA` (0.5–5 m²), `initialAngle` (0–180°) | `E`, `A`, `angle`, `flux` (N m²/C) |
 | `gaussSheet` | `initialQ` (−10 to 10 nC), `initialRadius` (0.4–1.5 m), `initialEnclosed` | `q` (nC), `enclosed` (1 or 0), `radius` (m), `flux` (N m²/C) |
 | `forceBalance` | `mode` (`distance` or `charge`), `left: { q1, q2, r }`, `rightCharge`, `rightR`, `initial`, `range`, `tolerance` | `r` (m), `q` (µC), `leftForce`, `rightForce` (N), `tilt` (°), `balanced` (1 or 0) |
+| `chargeShare` | `initialA`, `initialB`, `targetB` (−10 to 10 µC), `tolerance`, `allowGround` | `qA`, `qB`, `total` (µC), `moves`, `solved` (1 or 0) |
+| `nullPoint` | `q1`, `q2` (−10 to 10 µC), `separation` (m), `initialX` (m), `tolerance` | `x` (m), `netForce` (N, signed), `leftForce`, `rightForce` (N), `solved` (1 or 0) |
+| `fluxTilt` | `E` (N/C), `A` (m²), `targetFlux` (N m²/C), `initialAngle` (0–90°), `tolerance` | `flux` (N m²/C), `angle` (°), `solved` (1 or 0), `E`, `A` |
 
-`forceBalance` is the learn-by-doing widget: a two-pan balance where the student levels the beam by dragging a separation (`distance` mode) or sliding a charge (`charge` mode). Exact force values stay hidden until the beam is level, so the puzzle teaches the inverse-square and charge-product rules before the formula appears. Pair it with a task on `balanced`:
+`forceBalance` is the learn-by-doing widget: a two-pan balance where the student levels the beam by dragging a separation (`distance` mode) or sliding a charge (`charge` mode). Exact force values stay hidden until the beam is level, so the puzzle teaches the inverse-square and charge-product rules before the formula appears.
+
+`chargeShare`, `nullPoint` and `fluxTilt` follow the same pattern: the student manipulates the diagram until the target is reached, and only then does the explanation appear. Pair each with a task on `solved` (or on the quantity itself):
 
 ```json
 { "description": "Level the beam by changing the right separation.", "metric": "balanced", "op": "==", "value": 1 }
+{ "description": "Get sphere B to +2 µC.", "metric": "solved", "op": "==", "value": 1 }
+{ "description": "Make the flux zero.", "metric": "solved", "op": "==", "value": 1 }
 ```
 
 Planned widget kinds (`fieldLineExplorer`, `tapDiagram`) will be added to the union as their components are built — additive, no breaking change to `schemaVersion: 1`.

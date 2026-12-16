@@ -39,6 +39,14 @@ input[type="range"].volt-range {
   height: 1.75rem;
   cursor: pointer;
   accent-color: var(--color-volt-deep);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].volt-range:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-volt) 30%, transparent);
+  border-radius: 999px;
 }
 
 @keyframes volt-float {

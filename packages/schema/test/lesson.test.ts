@@ -350,10 +350,13 @@ describe("sample content", () => {
     }
     expect([...kinds].sort()).toEqual([
       "chargeSandbox",
+      "chargeShare",
       "coulombGraph",
       "fluxCanvas",
+      "fluxTilt",
       "forceBalance",
       "gaussSheet",
+      "nullPoint",
       "vectorAdder",
     ]);
   });

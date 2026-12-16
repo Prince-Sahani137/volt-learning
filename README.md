@@ -2,7 +2,7 @@
 
 Free, open-source, interactive CBSE learning in the browser. Predict → explore → solve → understand. No login required.
 
-**Status:** Phase 4 build complete — all six CBSE Class 12 Electrostatics lessons are published and playable, with teacher mode, per-screen classroom feedback, and optional account-free sync. The player has six physics widgets (`coulombGraph`, `chargeSandbox`, `vectorAdder`, `fluxCanvas`, `gaussSheet`, `forceBalance`), Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, installable offline PWA support, and a silent projector mode with arrow-key navigation. See `docs/lesson-schema.md` for the lesson format and `docs/sync-api.md` for the sync API.
+**Status:** Phase 4 build complete — all six CBSE Class 12 Electrostatics lessons are published and playable, with teacher mode, per-screen classroom feedback, and optional account-free sync. The player has nine physics widgets (`coulombGraph`, `chargeSandbox`, `vectorAdder`, `fluxCanvas`, `gaussSheet`, `forceBalance`, `chargeShare`, `nullPoint`, `fluxTilt`), Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, installable offline PWA support, and a silent projector mode with arrow-key navigation. See `docs/lesson-schema.md` for the lesson format and `docs/sync-api.md` for the sync API.
 
 ## Scope (v1)
 
@@ -23,7 +23,8 @@ Free, open-source, interactive CBSE learning in the browser. Predict → explore
 apps/web/                                              Vite + React + TS + Tailwind player + PWA
   plugins/volt-content.ts                              serves content/*.json at /lessons/... in dev and build
   src/screens/                                         Explain, Explore, Predict (MCQ), Order, Numeric, Exam + teacher navigation
-  src/components/widgets/                              coulombGraph, chargeSandbox, vectorAdder, fluxCanvas, gaussSheet, forceBalance
+  src/components/widgets/                              coulombGraph, chargeSandbox, vectorAdder, fluxCanvas, gaussSheet, forceBalance,
+                                                      chargeShare, nullPoint, fluxTilt
   src/lib/                                             content loader, Zustand stores, gamification, sound, numeric parser, feedback, sync
 packages/schema/                                       zod schema, types, content validator
 content/cbse/class12/physics/electrostatics/*.json     lesson data
