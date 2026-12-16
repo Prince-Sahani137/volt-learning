@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-wave-optics-01",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "wave-optics",
+  "title": "Young's double slit",
+  "language": "en",
+  "estimatedMinutes": 9,
+  "screens": [
+    {
+      "id": "fringe-2mm",
+      "type": "explore",
+      "say": "Two slits make a striped pattern. Widen the fringe spacing to 2.00 mm.",
+      "prompt": "Adjust the wavelength, slit separation and screen distance until the fringe width is 2.00 mm.",
+      "widget": {
+        "kind": "interferenceLab",
+        "config": {
+          "initialLambda": 500,
+          "initialSlitSeparation": 0.4,
+          "initialScreenDistance": 1,
+          "targetBeta": 2,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach β = 2.00 mm.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "With λ = 600 nm, d = 0.30 mm and D = 1.0 m, β = λD/d = (600 × 10⁻⁹ × 1.0)/(0.30 × 10⁻³) = 2.0 mm."
+    },
+    {
+      "id": "fringe-formula",
+      "type": "explain",
+      "say": "Fringe width is one wavelength-scaled geometry ratio.",
+      "title": "β = λD / d",
+      "body": "In Young's double slit, light from two narrow slits overlaps on a screen. At the centre the path difference is zero, so the waves arrive in phase and the screen is bright. Moving up the screen, the path difference grows and the brightness alternates. Bright fringes occur where the path difference is nλ; dark fringes where it is (n + ½)λ. The spacing between neighbouring bright fringes is β = λD/d, where D is the slit-to-screen distance and d is the slit separation."
+    },
+    {
+      "id": "longer-wavelength",
+      "type": "predict",
+      "say": "Read the formula as a proportion.",
+      "prompt": "In a double-slit experiment, the wavelength of the light is increased while everything else stays the same. What happens to the fringe width?",
+      "hint": "β is proportional to λ.",
+      "options": [
+        {
+          "id": "wider",
+          "text": "It increases",
+          "correct": true,
+          "explanation": "β = λD/d, so doubling the wavelength doubles the fringe width."
+        },
+        {
+          "id": "narrower",
+          "text": "It decreases",
+          "correct": false,
+          "explanation": "A larger λ means a larger path difference per millimetre, so fringes spread further apart."
+        },
+        {
+          "id": "same",
+          "text": "It stays the same",
+          "correct": false,
+          "explanation": "β depends on λ directly; only the fringe pattern's position on the screen would change if λ were irrelevant."
+        },
+        {
+          "id": "disappear",
+          "text": "The pattern disappears",
+          "correct": false,
+          "explanation": "Interference still occurs. Changing λ only rescales the spacing."
+        }
+      ]
+    },
+    {
+      "id": "beta-numeric",
+      "type": "numeric",
+      "say": "Convert nanometres and millimetres to metres first.",
+      "prompt": "In a double-slit experiment, λ = 500 nm, d = 0.25 mm and D = 2.0 m. Find the fringe width in millimetres.",
+      "unit": "mm",
+      "answer": 4,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "β = λD/d.",
+        "β = (500 × 10⁻⁹ × 2.0)/(0.25 × 10⁻³), then convert to mm."
+      ],
+      "commonSlips": [
+        {
+          "value": 2,
+          "explanation": "That uses D = 1.0 m. Here the screen is 2.0 m away."
+        },
+        {
+          "value": 0.004,
+          "explanation": "That is the fringe width in metres; the question asks for millimetres."
+        }
+      ],
+      "explanation": "β = (1.0 × 10⁻⁶)/(2.5 × 10⁻⁴) = 4.0 × 10⁻³ m = 4.0 mm."
+    },
+    {
+      "id": "path-difference",
+      "type": "predict",
+      "say": "Bright needs a whole number of wavelengths.",
+      "prompt": "At a point on the screen, the path difference between the two slits is exactly 2λ. What do you see there?",
+      "hint": "Whole-number path differences mean constructive interference.",
+      "options": [
+        {
+          "id": "bright",
+          "text": "A bright fringe",
+          "correct": true,
+          "explanation": "A path difference of nλ (here n = 2) means the waves arrive in phase: constructive interference, so bright."
+        },
+        {
+          "id": "dark",
+          "text": "A dark fringe",
+          "correct": false,
+          "explanation": "Dark fringes need a half-wavelength offset: (n + ½)λ."
+        },
+        {
+          "id": "half",
+          "text": "Half brightness",
+          "correct": false,
+          "explanation": "The intensity is either a maximum or a minimum, not a smooth half-way value at exact whole wavelengths."
+        },
+        {
+          "id": "nothing",
+          "text": "No pattern at that point",
+          "correct": false,
+          "explanation": "Every screen point has a defined path difference, so every point has a defined brightness."
+        }
+      ]
+    },
+    {
+      "id": "equal-spacing",
+      "type": "explain",
+      "say": "Once the geometry is fixed, every bright fringe sits the same distance from the last.",
+      "title": "Why the fringes are evenly spaced",
+      "body": "For small angles, the path difference changes linearly as you move up the screen. That is why bright fringes appear at regular intervals instead of bunching up. The spacing β = λD/d is set by three numbers: wavelength, slit separation and screen distance. Halving d doubles the spacing; doubling D also doubles it. Real slits are not perfectly narrow, so the pattern fades towards the edges and the slits must be close enough for the fringes to be visible."
+    },
+    {
+      "id": "coherent-order",
+      "type": "order",
+      "say": "A stable pattern needs the right conditions. Put them in order.",
+      "prompt": "Arrange the requirements for a clear double-slit interference pattern.",
+      "items": [
+        {
+          "id": "coherent",
+          "text": "The two sources must be coherent: same frequency and a constant phase difference"
+        },
+        {
+          "id": "close",
+          "text": "The slits must be close together compared with the screen distance"
+        },
+        {
+          "id": "mono",
+          "text": "Use monochromatic light so each wavelength makes its own pattern"
+        },
+        {
+          "id": "overlap",
+          "text": "The two beams must overlap on the screen"
+        }
+      ],
+      "correctOrder": [
+        "coherent",
+        "mono",
+        "close",
+        "overlap"
+      ],
+      "explanation": "Coherence keeps the phase difference fixed; monochromatic light avoids overlapping patterns; small d and large D make the fringes wide enough to see; the beams must overlap where you look."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on Young's double-slit experiment."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "In Young's double-slit experiment, the slits are 0.50 mm apart and the screen is 1.5 m away. The fringe width is 1.8 mm. Find the wavelength of the light.",
+        "unit": "nm",
+        "answer": 600,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "Rearrange β = λD/d for λ.",
+          "λ = βd/D, with β and d in metres."
+        ],
+        "commonSlips": [
+          {
+            "value": 6e-07,
+            "explanation": "That is the wavelength in metres. The question asks for nanometres."
+          },
+          {
+            "value": 900,
+            "explanation": "That uses D = 1.0 m. Here D = 1.5 m."
+          }
+        ],
+        "explanation": "λ = βd/D = (1.8 × 10⁻³ × 0.50 × 10⁻³)/1.5 = 6.0 × 10⁻⁷ m = 600 nm."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 10: Wave Optics",
+      "url": "https://ncert.nic.in/textbook/pdf/leph110.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+  }
+}

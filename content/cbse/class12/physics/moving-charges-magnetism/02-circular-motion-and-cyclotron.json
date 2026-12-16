@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-moving-charges-magnetism-02",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "moving-charges-magnetism",
+  "title": "Circular motion and the cyclotron",
+  "language": "en",
+  "estimatedMinutes": 8,
+  "screens": [
+    {
+      "id": "radius-4cm",
+      "type": "explore",
+      "say": "A perpendicular field bends the path into a circle. Set the radius to 4.2 cm.",
+      "prompt": "A proton moves perpendicular to a magnetic field. Adjust the speed and field until its circular path has a radius of 4.2 cm.",
+      "widget": {
+        "kind": "magneticForce",
+        "config": {
+          "initialSpeed": 1,
+          "initialField": 0.2,
+          "targetMetric": "r",
+          "targetValue": 0.042,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach r = 4.2 cm.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At 2 × 10⁶ m/s in 0.50 T, r = mv/(qB) = (1.67 × 10⁻²⁷)(2 × 10⁶)/(1.6 × 10⁻¹⁹ × 0.50) = 4.2 cm."
+    },
+    {
+      "id": "radius-formula",
+      "type": "explain",
+      "say": "Set the magnetic force equal to the centripetal force.",
+      "title": "r = mv / qB",
+      "body": "For motion perpendicular to B, the magnetic force supplies the centripetal force: qvB = mv²/r, so r = mv/(qB). Faster particles make wider circles; a stronger field or a larger charge makes tighter circles. A heavier particle has a larger radius for the same speed. The period is T = 2πm/(qB), which does not depend on speed."
+    },
+    {
+      "id": "double-speed",
+      "type": "predict",
+      "say": "Look at the formula: one quantity is in the numerator, one is not.",
+      "prompt": "You double the speed of a proton moving perpendicular to a fixed magnetic field. What happens to the radius and the period of its circular path?",
+      "hint": "r ∝ v, but T does not contain v.",
+      "options": [
+        {
+          "id": "radius-double",
+          "text": "Radius doubles; period stays the same",
+          "correct": true,
+          "explanation": "r = mv/(qB) is proportional to v, so the radius doubles. T = 2πm/(qB) has no v, so the period is unchanged."
+        },
+        {
+          "id": "both-double",
+          "text": "Radius doubles; period doubles",
+          "correct": false,
+          "explanation": "The particle travels a longer circle but at a proportionally higher speed, so the time for one circle is unchanged."
+        },
+        {
+          "id": "radius-half",
+          "text": "Radius halves; period stays the same",
+          "correct": false,
+          "explanation": "Radius grows with speed, not against it. A faster particle needs a larger circle."
+        },
+        {
+          "id": "both-same",
+          "text": "Both stay the same",
+          "correct": false,
+          "explanation": "The radius depends on speed, so it cannot stay the same when speed doubles."
+        }
+      ]
+    },
+    {
+      "id": "radius-10cm",
+      "type": "numeric",
+      "say": "Substitute in SI units; the answer will be about 10 cm.",
+      "prompt": "A proton moves at 4.0 × 10⁶ m/s perpendicular to a 0.40 T magnetic field. Find the radius of its circular path. Use m = 1.67 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C.",
+      "unit": "m",
+      "answer": 0.104,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "r = mv/(qB).",
+        "r = (1.67 × 10⁻²⁷ × 4.0 × 10⁶) / (1.6 × 10⁻¹⁹ × 0.40)."
+      ],
+      "commonSlips": [
+        {
+          "value": 1.04,
+          "explanation": "That is the radius in centimetres. The unit asked for is metres."
+        },
+        {
+          "value": 0.0209,
+          "explanation": "That uses B = 2.0 T. Here B = 0.40 T."
+        }
+      ],
+      "explanation": "r = (6.68 × 10⁻²¹)/(6.4 × 10⁻²⁰) = 0.104 m."
+    },
+    {
+      "id": "parallel-path",
+      "type": "predict",
+      "say": "What if there is no perpendicular component to bend the path?",
+      "prompt": "A proton moves exactly along a uniform magnetic field. What is its path?",
+      "hint": "The perpendicular component of velocity is zero.",
+      "options": [
+        {
+          "id": "straight",
+          "text": "A straight line at constant speed",
+          "correct": true,
+          "explanation": "The force qvB sin 0° is zero, so there is no acceleration and the proton continues in a straight line."
+        },
+        {
+          "id": "circle",
+          "text": "A circle",
+          "correct": false,
+          "explanation": "A circle needs a force perpendicular to v. Along B there is no such force."
+        },
+        {
+          "id": "helix",
+          "text": "A helix",
+          "correct": false,
+          "explanation": "A helix needs a velocity component perpendicular to B as well as one along B."
+        },
+        {
+          "id": "slow",
+          "text": "A straight line that slows down",
+          "correct": false,
+          "explanation": "The magnetic force is zero, so it cannot change the speed either."
+        }
+      ]
+    },
+    {
+      "id": "cyclotron",
+      "type": "explain",
+      "say": "A cyclotron uses the fixed period to accelerate particles again and again.",
+      "title": "The cyclotron",
+      "body": "Because T = 2πm/(qB) is independent of speed, a cyclotron can apply an alternating voltage at one fixed frequency. Particles cross the gap twice per circle, gaining energy each time, while the radius grows. The frequency is f = qB/(2πm). A velocity selector uses crossed electric and magnetic fields so that only particles with v = E/B pass straight through."
+    },
+    {
+      "id": "period-numeric",
+      "type": "numeric",
+      "say": "The period does not depend on speed.",
+      "prompt": "Find the period of a proton moving in a 0.50 T magnetic field. Use m = 1.67 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C.",
+      "unit": "s",
+      "answer": 1.31e-07,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "T = 2πm/(qB).",
+        "T = (2π × 1.67 × 10⁻²⁷) / (1.6 × 10⁻¹⁹ × 0.50)."
+      ],
+      "commonSlips": [
+        {
+          "value": 1.31e-08,
+          "explanation": "Check the power of ten: the numerator is about 1.05 × 10⁻²⁶ and the denominator is 8 × 10⁻²⁰."
+        },
+        {
+          "value": 2.09e-07,
+          "explanation": "That is 2m/(qB), missing the factor of π."
+        }
+      ],
+      "explanation": "T = (2π × 1.67 × 10⁻²⁷)/(8.0 × 10⁻²⁰) ≈ 1.31 × 10⁻⁷ s."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on circular motion of a charged particle in a magnetic field."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A proton moves at 3.0 × 10⁶ m/s perpendicular to a 0.60 T magnetic field. Find the radius of its path. Use m = 1.67 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C.",
+        "unit": "m",
+        "answer": 0.0522,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "r = mv/(qB).",
+          "r = (1.67 × 10⁻²⁷ × 3.0 × 10⁶) / (1.6 × 10⁻¹⁹ × 0.60)."
+        ],
+        "commonSlips": [
+          {
+            "value": 5.22,
+            "explanation": "That is the radius in centimetres. The question asks for metres."
+          },
+          {
+            "value": 0.104,
+            "explanation": "That uses B = 0.30 T. Here B = 0.60 T."
+          }
+        ],
+        "explanation": "r = (5.01 × 10⁻²¹)/(9.6 × 10⁻²⁰) = 5.22 × 10⁻² m."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 4: Moving Charges and Magnetism",
+      "url": "https://ncert.nic.in/textbook/pdf/leph104.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+  }
+}

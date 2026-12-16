@@ -166,6 +166,52 @@ const CircuitLabConfigSchema = z
     "Cell and resistors in single, series or parallel mode. Optional internal resistance. Emits metrics: I (A), Req (Ω, external), V1, V2 (V), P (W, external), terminalV (V), solved (1 or 0).",
   );
 
+const MagneticForceConfigSchema = z
+  .strictObject({
+    initialSpeed: z.number().min(0.5).max(10).optional(),
+    initialField: z.number().min(0.05).max(2).optional(),
+    targetMetric: z.enum(["F", "r"]).optional(),
+    targetValue: z.number().positive().optional(),
+    tolerance: z.number().min(0.005).max(0.1).optional(),
+  })
+  .describe(
+    "A proton moving perpendicular to a uniform magnetic field. Sliders set speed (10^6 m/s) and field (T). Emits metrics: F (N), r (m), speed (10^6 m/s), B (T), solved (1 or 0).",
+  );
+
+const LensLabConfigSchema = z
+  .strictObject({
+    initialF: z.number().min(5).max(30).optional(),
+    initialU: z.number().min(5).max(60).optional(),
+    targetMetric: z.enum(["v", "m"]).optional(),
+    targetValue: z.number().optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "Converging lens with focal length f and object distance u (both cm). Emits signed metrics: u, v (cm), m, f, solved (1 or 0).",
+  );
+
+const InterferenceLabConfigSchema = z
+  .strictObject({
+    initialLambda: z.number().min(400).max(700).optional(),
+    initialSlitSeparation: z.number().min(0.1).max(1).optional(),
+    initialScreenDistance: z.number().min(0.5).max(2).optional(),
+    targetBeta: z.number().positive().optional(),
+    tolerance: z.number().min(0.005).max(0.1).optional(),
+  })
+  .describe(
+    "Young's double slit with wavelength (nm), slit separation (mm) and screen distance (m). Emits metrics: beta (mm fringe width), lambda (nm), d (mm), D (m), solved (1 or 0).",
+  );
+
+const PolariserLabConfigSchema = z
+  .strictObject({
+    initialAngle: z.number().min(0).max(90).optional(),
+    targetIntensity: z.number().min(0).max(100).optional(),
+    tolerance: z.number().min(0.5).max(10).optional(),
+  })
+  .describe(
+    "Unpolarised light through a fixed polariser and an analyser rotated by theta. Emits metrics: intensity (% of the first polariser), angle (°), solved (1 or 0).",
+  );
+
 export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("coulombGraph"), config: CoulombGraphConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("chargeSandbox"), config: ChargeSandboxConfigSchema.optional() }),
@@ -179,6 +225,10 @@ export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("potentialMap"), config: PotentialMapConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("capacitorLab"), config: CapacitorLabConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("circuitLab"), config: CircuitLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("magneticForce"), config: MagneticForceConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("lensLab"), config: LensLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("interferenceLab"), config: InterferenceLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("polariserLab"), config: PolariserLabConfigSchema.optional() }),
 ]);
 
 export type Widget = z.infer<typeof WidgetSchema>;
@@ -198,6 +248,10 @@ export const WIDGET_METRICS = {
   potentialMap: ["x", "y", "V", "r", "solved"],
   capacitorLab: ["C", "Q", "U", "E", "K", "A", "d", "V", "solved"],
   circuitLab: ["I", "Req", "V1", "V2", "P", "terminalV", "solved"],
+  magneticForce: ["F", "r", "speed", "B", "solved"],
+  lensLab: ["u", "v", "f", "m", "solved"],
+  interferenceLab: ["beta", "lambda", "d", "D", "solved"],
+  polariserLab: ["intensity", "angle", "solved"],
 } as const satisfies Record<WidgetKind, readonly string[]>;
 
 export const TaskOpSchema = z.enum([">=", "<=", ">", "<", "==", "!="]);

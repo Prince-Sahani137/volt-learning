@@ -316,8 +316,8 @@ describe("sample content", () => {
     return { file, result };
   });
 
-  it("has ten Class 12 Physics lessons across three chapters", () => {
-    expect(files.length).toBe(10);
+  it("has sixteen Class 12 Physics lessons across six chapters", () => {
+    expect(files.length).toBe(16);
   });
 
   it("validates every lesson", () => {
@@ -358,15 +358,19 @@ describe("sample content", () => {
       "fluxTilt",
       "forceBalance",
       "gaussSheet",
+      "interferenceLab",
+      "lensLab",
+      "magneticForce",
       "nullPoint",
+      "polariserLab",
       "potentialMap",
       "vectorAdder",
     ]);
   });
 
-  it("has all ten lessons published with a review date", () => {
+  it("has all sixteen lessons published with a review date", () => {
     const statuses = parsed.map(({ result }) => (result.success ? result.data.review.status : null));
-    expect(statuses).toEqual(Array(10).fill("published"));
+    expect(statuses).toEqual(Array(16).fill("published"));
     for (const { result } of parsed) {
       if (!result.success) continue;
       expect(result.data.review.lastReviewed).toBeTruthy();

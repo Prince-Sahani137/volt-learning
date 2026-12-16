@@ -64,10 +64,29 @@ const CHAPTER_COPY: Record<string, ChapterCopy> = {
     title: "Current Electricity",
     blurb: "Ohm's law, resistance, series and parallel circuits, EMF and internal resistance.",
   },
+  "moving-charges-magnetism": {
+    title: "Moving Charges and Magnetism",
+    blurb: "Magnetic force, circular motion, the cyclotron and velocity selectors.",
+  },
+  "ray-optics": {
+    title: "Ray Optics and Optical Instruments",
+    blurb: "Lenses, image formation, magnification, power and magnifying glasses.",
+  },
+  "wave-optics": {
+    title: "Wave Optics",
+    blurb: "Young's double slit, diffraction, polarisation and Malus's law.",
+  },
 };
 
 const CHAPTER_ORDER: Record<SubjectId, string[]> = {
-  physics: ["electrostatics", "electrostatic-potential", "current-electricity"],
+  physics: [
+    "electrostatics",
+    "electrostatic-potential",
+    "current-electricity",
+    "moving-charges-magnetism",
+    "ray-optics",
+    "wave-optics",
+  ],
   chemistry: [],
   maths: [],
   biology: [],

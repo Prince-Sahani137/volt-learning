@@ -195,8 +195,14 @@ Always the final screen. Holds a board-pattern / PYQ-inspired question plus attr
 | `potentialMap` | `q1`, `q2` (−10 to 10 µC, `q2 = 0` for a single charge), `separation` (m), `initialX`, `initialY` (m), `targetV` (V), `tolerance` (V), `showEquipotentials` | `x`, `y` (m), `V` (V), `r` (m), `solved` (1 or 0) |
 | `capacitorLab` | `initialA` (m²), `initialD` (mm), `initialK`, `initialV` (V), `targetMetric` (`C`, `Q` or `U`), `targetValue`, `tolerance` | `C` (pF), `Q` (pC), `U` (pJ), `E` (kV/m), `K`, `A`, `d`, `V`, `solved` (1 or 0) |
 | `circuitLab` | `mode` (`single`, `series` or `parallel`), `allowModeSwitch`, `initialR1`, `initialR2` (Ω), `initialV` (V), `internalResistance`, `showInternal`, `targetMetric` (`I`, `Req`, `P` or `terminalV`), `targetValue`, `tolerance` | `I` (A), `Req` (Ω, external), `V1`, `V2` (V), `P` (W, external), `terminalV` (V), `solved` (1 or 0) |
+| `magneticForce` | `initialSpeed` (10⁶ m/s), `initialField` (T), `targetMetric` (`F` or `r`), `targetValue`, `tolerance` | `F` (N), `r` (m), `speed` (10⁶ m/s), `B` (T), `solved` (1 or 0) |
+| `lensLab` | `initialF` (cm), `initialU` (cm), `targetMetric` (`v` or `m`), `targetValue`, `tolerance` | `u`, `v` (cm, signed), `f` (cm), `m`, `solved` (1 or 0) |
+| `interferenceLab` | `initialLambda` (nm), `initialSlitSeparation` (mm), `initialScreenDistance` (m), `targetBeta` (mm), `tolerance` | `beta` (mm), `lambda` (nm), `d` (mm), `D` (m), `solved` (1 or 0) |
+| `polariserLab` | `initialAngle` (°), `targetIntensity` (% of first polariser), `tolerance` | `intensity` (%), `angle` (°), `solved` (1 or 0) |
 
 `forceBalance` is the learn-by-doing widget: a two-pan balance where the student levels the beam by dragging a separation (`distance` mode) or sliding a charge (`charge` mode). Exact force values stay hidden until the beam is level, so the puzzle teaches the inverse-square and charge-product rules before the formula appears.
+
+`magneticForce`, `lensLab`, `interferenceLab` and `polariserLab` are slider labs as well: the diagram, the ray construction or the fringe pattern redraws as the student moves the controls, and the target relation is only explained on the next screen.
 
 `potentialMap` works the same way with a draggable probe: the student hunts for a target potential (or the zero-potential line of a dipole) before the scalar-addition explanation appears. `capacitorLab` and `circuitLab` put the sliders in the student's hands and hide the target relation until the readout hits it.
 

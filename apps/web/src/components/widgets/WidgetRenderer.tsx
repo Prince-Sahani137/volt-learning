@@ -8,7 +8,11 @@ import { FluxCanvas } from "./FluxCanvas";
 import { FluxTilt } from "./FluxTilt";
 import { ForceBalance } from "./ForceBalance";
 import { GaussSheet } from "./GaussSheet";
+import { InterferenceLab } from "./InterferenceLab";
+import { LensLab } from "./LensLab";
+import { MagneticForce } from "./MagneticForce";
 import { NullPoint } from "./NullPoint";
+import { PolariserLab } from "./PolariserLab";
 import { PotentialMap } from "./PotentialMap";
 import { VectorAdder } from "./VectorAdder";
 
@@ -44,5 +48,13 @@ export function WidgetRenderer({
       return <CapacitorLab widget={widget} onChange={onChange} />;
     case "circuitLab":
       return <CircuitLab widget={widget} onChange={onChange} />;
+    case "magneticForce":
+      return <MagneticForce widget={widget} onChange={onChange} />;
+    case "lensLab":
+      return <LensLab widget={widget} onChange={onChange} />;
+    case "interferenceLab":
+      return <InterferenceLab widget={widget} onChange={onChange} />;
+    case "polariserLab":
+      return <PolariserLab widget={widget} onChange={onChange} />;
   }
 }

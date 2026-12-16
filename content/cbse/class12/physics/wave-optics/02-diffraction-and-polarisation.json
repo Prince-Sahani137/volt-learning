@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-wave-optics-02",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "wave-optics",
+  "title": "Diffraction and polarisation",
+  "language": "en",
+  "estimatedMinutes": 8,
+  "screens": [
+    {
+      "id": "malus-25",
+      "type": "explore",
+      "say": "Cross two polarisers and the light dims. Turn the analyser until 25% gets through.",
+      "prompt": "Unpolarised light passes a fixed polariser and then an analyser. Rotate the analyser until the transmitted intensity is 25% of the light leaving the first polariser.",
+      "widget": {
+        "kind": "polariserLab",
+        "config": {
+          "initialAngle": 0,
+          "targetIntensity": 25,
+          "tolerance": 1
+        }
+      },
+      "task": {
+        "description": "Reach 25% transmission.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "I = I₀ cos²θ. For I/I₀ = 0.25, cos θ = 0.5, so θ = 60°."
+    },
+    {
+      "id": "malus-law",
+      "type": "explain",
+      "say": "Only the component along the analyser axis gets through.",
+      "title": "Malus's law",
+      "body": "A polariser transmits light vibrating along one axis only. If polarised light of intensity I₀ meets an analyser whose axis is at angle θ, the transmitted amplitude is proportional to cos θ, so the intensity is I = I₀ cos²θ. At θ = 0° all of it passes, at θ = 45° half of it passes, and at θ = 90° the analyser is crossed and no light passes. Unpolarised light loses half its intensity at the first polariser."
+    },
+    {
+      "id": "crossed",
+      "type": "predict",
+      "say": "A crossed analyser blocks everything.",
+      "prompt": "Two polarisers are placed one behind the other with their axes at 90°. Unpolarised light shines on the first. What comes out of the second?",
+      "hint": "cos 90° = 0.",
+      "options": [
+        {
+          "id": "none",
+          "text": "No light",
+          "correct": true,
+          "explanation": "After the first polariser the light vibrates along one axis. The crossed analyser transmits only the perpendicular component, and cos²90° = 0."
+        },
+        {
+          "id": "half",
+          "text": "Half the original intensity",
+          "correct": false,
+          "explanation": "Half is lost at the first polariser. The crossed analyser removes the rest."
+        },
+        {
+          "id": "quarter",
+          "text": "A quarter of the original intensity",
+          "correct": false,
+          "explanation": "A quarter would need cos²θ = 0.5 after the first polariser, so θ = 45°."
+        },
+        {
+          "id": "all",
+          "text": "The full original intensity",
+          "correct": false,
+          "explanation": "The first polariser already halves the intensity, and the crossed second polariser blocks everything."
+        }
+      ]
+    },
+    {
+      "id": "malus-30",
+      "type": "numeric",
+      "say": "Square the cosine, not the angle.",
+      "prompt": "Polarised light of intensity I₀ passes through an analyser whose axis is at 30° to the polarisation direction. What fraction of I₀ is transmitted? Give the answer as a percentage.",
+      "unit": "%",
+      "answer": 75,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "I = I₀ cos²θ.",
+        "cos 30° = 0.866, so square it."
+      ],
+      "commonSlips": [
+        {
+          "value": 50,
+          "explanation": "That is the value at 45°. At 30°, cos²30° = 0.75."
+        },
+        {
+          "value": 86.6,
+          "explanation": "That is cos 30°, the amplitude ratio. Intensity goes as the square."
+        }
+      ],
+      "explanation": "I/I₀ = cos²30° = (0.866)² = 0.75, so 75%."
+    },
+    {
+      "id": "diffraction",
+      "type": "explain",
+      "say": "A single narrow slit also spreads light into fringes.",
+      "title": "Single-slit diffraction",
+      "body": "When light passes through a single narrow slit of width a, it spreads out and forms a broad central maximum with weaker secondary maxima on each side. The first minimum occurs at angle θ where a sin θ = λ. A narrower slit makes a wider pattern, which is why the central band grows as the slit closes. With white light, each wavelength diffracts by a different amount, so the edges show colour."
+    },
+    {
+      "id": "diffraction-vs-interference",
+      "type": "predict",
+      "say": "Compare the widths of the fringes.",
+      "prompt": "In a single-slit diffraction pattern, what happens to the width of the central maximum when the slit is made narrower?",
+      "hint": "a sin θ = λ: a smaller a means a larger θ.",
+      "options": [
+        {
+          "id": "wider",
+          "text": "It becomes wider",
+          "correct": true,
+          "explanation": "The first minimum is at sin θ = λ/a. A smaller a makes sin θ larger, so the central maximum spreads out more."
+        },
+        {
+          "id": "narrower",
+          "text": "It becomes narrower",
+          "correct": false,
+          "explanation": "That is the opposite of diffraction: narrowing the opening spreads the wave more."
+        },
+        {
+          "id": "same",
+          "text": "It stays the same",
+          "correct": false,
+          "explanation": "The pattern width depends on λ/a, so changing a changes the width."
+        },
+        {
+          "id": "sharp",
+          "text": "It becomes a sharp line",
+          "correct": false,
+          "explanation": "A sharp geometric shadow needs a wide slit; a narrow slit spreads light strongly."
+        }
+      ]
+    },
+    {
+      "id": "diffraction-order",
+      "type": "order",
+      "say": "Put the steps of a single-slit measurement in order.",
+      "prompt": "Arrange the steps for measuring the wavelength of light with a single slit.",
+      "items": [
+        {
+          "id": "source",
+          "text": "Shine monochromatic light through the slit"
+        },
+        {
+          "id": "screen",
+          "text": "Place a screen a measured distance D away"
+        },
+        {
+          "id": "measure",
+          "text": "Measure the distance from the centre to the first minimum"
+        },
+        {
+          "id": "solve",
+          "text": "Use a sin θ = λ with the measured angle"
+        }
+      ],
+      "correctOrder": [
+        "source",
+        "screen",
+        "measure",
+        "solve"
+      ],
+      "explanation": "You need the pattern on a screen at a known distance, then the angle to the first minimum, before the condition a sin θ = λ gives the wavelength."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on polarisation and Malus's law."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "Polarised light of intensity 20 W/m² passes through an analyser at 60° to its polarisation direction. Find the transmitted intensity.",
+        "unit": "W/m²",
+        "answer": 5,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "I = I₀ cos²θ.",
+          "cos 60° = 0.5."
+        ],
+        "commonSlips": [
+          {
+            "value": 10,
+            "explanation": "That uses cos 60° instead of cos²60°. Intensity follows the square of the amplitude ratio."
+          },
+          {
+            "value": 17.3,
+            "explanation": "That is I₀ cos 60° scaled wrongly. Square the cosine."
+          }
+        ],
+        "explanation": "I = 20 × cos²60° = 20 × 0.25 = 5 W/m²."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 10: Wave Optics",
+      "url": "https://ncert.nic.in/textbook/pdf/leph110.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+  }
+}

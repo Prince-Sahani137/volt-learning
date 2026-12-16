@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-ray-optics-02",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "ray-optics",
+  "title": "The magnifying glass and lens power",
+  "language": "en",
+  "estimatedMinutes": 8,
+  "screens": [
+    {
+      "id": "magnify-2x",
+      "type": "explore",
+      "say": "Bring the object inside the focus until the image is twice as tall.",
+      "prompt": "Keep the focal length at 10 cm. Move the object inside the focus until the magnification is +2.00: upright and twice as tall.",
+      "widget": {
+        "kind": "lensLab",
+        "config": {
+          "initialF": 10,
+          "initialU": 30,
+          "targetMetric": "m",
+          "targetValue": 2,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach m = +2.00.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At u = 5 cm, the image is virtual at 10 cm on the same side, with m = +2. This is how a magnifying glass works."
+    },
+    {
+      "id": "virtual-image",
+      "type": "explain",
+      "say": "A virtual image cannot be caught on a screen, but your eye sees it clearly.",
+      "title": "The magnifying glass",
+      "body": "When the object is inside the focal length, the refracted rays diverge. Your eye traces them back to a virtual image that is upright and magnified, on the same side as the object. The nearer the object is to the focus, the farther away and larger the image becomes. At the focus itself the rays emerge parallel and the image is at infinity."
+    },
+    {
+      "id": "at-focus",
+      "type": "predict",
+      "say": "The object sits exactly at F. Where is the image?",
+      "prompt": "An object is placed exactly at the focal point of a converging lens. Where does the image form?",
+      "hint": "The refracted rays become parallel.",
+      "options": [
+        {
+          "id": "infinity",
+          "text": "At infinity",
+          "correct": true,
+          "explanation": "Rays from the focal point emerge parallel, so they meet only at infinity. The image distance tends to infinity."
+        },
+        {
+          "id": "at-f",
+          "text": "At F on the other side",
+          "correct": false,
+          "explanation": "That would need the object at infinity, not at F."
+        },
+        {
+          "id": "at-2f",
+          "text": "At 2F on the other side",
+          "correct": false,
+          "explanation": "That happens when the object is at 2F."
+        },
+        {
+          "id": "same-spot",
+          "text": "At the focal point itself",
+          "correct": false,
+          "explanation": "The image does not sit on the object when the object is at F."
+        }
+      ]
+    },
+    {
+      "id": "power-4d",
+      "type": "numeric",
+      "say": "Convert centimetres to metres first.",
+      "prompt": "Find the power of a converging lens of focal length 25 cm.",
+      "unit": "D",
+      "answer": 4,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "P = 1/f with f in metres.",
+        "f = 0.25 m, so P = 1/0.25."
+      ],
+      "commonSlips": [
+        {
+          "value": 0.04,
+          "explanation": "That is 1/f with f in centimetres. Convert to metres first."
+        },
+        {
+          "value": 25,
+          "explanation": "That is the focal length, not the power."
+        }
+      ],
+      "explanation": "P = 1/0.25 = 4 D."
+    },
+    {
+      "id": "contact-lenses",
+      "type": "explain",
+      "say": "Two thin lenses touching behave like one lens.",
+      "title": "Lenses in contact",
+      "body": "For thin lenses in contact, the powers add: P = P₁ + P₂. Equivalently 1/f = 1/f₁ + 1/f₂. A converging lens (+10 D) and a diverging lens (−4 D) in contact give +6 D, so the combination still converges. If the powers cancel exactly, the combination has infinite focal length and behaves like a plain glass plate."
+    },
+    {
+      "id": "combined-power",
+      "type": "numeric",
+      "say": "Add the powers, not the focal lengths.",
+      "prompt": "A converging lens of focal length 10 cm is placed in contact with a diverging lens of focal length −20 cm. Find the power of the combination.",
+      "unit": "D",
+      "answer": 5,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "P = 1/f, with f in metres.",
+        "P₁ = +10 D and P₂ = −5 D."
+      ],
+      "commonSlips": [
+        {
+          "value": 15,
+          "explanation": "That adds the magnitudes. The diverging lens has negative power, so subtract."
+        },
+        {
+          "value": 0.05,
+          "explanation": "That is the power in inverse centimetres. Use metres for dioptres."
+        }
+      ],
+      "explanation": "P = 10 + (−5) = 5 D, so the combination has focal length 20 cm."
+    },
+    {
+      "id": "focus-order",
+      "type": "order",
+      "say": "Put the steps for using a magnifying glass in order.",
+      "prompt": "Arrange the steps for viewing a small object with a magnifying glass.",
+      "items": [
+        {
+          "id": "hold",
+          "text": "Hold the lens between the object and your eye"
+        },
+        {
+          "id": "inside",
+          "text": "Place the object inside the focal length"
+        },
+        {
+          "id": "move",
+          "text": "Move the lens until the image looks sharp and large"
+        },
+        {
+          "id": "relax",
+          "text": "Keep the image at a comfortable near point"
+        }
+      ],
+      "correctOrder": [
+        "hold",
+        "inside",
+        "move",
+        "relax"
+      ],
+      "explanation": "The object must be inside F. Moving the lens changes the virtual image distance until it is sharp at your near point."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on virtual images and lens power."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A converging lens of focal length 20 cm forms a virtual image twice as tall as the object. Find the object distance.",
+        "unit": "cm",
+        "answer": 10,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "For a virtual image, v and u are both negative.",
+          "m = v/u = +2, so v = 2u. Substitute into 1/v − 1/u = 1/f."
+        ],
+        "commonSlips": [
+          {
+            "value": 20,
+            "explanation": "That is the focal length. The object must be inside F for a virtual magnified image."
+          },
+          {
+            "value": 30,
+            "explanation": "That uses a real-image sign pattern. A virtual image has both u and v negative."
+          }
+        ],
+        "explanation": "With u = −x and v = −2x: −1/(2x) + 1/x = 1/20, so 1/(2x) = 1/20 and x = 10 cm."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 9: Ray Optics and Optical Instruments",
+      "url": "https://ncert.nic.in/textbook/pdf/leph109.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+  }
+}

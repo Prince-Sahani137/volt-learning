@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-ray-optics-01",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "ray-optics",
+  "title": "Lenses and image formation",
+  "language": "en",
+  "estimatedMinutes": 9,
+  "screens": [
+    {
+      "id": "image-15cm",
+      "type": "explore",
+      "say": "Move the object until the image lands 15 cm past the lens.",
+      "prompt": "A converging lens has a focal length of 10 cm. Move the object until the image forms 15 cm past the lens.",
+      "widget": {
+        "kind": "lensLab",
+        "config": {
+          "initialF": 10,
+          "initialU": 20,
+          "targetMetric": "v",
+          "targetValue": 15,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach v = 15 cm.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At u = 30 cm, 1/v = 1/f − 1/u (with signs), giving v = 15 cm. The image is real, inverted and half the object height."
+    },
+    {
+      "id": "lens-formula",
+      "type": "explain",
+      "say": "One formula links object, image and focus.",
+      "title": "The thin-lens formula",
+      "body": "Using the Cartesian convention, distances are positive in the direction of the incident light. The object sits on the left, so u is negative. Then 1/v − 1/u = 1/f, and magnification m = v/u. A positive v means a real image on the far side; a negative v means a virtual image on the same side as the object. A negative m means the image is inverted."
+    },
+    {
+      "id": "beyond-2f",
+      "type": "predict",
+      "say": "Think about the three principal rays.",
+      "prompt": "An object is placed beyond 2F of a converging lens. Where does the image form?",
+      "hint": "The image moves closer to the lens as the object moves farther out.",
+      "options": [
+        {
+          "id": "between-f-2f",
+          "text": "Between F and 2F on the other side, real and inverted",
+          "correct": true,
+          "explanation": "Rays from beyond 2F converge between F′ and 2F′. The image is real, inverted and diminished."
+        },
+        {
+          "id": "beyond-2f",
+          "text": "Beyond 2F on the other side, real and inverted",
+          "correct": false,
+          "explanation": "That happens when the object is between F and 2F. Beyond 2F the image comes closer in."
+        },
+        {
+          "id": "same-side",
+          "text": "On the same side, virtual and upright",
+          "correct": false,
+          "explanation": "A virtual image needs the object inside F, so the refracted rays diverge."
+        },
+        {
+          "id": "at-f",
+          "text": "Exactly at F on the other side",
+          "correct": false,
+          "explanation": "That would need the object at infinity."
+        }
+      ]
+    },
+    {
+      "id": "same-size",
+      "type": "explore",
+      "say": "Find the placement that makes the image exactly as tall as the object, but upside down.",
+      "prompt": "Keep the focal length at 10 cm. Move the object until the magnification is −1.00: same size, inverted.",
+      "widget": {
+        "kind": "lensLab",
+        "config": {
+          "initialF": 10,
+          "initialU": 30,
+          "targetMetric": "m",
+          "targetValue": -1,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach m = −1.00.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At u = 2f = 20 cm, the image is also at 2f = 20 cm, with m = −1. This is the only placement with unit magnification."
+    },
+    {
+      "id": "ray-rules",
+      "type": "explain",
+      "say": "Three rays are enough to locate any image.",
+      "title": "Drawing the rays",
+      "body": "From the top of the object: (1) a ray parallel to the axis refracts through the far focus F′; (2) a ray through the optical centre goes straight on; (3) a ray through the near focus F emerges parallel to the axis. Any two rays locate the image. For a virtual image, extend the refracted rays backwards until they meet."
+    },
+    {
+      "id": "image-18cm",
+      "type": "numeric",
+      "say": "Keep the sign convention consistent.",
+      "prompt": "A converging lens of focal length 12 cm forms a real image of an object placed 36 cm in front of it. Find the image distance.",
+      "unit": "cm",
+      "answer": 18,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Use 1/v − 1/u = 1/f with u = −36 cm.",
+        "1/v = 1/12 − 1/36."
+      ],
+      "commonSlips": [
+        {
+          "value": 9,
+          "explanation": "That is half the correct value. Check 1/12 − 1/36 = 2/36, not 1/9."
+        },
+        {
+          "value": 48,
+          "explanation": "That adds the distances instead of using the lens formula."
+        }
+      ],
+      "explanation": "1/v = 1/12 − 1/36 = 2/36, so v = 18 cm."
+    },
+    {
+      "id": "inside-focus",
+      "type": "predict",
+      "say": "What if the object is closer than the focus?",
+      "prompt": "An object is placed between a converging lens and its focal point. What kind of image is formed?",
+      "hint": "The refracted rays diverge; extend them backwards.",
+      "options": [
+        {
+          "id": "virtual-upright",
+          "text": "Virtual, upright and magnified",
+          "correct": true,
+          "explanation": "Inside F the refracted rays diverge. Their backward extensions meet on the object side, giving a virtual, upright, magnified image."
+        },
+        {
+          "id": "real-inverted",
+          "text": "Real, inverted and magnified",
+          "correct": false,
+          "explanation": "Real images form on the far side from converging rays. Inside F the rays diverge."
+        },
+        {
+          "id": "real-diminished",
+          "text": "Real, inverted and diminished",
+          "correct": false,
+          "explanation": "A real diminished image needs the object beyond 2F."
+        },
+        {
+          "id": "no-image",
+          "text": "No image at all",
+          "correct": false,
+          "explanation": "A virtual image is still an image. Your eye sees it when you look through the lens."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "type": "explain",
+      "say": "Opticians describe lenses by power, not focal length.",
+      "title": "Power of a lens",
+      "body": "The power of a lens is P = 1/f, with f in metres. The unit is the dioptre (D). A converging lens has positive power; a diverging lens has negative power. For thin lenses in contact, powers add: P = P₁ + P₂ + …, so 1/f = 1/f₁ + 1/f₂. A shorter focal length means a more powerful lens."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on the thin-lens formula."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A converging lens of focal length 20 cm forms a real image of an object placed 30 cm in front of it. Find the image distance.",
+        "unit": "cm",
+        "answer": 60,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "Use 1/v − 1/u = 1/f with u = −30 cm.",
+          "1/v = 1/20 − 1/30."
+        ],
+        "commonSlips": [
+          {
+            "value": 12,
+            "explanation": "That is 1/(1/20 + 1/30). The lens formula subtracts 1/u, not adds."
+          },
+          {
+            "value": 50,
+            "explanation": "That adds the object distance and the focal length. Use the lens formula."
+          }
+        ],
+        "explanation": "1/v = 1/20 − 1/30 = 1/60, so v = 60 cm."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 9: Ray Optics and Optical Instruments",
+      "url": "https://ncert.nic.in/textbook/pdf/leph109.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-moving-charges-magnetism-01",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "moving-charges-magnetism",
+  "title": "Force on a moving charge",
+  "language": "en",
+  "estimatedMinutes": 8,
+  "screens": [
+    {
+      "id": "force-160fn",
+      "type": "explore",
+      "say": "A magnetic field pushes a moving charge sideways. Make the force read 160 fN.",
+      "prompt": "A proton moves perpendicular to a magnetic field. Adjust its speed and the field until the force is 1.6 × 10⁻¹³ N (160 fN).",
+      "widget": {
+        "kind": "magneticForce",
+        "config": {
+          "initialSpeed": 1,
+          "initialField": 0.2,
+          "targetMetric": "F",
+          "targetValue": 1.6e-13,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach F = 160 fN.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At 2 × 10⁶ m/s in 0.50 T, F = qvB = (1.6 × 10⁻¹⁹)(2 × 10⁶)(0.50) = 1.6 × 10⁻¹³ N."
+    },
+    {
+      "id": "force-formula",
+      "type": "explain",
+      "say": "The force is largest when velocity and field are perpendicular.",
+      "title": "F = qvB sin θ",
+      "body": "A charge q moving with speed v through a magnetic field B feels F = qvB sin θ, where θ is the angle between v and B. The force is zero when the charge moves along the field (θ = 0° or 180°) and maximum when it moves perpendicular to the field (θ = 90°). Direction comes from the right-hand rule for a positive charge; a negative charge feels the opposite force."
+    },
+    {
+      "id": "parallel-field",
+      "type": "predict",
+      "say": "No trigonometry needed. Use the formula.",
+      "prompt": "A proton moves parallel to a uniform magnetic field. What is the magnetic force on it?",
+      "hint": "sin 0° = 0.",
+      "options": [
+        {
+          "id": "zero",
+          "text": "Zero",
+          "correct": true,
+          "explanation": "θ = 0°, so sin θ = 0 and F = qvB sin θ = 0. Motion along B produces no magnetic force."
+        },
+        {
+          "id": "max",
+          "text": "Maximum, qvB",
+          "correct": false,
+          "explanation": "The maximum occurs at θ = 90°, when v is perpendicular to B, not parallel."
+        },
+        {
+          "id": "half",
+          "text": "Half of qvB",
+          "correct": false,
+          "explanation": "Half requires sin θ = 0.5, or θ = 30°, not 0°."
+        },
+        {
+          "id": "opposite",
+          "text": "Maximum but opposite in direction",
+          "correct": false,
+          "explanation": "Antiparallel motion also gives zero force: sin 180° = 0."
+        }
+      ]
+    },
+    {
+      "id": "force-at-30",
+      "type": "numeric",
+      "say": "Tilted motion: keep the sine factor.",
+      "prompt": "A proton moves at 4.0 × 10⁶ m/s at 30° to a uniform magnetic field of 0.20 T. Find the magnetic force on it. Use e = 1.6 × 10⁻¹⁹ C.",
+      "unit": "N",
+      "answer": 6.4e-14,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "F = qvB sin θ.",
+        "sin 30° = 0.50, so F = (1.6 × 10⁻¹⁹)(4 × 10⁶)(0.20)(0.50)."
+      ],
+      "commonSlips": [
+        {
+          "value": 1.28e-13,
+          "explanation": "That is qvB without sin 30°. The velocity is tilted, so the force is halved."
+        },
+        {
+          "value": 3.2e-14,
+          "explanation": "Check the arithmetic: qvB = 1.28 × 10⁻¹³ N, and half of that is 6.4 × 10⁻¹⁴ N."
+        }
+      ],
+      "explanation": "F = (1.6 × 10⁻¹⁹)(4 × 10⁶)(0.20)(0.50) = 6.4 × 10⁻¹⁴ N."
+    },
+    {
+      "id": "electron-direction",
+      "type": "predict",
+      "say": "Same motion, opposite charge.",
+      "prompt": "A proton and an electron enter the same magnetic field with the same velocity, perpendicular to the field. How do the magnetic forces compare?",
+      "hint": "Reverse the sign of q and the force reverses.",
+      "options": [
+        {
+          "id": "opposite",
+          "text": "Same magnitude, opposite direction",
+          "correct": true,
+          "explanation": "F = qvB sin θ uses the magnitude of q. The charges have equal size and opposite sign, so the forces are equal and opposite."
+        },
+        {
+          "id": "electron-smaller",
+          "text": "The electron feels a smaller force",
+          "correct": false,
+          "explanation": "The electron's charge has the same magnitude as the proton's. Mass affects acceleration, not the force."
+        },
+        {
+          "id": "same-direction",
+          "text": "Same magnitude and same direction",
+          "correct": false,
+          "explanation": "A negative charge feels the force opposite to the right-hand-rule direction."
+        },
+        {
+          "id": "electron-zero",
+          "text": "The electron feels no force",
+          "correct": false,
+          "explanation": "A moving electron is a moving charge, so the magnetic force acts on it."
+        }
+      ]
+    },
+    {
+      "id": "no-work",
+      "type": "explain",
+      "say": "The force is always sideways, so it cannot speed the charge up.",
+      "title": "Magnetic forces do no work",
+      "body": "The magnetic force is always perpendicular to the velocity. Work is force times displacement along the force, so W = 0. The speed and kinetic energy stay constant; only the direction changes. In a uniform field perpendicular to v, the path is a circle of radius r = mv/(qB). If v has a component along B, the path is a helix."
+    },
+    {
+      "id": "right-hand-order",
+      "type": "order",
+      "say": "Put the right-hand rule in the right order.",
+      "prompt": "Arrange the steps for finding the direction of the magnetic force on a positive charge.",
+      "items": [
+        {
+          "id": "point-v",
+          "text": "Point the fingers of your right hand along v"
+        },
+        {
+          "id": "curl-b",
+          "text": "Curl your fingers towards B"
+        },
+        {
+          "id": "thumb",
+          "text": "Your thumb points along F"
+        },
+        {
+          "id": "reverse",
+          "text": "For a negative charge, reverse the result"
+        }
+      ],
+      "correctOrder": [
+        "point-v",
+        "curl-b",
+        "thumb",
+        "reverse"
+      ],
+      "explanation": "Fingers along v, curl towards B, thumb gives v × B for a positive charge. A negative charge reverses the force."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on the force on a charge moving in a magnetic field."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A proton moves at 5.0 × 10⁶ m/s perpendicular to a 0.40 T magnetic field. Find the magnetic force on the proton. Use e = 1.6 × 10⁻¹⁹ C.",
+        "unit": "N",
+        "answer": 3.2e-13,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "Perpendicular motion means sin θ = 1.",
+          "F = qvB = (1.6 × 10⁻¹⁹)(5 × 10⁶)(0.40)."
+        ],
+        "commonSlips": [
+          {
+            "value": 1.6e-13,
+            "explanation": "That uses v = 2.5 × 10⁶ m/s. Here v = 5.0 × 10⁶ m/s."
+          },
+          {
+            "value": 8e-14,
+            "explanation": "That is qvB/4. Check the product of 5 and 0.40: it is 2.0, not 0.5."
+          }
+        ],
+        "explanation": "F = (1.6 × 10⁻¹⁹)(5 × 10⁶)(0.40) = 3.2 × 10⁻¹³ N."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 4: Moving Charges and Magnetism",
+      "url": "https://ncert.nic.in/textbook/pdf/leph104.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+  }
+}

@@ -17,6 +17,10 @@ export type FluxTiltWidget = Extract<Widget, { kind: "fluxTilt" }>;
 export type PotentialMapWidget = Extract<Widget, { kind: "potentialMap" }>;
 export type CapacitorLabWidget = Extract<Widget, { kind: "capacitorLab" }>;
 export type CircuitLabWidget = Extract<Widget, { kind: "circuitLab" }>;
+export type MagneticForceWidget = Extract<Widget, { kind: "magneticForce" }>;
+export type LensLabWidget = Extract<Widget, { kind: "lensLab" }>;
+export type InterferenceLabWidget = Extract<Widget, { kind: "interferenceLab" }>;
+export type PolariserLabWidget = Extract<Widget, { kind: "polariserLab" }>;
 
 export function formatForce(newtons: number): string {
   if (newtons === 0) return "0 N";
