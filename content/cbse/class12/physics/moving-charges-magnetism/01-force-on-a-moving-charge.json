@@ -7,42 +7,60 @@
   "chapter": "moving-charges-magnetism",
   "title": "Force on a moving charge",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 12,
   "screens": [
     {
-      "id": "force-160fn",
-      "type": "explore",
-      "say": "A magnetic field pushes a moving charge sideways. Make the force read 160 fN.",
-      "prompt": "A proton moves perpendicular to a magnetic field. Adjust its speed and the field until the force is 1.6 × 10⁻¹³ N (160 fN).",
-      "widget": {
-        "kind": "magneticForce",
-        "config": {
-          "initialSpeed": 1,
-          "initialField": 0.2,
-          "targetMetric": "F",
-          "targetValue": 1.6e-13,
-          "tolerance": 0.02
-        }
-      },
-      "task": {
-        "description": "Reach F = 160 fN.",
-        "metric": "solved",
-        "op": "==",
-        "value": 1
-      },
-      "successText": "At 2 × 10⁶ m/s in 0.50 T, F = qvB = (1.6 × 10⁻¹⁹)(2 × 10⁶)(0.50) = 1.6 × 10⁻¹³ N."
+      "id": "magnet-and-charge",
+      "type": "explain",
+      "say": "Hold a magnet near an old television tube and the picture bends. Nothing touches the glass, so a field must be pushing the moving electrons.",
+      "title": "A magnet can push a moving charge",
+      "body": "Old television sets fired a beam of electrons at the screen. Bring a magnet close and the picture bends and the colours smear. Nothing touches the glass, yet the moving electrons are pushed sideways. The same effect makes the aurora: charged particles from the Sun are steered by Earth's magnetic field towards the poles.\n\nThe region where such a push acts is called a magnetic field, written B. It is a vector: it has a direction, shown by the way a compass needle points, and a strength measured in tesla (T). Unlike an electric field, it does nothing to a charge that is standing still - the charge must be moving.\n\nTwo quantities you need from earlier work: charge q, measured in coulombs (C), and velocity v, measured in metres per second (m/s), which includes a direction. The angle between v and B is written θ. This lesson finds how large the force is, which way it points, and what it does to the motion.",
+      "keyPoints": [
+        "A magnetic field B pushes only moving charges (and magnets and currents).",
+        "B is a vector measured in tesla (T); field lines show its direction, their spacing its strength.",
+        "The force is zero when the charge moves along B and largest when it moves across B."
+      ]
+    },
+    {
+      "id": "reading-the-field",
+      "type": "explain",
+      "say": "Field lines show direction. Crosses mean the field goes into the page, dots mean it comes out.",
+      "title": "Reading a magnetic field",
+      "body": "Magnetic field lines are drawn with arrows along the direction a compass north pole would point. Where the lines crowd together the field is strong; parallel, evenly spaced lines mean a uniform field. A field pointing into the page is drawn as crosses, like the tail feathers of an arrow flying away from you, and a field pointing out of the page as dots.\n\nThe tesla is defined by the force it produces: 1 T = 1 N per (C m/s), which is the same as 1 N per (A m). For scale, Earth's field is about 5 × 10⁻⁵ T, a fridge magnet about 5 × 10⁻³ T, and an MRI scanner 1.5 T.\n\nBecause a magnetic field is detected through the force on moving charge, the natural way to measure it is to send a known charge through at a known speed and measure the push. The force law on the next screen is therefore both the definition of B and the recipe for using it.",
+      "keyPoints": [
+        "Crosses mean B into the page; dots mean B out of the page.",
+        "1 T = 1 N/(A m): one tesla gives one newton on each ampere-metre of wire held across it.",
+        "Earth ≈ 5 × 10⁻⁵ T, fridge magnet ≈ 5 × 10⁻³ T, MRI ≈ 1.5 T."
+      ]
     },
     {
       "id": "force-formula",
       "type": "explain",
-      "say": "The force is largest when velocity and field are perpendicular.",
+      "say": "The force grows with charge, speed and field, and peaks when the charge cuts across the field at right angles.",
       "title": "F = qvB sin θ",
-      "body": "A charge q moving with speed v through a magnetic field B feels F = qvB sin θ, where θ is the angle between v and B. The force is zero when the charge moves along the field (θ = 0° or 180°) and maximum when it moves perpendicular to the field (θ = 90°). Direction comes from the right-hand rule for a positive charge; a negative charge feels the opposite force."
+      "body": "The size of the force depends on four things: the charge q, its speed v, the field strength B, and the angle θ between v and B. The force is proportional to each of q, v and B, and it carries one more factor, sin θ. Putting these together: F = qvB sin θ. In vector form F = q(v × B), which also fixes the direction.\n\nThe sine factor is the surprising part. A charge moving along the field (θ = 0° or 180°) feels no magnetic force at all, because sin 0° = sin 180° = 0. The force is largest when the charge moves at right angles to the field, where sin 90° = 1. The formula applies to a point charge in a uniform field, moving well below the speed of light.\n\nCheck the units: C × (m/s) × T = C × (m/s) × N/(C m/s) = N, as it must be.",
+      "workedExample": {
+        "title": "Force on a proton moving across a field",
+        "problem": "A proton moves at 2.0 × 10⁶ m/s perpendicular to a uniform magnetic field of 0.50 T. Find the magnetic force on it. Use e = 1.6 × 10⁻¹⁹ C.",
+        "steps": [
+          "Perpendicular motion means θ = 90°, so sin θ = 1 and F = qvB.",
+          "Substitute: F = (1.6 × 10⁻¹⁹ C)(2.0 × 10⁶ m/s)(0.50 T).",
+          "Multiply the speed and the field: 2.0 × 10⁶ × 0.50 = 1.0 × 10⁶ m/s · T.",
+          "Multiply by the charge: 1.6 × 10⁻¹⁹ × 1.0 × 10⁶ = 1.6 × 10⁻¹³ N.",
+          "Unit check: C × m/s × T = N, so the answer is a force."
+        ],
+        "answer": "F = 1.6 × 10⁻¹³ N (160 fN)"
+      },
+      "keyPoints": [
+        "F = qvB sin θ, where θ is the angle between v and B.",
+        "F = 0 along the field, F = qvB when the motion is across the field.",
+        "The force is proportional to q, v and B separately."
+      ]
     },
     {
       "id": "parallel-field",
       "type": "predict",
-      "say": "No trigonometry needed. Use the formula.",
+      "say": "No trigonometry needed. Look at the angle in the formula.",
       "prompt": "A proton moves parallel to a uniform magnetic field. What is the magnetic force on it?",
       "hint": "sin 0° = 0.",
       "options": [
@@ -73,71 +91,16 @@
       ]
     },
     {
-      "id": "force-at-30",
-      "type": "numeric",
-      "say": "Tilted motion: keep the sine factor.",
-      "prompt": "A proton moves at 4.0 × 10⁶ m/s at 30° to a uniform magnetic field of 0.20 T. Find the magnetic force on it. Use e = 1.6 × 10⁻¹⁹ C.",
-      "unit": "N",
-      "answer": 6.4e-14,
-      "tolerance": {
-        "mode": "relative",
-        "value": 0.01
-      },
-      "hints": [
-        "F = qvB sin θ.",
-        "sin 30° = 0.50, so F = (1.6 × 10⁻¹⁹)(4 × 10⁶)(0.20)(0.50)."
-      ],
-      "commonSlips": [
-        {
-          "value": 1.28e-13,
-          "explanation": "That is qvB without sin 30°. The velocity is tilted, so the force is halved."
-        },
-        {
-          "value": 3.2e-14,
-          "explanation": "Check the arithmetic: qvB = 1.28 × 10⁻¹³ N, and half of that is 6.4 × 10⁻¹⁴ N."
-        }
-      ],
-      "explanation": "F = (1.6 × 10⁻¹⁹)(4 × 10⁶)(0.20)(0.50) = 6.4 × 10⁻¹⁴ N."
-    },
-    {
-      "id": "electron-direction",
-      "type": "predict",
-      "say": "Same motion, opposite charge.",
-      "prompt": "A proton and an electron enter the same magnetic field with the same velocity, perpendicular to the field. How do the magnetic forces compare?",
-      "hint": "Reverse the sign of q and the force reverses.",
-      "options": [
-        {
-          "id": "opposite",
-          "text": "Same magnitude, opposite direction",
-          "correct": true,
-          "explanation": "F = qvB sin θ uses the magnitude of q. The charges have equal size and opposite sign, so the forces are equal and opposite."
-        },
-        {
-          "id": "electron-smaller",
-          "text": "The electron feels a smaller force",
-          "correct": false,
-          "explanation": "The electron's charge has the same magnitude as the proton's. Mass affects acceleration, not the force."
-        },
-        {
-          "id": "same-direction",
-          "text": "Same magnitude and same direction",
-          "correct": false,
-          "explanation": "A negative charge feels the force opposite to the right-hand-rule direction."
-        },
-        {
-          "id": "electron-zero",
-          "text": "The electron feels no force",
-          "correct": false,
-          "explanation": "A moving electron is a moving charge, so the magnetic force acts on it."
-        }
-      ]
-    },
-    {
-      "id": "no-work",
+      "id": "force-direction",
       "type": "explain",
-      "say": "The force is always sideways, so it cannot speed the charge up.",
-      "title": "Magnetic forces do no work",
-      "body": "The magnetic force is always perpendicular to the velocity. Work is force times displacement along the force, so W = 0. The speed and kinetic energy stay constant; only the direction changes. In a uniform field perpendicular to v, the path is a circle of radius r = mv/(qB). If v has a component along B, the path is a helix."
+      "say": "The force is perpendicular to both v and B. Point fingers along v, curl towards B, and the thumb gives the push.",
+      "title": "Which way does the force point?",
+      "body": "The magnetic force is not along B and not along v: it is perpendicular to both. For a positive charge, point the fingers of your right hand along v, curl them towards B, and your thumb gives the force. This is the right-hand rule for the cross product v × B.\n\nA concrete case: v points east and B points into the page. Curling east into the page, the thumb points up, so a proton is pushed upward. An electron has negative charge, so for the same motion the force points downward. The magnitude uses |q|; only the direction flips.\n\nBecause the force is always at right angles to the velocity, it behaves like a string pulling the charge round a corner - it can never push the charge forward along its own path.",
+      "keyPoints": [
+        "F ⊥ v and F ⊥ B: the force is perpendicular to both vectors.",
+        "Right-hand rule: fingers along v, curl towards B, thumb gives F for a positive charge.",
+        "For a negative charge, keep the magnitude and reverse the direction."
+      ]
     },
     {
       "id": "right-hand-order",
@@ -168,7 +131,135 @@
         "thumb",
         "reverse"
       ],
+      "hint": "Start with the velocity, because it is what the charge is doing.",
       "explanation": "Fingers along v, curl towards B, thumb gives v × B for a positive charge. A negative charge reverses the force."
+    },
+    {
+      "id": "no-work",
+      "type": "explain",
+      "say": "A sideways force can turn a charge but never speed it up.",
+      "title": "A force that does no work",
+      "body": "Work is force multiplied by the displacement along the force: W = Fd cos φ. The magnetic force is always perpendicular to the velocity, so the displacement along the force is zero and W = 0. The magnetic field therefore cannot change the kinetic energy or the speed of the charge - it can only bend the path.\n\nIf v is perpendicular to a uniform B, the charge travels in a circle at constant speed. If v also has a component along B, that component is untouched while the perpendicular part circles, so the path is a helix. The next lesson works out the radius and the period of these circles.",
+      "keyPoints": [
+        "W = Fd cos φ = 0 because F ⊥ v, so speed and kinetic energy stay constant.",
+        "Only the direction of v changes: a circle when v ⊥ B, a helix when v has a component along B."
+      ]
+    },
+    {
+      "id": "electron-direction",
+      "type": "predict",
+      "say": "Same motion, opposite charge. Think about the sign in F = qvB.",
+      "prompt": "A proton and an electron enter the same magnetic field with the same velocity, perpendicular to the field. How do the magnetic forces compare?",
+      "hint": "Reverse the sign of q and the force reverses.",
+      "options": [
+        {
+          "id": "opposite",
+          "text": "Same magnitude, opposite direction",
+          "correct": true,
+          "explanation": "F = qvB sin θ uses the magnitude of q. The charges have equal size and opposite sign, so the forces are equal and opposite."
+        },
+        {
+          "id": "electron-smaller",
+          "text": "The electron feels a smaller force",
+          "correct": false,
+          "explanation": "The electron's charge has the same magnitude as the proton's. Mass affects acceleration, not the force."
+        },
+        {
+          "id": "same-direction",
+          "text": "Same magnitude and same direction",
+          "correct": false,
+          "explanation": "A negative charge feels the force opposite to the right-hand-rule direction."
+        },
+        {
+          "id": "electron-zero",
+          "text": "The electron feels no force",
+          "correct": false,
+          "explanation": "A moving electron is a moving charge, so the magnetic force acts on it."
+        }
+      ]
+    },
+    {
+      "id": "force-160fn",
+      "type": "explore",
+      "say": "A magnetic field pushes a moving charge sideways. Make the force read 160 fN.",
+      "prompt": "A proton moves perpendicular to a magnetic field. Adjust its speed and the field until the force is 1.6 × 10⁻¹³ N (160 fN).",
+      "widget": {
+        "kind": "magneticForce",
+        "config": {
+          "initialSpeed": 1,
+          "initialField": 0.2,
+          "targetMetric": "F",
+          "targetValue": 1.6e-13,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach F = 160 fN.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "For example v = 2.0 × 10⁶ m/s and B = 0.50 T: F = (1.6 × 10⁻¹⁹)(2.0 × 10⁶)(0.50) = 1.6 × 10⁻¹³ N."
+    },
+    {
+      "id": "force-at-30",
+      "type": "numeric",
+      "say": "Tilted motion: keep the sine factor.",
+      "prompt": "A proton moves at 4.0 × 10⁶ m/s at 30° to a uniform magnetic field of 0.20 T. Find the magnetic force on it. Use e = 1.6 × 10⁻¹⁹ C.",
+      "unit": "N",
+      "answer": 6.4e-14,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "F = qvB sin θ.",
+        "sin 30° = 0.50, so F = (1.6 × 10⁻¹⁹)(4 × 10⁶)(0.20)(0.50)."
+      ],
+      "commonSlips": [
+        {
+          "value": 1.28e-13,
+          "explanation": "That is qvB without sin 30°. The velocity is tilted, so the force is halved."
+        },
+        {
+          "value": 3.2e-14,
+          "explanation": "Check the arithmetic: qvB = 1.28 × 10⁻¹³ N, and half of that is 6.4 × 10⁻¹⁴ N."
+        }
+      ],
+      "explanation": "F = (1.6 × 10⁻¹⁹)(4 × 10⁶)(0.20)(0.50) = 6.4 × 10⁻¹⁴ N."
+    },
+    {
+      "id": "double-both",
+      "type": "predict",
+      "say": "Two quantities multiply the force. Count the doublings.",
+      "prompt": "A proton moves across a magnetic field. You double both its speed and the field strength. What happens to the magnetic force on it?",
+      "hint": "F is proportional to v and also to B.",
+      "options": [
+        {
+          "id": "four-times",
+          "text": "It becomes four times larger",
+          "correct": true,
+          "explanation": "F = qvB sin θ. Doubling v doubles F; doubling B doubles it again. Two doublings give 4F."
+        },
+        {
+          "id": "doubles",
+          "text": "It doubles",
+          "correct": false,
+          "explanation": "That would need only one of v or B to double, not both."
+        },
+        {
+          "id": "unchanged",
+          "text": "It stays the same",
+          "correct": false,
+          "explanation": "Both quantities in the product qvB have doubled, so the force cannot stay fixed."
+        },
+        {
+          "id": "half",
+          "text": "It becomes half as large",
+          "correct": false,
+          "explanation": "The force grows with speed and with field, so it cannot fall."
+        }
+      ]
     },
     {
       "id": "exam-corner",
@@ -217,6 +308,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: starts from the television-tube hook, defines magnetic field and tesla, derives F = qvB sin θ with a fully worked example, then practises magnitude, direction and the no-work result."
   }
 }

@@ -7,13 +7,50 @@
   "chapter": "electromagnetic-induction",
   "title": "Lenz's law and inductance",
   "language": "en",
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 11,
   "screens": [
+    {
+      "id": "slow-fall",
+      "type": "explain",
+      "say": "Drop a strong magnet down a copper pipe and it drifts down as if through honey. No contact, no battery - just induction.",
+      "title": "The coil fights back",
+      "body": "Drop a strong magnet through a vertical copper pipe and it falls far slower than a stone. The moving magnet changes the flux in the copper around it, inducing currents; those currents make their own field, and that field pushes back on the magnet. The faster the magnet tries to fall, the harder it is pushed, so it settles at a slow steady speed.\n\nFaraday's law gives the size of the induced EMF but says nothing about its direction. The direction is fixed by Lenz's law: the induced current always flows so as to oppose the change in flux that created it. That is why the pipe brakes the magnet instead of flinging it faster.\n\nPrerequisite reminder: an EMF is induced only while the flux through a circuit is changing, and its magnitude is N ΔΦ/Δt. Here the flux change comes from the magnet moving.",
+      "keyPoints": [
+        "A changing flux induces a current whose own field opposes the change.",
+        "Faster motion means a larger EMF and stronger opposition, so the falling magnet reaches a steady slow speed.",
+        "Lenz's law fixes the direction; Faraday's law fixes only the size."
+      ]
+    },
+    {
+      "id": "lenzs-law",
+      "type": "explain",
+      "say": "Two rules cover every case: an approaching magnet is repelled, a receding magnet is attracted.",
+      "title": "Lenz's law and the polarity of a coil",
+      "body": "Lenz's law: the induced current flows in the direction that opposes the change in magnetic flux producing it. For a coil facing a magnet, work out the polarity of the near face. A north pole approaching makes the near face north, so the coil repels it and opposes the increase of flux. A north pole receding makes the near face south, so the coil attracts it and opposes the decrease. Likewise a south pole approaching makes the near face south, and a south pole receding makes it north.\n\nIn short: approaching gives a like face (repulsion); receding gives an unlike face (attraction). The near-face polarity also fixes the current direction, because a current seen anticlockwise from a face makes that face north (right-hand rule for a coil).\n\nLenz's law is energy conservation in disguise. If the induced current helped the change, the magnet would speed up for free and we would get electrical energy from nothing. The work you do pushing the magnet in is exactly the electrical energy that appears.",
+      "workedExample": {
+        "title": "Finding the near-face polarity",
+        "problem": "A coil faces a bar magnet whose south pole is being pulled away from it. Which polarity appears on the near face, and does the coil attract or repel the magnet?",
+        "steps": [
+          "Identify the change: the south pole is receding, so the flux through the coil is decreasing.",
+          "Lenz's law demands that the induced current oppose that decrease.",
+          "To oppose a decrease caused by a receding south pole, the near face must attract the south pole, so it becomes north.",
+          "A north face attracts a south pole, which slows the magnet's departure - exactly as Lenz's law requires.",
+          "The induced current therefore flows anticlockwise as seen from the near face."
+        ],
+        "answer": "Near face north; the coil attracts the magnet."
+      },
+      "keyPoints": [
+        "Approaching magnet → like pole on the near face (repulsion).",
+        "Receding magnet → unlike pole on the near face (attraction).",
+        "Viewed from a face, an anticlockwise current makes that face north.",
+        "Lenz's law is a restatement of conservation of energy."
+      ]
+    },
     {
       "id": "north-face",
       "type": "explore",
-      "say": "The coil fights back. Decide which face turns north.",
-      "prompt": "Move the magnet so the coil's near face becomes a north pole and a current flows.",
+      "say": "The coil fights back. Use the pole and motion controls to decide which face turns north.",
+      "prompt": "Choose the magnet's pole and motion so the coil's near face becomes a north pole while a current flows.",
       "widget": {
         "kind": "lenzLab",
         "config": {
@@ -29,14 +66,7 @@
         "op": "==",
         "value": 1
       },
-      "successText": "Pushing an N pole in, or pulling an S pole away, makes the near face a north pole. The coil opposes the change."
-    },
-    {
-      "id": "lenz-law",
-      "type": "explain",
-      "say": "Lenz's law is energy conservation in disguise.",
-      "title": "Lenz's law",
-      "body": "An induced current always flows in the direction that opposes the change in magnetic flux producing it. If a north pole approaches a coil, the near face becomes north so it repels the magnet. If a north pole recedes, the near face becomes south so it attracts it back. Work must be done against this opposing force, and that work becomes the electrical energy of the induced current."
+      "successText": "Pushing an N pole in, or pulling an S pole away, gives a north face; in both cases the coil opposes the change in flux."
     },
     {
       "id": "receding-pole",
@@ -74,8 +104,8 @@
     {
       "id": "south-face",
       "type": "explore",
-      "say": "Now flip the rule around.",
-      "prompt": "Change the pole, direction and speed so the coil's near face becomes a south pole while a current flows.",
+      "say": "Now flip the rule around. Make the near face south instead.",
+      "prompt": "Change the pole, motion and speed so the coil's near face becomes a south pole while a current flows.",
       "widget": {
         "kind": "lenzLab",
         "config": {
@@ -91,21 +121,31 @@
         "op": "==",
         "value": 1
       },
-      "successText": "Pulling an N pole away, or pushing an S pole in, gives a south pole on the near face."
+      "successText": "Pulling an N pole away, or pushing an S pole in, gives a south face - the coil attracts the departing N pole or repels the arriving S pole, opposing the change either way."
     },
     {
       "id": "self-inductance",
       "type": "explain",
-      "say": "A coil opposes changes in its own current too.",
+      "say": "A coil's own current makes flux through itself. Change the current and the coil induces a back-EMF in itself.",
       "title": "Self-inductance",
-      "body": "When the current in a coil changes, its own flux changes and induces a back-EMF ε = −L dI/dt. The constant L is the self-inductance, measured in henries (H). For a long solenoid of N turns, length l and area A, L = μ0 N² A / l. The energy stored in an inductor carrying current I is U = ½LI², and its magnetic energy density is u = B²/(2μ0)."
-    },
-    {
-      "id": "mutual-inductance",
-      "type": "explain",
-      "say": "Changing current in one coil can drive another.",
-      "title": "Mutual inductance",
-      "body": "Two nearby coils are coupled magnetically. A changing current I1 in coil 1 produces a changing flux in coil 2 and an induced EMF ε2 = −M dI1/dt. The mutual inductance M depends on the geometry, the separation, the relative orientation and the core material, and for two magnetically coupled coils M = k√(L1L2) with coupling factor k ≤ 1. M is also measured in henries."
+      "body": "Every coil carries flux through its own turns. When its current changes, that flux changes, so Faraday's law gives an EMF induced in the coil itself. The back-EMF opposes the change in current: ε = −L dI/dt. The constant L is the self-inductance, measured in henries (H); 1 H = 1 V s/A, meaning a 1 H coil develops 1 V when its current changes at 1 A/s.\n\nFor a long solenoid of N turns, length l and cross-sectional area A, L = μ0 N² A/l. Notice N²: doubling the turns quadruples the inductance, because both the flux per turn and the number of turns double. An iron core raises L enormously because μr ≫ 1.\n\nThe energy stored in the magnetic field of an inductor carrying current I is U = ½LI². That is why switching off a large electromagnet can make a dangerous spark: the stored energy must go somewhere, and the collapsing field drives a large EMF.",
+      "workedExample": {
+        "title": "Self-inductance of a solenoid",
+        "problem": "A long solenoid has 1000 turns, length 0.50 m and cross-sectional area 2.0 × 10⁻⁴ m². Find its self-inductance. Use μ0 = 4π × 10⁻⁷ T m A⁻¹.",
+        "steps": [
+          "Use L = μ0 N² A/l.",
+          "Square the turns: N² = (1000)² = 1.0 × 10⁶.",
+          "Multiply: μ0 N² = (4π × 10⁻⁷)(1.0 × 10⁶) ≈ 1.26 × 10⁻⁶ × 10⁶ = 1.26 T m A⁻¹.",
+          "Multiply by the area: 1.26 × 2.0 × 10⁻⁴ = 2.5 × 10⁻⁴.",
+          "Divide by the length: L = 2.5 × 10⁻⁴ / 0.50 = 5.0 × 10⁻⁴ H = 0.50 mH."
+        ],
+        "answer": "L ≈ 5.0 × 10⁻⁴ H (0.50 mH)"
+      },
+      "keyPoints": [
+        "Back-EMF ε = −L dI/dt; the unit of L is the henry, 1 H = 1 V s/A.",
+        "Long solenoid: L = μ0 N² A/l, scaling as N².",
+        "Magnetic energy stored in an inductor: U = ½LI²."
+      ]
     },
     {
       "id": "solenoid-inductance",
@@ -120,7 +160,7 @@
       },
       "hints": [
         "Use L = μ0 N² A / l.",
-        "N² = 500² = 250000, and divide the area by length before multiplying."
+        "N² = 500² = 250000; multiply by the area, then divide by the length."
       ],
       "commonSlips": [
         {
@@ -133,6 +173,30 @@
         }
       ],
       "explanation": "L = (4π × 10⁻⁷)(500²)(4.0 × 10⁻⁴)/0.50 = 2.51 × 10⁻⁴ H ≈ 0.25 mH."
+    },
+    {
+      "id": "mutual-inductance",
+      "type": "explain",
+      "say": "Two coils side by side: change the current in one and the other feels it.",
+      "title": "Mutual inductance",
+      "body": "Wind two coils near each other. A changing current I₁ in coil 1 changes the flux through coil 2, so an EMF is induced in coil 2: ε₂ = −M dI₁/dt. The constant M is the mutual inductance of the pair, also measured in henries.\n\nM depends only on geometry: the sizes and turn counts of the two coils, their separation, their relative orientation, and any core between them. Bringing the coils closer, aligning their axes, or inserting an iron core all raise M. For two coils with self-inductances L₁ and L₂, M = k√(L₁L₂) with a coupling factor 0 ≤ k ≤ 1; k = 1 means all the flux of one links the other.\n\nThis is the principle of the transformer: an alternating current in the primary drives an alternating EMF in the secondary, with no electrical connection between them.",
+      "workedExample": {
+        "title": "EMF from mutual inductance",
+        "problem": "Two coils have mutual inductance M = 0.20 H. The current in the primary changes at 2.0 A/s. Find the EMF induced in the secondary.",
+        "steps": [
+          "Use ε₂ = −M dI₁/dt.",
+          "Substitute: ε₂ = −(0.20 H)(2.0 A/s).",
+          "Multiply: 0.20 × 2.0 = 0.40.",
+          "Unit check: H × A/s = (V s/A)(A/s) = V.",
+          "So |ε₂| = 0.40 V, and the minus sign shows it opposes the change in the primary current."
+        ],
+        "answer": "|ε₂| = 0.40 V"
+      },
+      "keyPoints": [
+        "ε₂ = −M dI₁/dt; mutual inductance M is measured in henries.",
+        "M depends on geometry, separation, orientation and core, not on the currents.",
+        "M = k√(L₁L₂) with 0 ≤ k ≤ 1; k = 1 is perfect coupling."
+      ]
     },
     {
       "id": "energy-scaling",
@@ -151,13 +215,13 @@
           "id": "two",
           "text": "It becomes twice as large",
           "correct": false,
-          "explanation": "Energy scales with I², not I."
+          "explanation": "Energy scales with I², not with I."
         },
         {
           "id": "same",
           "text": "It stays the same",
           "correct": false,
-          "explanation": "Stored magnetic energy increases when current increases."
+          "explanation": "Stored magnetic energy increases when the current increases."
         },
         {
           "id": "half",
@@ -168,9 +232,41 @@
       ]
     },
     {
+      "id": "lenz-reasoning",
+      "type": "order",
+      "say": "Put the reasoning steps for an induced polarity in order.",
+      "prompt": "Arrange the steps for finding the polarity induced in a coil by a moving magnet.",
+      "items": [
+        {
+          "id": "note-motion",
+          "text": "Note which pole faces the coil and whether the magnet approaches or recedes"
+        },
+        {
+          "id": "flux-change",
+          "text": "Decide whether the flux through the coil is increasing or decreasing"
+        },
+        {
+          "id": "oppose",
+          "text": "Choose the near-face polarity that opposes that change: approach gives a like pole, recession gives an unlike pole"
+        },
+        {
+          "id": "current-direction",
+          "text": "Read off the current direction: seen from the near face, an anticlockwise current makes that face north"
+        }
+      ],
+      "correctOrder": [
+        "note-motion",
+        "flux-change",
+        "oppose",
+        "current-direction"
+      ],
+      "hint": "Start with what the magnet is doing and end with the current direction.",
+      "explanation": "Lenz's law is applied to the change in flux, not to the magnet directly; the near-face polarity then fixes the current direction."
+    },
+    {
       "id": "exam-corner",
       "type": "exam",
-      "say": "Exam Corner. A concept question on Lenz's law.",
+      "say": "Exam Corner. A concept question on Lenz's law - think about where the energy comes from.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Lenz's law and conservation of energy."
@@ -184,7 +280,7 @@
             "id": "energy",
             "text": "Conservation of energy",
             "correct": true,
-            "explanation": "If the induced effect aided the change, we would get electrical energy with no work input, violating energy conservation."
+            "explanation": "If the induced effect aided the change, we would get electrical energy with no work input, violating conservation of energy."
           },
           {
             "id": "charge",
@@ -196,7 +292,7 @@
             "id": "momentum",
             "text": "Conservation of momentum",
             "correct": false,
-            "explanation": "Momentum conservation governs recoil and collisions; the sign of induced EMF comes from energy conservation."
+            "explanation": "Momentum conservation governs recoil and collisions; the sign of the induced EMF comes from energy conservation."
           },
           {
             "id": "flux",
@@ -220,6 +316,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New lesson drafted with Lenz-law discovery tasks; polarity signs, inductance formula and energy scaling rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: opens with the slow-falling magnet, teaches Lenz's law with a worked polarity derivation, then self and mutual inductance with worked examples and an ordering drill. Targets and answers rechecked."
   }
 }

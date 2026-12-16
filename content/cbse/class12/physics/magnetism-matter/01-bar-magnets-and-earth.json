@@ -7,13 +7,94 @@
   "chapter": "magnetism-matter",
   "title": "Bar magnets and Earth's magnetism",
   "language": "en",
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 11,
   "screens": [
+    {
+      "id": "fridge-door-magnet",
+      "type": "explain",
+      "say": "A fridge magnet sticks to the steel door but slides off a copper coin. That difference is the whole subject of this lesson.",
+      "title": "What makes something magnetic?",
+      "body": "Stick a fridge magnet on a steel door and it stays. Try the same on a copper coin or a glass tumbler and it slides off. Something inside the steel responds to the magnet, and in this lesson we learn to describe that response with a field - then use the same idea to read Earth's own magnetism.\n\nEvery magnet has two poles, called north (N) and south (S), where its pull is strongest. Like poles repel and unlike poles attract. Suspend a bar magnet by a thread and its N pole swings to point roughly geographic north; that is exactly how a compass works.\n\nThe influence a magnet has on the space around it is its magnetic field, written B. It is a vector: at every point it has a strength and a direction. Strength is measured in tesla (T). A fridge magnet's surface field is a few millitesla (1 mT = 10⁻³ T), while Earth's field at the ground is only about 40 µT (1 µT = 10⁻⁶ T). A small compass or a Hall probe placed at a point reads B there.",
+      "keyPoints": [
+        "A magnet has two poles, N and S; like poles repel and unlike poles attract.",
+        "Magnetic field B is a vector; its SI unit is the tesla (T), with 1 µT = 10⁻⁶ T.",
+        "A compass needle or a Hall probe measures B at a point."
+      ]
+    },
+    {
+      "id": "what-is-magnetic-moment",
+      "type": "explain",
+      "say": "A bar magnet is a dipole. One number, its magnetic moment, captures how strong it is and which way it points.",
+      "title": "The magnetic moment of a bar magnet",
+      "body": "A bar magnet behaves like a pair of equal and opposite poles separated by a small distance. To compare one magnet with another we use a single number, the magnetic moment M. It equals pole strength times the distance between the poles: M = m × 2l, where m is measured in ampere-metres (A m) and 2l in metres. So M is measured in ampere square metres (A m²).\n\nMoment is a vector. Inside the magnet it points from the S pole to the N pole; outside, the field runs from N to S. A stronger or longer magnet has a bigger M. A current loop also has a moment, M = NIA, which is why a coil behaves like a magnet - the same idea that later explains inductors.\n\nOn the next screens we treat the magnet as short compared with the distance r at which we measure its field, so every point of the magnet sits effectively at its centre.",
+      "keyPoints": [
+        "Magnetic moment M = m × 2l, measured in A m²; inside the magnet it points from S to N.",
+        "A current loop of N turns, area A and current I has M = NIA.",
+        "Dipole formulas assume a short magnet measured at r much larger than its length."
+      ]
+    },
+    {
+      "id": "cut-the-magnet",
+      "type": "predict",
+      "say": "Break a bar magnet in half. What do you get?",
+      "prompt": "A bar magnet is snapped into two pieces. What is in each piece?",
+      "hint": "Poles always come in pairs - nobody has ever found a lone N pole.",
+      "options": [
+        {
+          "id": "two-magnets",
+          "text": "Two smaller magnets, each with its own N and S pole",
+          "correct": true,
+          "explanation": "Breaking a magnet just makes two dipoles. Each fragment still has both poles, because the moment comes from aligned atomic dipoles, not from a separate magnetic substance sitting at the ends."
+        },
+        {
+          "id": "north-half",
+          "text": "One piece with only a north pole and one with only a south pole",
+          "correct": false,
+          "explanation": "A lone pole, or monopole, has never been observed. Each half still shows both N and S when you test it with a compass."
+        },
+        {
+          "id": "dead",
+          "text": "Two unmagnetised pieces",
+          "correct": false,
+          "explanation": "Cutting does not randomise the atomic dipoles, so both pieces remain magnets and still attract iron filings."
+        },
+        {
+          "id": "bigger",
+          "text": "Two pieces, but only the larger one is magnetic",
+          "correct": false,
+          "explanation": "Size changes the magnetic moment M, not the existence of poles. Both pieces are magnetic."
+        }
+      ]
+    },
+    {
+      "id": "field-of-a-dipole",
+      "type": "explain",
+      "say": "Measure the field of a short bar magnet on its axis and along its equator, and two tidy formulas appear.",
+      "title": "Field of a short bar magnet",
+      "body": "Place a probe on the axis of a short bar magnet - the line through its poles - at a distance r from the centre. The field points along the axis with magnitude B = (μ0/4π)(2M/r³). On the equatorial line, the perpendicular bisector of the magnet, the field points opposite to M and B = (μ0/4π)(M/r³). Here μ0/4π = 10⁻⁷ T m A⁻¹, M is in A m² and r is in metres.\n\nBoth formulas need r much larger than the magnet's length, so the magnet looks like a point dipole. Notice the 1/r³ fall-off: doubling r cuts the field to one eighth. At the same r the axial field is exactly twice the equatorial field.",
+      "workedExample": {
+        "title": "Axial and equatorial field of a magnet",
+        "problem": "A short bar magnet has M = 2.0 A m². Find the field on its axis and on its equatorial line at r = 0.50 m.",
+        "steps": [
+          "Write the axial formula: B = (μ0/4π)(2M/r³).",
+          "Substitute: B = (10⁻⁷)(2 × 2.0)/(0.50)³.",
+          "Evaluate the denominator: (0.50)³ = 0.125 m³.",
+          "Numerator: 10⁻⁷ × 4.0 = 4.0 × 10⁻⁷. Divide: 4.0 × 10⁻⁷ / 0.125 = 3.2 × 10⁻⁶ T.",
+          "On the equator the factor 2 is absent, so the field is 1.6 × 10⁻⁶ T."
+        ],
+        "answer": "B_axial = 3.2 µT, B_equatorial = 1.6 µT"
+      },
+      "keyPoints": [
+        "Axial: B = (μ0/4π)(2M/r³); equatorial: B = (μ0/4π)(M/r³), with μ0/4π = 10⁻⁷ T m A⁻¹.",
+        "Both fields fall as 1/r³, and the axial field is twice the equatorial field at the same r.",
+        "The formulas hold only for a short magnet with r much larger than its length."
+      ]
+    },
     {
       "id": "axial-target",
       "type": "explore",
-      "say": "A bar magnet behaves like a magnetic dipole. Move the probe to feel how its field dies away.",
-      "prompt": "The magnet has moment 1 A m². Keep the probe on the axis and move it until the field reads 25.0 µT.",
+      "say": "Now measure it yourself. Slide the probe along the axis until the readout matches the target.",
+      "prompt": "The magnet has moment 1.0 A m². Keep the probe on the axis and slide it until the field reads 25.0 µT.",
       "widget": {
         "kind": "magnetField",
         "config": {
@@ -30,14 +111,7 @@
         "op": "==",
         "value": 1
       },
-      "successText": "25 µT on the axis comes at r = 20 cm. Doubling the distance would cut the field to one eighth."
-    },
-    {
-      "id": "dipole-field",
-      "type": "explain",
-      "say": "The field of a short bar magnet is an inverse-cube law.",
-      "title": "Field of a magnetic dipole",
-      "body": "A short bar magnet of magnetic moment M (A m²) produces a field on its axis B = (μ0/4π)(2M/r³) and on its equatorial line B = (μ0/4π)(M/r³). Here μ0/4π = 10⁻⁷ T m A⁻¹. At the same distance the axial field is twice the equatorial field, and both fall as 1/r³."
+      "successText": "B = (10⁻⁷)(2 × 1.0)/(0.20)³ = 25 µT, so r = 20 cm. At 40 cm the same formula gives only 3.1 µT - one eighth, because of the 1/r³ law."
     },
     {
       "id": "axial-vs-equatorial",
@@ -50,19 +124,19 @@
           "id": "twice",
           "text": "The axial field is twice the equatorial field",
           "correct": true,
-          "explanation": "Axial B = (μ0/4π)(2M/r³), equatorial B = (μ0/4π)(M/r³). The ratio is 2."
+          "explanation": "Axial B = (μ0/4π)(2M/r³) and equatorial B = (μ0/4π)(M/r³). Dividing gives 2 at the same r."
         },
         {
           "id": "same",
           "text": "They are equal",
           "correct": false,
-          "explanation": "They would be equal only if the dipole formulas were identical, but the axial one carries a factor of 2."
+          "explanation": "They would be equal only if the two formulas were identical, but the axial one carries an extra factor of 2."
         },
         {
           "id": "half",
           "text": "The axial field is half the equatorial field",
           "correct": false,
-          "explanation": "That reverses the ratio. The axial field is the stronger one at the same distance."
+          "explanation": "That reverses the ratio. On the axis both poles add their contributions; on the equator they partly cancel."
         },
         {
           "id": "four",
@@ -75,8 +149,8 @@
     {
       "id": "equatorial-target",
       "type": "explore",
-      "say": "Now test the equatorial line with the same magnet.",
-      "prompt": "Switch the probe to the equatorial line and set its distance until the field reads 12.5 µT.",
+      "say": "Same magnet, same distance, different line. Predict the reading before you slide.",
+      "prompt": "Switch the probe to the equatorial line and slide it until the field reads 12.5 µT.",
       "widget": {
         "kind": "magnetField",
         "config": {
@@ -93,20 +167,37 @@
         "op": "==",
         "value": 1
       },
-      "successText": "12.5 µT on the equatorial line is also at r = 20 cm - exactly half the axial field there."
+      "successText": "12.5 µT on the equatorial line is again at r = 20 cm - exactly half the axial field there, as the formulas predict."
     },
     {
-      "id": "earth-field",
+      "id": "earth-as-magnet",
       "type": "explain",
-      "say": "Earth itself acts like a huge tilted bar magnet.",
-      "title": "Earth's magnetic elements",
-      "body": "Earth's field is described by three numbers at a place. Declination D is the angle between geographic north and magnetic north in the horizontal plane. Dip δ is the angle the total field makes with the horizontal. The horizontal and vertical components are BH = B cos δ and BV = B sin δ, so tan δ = BV/BH and B = √(BH² + BV²)."
+      "say": "Earth is a giant, slightly tilted magnet. Three numbers describe its field at your town.",
+      "title": "Earth's magnetic field and its elements",
+      "body": "Earth behaves like a huge bar magnet whose axis is tilted about 11° from its rotation axis. Near the geographic north of Earth lies a magnetic south pole, which is why a compass N pole is attracted that way. At any place the local field B splits into a horizontal part BH and a vertical part BV.\n\nThree numbers describe the field at a place. Declination D is the angle in the horizontal plane between geographic north and magnetic north; it is why a compass does not point exactly at true north. Dip, or inclination, δ is the angle the total field makes with the horizontal - the needle of a dip circle tips down by δ. The components obey BH = B cos δ and BV = B sin δ, so tan δ = BV/BH and B = √(BH² + BV²).\n\nAt the magnetic equator the field is horizontal (δ = 0°); at the magnetic poles it is vertical (δ = 90°).",
+      "workedExample": {
+        "title": "Total field and dip from components",
+        "problem": "At a place BH = 24 µT and BV = 32 µT. Find the total field B and the angle of dip δ.",
+        "steps": [
+          "Use B = √(BH² + BV²).",
+          "Square the components: 24² = 576 and 32² = 1024, in µT².",
+          "Add: 576 + 1024 = 1600 µT², so B = √1600 = 40 µT.",
+          "Use tan δ = BV/BH = 32/24 = 1.33.",
+          "δ = tan⁻¹(1.33) ≈ 53°, so the field points 53° below the horizontal."
+        ],
+        "answer": "B = 40 µT, δ ≈ 53°"
+      },
+      "keyPoints": [
+        "Declination D is the angle between geographic and magnetic north; dip δ is the angle of B below the horizontal.",
+        "BH = B cos δ, BV = B sin δ, tan δ = BV/BH and B = √(BH² + BV²).",
+        "δ = 0° at the magnetic equator and δ = 90° at the magnetic poles."
+      ]
     },
     {
       "id": "dip-target",
       "type": "explore",
-      "say": "Adjust the two components and watch the dip needle swing.",
-      "prompt": "Set BH and BV so the dip angle reads 60°. Keep BH at 20 µT and change BV.",
+      "say": "Set the two components and watch the needle tip. The target dip is 60°.",
+      "prompt": "Keep BH at 20 µT and change BV until the dip needle reads 60°.",
       "widget": {
         "kind": "dipNeedle",
         "config": {
@@ -123,12 +214,12 @@
         "op": "==",
         "value": 1
       },
-      "successText": "tan 60° = √3, so BV = 20√3 ≈ 35 µT. The needle points steeply downward."
+      "successText": "tan 60° = 1.73, so BV = 20 × 1.73 ≈ 35 µT. The needle tips 60° below the horizontal, and the total field is √(20² + 35²) ≈ 40 µT."
     },
     {
       "id": "total-field",
       "type": "numeric",
-      "say": "Use the component formula. Work in microtesla.",
+      "say": "Use the component formula. Work in microtesla and keep the units.",
       "prompt": "At a place on Earth, BH = 24 µT and BV = 32 µT. Find the total magnetic field B.",
       "unit": "µT",
       "answer": 40,
@@ -137,13 +228,13 @@
         "value": 0.01
       },
       "hints": [
-        "B² = BH² + BV².",
-        "Use the 3-4-5 triple scaled by 8: 24, 32, 40."
+        "The two components are perpendicular, so use B² = BH² + BV².",
+        "This is the 3-4-5 triple scaled by 8: 24, 32, 40."
       ],
       "commonSlips": [
         {
           "value": 8,
-          "explanation": "That is BH − BV. The components are perpendicular, so they add in quadrature."
+          "explanation": "That is BH − BV. The components are perpendicular, so they add in quadrature, not by subtraction."
         },
         {
           "value": 56,
@@ -153,16 +244,42 @@
       "explanation": "B = √(24² + 32²) = √(576 + 1024) = √1600 = 40 µT."
     },
     {
-      "id": "curie",
-      "type": "explain",
-      "say": "Heating can switch a magnet off.",
-      "title": "Magnetic materials and temperature",
-      "body": "Diamagnetic materials have a tiny negative susceptibility and are weakly repelled by a magnet. Paramagnetic materials have a small positive susceptibility and are weakly attracted; their χ falls as 1/T (Curie's law). Ferromagnetic materials have a very large positive susceptibility and form domains. Above the Curie temperature, thermal motion destroys the domains and the material becomes paramagnetic."
+      "id": "dip-at-magnetic-pole",
+      "type": "predict",
+      "say": "Reason from tan δ = BV/BH before you answer.",
+      "prompt": "At Earth's magnetic pole the field is vertical. What does a dip needle read there?",
+      "hint": "BH = B cos δ. What is cos 90°?",
+      "options": [
+        {
+          "id": "ninety",
+          "text": "90°, with the needle hanging straight down",
+          "correct": true,
+          "explanation": "With the field vertical, BH = 0, so BV/BH is very large and δ → 90°. The needle hangs straight down along the field."
+        },
+        {
+          "id": "zero",
+          "text": "0°, with the needle horizontal",
+          "correct": false,
+          "explanation": "0° means the field is horizontal, which happens at the magnetic equator, not at the pole."
+        },
+        {
+          "id": "forty-five",
+          "text": "45°, halfway down",
+          "correct": false,
+          "explanation": "45° needs BH = BV, so the field would have to be at 45° to the ground rather than vertical."
+        },
+        {
+          "id": "up",
+          "text": "180°, pointing straight up",
+          "correct": false,
+          "explanation": "Dip is measured downward from the horizontal and lies between 0° and 90°; the needle points down, not up."
+        }
+      ]
     },
     {
       "id": "exam-corner",
       "type": "exam",
-      "say": "Exam Corner. A board-pattern dip-angle question.",
+      "say": "Exam Corner. A board-pattern dip-angle question - take it slowly.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Earth's magnetism and dip angle."
@@ -206,6 +323,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New lesson drafted with discovery widgets; field formulas, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: opens with poles, field and magnetic moment, derives the dipole field formulas with a worked example, then builds Earth's field elements from the dip-needle lab. Targets and numeric answers rechecked by hand."
   }
 }

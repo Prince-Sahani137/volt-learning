@@ -7,13 +7,94 @@
   "chapter": "magnetism-matter",
   "title": "Magnetic materials and the dip needle",
   "language": "en",
-  "estimatedMinutes": 9,
+  "estimatedMinutes": 11,
   "screens": [
     {
-      "id": "magnetic-equator",
+      "id": "every-material-responds",
+      "type": "explain",
+      "say": "A magnet grabs steel, ignores copper, and actually pushes bismuth away. Every material answers a magnet, but in its own way.",
+      "title": "Every material responds to a magnet",
+      "body": "Hold a magnet against a steel spoon and it sticks. Try a copper coin or a plastic ruler and nothing happens. Hang a bismuth crystal from a thread and a strong magnet pushes it away. Every material responds to a magnetic field; the response simply differs in size and in sign.\n\nTo describe the response we use two field-like quantities. The magnetising field H, measured in amperes per metre (A/m), is the field produced by a current or a magnet alone, without help from the material. Inside the material the atomic magnets line up and add their own contribution, giving a magnetisation M, also in A/m: it is the magnetic moment per unit volume.\n\nThe ratio χ = M/H is the magnetic susceptibility, a pure number with no unit. The relative permeability is μr = 1 + χ. A material with χ > 0 is pulled towards the strong part of a field; one with χ < 0 is pushed away from it. These two numbers classify every material in this lesson.",
+      "keyPoints": [
+        "H (A/m) is the applied magnetising field; M (A/m) is the magnetic moment per unit volume the material develops.",
+        "χ = M/H is dimensionless, and the relative permeability is μr = 1 + χ.",
+        "χ > 0 means the material is drawn into the field; χ < 0 means it is pushed out."
+      ]
+    },
+    {
+      "id": "reading-susceptibility",
+      "type": "explain",
+      "say": "Susceptibility is a measured number you can multiply by. Here is the arithmetic, step by step.",
+      "title": "Using χ to find the magnetisation",
+      "body": "Put a material in a known field H, measure the magnetisation M it develops, and χ = M/H follows. For most materials χ is tiny, of order 10⁻⁵, so M is a small fraction of H. Ferromagnets are the exception: their χ can reach thousands, which is why an iron core multiplies the field of a coil so strongly.\n\nThe equation also tells you how the material behaves. For one material χ is fixed (for a paramagnet it falls as temperature rises), so doubling H doubles M. The sign of χ, not its size, decides whether the material is attracted or repelled.",
+      "workedExample": {
+        "title": "Magnetisation from susceptibility",
+        "problem": "A paramagnetic sample has χ = 3.0 × 10⁻⁵. It sits in a field H = 2.0 × 10⁵ A/m. Find its magnetisation M.",
+        "steps": [
+          "Start from χ = M/H, so M = χH.",
+          "Substitute: M = (3.0 × 10⁻⁵)(2.0 × 10⁵) A/m.",
+          "Multiply the numbers: 3.0 × 2.0 = 6.0.",
+          "Multiply the powers of ten: 10⁻⁵ × 10⁵ = 10⁰ = 1.",
+          "So M = 6.0 A/m - tiny next to H = 2.0 × 10⁵ A/m, as expected for a paramagnet."
+        ],
+        "answer": "M = 6.0 A/m"
+      },
+      "keyPoints": [
+        "M = χH; H in A/m gives M in A/m because χ has no unit.",
+        "For a paramagnet χ is of order 10⁻⁵, so M is far smaller than H.",
+        "The sign of χ decides attraction (χ > 0) or repulsion (χ < 0)."
+      ]
+    },
+    {
+      "id": "which-repelled",
+      "type": "predict",
+      "say": "Think about the sign of susceptibility.",
+      "prompt": "Which of these materials is weakly repelled by a strong magnet?",
+      "hint": "A repelled material has χ < 0 and lowers the flux passing through it.",
+      "options": [
+        {
+          "id": "bismuth",
+          "text": "Bismuth",
+          "correct": true,
+          "explanation": "Bismuth is strongly diamagnetic for a diamagnet, with χ < 0, so a strong magnet pushes it away."
+        },
+        {
+          "id": "aluminium",
+          "text": "Aluminium",
+          "correct": false,
+          "explanation": "Aluminium is paramagnetic (χ > 0), so it is weakly attracted, not repelled."
+        },
+        {
+          "id": "iron",
+          "text": "Iron",
+          "correct": false,
+          "explanation": "Iron is ferromagnetic with a large positive χ and is strongly attracted."
+        },
+        {
+          "id": "nickel",
+          "text": "Nickel",
+          "correct": false,
+          "explanation": "Nickel is ferromagnetic and is attracted strongly, like iron."
+        }
+      ]
+    },
+    {
+      "id": "three-classes",
+      "type": "explain",
+      "say": "Three words cover almost every material: diamagnetic, paramagnetic and ferromagnetic.",
+      "title": "The three magnetic classes",
+      "body": "Diamagnetic materials (copper, bismuth, water, gold) have a small negative χ, around −10⁻⁵. Their atoms develop a moment that opposes the applied field, so they are weakly repelled and μr is slightly less than 1. The effect exists in every material, but is swamped whenever the other two effects are stronger.\n\nParamagnetic materials (aluminium, sodium, oxygen) have a small positive χ, from about +10⁻⁵ to +10⁻³. Their atoms have permanent moments that the field partly aligns, so they are weakly attracted and μr is slightly more than 1.\n\nFerromagnetic materials (iron, cobalt, nickel, gadolinium) have χ from hundreds to thousands and are strongly attracted; μr can be 10³ or more. Their moments do not act alone - they lock together in domains, which is the subject of the next screens.",
+      "keyPoints": [
+        "Diamagnetic: χ small and negative (≈ −10⁻⁵), weakly repelled, μr slightly below 1.",
+        "Paramagnetic: χ small and positive, weakly attracted, μr slightly above 1.",
+        "Ferromagnetic: χ huge and positive, strongly attracted, μr in the hundreds or thousands."
+      ]
+    },
+    {
+      "id": "dip-at-equator",
       "type": "explore",
-      "say": "A dip needle tells you the vertical share of Earth's field.",
-      "prompt": "At Earth's magnetic equator the field is horizontal. Keep BH at 20 µT and adjust BV until the dip needle lies flat (δ = 0°).",
+      "say": "A dip needle is a tiny ferromagnet on a pivot. It swings until it lines up with the local field.",
+      "prompt": "At Earth's magnetic equator the field is horizontal. Keep BH at 20 µT and reduce BV until the needle lies flat (δ = 0°).",
       "widget": {
         "kind": "dipNeedle",
         "config": {
@@ -30,60 +111,13 @@
         "op": "==",
         "value": 1
       },
-      "successText": "BV = 0 gives δ = 0°: the needle sits horizontal at the magnetic equator."
+      "successText": "With BV = 0 the field is purely horizontal and δ = 0°: the needle lies flat. Even a 20 µT field is enough to turn a ferromagnetic needle."
     },
     {
-      "id": "three-classes",
-      "type": "explain",
-      "say": "Almost every material responds to a magnet in one of three ways.",
-      "title": "Diamagnetic, paramagnetic and ferromagnetic",
-      "body": "Diamagnetic materials (copper, bismuth, water) have χ slightly less than 0 and are weakly repelled. Paramagnetic materials (aluminium, sodium, oxygen) have small positive χ and are weakly attracted. Ferromagnetic materials (iron, cobalt, nickel) have very large positive χ, form magnetic domains and are strongly attracted. Relative permeability μr = 1 + χ, so μr < 1 for diamagnets and μr ≫ 1 for ferromagnets."
-    },
-    {
-      "id": "which-repelled",
-      "type": "predict",
-      "say": "Think about the sign of susceptibility.",
-      "prompt": "Which material is weakly repelled by a strong magnet?",
-      "hint": "A repelled material lowers the flux passing through it.",
-      "options": [
-        {
-          "id": "bismuth",
-          "text": "Bismuth",
-          "correct": true,
-          "explanation": "Bismuth is strongly diamagnetic for a diamagnet, with χ < 0, so it is repelled."
-        },
-        {
-          "id": "aluminium",
-          "text": "Aluminium",
-          "correct": false,
-          "explanation": "Aluminium is paramagnetic (χ > 0), so it is weakly attracted."
-        },
-        {
-          "id": "iron",
-          "text": "Iron",
-          "correct": false,
-          "explanation": "Iron is ferromagnetic and is strongly attracted, not repelled."
-        },
-        {
-          "id": "nickel",
-          "text": "Nickel",
-          "correct": false,
-          "explanation": "Nickel is ferromagnetic and is attracted strongly."
-        }
-      ]
-    },
-    {
-      "id": "curie-law",
-      "type": "explain",
-      "say": "Thermal jostling weakens paramagnetism.",
-      "title": "Curie's law and the Curie temperature",
-      "body": "For a paramagnetic material, χ ∝ 1/T: heating makes it less magnetic. A ferromagnetic material stays strongly magnetic only below its Curie temperature. Above it, the domain order breaks up and the material becomes paramagnetic. The hysteresis loop records how a ferromagnet responds to a changing magnetising field: retentivity is the leftover magnetism at zero applied field, and coercivity is the reverse field needed to demagnetise it."
-    },
-    {
-      "id": "magnetic-pole",
+      "id": "dip-at-pole",
       "type": "explore",
-      "say": "Now go to the other extreme of Earth's field.",
-      "prompt": "At Earth's magnetic pole the field is vertical. Keep BV at 24 µT and adjust BH until the dip needle hangs straight down (δ = 90°).",
+      "say": "Now the other extreme. Make the field vertical and watch the needle hang.",
+      "prompt": "At Earth's magnetic pole the field is vertical. Keep BV at 24 µT and reduce BH until the needle hangs straight down (δ = 90°).",
       "widget": {
         "kind": "dipNeedle",
         "config": {
@@ -100,7 +134,31 @@
         "op": "==",
         "value": 1
       },
-      "successText": "BH = 0 gives δ = 90°: the needle points straight down at the magnetic pole."
+      "successText": "With BH = 0 the field is vertical and δ = 90°. Earth's field is only about 50 µT, yet it is enough to hold a steel needle in line."
+    },
+    {
+      "id": "domains-and-curie",
+      "type": "explain",
+      "say": "Inside iron, whole blocks of atoms point the same way. Heat breaks those blocks apart.",
+      "title": "Domains and the Curie temperature",
+      "body": "In a ferromagnet the atomic moments in a region about a micrometre across lock together and point the same way; such a region is a domain. In unmagnetised iron the domains point in random directions and cancel out. An applied field grows the domains that already point its way and shrinks the rest, so the sample becomes strongly magnetised. That is why iron multiplies a field while aluminium barely changes it.\n\nThermal jostling competes with this alignment. Each ferromagnet has a Curie temperature Tc above which the domains break up and the material becomes paramagnetic - iron at 770 °C, nickel at 358 °C, cobalt at 1113 °C. Cool it below Tc and the domains re-form.\n\nFor a paramagnet the competition is simpler: χ = C/T (Curie's law), where C is a constant for the material and T is the absolute temperature in kelvin. Heating always weakens the response.",
+      "workedExample": {
+        "title": "Curie's law for a paramagnet",
+        "problem": "A paramagnetic salt has Curie constant C = 1.5 K. Find its susceptibility at T = 300 K and at T = 600 K.",
+        "steps": [
+          "Use Curie's law: χ = C/T, with T in kelvin.",
+          "At 300 K: χ = 1.5 K / 300 K = 5.0 × 10⁻³.",
+          "At 600 K: χ = 1.5 K / 600 K = 2.5 × 10⁻³.",
+          "The temperature doubled, so χ halved - heating weakens the paramagnetic response.",
+          "χ has no unit, so the kelvin units cancel."
+        ],
+        "answer": "χ = 5.0 × 10⁻³ at 300 K, 2.5 × 10⁻³ at 600 K"
+      },
+      "keyPoints": [
+        "A domain is a region where atomic moments point the same way; aligned domains make a ferromagnet strong.",
+        "Above the Curie temperature the domains break up and the material becomes paramagnetic.",
+        "For a paramagnet χ = C/T, so the response weakens as temperature rises."
+      ]
     },
     {
       "id": "heated-iron",
@@ -113,39 +171,44 @@
           "id": "paramagnetic",
           "text": "Paramagnetic",
           "correct": true,
-          "explanation": "Domains break up above the Curie temperature; the moments only align weakly with an applied field, so it becomes paramagnetic."
+          "explanation": "Domains break up above the Curie temperature; the atomic moments then align only weakly with an applied field, so the iron becomes paramagnetic."
         },
         {
           "id": "diamagnetic",
           "text": "Diamagnetic",
           "correct": false,
-          "explanation": "Heating does not remove the atomic moments, so it does not become diamagnetic."
+          "explanation": "Heating does not remove the atomic moments, so the sample does not become diamagnetic; its χ stays positive."
         },
         {
           "id": "ferromagnetic",
           "text": "Still strongly ferromagnetic",
           "correct": false,
-          "explanation": "Ferromagnetic order disappears above the Curie temperature."
+          "explanation": "Ferromagnetic order disappears above the Curie temperature - that is what the Curie temperature means."
         },
         {
           "id": "nonmagnetic",
-          "text": "Completely nonmagnetic at all fields",
+          "text": "Completely nonmagnetic in any field",
           "correct": false,
           "explanation": "It still responds weakly as a paramagnet; it is not immune to magnetic fields."
         }
       ]
     },
     {
-      "id": "retentivity",
+      "id": "hysteresis",
       "type": "explain",
-      "say": "Different ferromagnets suit different jobs.",
-      "title": "Hysteresis: soft vs hard magnets",
-      "body": "A soft ferromagnet such as soft iron has a narrow hysteresis loop: low retentivity and low coercivity, so it magnetises and demagnetises easily. It is ideal for transformer cores and electromagnets. A hard ferromagnet such as steel or alnico has a wide loop: high retentivity and high coercivity, so it keeps its magnetism and suits permanent magnets. Energy lost as heat per cycle is the area enclosed by the hysteresis loop."
+      "say": "Magnetise iron, then switch the field off. How much magnetism survives, and how hard is it to erase?",
+      "title": "Hysteresis: soft and hard magnets",
+      "body": "Plot the magnetisation of a ferromagnet as the applied field H is raised to a maximum, then brought back through zero and reversed. The curve does not retrace itself; it traces a closed hysteresis loop.\n\nTwo numbers describe the loop. Retentivity is the magnetisation left when H returns to zero - how much magnetism the material keeps. Coercivity is the reverse field needed to bring the magnetisation back to zero - how hard the material is to demagnetise. The area enclosed by the loop is the energy dissipated as heat in one complete cycle.\n\nA soft magnet (soft iron, silicon steel) has a narrow loop: small retentivity and coercivity, so it magnetises and demagnetises easily with little loss. That suits transformer cores and electromagnets. A hard magnet (steel, alnico, neodymium-iron-boron) has a wide loop: large retentivity and coercivity, so it keeps its magnetism and suits permanent magnets.",
+      "keyPoints": [
+        "Retentivity is the magnetism left at H = 0; coercivity is the reverse field that erases it.",
+        "The area of the hysteresis loop is the energy lost as heat per cycle.",
+        "Soft magnets (narrow loop) suit transformer cores; hard magnets (wide loop) suit permanent magnets."
+      ]
     },
     {
       "id": "magnetisation",
       "type": "numeric",
-      "say": "Magnetisation M measures magnetic dipole moment per unit volume.",
+      "say": "Magnetisation is magnetic moment per unit volume. Apply M = χH.",
       "prompt": "A paramagnetic material has susceptibility χ = 3.0 × 10⁻⁵. In a magnetic field of intensity H = 2.0 × 10⁵ A/m, find its magnetisation M.",
       "unit": "A/m",
       "answer": 6,
@@ -160,19 +223,58 @@
       "commonSlips": [
         {
           "value": 0.6,
-          "explanation": "Check the powers of ten: 10⁻⁵ × 10⁵ = 1, so M is 3 × 2 = 6 A/m."
+          "explanation": "Check the powers of ten: 10⁻⁵ × 10⁵ = 1, so M is 3.0 × 2.0 = 6.0 A/m."
         },
         {
-          "value": 1.2e-9,
-          "explanation": "That divides instead of multiplying. M = χH, so multiply susceptibility by field intensity."
+          "value": 1.5e-10,
+          "explanation": "That divides instead of multiplying. M = χH, so multiply the susceptibility by the field intensity."
         }
       ],
       "explanation": "M = χH = (3.0 × 10⁻⁵)(2.0 × 10⁵) = 6.0 A/m."
     },
     {
+      "id": "transformer-core",
+      "type": "predict",
+      "say": "Match the shape of the hysteresis loop to the job.",
+      "prompt": "A transformer core is magnetised and demagnetised 50 times a second. Which material should it be made from?",
+      "hint": "You want easy magnetisation and the smallest possible energy loss per cycle.",
+      "options": [
+        {
+          "id": "soft-iron",
+          "text": "Soft iron, with a narrow hysteresis loop",
+          "correct": true,
+          "explanation": "A narrow loop means low coercivity, so the core reverses easily, and a small enclosed area, so little energy is wasted as heat each cycle."
+        },
+        {
+          "id": "steel",
+          "text": "Steel, with a wide hysteresis loop",
+          "correct": false,
+          "explanation": "A wide loop keeps magnetism well, which is what a permanent magnet needs, but it dissipates more energy as heat every cycle."
+        },
+        {
+          "id": "bismuth",
+          "text": "Bismuth, because it is diamagnetic",
+          "correct": false,
+          "explanation": "Bismuth is only weakly repelled by a field and cannot concentrate flux; a core must be a soft ferromagnet."
+        },
+        {
+          "id": "aluminium",
+          "text": "Aluminium, because it is light",
+          "correct": false,
+          "explanation": "Aluminium is paramagnetic with a tiny χ, so it barely concentrates the flux at all."
+        },
+        {
+          "id": "no-core",
+          "text": "No core at all, since air works just as well",
+          "correct": false,
+          "explanation": "Air has μr ≈ 1, so the flux for a given current would be far weaker and the transformer would be very inefficient."
+        }
+      ]
+    },
+    {
       "id": "exam-corner",
       "type": "exam",
-      "say": "Exam Corner. A quick concept question on diamagnetism.",
+      "say": "Exam Corner. A concept question on diamagnetism - read every option carefully.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions comparing magnetic materials."
@@ -186,7 +288,7 @@
             "id": "negative-chi",
             "text": "It has a small negative susceptibility and relative permeability slightly less than 1",
             "correct": true,
-            "explanation": "Diamagnets have χ < 0 and μr = 1 + χ, which is slightly less than 1, so they are weakly repelled."
+            "explanation": "Diamagnets have χ < 0 and μr = 1 + χ, which is slightly less than 1, so they are weakly repelled by a magnet."
           },
           {
             "id": "large-positive",
@@ -204,7 +306,7 @@
             "id": "negative-perm",
             "text": "It has negative relative permeability",
             "correct": false,
-            "explanation": "Relative permeability is slightly less than 1, not negative. Susceptibility is negative."
+            "explanation": "Relative permeability is slightly less than 1, not negative. It is the susceptibility that is negative."
           }
         ]
       }
@@ -222,6 +324,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New lesson drafted with dip-needle discovery tasks; material properties and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: defines H, M, χ and μr before the three classes, uses the dip needle as a field probe, then teaches domains, the Curie temperature and hysteresis. Susceptibility slip value corrected."
   }
 }

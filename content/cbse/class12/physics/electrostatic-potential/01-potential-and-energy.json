@@ -7,8 +7,44 @@
   "chapter": "electrostatic-potential",
   "title": "Potential and potential energy",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "what-potential-means",
+      "type": "explain",
+      "say": "A ball rolls downhill without anyone pushing it. Electric potential is the 'height' that charges roll down.",
+      "title": "Electric potential: height for charge",
+      "body": "Lift a ball and it stores energy; release it and gravity does work as it falls. Electric charges behave in a similar way. Around any charge distribution there is an electric potential, a kind of electrical height. A positive charge tends to move from high potential to low potential, just as the ball rolls from high ground to low ground.\n\nThe potential V at a point is defined as the work done by an external agent in bringing a unit positive charge from infinity to that point without accelerating it. We take the potential at infinity as zero. In symbols, V = W/q, where W is the work in joules and q the charge in coulombs. The SI unit is the volt (V): 1 V = 1 J/C.\n\nPotential is a scalar, not a vector. It has a sign and a size but no direction, so potentials from several charges add like ordinary numbers. That makes potential much easier to combine than the electric field.",
+      "keyPoints": [
+        "Potential is work per unit charge: V = W/q, measured in volts (1 V = 1 J/C).",
+        "Zero potential is taken at infinity.",
+        "Potential is a scalar: it has a sign but no direction."
+      ]
+    },
+    {
+      "id": "potential-of-a-point-charge",
+      "type": "explain",
+      "say": "For a point charge, potential falls as 1/r — not as 1/r² like the field.",
+      "title": "Potential of a point charge",
+      "body": "Carrying a test charge in from infinity against the field of a point charge Q gives the potential\n\nV = kQ/r,\n\nwhere r is the distance from the charge and k = 1/(4πε₀) ≈ 9 × 10⁹ N m² C⁻². The derivation integrates the field, which is why the power of r changes: the field falls as 1/r², but its integral falls as 1/r.\n\nSigns matter. A positive charge gives positive potential everywhere around it; a negative charge gives negative potential. Potential is zero only at infinity for a single charge. Doubling the distance halves the potential, whereas doubling the distance quarters the field.\n\nThe unit check is useful: kQ/r has units (N m²/C²)(C)/m = N m/C = J/C = V.",
+      "keyPoints": [
+        "V = kQ/r for a point charge, measured in volts.",
+        "Potential falls as 1/r, while the field falls as 1/r².",
+        "Positive charge gives positive V; negative charge gives negative V."
+      ],
+      "workedExample": {
+        "title": "Potential near a 2 µC charge",
+        "problem": "Find the potential at a point 2.0 m from a +2.0 µC point charge in air.",
+        "steps": [
+          "Convert: 2.0 µC = 2.0 × 10⁻⁶ C.",
+          "Write V = kQ/r with k = 9 × 10⁹ N m² C⁻².",
+          "Numerator: (9 × 10⁹)(2.0 × 10⁻⁶) = 1.8 × 10⁴ N m²/C.",
+          "Divide by r = 2.0 m: V = 1.8 × 10⁴/2.0.",
+          "V = 9.0 × 10³ V = 9000 V = 9.0 kV."
+        ],
+        "answer": "V = 9.0 × 10³ V"
+      }
+    },
     {
       "id": "find-9kv",
       "type": "explore",
@@ -32,13 +68,6 @@
         "value": 1
       },
       "successText": "At r = 2 m, V = kq/r = (9×10⁹)(2×10⁻⁶)/2 = 9000 V. Every point on that circle is at 9 kV."
-    },
-    {
-      "id": "potential-is-scalar",
-      "type": "explain",
-      "say": "Potential is energy per unit charge. It has a sign, but no direction.",
-      "title": "Potential is a scalar",
-      "body": "The electric potential V at a point is the work needed to bring +1 C from infinity to that point without accelerating it. For a point charge, V = kq/r. V is a scalar: it is a single signed number, so potentials add like ordinary numbers. The unit is the volt (V), and 1 V = 1 J/C."
     },
     {
       "id": "double-distance",
@@ -74,36 +103,16 @@
       ]
     },
     {
-      "id": "zero-potential",
-      "type": "explore",
-      "say": "Two equal and opposite charges. Somewhere the potential is exactly zero.",
-      "prompt": "A +2 µC and a −2 µC charge are 2 m apart. Drag the probe until the potential reads 0 V. Find more than one such point.",
-      "widget": {
-        "kind": "potentialMap",
-        "config": {
-          "q1": 2,
-          "q2": -2,
-          "separation": 2,
-          "initialX": 0.9,
-          "initialY": 0.5,
-          "targetV": 0,
-          "tolerance": 200
-        }
-      },
-      "task": {
-        "description": "Find a point where V = 0.",
-        "metric": "solved",
-        "op": "==",
-        "value": 1
-      },
-      "successText": "Every point on the perpendicular bisector is at 0 V: the two contributions cancel. Zero potential does not mean zero field there."
-    },
-    {
-      "id": "add-scalars",
+      "id": "adding-potentials",
       "type": "explain",
-      "say": "Potentials add like numbers, because they are scalars.",
-      "title": "Add potentials, not vectors",
-      "body": "At any point, add the potential from each charge: V = kq₁/r₁ + kq₂/r₂. Each term keeps its sign, so a positive and a negative charge can cancel. The set of points with the same V is an equipotential surface. Equipotentials are always perpendicular to the electric field lines."
+      "say": "Because potential is a scalar, you simply add the numbers — signs included.",
+      "title": "Adding potentials and equipotentials",
+      "body": "At any point, the total potential is the sum of the potentials from each charge: V = kq₁/r₁ + kq₂/r₂ + … Each term carries the sign of its charge, so a positive and a negative contribution can cancel. This is far simpler than adding fields, where directions must be handled.\n\nA surface on which every point has the same potential is called an equipotential surface. For a single point charge the equipotentials are concentric spheres. No work is done in moving a charge along an equipotential, because there is no change in potential. Equipotential surfaces are always perpendicular to the field lines: if the field had a component along an equipotential, work would be done and the potential would change.\n\nFor two equal and opposite charges, the plane midway between them is at zero potential, yet the field there is not zero. Zero potential and zero field are independent statements.",
+      "keyPoints": [
+        "Add potentials as signed scalars: V = Σ kqᵢ/rᵢ.",
+        "Equipotential surfaces are perpendicular to field lines; no work is done along them.",
+        "Zero potential does not imply zero electric field."
+      ]
     },
     {
       "id": "potential-at-30cm",
@@ -131,6 +140,55 @@
         }
       ],
       "explanation": "V = (9 × 10⁹)(3 × 10⁻⁶) / 0.30 = 9 × 10⁴ V."
+    },
+    {
+      "id": "zero-potential",
+      "type": "explore",
+      "say": "Two equal and opposite charges. Somewhere the potential is exactly zero.",
+      "prompt": "A +2 µC and a −2 µC charge are 2 m apart. Drag the probe until the potential reads 0 V. Find more than one such point.",
+      "widget": {
+        "kind": "potentialMap",
+        "config": {
+          "q1": 2,
+          "q2": -2,
+          "separation": 2,
+          "initialX": 0.9,
+          "initialY": 0.5,
+          "targetV": 0,
+          "tolerance": 200
+        }
+      },
+      "task": {
+        "description": "Find a point where V = 0.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Every point on the perpendicular bisector is at 0 V: the two contributions cancel. Zero potential does not mean zero field there."
+    },
+    {
+      "id": "potential-energy",
+      "type": "explain",
+      "say": "Multiply potential by the charge you place there, and you have potential energy.",
+      "title": "Potential energy and work",
+      "body": "A charge q placed at a point where the potential is V has electric potential energy U = qV. For two point charges, U = kq₁q₂/r. The unit is the joule (J).\n\nPotential energy is what actually drives motion. A positive charge released in a field accelerates towards lower potential, losing U and gaining kinetic energy. A negative charge does the opposite: it accelerates towards higher potential. If only the electric force acts, the decrease in potential energy equals the gain in kinetic energy.\n\nWhen a charge moves between two points with potentials V₁ and V₂, the work done by the field is q(V₁ − V₂), and the work done by an external agent in moving it slowly is q(V₂ − V₁). Moving a charge along an equipotential needs no work at all. These sign conventions are where most exam errors occur, so always ask which agent is doing the work.",
+      "keyPoints": [
+        "U = qV for a charge at potential V; U = kq₁q₂/r for two point charges.",
+        "Positive charges move to lower V, negative charges to higher V.",
+        "Work by the field = q(V₁ − V₂); work by an external agent = q(V₂ − V₁)."
+      ],
+      "workedExample": {
+        "title": "Work done in moving a charge",
+        "problem": "A +4.0 µC charge is moved slowly from infinity to a point at 2.0 × 10⁴ V. Find the work done by the external agent.",
+        "steps": [
+          "At infinity V = 0, so the potential change is ΔV = 2.0 × 10⁴ V.",
+          "Convert: 4.0 µC = 4.0 × 10⁻⁶ C.",
+          "Work by the external agent: W = qΔV.",
+          "W = (4.0 × 10⁻⁶)(2.0 × 10⁴).",
+          "4.0 × 2.0 = 8.0 and 10⁻⁶ × 10⁴ = 10⁻², so W = 8.0 × 10⁻² J."
+        ],
+        "answer": "W = 8.0 × 10⁻² J = 0.080 J"
+      }
     },
     {
       "id": "which-way",
@@ -164,13 +222,6 @@
           "explanation": "The scalar nature of V does not remove the force. The electric field still pushes the charge."
         }
       ]
-    },
-    {
-      "id": "potential-energy",
-      "type": "explain",
-      "say": "Potential becomes energy once you put a charge there.",
-      "title": "Potential energy",
-      "body": "A charge q at a point with potential V has potential energy U = qV. For two point charges, U = kq₁q₂/r. A positive charge naturally moves to lower V; a negative charge moves to higher V. When a charge moves through a potential difference, the change in kinetic energy equals q(V_start − V_end), if no other forces act."
     },
     {
       "id": "exam-corner",
@@ -219,6 +270,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New chapter drafted with discovery widgets; physics, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: introduces potential as electrical height with the volt defined from work, derives V = kQ/r, adds worked examples on potential and work, then practises with the potential probe."
   }
 }

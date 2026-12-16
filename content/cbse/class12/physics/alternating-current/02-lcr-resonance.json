@@ -7,13 +7,127 @@
   "chapter": "alternating-current",
   "title": "Series LCR circuits and resonance",
   "language": "en",
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "tuning-a-radio",
+      "type": "explain",
+      "say": "A radio picks one station out of hundreds using a circuit that responds strongly to one frequency.",
+      "title": "Why a circuit can pick one frequency",
+      "body": "Turn the tuning knob of an old radio and stations slide past one another. Inside, a coil (an inductor), a capacitor and some resistance sit in one series loop, driven by the tiny AC voltage picked up by the antenna. This is a series LCR circuit: L for inductance, C for capacitance, R for resistance. At most frequencies it opposes the signal strongly; at one particular frequency it lets the current through easily, and that station is heard.\n\nRecall what each part does. Resistance R, in ohms (Ω), opposes current and turns electrical energy into heat. Reactance is the frequency-dependent opposition of a coil or capacitor, also in ohms: X_L = 2πfL grows with frequency, while X_C = 1/(2πfC) falls with frequency. Here L is in henries (H), C in farads (F) and f in hertz (Hz). Because the parts are in series, the same current flows through all three at every instant, but the voltages across them do not peak together.\n\nThis lesson answers two questions: how do we combine three out-of-step voltages into a single impedance, and why does the current peak at one special frequency?",
+      "keyPoints": [
+        "A series LCR circuit has one current but three voltages that peak at different times.",
+        "X_L = 2πfL rises with f; X_C = 1/(2πfC) falls with f; both are in ohms.",
+        "Tuning a receiver means finding the frequency where the circuit passes the most current."
+      ]
+    },
+    {
+      "id": "adding-out-of-step",
+      "type": "explain",
+      "say": "You cannot add voltages that peak at different times as plain numbers. Add them as arrows.",
+      "title": "Impedance: adding the voltages correctly",
+      "body": "In a series circuit the current is the same everywhere, so take it as the reference. The resistor's voltage V_R is in phase with the current. The inductor's voltage V_L leads the current by 90 degrees, and the capacitor's voltage V_C lags by 90 degrees. So V_L and V_C point in opposite directions and partly cancel: their net effect is |V_L − V_C|. The resistor's voltage is at right angles to that net reactive voltage.\n\nAdding two perpendicular arrows uses Pythagoras, giving the source voltage V = √(V_R² + (V_L − V_C)²). Divide every voltage by the common current I and you get the impedance Z = √(R² + (X_L − X_C)²), measured in ohms. The circuit then obeys an Ohm's-law-like relation for RMS values: I_rms = V_rms/Z.\n\nThe phase angle between source voltage and current follows from tan φ = (X_L − X_C)/R. Positive φ means the circuit is inductive and voltage leads current; negative φ means it is capacitive and current leads. Never add X_L and X_C - they subtract.",
+      "workedExample": {
+        "title": "Impedance, current and phase",
+        "problem": "A series LCR circuit has R = 30 Ω, X_L = 60 Ω and X_C = 20 Ω. It is connected to a 200 V RMS source. Find Z, the RMS current and the phase angle.",
+        "steps": [
+          "Net reactance: X_L − X_C = 60 − 20 = 40 Ω.",
+          "Impedance: Z = √(30² + 40²) = √(900 + 1600) = √2500 = 50 Ω.",
+          "Current: I_rms = V_rms/Z = 200/50 = 4.0 A.",
+          "Phase: tan φ = 40/30 = 1.33, so φ ≈ 53°, positive because X_L > X_C.",
+          "Check with voltages: V_R = 4.0 × 30 = 120 V, V_L = 240 V, V_C = 80 V, and √(120² + 160²) = 200 V."
+        ],
+        "answer": "Z = 50 Ω, I_rms = 4.0 A, φ ≈ 53° (inductive)"
+      },
+      "keyPoints": [
+        "Z = √(R² + (X_L − X_C)²) in ohms; reactances subtract, they do not add.",
+        "I_rms = V_rms/Z, the AC version of Ohm's law.",
+        "tan φ = (X_L − X_C)/R; positive φ means voltage leads current."
+      ]
+    },
+    {
+      "id": "off-resonance-current",
+      "type": "explore",
+      "say": "Keep the parts fixed and slide only the frequency. Watch the current fall away from its peak.",
+      "prompt": "With R = 30 Ω, L = 0.05 H, C = 10 µF and a 120 V RMS source, adjust only the frequency until the current is 2.00 A.",
+      "widget": {
+        "kind": "lcrLab",
+        "config": {
+          "resistance": 30,
+          "voltage": 120,
+          "initialL": 0.05,
+          "initialC": 10,
+          "initialFrequency": 400,
+          "targetCurrent": 2,
+          "tolerance": 0.03
+        }
+      },
+      "task": {
+        "description": "Reach I = 2.00 A by changing only the frequency.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "2.00 A needs Z = 120/2.00 = 60 Ω, so |X_L − X_C| = √(60² − 30²) ≈ 52 Ω. With these L and C that happens near 157 Hz on the low-frequency side."
+    },
+    {
+      "id": "resonance",
+      "type": "explain",
+      "say": "At one frequency the two reactances cancel exactly. The circuit becomes purely resistive.",
+      "title": "Resonance: when the reactances cancel",
+      "body": "As the frequency rises, X_L grows and X_C shrinks. Somewhere between them the two become equal. At that frequency X_L − X_C = 0, so Z = √(R² + 0) = R: the impedance is at its smallest possible value and the current is at its largest. The circuit behaves as if only the resistor were present, and voltage and current are in phase. This condition is called resonance.\n\nSetting 2πf0L = 1/(2πf0C) and solving gives the resonant frequency f0 = 1/(2π√(LC)), in hertz when L is in henries and C in farads. Notice that f0 depends only on L and C, not on R or on the source voltage. R sets how large the peak current is, not where the peak occurs.\n\nConditions: this is a series circuit and we treat L and C as ideal. At resonance the voltages across L and C can each be much larger than the source voltage, because they are equal and opposite and cancel only in the sum.",
+      "workedExample": {
+        "title": "Finding the resonant frequency",
+        "problem": "A series LCR circuit uses L = 0.05 H and C = 10 µF, with R = 30 Ω and a 120 V RMS source. Find f0 and the current at resonance.",
+        "steps": [
+          "Convert C: 10 µF = 10 × 10⁻⁶ F = 1.0 × 10⁻⁵ F.",
+          "Product: LC = 0.05 × 1.0 × 10⁻⁵ = 5.0 × 10⁻⁷ s².",
+          "Square root: √(5.0 × 10⁻⁷) = 7.07 × 10⁻⁴ s.",
+          "Denominator: 2π × 7.07 × 10⁻⁴ = 4.44 × 10⁻³.",
+          "f0 = 1/(4.44 × 10⁻³) ≈ 225 Hz.",
+          "At resonance Z = R = 30 Ω, so I_rms = 120/30 = 4.0 A."
+        ],
+        "answer": "f0 ≈ 225 Hz, I_rms = 4.0 A"
+      },
+      "keyPoints": [
+        "At resonance X_L = X_C, so Z = R (minimum) and the current is maximum.",
+        "f0 = 1/(2π√(LC)) depends only on L and C.",
+        "At resonance voltage and current are in phase and the power factor is 1."
+      ]
+    },
+    {
+      "id": "resonant-frequency",
+      "type": "numeric",
+      "say": "Use f0 = 1/(2π√(LC)) and convert microfarads to farads first.",
+      "prompt": "A series LCR circuit has L = 0.10 H and C = 25 µF. Find its resonant frequency in hertz.",
+      "unit": "Hz",
+      "answer": 100.7,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "hints": [
+        "Convert C: 25 µF = 25 × 10⁻⁶ F.",
+        "LC = 0.10 × 25 × 10⁻⁶ = 2.5 × 10⁻⁶ s².",
+        "√(2.5 × 10⁻⁶) = 1.58 × 10⁻³ s, so f0 = 1/(2π × 1.58 × 10⁻³)."
+      ],
+      "commonSlips": [
+        {
+          "value": 632,
+          "explanation": "That is 1/√(LC), which forgets the 2π in f0 = 1/(2π√(LC))."
+        },
+        {
+          "value": 0.1007,
+          "explanation": "That leaves C in microfarads instead of converting to 25 × 10⁻⁶ F, so the answer is too small by a factor of 1000."
+        }
+      ],
+      "explanation": "f0 = 1/(2π√(0.10 × 25 × 10⁻⁶)) = 1/(2π × 1.58 × 10⁻³) ≈ 101 Hz."
+    },
     {
       "id": "resonance-peak",
       "type": "explore",
-      "say": "Tune the circuit until its current curve peaks.",
-      "prompt": "The source is 120 V RMS and R = 30 Ω. Tune the frequency, L and C so the RMS current reaches its maximum of 4.00 A.",
+      "say": "Now tune the circuit yourself until the current curve peaks at 4.00 A.",
+      "prompt": "The source is 120 V RMS and R = 30 Ω. Adjust the frequency, L and C until the RMS current reaches its maximum possible value, 4.00 A.",
       "widget": {
         "kind": "lcrLab",
         "config": {
@@ -32,85 +146,70 @@
         "op": "==",
         "value": 1
       },
-      "successText": "At resonance XL = XC, the reactances cancel, Z = R = 30 Ω and I = 120/30 = 4.00 A. Here f0 = 1/(2π√(LC)) ≈ 225 Hz."
-    },
-    {
-      "id": "impedance",
-      "type": "explain",
-      "say": "In series, voltages add as phasors while current is common.",
-      "title": "Impedance of a series LCR circuit",
-      "body": "For a series LCR circuit, the net reactance is XL − XC, so the impedance is Z = √(R² + (XL − XC)²). The RMS current is I = V/Z. The phase angle satisfies tan φ = (XL − XC)/R: positive φ means voltage leads current (inductive), negative φ means current leads voltage (capacitive). Resonance happens at f0 = 1/(2π√(LC)), where XL = XC, Z is minimum and current is maximum."
+      "successText": "At resonance X_L = X_C, the reactances cancel, Z = R = 30 Ω and I = 120/30 = 4.00 A. One way there is L = 0.05 H, C = 10 µF and f = 225 Hz."
     },
     {
       "id": "resonance-phase",
       "type": "predict",
-      "say": "Use the resonance condition XL = XC.",
+      "say": "Use the resonance condition X_L = X_C.",
       "prompt": "At resonance in a series LCR circuit, which statement is true?",
-      "hint": "What is the net reactance when XL = XC?",
+      "hint": "What happens to the net reactance when X_L = X_C?",
       "options": [
         {
           "id": "in-phase",
           "text": "Voltage and current are in phase and the power factor is 1",
           "correct": true,
-          "explanation": "XL = XC makes the reactances cancel, Z = R and φ = 0, so voltage and current are in phase with cos φ = 1."
+          "explanation": "X_L = X_C makes the reactances cancel, so Z = R, φ = 0 and cos φ = 1. The circuit behaves like a pure resistor."
         },
         {
           "id": "voltage-leads",
-          "text": "Voltage leads current by 90°",
+          "text": "Voltage leads current by 90 degrees",
           "correct": false,
-          "explanation": "That happens at high frequency where the circuit behaves inductively, not at resonance."
+          "explanation": "That happens well above resonance, where X_L > X_C and the circuit is strongly inductive."
         },
         {
           "id": "current-leads",
-          "text": "Current leads voltage by 90°",
+          "text": "Current leads voltage by 90 degrees",
           "correct": false,
-          "explanation": "That happens at low frequency where the capacitor dominates, not at resonance."
+          "explanation": "That happens well below resonance, where X_C > X_L and the capacitor dominates."
         },
         {
           "id": "zero-current",
           "text": "Current is zero and impedance is infinite",
           "correct": false,
-          "explanation": "At resonance impedance is minimum (Z = R) and current is maximum."
+          "explanation": "At resonance the impedance is minimum (Z = R) and the current is maximum, not zero."
         }
       ]
     },
     {
-      "id": "half-current",
-      "type": "explore",
-      "say": "Move away from resonance and the current drops.",
-      "prompt": "Keep R = 30 Ω, L = 0.05 H and C = 10 µF. Change only the frequency until the RMS current is 2.00 A.",
-      "widget": {
-        "kind": "lcrLab",
-        "config": {
-          "resistance": 30,
-          "voltage": 120,
-          "initialL": 0.05,
-          "initialC": 10,
-          "initialFrequency": 400,
-          "targetCurrent": 2,
-          "tolerance": 0.03
-        }
-      },
-      "task": {
-        "description": "Reach I = 2.00 A.",
-        "metric": "solved",
-        "op": "==",
-        "value": 1
-      },
-      "successText": "2.00 A needs Z = 60 Ω, so |XL − XC| = √(60² − 30²) ≈ 52 Ω. With these L and C that happens near 156 Hz on the low-frequency side."
-    },
-    {
-      "id": "power-factor",
+      "id": "power-factor-and-q",
       "type": "explain",
-      "say": "Not all of the apparent power does useful work.",
-      "title": "Power factor and wattless current",
-      "body": "Real power in a series LCR circuit is P = V_rms I_rms cos φ = I_rms² R. The power factor cos φ = R/Z. At resonance Z = R, so cos φ = 1 and the source delivers maximum power. Far from resonance Z is large, cos φ is small, and much of the current is wattless. The sharpness of the resonance curve is described by the quality factor Q = ω0L/R = (1/R)√(L/C): a larger Q gives a narrower, taller resonance peak."
+      "say": "A sharp peak tunes precisely; a broad peak is easier to hit. Q measures that sharpness.",
+      "title": "Power factor and sharpness",
+      "body": "Real power in a series LCR circuit is P = V_rms I_rms cos φ, and because V_rms cos φ = I_rms R this is also P = I_rms² R. Only the resistor dissipates energy; the coil and capacitor store energy and return it. The power factor is cos φ = R/Z. At resonance Z = R, so cos φ = 1 and the source delivers the largest possible power for that current.\n\nThe sharpness of the current peak is described by the quality factor Q = ω0L/R = (1/R)√(L/C), a pure number. A high-Q circuit has a tall, narrow peak: it responds to a narrow band of frequencies and rejects nearby stations, exactly what a radio tuner needs. A low-Q circuit has a broad, gentle peak.\n\nQ is also the ratio f0/Δf, where Δf is the full width of the resonance curve at half the maximum power, that is, at current I_max/√2. A circuit with Q = 50 at f0 = 500 Hz therefore has Δf = 10 Hz.",
+      "workedExample": {
+        "title": "Power factor and Q",
+        "problem": "For the circuit with R = 30 Ω, L = 0.05 H and C = 10 µF (f0 ≈ 225 Hz, I = 4.0 A at resonance), find the power factor, the real power at resonance and Q.",
+        "steps": [
+          "At resonance X_L = X_C, so Z = R = 30 Ω and cos φ = R/Z = 30/30 = 1.",
+          "Real power: P = I_rms² R = (4.0)² × 30 = 16 × 30 = 480 W.",
+          "Check: V_rms I_rms cos φ = 120 × 4.0 × 1 = 480 W.",
+          "ω0 = 2πf0 = 2π × 225 = 1.41 × 10³ rad/s.",
+          "Q = ω0L/R = (1.41 × 10³ × 0.05)/30 = 70.7/30 ≈ 2.4."
+        ],
+        "answer": "cos φ = 1, P = 480 W, Q ≈ 2.4"
+      },
+      "keyPoints": [
+        "P = I_rms² R = V_rms I_rms cos φ, with cos φ = R/Z.",
+        "At resonance Z = R, so cos φ = 1 and the power is maximum.",
+        "Q = ω0L/R = f0/Δf; higher Q means a sharper, narrower resonance."
+      ]
     },
     {
       "id": "lcr-current",
       "type": "numeric",
       "say": "Subtract the reactances; never add them.",
-      "prompt": "A series LCR circuit has R = 30 Ω, XL = 60 Ω and XC = 20 Ω. It is connected to a 200 V RMS source. Find the RMS current.",
+      "prompt": "A series LCR circuit has R = 30 Ω, X_L = 60 Ω and X_C = 20 Ω. It is connected to a 200 V RMS source. Find the RMS current.",
       "unit": "A",
       "answer": 4,
       "tolerance": {
@@ -118,17 +217,17 @@
         "value": 0.01
       },
       "hints": [
-        "First find Z = √(R² + (XL − XC)²).",
-        "XL − XC = 40 Ω, so Z = √(30² + 40²) = 50 Ω."
+        "First find Z = √(R² + (X_L − X_C)²).",
+        "X_L − X_C = 40 Ω, so Z = √(30² + 40²) = 50 Ω."
       ],
       "commonSlips": [
         {
           "value": 6.67,
-          "explanation": "That is V/R = 200/30, ignoring the reactances. Impedance is larger than R here."
+          "explanation": "That is V/R = 200/30, ignoring the reactances. The impedance here is larger than R."
         },
         {
           "value": 2.34,
-          "explanation": "That comes from using XL + XC = 80 Ω. In series the capacitive and inductive reactances subtract."
+          "explanation": "That comes from adding X_L + X_C = 80 Ω. In series the inductive and capacitive reactances subtract."
         }
       ],
       "explanation": "Z = √(30² + (60 − 20)²) = √(900 + 1600) = 50 Ω, so I = V/Z = 200/50 = 4.0 A."
@@ -137,46 +236,39 @@
       "id": "above-resonance",
       "type": "predict",
       "say": "Start at resonance, then raise the frequency slightly.",
-      "prompt": "In a series LCR circuit, the frequency is increased slightly above the resonant frequency. How does the circuit behave?",
-      "hint": "XL = 2πfL rises with f while XC = 1/(2πfC) falls with f.",
+      "prompt": "In a series LCR circuit the frequency is increased slightly above the resonant frequency. How does the circuit behave?",
+      "hint": "X_L = 2πfL rises with f while X_C = 1/(2πfC) falls with f.",
       "options": [
         {
           "id": "inductive",
           "text": "Inductive: current lags voltage",
           "correct": true,
-          "explanation": "Above resonance XL > XC, so the net reactance is inductive and current lags voltage."
+          "explanation": "Above resonance X_L > X_C, so the net reactance is inductive and the current lags the voltage."
         },
         {
           "id": "capacitive",
           "text": "Capacitive: current leads voltage",
           "correct": false,
-          "explanation": "Capacitive behaviour occurs below resonance, where XC > XL."
+          "explanation": "Capacitive behaviour occurs below resonance, where X_C > X_L."
         },
         {
           "id": "resistive",
           "text": "Purely resistive: current is in phase",
           "correct": false,
-          "explanation": "Purely resistive behaviour occurs exactly at resonance."
+          "explanation": "Purely resistive behaviour occurs exactly at resonance, where X_L = X_C."
         },
         {
           "id": "no-current",
           "text": "Current stops completely",
           "correct": false,
-          "explanation": "Current falls as you move off resonance, but it does not become zero at finite impedance."
+          "explanation": "The current falls as you move off resonance, but with a finite impedance it does not become zero."
         }
       ]
     },
     {
-      "id": "q-factor",
-      "type": "explain",
-      "say": "Q tells you how selective a resonant circuit is.",
-      "title": "Quality factor",
-      "body": "The quality factor of a series LCR circuit is Q = ω0L/R = (1/R)√(L/C) = f0/Δf, where Δf is the full width of the resonance curve at half maximum power. A high-Q circuit resonates sharply and is useful for tuning a radio receiver to one station while rejecting nearby frequencies. A low-Q circuit has a broad, gentle resonance."
-    },
-    {
       "id": "exam-corner",
       "type": "exam",
-      "say": "Exam Corner. A direct resonance calculation.",
+      "say": "Exam Corner. A direct resonance calculation - no hints unless you need them.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on current at resonance in a series LCR circuit."
@@ -220,6 +312,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New lesson drafted with LCR tuning tasks; impedance, resonance frequency, power factor and numeric slips rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: opens with the radio-tuning problem, revises resistance and reactance in plain language, builds impedance by phasor addition with a fully worked example, then derives resonance, Q and power factor before the tuning labs."
   }
 }

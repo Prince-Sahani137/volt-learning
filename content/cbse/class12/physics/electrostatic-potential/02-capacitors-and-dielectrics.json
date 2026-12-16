@@ -7,8 +7,45 @@
   "chapter": "electrostatic-potential",
   "title": "Capacitors and dielectrics",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "what-a-capacitor-is",
+      "type": "explain",
+      "say": "A camera flash dumps a lot of energy in a moment. A capacitor is the small store that makes that possible.",
+      "title": "What a capacitor is",
+      "body": "A capacitor is a pair of conductors separated by an insulator, used to store charge and energy. In its simplest form it is two parallel metal plates with an air gap or a plastic sheet between them. Connect a battery and one plate gains charge +Q while the other gains −Q; the battery has pumped charge from one plate to the other.\n\nThe charge Q a capacitor holds is proportional to the potential difference V across it. The constant of proportionality is the capacitance C:\n\nQ = CV, so C = Q/V.\n\nThe SI unit of capacitance is the farad (F), where 1 F = 1 C/V. One farad is enormous — most laboratory capacitors are in microfarads (10⁻⁶ F) or picofarads (10⁻¹² F). Capacitance depends on the geometry of the plates and on the material between them, not on the voltage applied.",
+      "keyPoints": [
+        "A capacitor stores equal and opposite charge on two conductors separated by an insulator.",
+        "C = Q/V, measured in farads (1 F = 1 C/V).",
+        "1 µF = 10⁻⁶ F and 1 pF = 10⁻¹² F."
+      ]
+    },
+    {
+      "id": "parallel-plate-formula",
+      "type": "explain",
+      "say": "For flat plates, capacitance is set by area, gap and the material in between.",
+      "title": "Capacitance of parallel plates",
+      "body": "For two parallel plates of area A separated by a distance d, with vacuum or air between them, the capacitance is\n\nC = ε₀A/d,\n\nwhere ε₀ = 8.854 × 10⁻¹² F/m. The formula makes physical sense: larger plates hold more charge at the same voltage, and a smaller gap lets the plates' charges attract each other more strongly, so more charge is stored for the same V.\n\nIf the gap is filled with a dielectric of dielectric constant K (also written ε_r), the capacitance is multiplied by K: C = ε₀KA/d. K is a pure number, equal to 1 for air and about 80 for water.\n\nThe units must be SI: area in m² and gap in metres, not millimetres. A millimetre error changes the answer by a factor of 1000.",
+      "keyPoints": [
+        "C = ε₀A/d for air; C = ε₀KA/d with a dielectric.",
+        "Bigger area or smaller gap means more capacitance.",
+        "Convert mm to m and cm² to m² before substituting."
+      ],
+      "workedExample": {
+        "title": "Capacitance of a parallel-plate capacitor",
+        "problem": "A capacitor has plate area 0.010 m² and plate separation 1.0 mm, with air between the plates. Find its capacitance.",
+        "steps": [
+          "Convert the gap: 1.0 mm = 1.0 × 10⁻³ m.",
+          "Write C = ε₀A/d.",
+          "Substitute: C = (8.854 × 10⁻¹² F/m)(0.010 m²)/(1.0 × 10⁻³ m).",
+          "Multiply the numerator: 8.854 × 10⁻¹² × 0.010 = 8.854 × 10⁻¹⁴ F m.",
+          "Divide by 1.0 × 10⁻³ m: C = 8.854 × 10⁻¹¹ F.",
+          "Convert to picofarads: 8.854 × 10⁻¹¹ × 10¹² = 88.5 pF."
+        ],
+        "answer": "C ≈ 8.9 × 10⁻¹¹ F = 88.5 pF"
+      }
+    },
     {
       "id": "double-capacitance",
       "type": "explore",
@@ -33,13 +70,6 @@
         "value": 1
       },
       "successText": "Halving d doubles C: 88.5 pF becomes 177 pF. Doubling the area or adding a dielectric with K = 2 would do the same."
-    },
-    {
-      "id": "capacitance-formula",
-      "type": "explain",
-      "say": "For parallel plates, capacitance comes from geometry.",
-      "title": "C = ε₀A/d",
-      "body": "A parallel-plate capacitor stores charge on two plates separated by a gap. Its capacitance is C = ε₀A/d for air, or C = ε₀KA/d with a dielectric of constant K. Bigger plates and a smaller gap mean more capacitance. The unit is the farad (F); 1 pF = 10⁻¹² F."
     },
     {
       "id": "pull-plates-apart",
@@ -75,6 +105,30 @@
       ]
     },
     {
+      "id": "q-equals-cv",
+      "type": "explain",
+      "say": "The battery fixes the voltage; the capacitor decides how much charge that voltage buys.",
+      "title": "Charge, voltage and the battery",
+      "body": "Once you know C, the charge stored at a given voltage follows from Q = CV. A 100 pF capacitor at 12 V holds 1.2 × 10⁻⁹ C, a tiny amount of charge, but enough to deliver a short burst of current.\n\nWhether the battery stays connected changes everything. With the battery connected, V is fixed by the battery and Q adjusts when C changes. With the battery disconnected, the charge Q has nowhere to go, so Q stays fixed and V = Q/C adjusts when C changes.\n\nThis single distinction answers most capacitor questions. Pull the plates apart with the battery connected and C falls, so Q falls too. Pull them apart after disconnecting and C falls while Q stays fixed, so V rises — sometimes enough to spark across the gap.",
+      "keyPoints": [
+        "Q = CV relates stored charge, capacitance and voltage.",
+        "Battery connected: V is fixed and Q follows C.",
+        "Battery disconnected: Q is fixed and V = Q/C changes with C."
+      ],
+      "workedExample": {
+        "title": "Charge on a capacitor",
+        "problem": "An 88.5 pF capacitor is connected to a 10 V battery. Find the charge on its plates.",
+        "steps": [
+          "Convert: 88.5 pF = 88.5 × 10⁻¹² F.",
+          "Write Q = CV.",
+          "Substitute: Q = (88.5 × 10⁻¹²)(10).",
+          "Multiply: 88.5 × 10 = 885, so Q = 885 × 10⁻¹² C.",
+          "Convert to picocoulombs: Q = 885 pC."
+        ],
+        "answer": "Q = 8.85 × 10⁻¹⁰ C = 885 pC"
+      }
+    },
+    {
       "id": "charge-to-1771",
       "type": "explore",
       "say": "Now set the charge instead of the capacitance.",
@@ -98,13 +152,6 @@
         "value": 1
       },
       "successText": "Q = CV. At 10 V the capacitance must be 177 pF, so halving the gap works. Doubling the voltage at 88.5 pF gives the same charge."
-    },
-    {
-      "id": "q-equals-cv",
-      "type": "explain",
-      "say": "The battery fixes voltage; the capacitor stores charge.",
-      "title": "Q = CV",
-      "body": "For a capacitor of capacitance C held at voltage V, the charge on the positive plate is Q = CV. While the battery stays connected, V is fixed and Q follows C. If you disconnect the battery first, Q stays fixed instead and V changes when C changes. That difference decides most exam questions."
     },
     {
       "id": "plate-area-numeric",
@@ -132,6 +179,18 @@
         }
       ],
       "explanation": "C = (8.854 × 10⁻¹²)(0.010)/(1.0 × 10⁻³) = 8.85 × 10⁻¹¹ F = 88.5 pF."
+    },
+    {
+      "id": "dielectrics",
+      "type": "explain",
+      "say": "A dielectric is an insulator that polarises in the gap and lets the capacitor store more.",
+      "title": "Dielectrics",
+      "body": "A dielectric is an insulating material placed between the plates. Its molecules stretch or rotate so that their positive ends lean towards the negative plate and their negative ends towards the positive plate. This polarisation creates an internal field opposite to the applied field, weakening the net field in the gap.\n\nWith the battery still connected, the voltage stays fixed. A weaker field for the same voltage means the plates can hold more charge, so C rises by the factor K and Q = CV rises with it.\n\nWith the battery disconnected, the charge is fixed instead. Inserting the dielectric raises C, so V = Q/C falls, and the stored energy U = Q²/(2C) falls too. The dielectric is pulled into the gap, and the energy difference appears as mechanical work. The value K = 1 corresponds to air; typical solids have K between 2 and 8.",
+      "keyPoints": [
+        "A dielectric polarises and reduces the field inside the capacitor.",
+        "C becomes K times larger: C = ε₀KA/d.",
+        "Battery connected: Q rises. Battery disconnected: V and U fall."
+      ]
     },
     {
       "id": "insert-dielectric",
@@ -169,9 +228,26 @@
     {
       "id": "stored-energy",
       "type": "explain",
-      "say": "A charged capacitor is a small energy store.",
-      "title": "Energy stored",
-      "body": "A charged capacitor stores energy U = ½CV² = ½QV = Q²/(2C). With the battery connected, inserting a dielectric raises C, so Q and U rise. With the battery disconnected, Q is fixed, so inserting a dielectric lowers V and lowers U. Energy density in a uniform field is ½ε₀E² (or ½ε₀KE² in a dielectric)."
+      "say": "The energy in a capacitor is the work done charging it, and it grows with the square of the voltage.",
+      "title": "Energy stored in a capacitor",
+      "body": "Charging a capacitor is like filling a tank: the first charge is easy to add, but later charges are pushed against the growing voltage. Adding up all that work gives the stored energy\n\nU = ½CV² = ½QV = Q²/(2C).\n\nThe factor ½ appears because the voltage rises from zero to V as the charge builds, so the average voltage during charging is V/2. All three forms are equivalent through Q = CV; choose whichever matches the quantities you know.\n\nThe energy is stored in the electric field between the plates. For a uniform field, the energy per unit volume is ½ε₀E² in air, or ½ε₀KE² inside a dielectric. This is why a capacitor can deliver a large burst of power — a camera flash or a defibrillator charges slowly and then releases its energy in milliseconds.",
+      "keyPoints": [
+        "U = ½CV² = ½QV = Q²/(2C), measured in joules.",
+        "The ½ comes from the voltage rising from 0 to V during charging.",
+        "Energy density in a field is ½ε₀E² (or ½ε₀KE² in a dielectric)."
+      ],
+      "workedExample": {
+        "title": "Energy in a charged capacitor",
+        "problem": "A 100 pF capacitor is charged to 12 V. Find the energy stored.",
+        "steps": [
+          "Convert: 100 pF = 100 × 10⁻¹² F = 1.0 × 10⁻¹⁰ F.",
+          "Write U = ½CV².",
+          "Square the voltage: 12² = 144 V².",
+          "Multiply: (1.0 × 10⁻¹⁰)(144) = 1.44 × 10⁻⁸ J.",
+          "Halve it: U = 7.2 × 10⁻⁹ J."
+        ],
+        "answer": "U = 7.2 × 10⁻⁹ J"
+      }
     },
     {
       "id": "exam-corner",
@@ -220,6 +296,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New chapter drafted with discovery widgets; physics, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: defines capacitance and the farad before any formula, derives C = ε₀A/d, adds worked examples for charge and energy, then explores plates and dielectrics in the lab."
   }
 }

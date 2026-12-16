@@ -7,12 +7,94 @@
   "chapter": "wave-optics",
   "title": "Young's double slit",
   "language": "en",
-  "estimatedMinutes": 9,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "two-slits-many-stripes",
+      "type": "explain",
+      "say": "Shine one colour through two narrow slits and you get many stripes. Let's see why.",
+      "title": "Two slits, many stripes",
+      "body": "Light is a wave: an oscillation that carries energy from place to place. The wavelength λ is the distance from one crest to the next. For visible light λ is between about 400 nm and 700 nm, where 1 nm = 10⁻⁹ m. A ray is simply a line showing the direction the wave travels.\n\nIn 1801 Thomas Young let a single colour of light fall on two very narrow slits a small distance d apart, then looked at a screen a distance D beyond them. Instead of two bright lines, he saw a row of evenly spaced bright and dark bands called fringes.\n\nThe pattern is not made by light bouncing off the slit edges. It comes from the two waves overlapping on the screen and adding or cancelling. This lesson works out how the spacing of the fringes depends on λ, d and D.",
+      "keyPoints": [
+        "Light is a wave with wavelength λ; visible λ is roughly 400–700 nm.",
+        "Two narrow slits produce alternating bright and dark fringes on a screen.",
+        "The pattern comes from superposition of the two waves, not from the slit edges."
+      ]
+    },
+    {
+      "id": "path-difference",
+      "type": "explain",
+      "say": "Waves that arrive in step add to brightness; waves that arrive out of step cancel.",
+      "title": "In step, out of step: path difference",
+      "body": "Two waves that meet at a point add. If a crest meets a crest, they reinforce: constructive interference, and the point is bright. If a crest meets a trough, they cancel: destructive interference, and the point is dark. This adding of waves is called superposition.\n\nWhat decides whether they are in step is the path difference Δ: the extra distance one wave travels compared with the other. If Δ = 0, λ, 2λ, … (a whole number of wavelengths, nλ), the waves arrive in step and the point is bright. If Δ = λ/2, 3λ/2, … ((n + ½)λ), they arrive exactly out of step and the point is dark.\n\nFor a steady pattern the two sources must be coherent: same frequency and a constant phase difference. In Young's experiment this is arranged by taking one source and splitting it with the double slit. Monochromatic means a single wavelength, so each colour would make its own pattern.",
+      "keyPoints": [
+        "Constructive interference: Δ = nλ, giving a bright fringe.",
+        "Destructive interference: Δ = (n + ½)λ, giving a dark fringe.",
+        "Coherent sources have the same frequency and a fixed phase difference; monochromatic means one wavelength."
+      ]
+    },
+    {
+      "id": "whole-wavelengths",
+      "type": "predict",
+      "say": "A whole number of wavelengths means the waves arrive in step.",
+      "prompt": "At a point on the screen the path difference between the two slits is exactly 2λ. What do you see there?",
+      "hint": "Whole-number path differences give constructive interference.",
+      "options": [
+        {
+          "id": "bright",
+          "text": "A bright fringe",
+          "correct": true,
+          "explanation": "Δ = 2λ is a whole number of wavelengths (n = 2), so crests meet crests. The point is a bright fringe."
+        },
+        {
+          "id": "dark",
+          "text": "A dark fringe",
+          "correct": false,
+          "explanation": "Dark fringes need a half-wavelength offset, Δ = (n + ½)λ, not a whole number."
+        },
+        {
+          "id": "half",
+          "text": "Half brightness",
+          "correct": false,
+          "explanation": "At an exact whole-wavelength path difference the waves add fully; the intensity is a maximum, not half."
+        },
+        {
+          "id": "nothing",
+          "text": "No pattern at that point",
+          "correct": false,
+          "explanation": "Every point on the screen receives both waves and has a definite path difference, so every point has a definite brightness."
+        }
+      ]
+    },
+    {
+      "id": "fringe-formula",
+      "type": "explain",
+      "say": "The fringe spacing follows from geometry: β = λD/d, once all three lengths are in the same unit.",
+      "title": "From geometry to the fringe width",
+      "body": "Label the two slits S₁ and S₂, separated by d. A point P on the screen is a distance y from the centre line, and the screen is D from the slits, with D much larger than d. The path difference is Δ = S₂P − S₁P. For small angles, drawing the geometry gives Δ ≈ d sin θ, where θ is the angle of P from the centre.\n\nBright fringes occur where Δ = nλ, so d sin θ = nλ. For small θ, sin θ ≈ tan θ = y/D, so d y/D = nλ and y = nλD/d. The distance between neighbouring bright fringes is therefore β = λD/d. Here λ, D and d must all be in the same unit (metres); then β comes out in metres.\n\nThe result assumes monochromatic coherent light, narrow slits, D ≫ d and small angles. It is the spacing between the centres of adjacent bright fringes, and also between adjacent dark fringes.",
+      "workedExample": {
+        "title": "Fringe width from λ, d and D",
+        "problem": "In a double-slit experiment λ = 600 nm, d = 0.30 mm and D = 1.0 m. Find the fringe width in millimetres.",
+        "steps": [
+          "Convert to metres: λ = 600 × 10⁻⁹ m = 6.0 × 10⁻⁷ m.",
+          "d = 0.30 mm = 0.30 × 10⁻³ m = 3.0 × 10⁻⁴ m. D = 1.0 m.",
+          "Use β = λD/d.",
+          "β = (6.0 × 10⁻⁷ m × 1.0 m)/(3.0 × 10⁻⁴ m).",
+          "The numerator is 6.0 × 10⁻⁷ m²; dividing by 3.0 × 10⁻⁴ m gives 2.0 × 10⁻³ m.",
+          "Convert to millimetres: 2.0 × 10⁻³ m = 2.0 mm."
+        ],
+        "answer": "β = 2.0 mm"
+      },
+      "keyPoints": [
+        "β = λD/d; with λ, d and D in metres, β comes out in metres.",
+        "Bright: d sin θ = nλ. Dark: d sin θ = (n + ½)λ.",
+        "Valid for coherent monochromatic light, narrow slits, D ≫ d and small angles."
+      ]
+    },
     {
       "id": "fringe-2mm",
       "type": "explore",
-      "say": "Two slits make a striped pattern. Widen the fringe spacing to 2.00 mm.",
+      "say": "Adjust the lab until the fringe spacing is 2.00 mm.",
       "prompt": "Adjust the wavelength, slit separation and screen distance until the fringe width is 2.00 mm.",
       "widget": {
         "kind": "interferenceLab",
@@ -30,52 +112,45 @@
         "op": "==",
         "value": 1
       },
-      "successText": "With λ = 600 nm, d = 0.30 mm and D = 1.0 m, β = λD/d = (600 × 10⁻⁹ × 1.0)/(0.30 × 10⁻³) = 2.0 mm."
-    },
-    {
-      "id": "fringe-formula",
-      "type": "explain",
-      "say": "Fringe width is one wavelength-scaled geometry ratio.",
-      "title": "β = λD / d",
-      "body": "In Young's double slit, light from two narrow slits overlaps on a screen. At the centre the path difference is zero, so the waves arrive in phase and the screen is bright. Moving up the screen, the path difference grows and the brightness alternates. Bright fringes occur where the path difference is nλ; dark fringes where it is (n + ½)λ. The spacing between neighbouring bright fringes is β = λD/d, where D is the slit-to-screen distance and d is the slit separation."
+      "successText": "One solution is λ = 600 nm, d = 0.30 mm and D = 1.0 m: β = (6.0 × 10⁻⁷ × 1.0)/(3.0 × 10⁻⁴) = 2.0 × 10⁻³ m = 2.0 mm."
     },
     {
       "id": "longer-wavelength",
       "type": "predict",
-      "say": "Read the formula as a proportion.",
+      "say": "Read β = λD/d as a proportion: what happens when λ grows?",
       "prompt": "In a double-slit experiment, the wavelength of the light is increased while everything else stays the same. What happens to the fringe width?",
-      "hint": "β is proportional to λ.",
+      "hint": "β is directly proportional to λ.",
       "options": [
         {
           "id": "wider",
           "text": "It increases",
           "correct": true,
-          "explanation": "β = λD/d, so doubling the wavelength doubles the fringe width."
+          "explanation": "β = λD/d. With D and d fixed, doubling λ doubles β, so the fringes spread farther apart."
         },
         {
           "id": "narrower",
           "text": "It decreases",
           "correct": false,
-          "explanation": "A larger λ means a larger path difference per millimetre, so fringes spread further apart."
+          "explanation": "That would need a shorter wavelength or a larger slit separation. A longer λ gives a larger path difference across the screen."
         },
         {
           "id": "same",
           "text": "It stays the same",
           "correct": false,
-          "explanation": "β depends on λ directly; only the fringe pattern's position on the screen would change if λ were irrelevant."
+          "explanation": "β depends directly on λ, so changing λ changes the spacing."
         },
         {
           "id": "disappear",
           "text": "The pattern disappears",
           "correct": false,
-          "explanation": "Interference still occurs. Changing λ only rescales the spacing."
+          "explanation": "Interference still happens; changing λ only rescales the pattern. The fringes remain visible if the light stays coherent."
         }
       ]
     },
     {
       "id": "beta-numeric",
       "type": "numeric",
-      "say": "Convert nanometres and millimetres to metres first.",
+      "say": "Convert nanometres and millimetres to metres before substituting.",
       "prompt": "In a double-slit experiment, λ = 500 nm, d = 0.25 mm and D = 2.0 m. Find the fringe width in millimetres.",
       "unit": "mm",
       "answer": 4,
@@ -84,8 +159,8 @@
         "value": 0.01
       },
       "hints": [
-        "β = λD/d.",
-        "β = (500 × 10⁻⁹ × 2.0)/(0.25 × 10⁻³), then convert to mm."
+        "Use β = λD/d.",
+        "β = (500 × 10⁻⁹ × 2.0)/(0.25 × 10⁻³), then convert metres to millimetres."
       ],
       "commonSlips": [
         {
@@ -95,41 +170,36 @@
         {
           "value": 0.004,
           "explanation": "That is the fringe width in metres; the question asks for millimetres."
+        },
+        {
+          "value": 8,
+          "explanation": "That doubles the answer, as if D were 4.0 m. Use D = 2.0 m."
         }
       ],
-      "explanation": "β = (1.0 × 10⁻⁶)/(2.5 × 10⁻⁴) = 4.0 × 10⁻³ m = 4.0 mm."
+      "explanation": "β = (5.0 × 10⁻⁷ × 2.0)/(2.5 × 10⁻⁴) = (1.0 × 10⁻⁶)/(2.5 × 10⁻⁴) = 4.0 × 10⁻³ m = 4.0 mm."
     },
     {
-      "id": "path-difference",
-      "type": "predict",
-      "say": "Bright needs a whole number of wavelengths.",
-      "prompt": "At a point on the screen, the path difference between the two slits is exactly 2λ. What do you see there?",
-      "hint": "Whole-number path differences mean constructive interference.",
-      "options": [
-        {
-          "id": "bright",
-          "text": "A bright fringe",
-          "correct": true,
-          "explanation": "A path difference of nλ (here n = 2) means the waves arrive in phase: constructive interference, so bright."
-        },
-        {
-          "id": "dark",
-          "text": "A dark fringe",
-          "correct": false,
-          "explanation": "Dark fringes need a half-wavelength offset: (n + ½)λ."
-        },
-        {
-          "id": "half",
-          "text": "Half brightness",
-          "correct": false,
-          "explanation": "The intensity is either a maximum or a minimum, not a smooth half-way value at exact whole wavelengths."
-        },
-        {
-          "id": "nothing",
-          "text": "No pattern at that point",
-          "correct": false,
-          "explanation": "Every screen point has a defined path difference, so every point has a defined brightness."
-        }
+      "id": "measuring-wavelength",
+      "type": "explain",
+      "say": "The same formula in reverse turns a measured fringe width into a wavelength.",
+      "title": "Measuring a wavelength with the same formula",
+      "body": "The formula works in reverse. If you measure the fringe width β with a travelling microscope, and you know d and D, you can find the wavelength: λ = βd/D. This is how Young's experiment first measured the wavelength of light, long before lasers existed.\n\nMeasure β as the distance across several fringes divided by the number of gaps, not the width of one blurred band. That reduces the reading error. Keep every length in metres, then convert the answer to nanometres by multiplying by 10⁹.\n\nThe method is sensitive to d: a small error in the slit separation produces the same fractional error in λ. It also needs the fringes to be wide enough to measure, which is why d is made small and D large.",
+      "workedExample": {
+        "title": "Wavelength from fringe width",
+        "problem": "A double slit with d = 0.20 mm gives fringes 3.0 mm apart on a screen 1.2 m away. Find the wavelength in nanometres.",
+        "steps": [
+          "Convert: β = 3.0 × 10⁻³ m, d = 0.20 × 10⁻³ m = 2.0 × 10⁻⁴ m, D = 1.2 m.",
+          "Rearrange β = λD/d to λ = βd/D.",
+          "Multiply: βd = (3.0 × 10⁻³)(2.0 × 10⁻⁴) = 6.0 × 10⁻⁷ m².",
+          "Divide by D: λ = (6.0 × 10⁻⁷)/1.2 = 5.0 × 10⁻⁷ m.",
+          "Convert to nanometres: 5.0 × 10⁻⁷ m × 10⁹ nm/m = 500 nm."
+        ],
+        "answer": "λ = 500 nm"
+      },
+      "keyPoints": [
+        "λ = βd/D rearranges the same relation.",
+        "Measure across several fringes and divide by the number of gaps for a better β.",
+        "Keep lengths in metres; multiply by 10⁹ to report nanometres."
       ]
     },
     {
@@ -137,38 +207,81 @@
       "type": "explain",
       "say": "Once the geometry is fixed, every bright fringe sits the same distance from the last.",
       "title": "Why the fringes are evenly spaced",
-      "body": "For small angles, the path difference changes linearly as you move up the screen. That is why bright fringes appear at regular intervals instead of bunching up. The spacing β = λD/d is set by three numbers: wavelength, slit separation and screen distance. Halving d doubles the spacing; doubling D also doubles it. Real slits are not perfectly narrow, so the pattern fades towards the edges and the slits must be close enough for the fringes to be visible."
+      "body": "The even spacing is a small-angle result. Near the centre of the screen, sin θ ≈ θ ≈ y/D, so the path difference grows in direct proportion to y. Equal steps in y therefore give equal steps in path difference, and bright fringes appear at regular intervals.\n\nA clear pattern needs four things: coherent sources, monochromatic light, slits narrow enough and close enough that the fringes are wide, and overlapping beams where you look. Real slits also produce a single-slit diffraction envelope, so the fringes fade near the edges of the pattern.\n\nWith white light, each wavelength makes its own set of fringes at a different spacing. All colours have zero path difference at the centre, so the central fringe is white; the fringes on either side spread into colours, with red outermost because red has the longest wavelength.",
+      "keyPoints": [
+        "Near the centre, path difference is proportional to distance y, so fringes are evenly spaced.",
+        "Coherent, monochromatic light and suitable slit geometry are needed for a clear pattern.",
+        "White light gives a white central fringe with coloured fringes on either side."
+      ]
     },
     {
-      "id": "coherent-order",
+      "id": "experiment-order",
       "type": "order",
-      "say": "A stable pattern needs the right conditions. Put them in order.",
-      "prompt": "Arrange the requirements for a clear double-slit interference pattern.",
+      "say": "Put the steps of Young's experiment in the order you would actually carry them out.",
+      "prompt": "Arrange the steps for measuring the wavelength of light with a double slit.",
       "items": [
         {
-          "id": "coherent",
-          "text": "The two sources must be coherent: same frequency and a constant phase difference"
+          "id": "single-slit",
+          "text": "Shine monochromatic light through a single narrow slit to make a coherent source"
         },
         {
-          "id": "close",
-          "text": "The slits must be close together compared with the screen distance"
+          "id": "double-slit",
+          "text": "Place the double slit a short distance beyond it, with slit separation d"
         },
         {
-          "id": "mono",
-          "text": "Use monochromatic light so each wavelength makes its own pattern"
+          "id": "screen",
+          "text": "Put a screen a measured distance D beyond the double slit"
         },
         {
-          "id": "overlap",
-          "text": "The two beams must overlap on the screen"
+          "id": "measure",
+          "text": "Measure the fringe width β across several fringes and divide by the number of gaps"
+        },
+        {
+          "id": "calculate",
+          "text": "Use λ = βd/D to calculate the wavelength"
         }
       ],
       "correctOrder": [
-        "coherent",
-        "mono",
-        "close",
-        "overlap"
+        "single-slit",
+        "double-slit",
+        "screen",
+        "measure",
+        "calculate"
       ],
-      "explanation": "Coherence keeps the phase difference fixed; monochromatic light avoids overlapping patterns; small d and large D make the fringes wide enough to see; the beams must overlap where you look."
+      "explanation": "The single slit makes the two slits coherent; the screen fixes D; measuring many fringes improves β; then λ = βd/D gives the wavelength."
+    },
+    {
+      "id": "half-the-separation",
+      "type": "predict",
+      "say": "Use β = λD/d. Halve d and see what happens to the spacing.",
+      "prompt": "In a double-slit experiment the slit separation d is halved while λ and D stay fixed. What happens to the fringe width β?",
+      "hint": "β is inversely proportional to d.",
+      "options": [
+        {
+          "id": "doubles",
+          "text": "It doubles",
+          "correct": true,
+          "explanation": "β = λD/d. Halving d doubles the fraction λD/d, so β doubles."
+        },
+        {
+          "id": "halves",
+          "text": "It halves",
+          "correct": false,
+          "explanation": "That would happen if d were doubled. A smaller d means the waves spread farther between fringes."
+        },
+        {
+          "id": "same",
+          "text": "It stays the same",
+          "correct": false,
+          "explanation": "β changes whenever d changes; the pattern is not fixed by λ and D alone."
+        },
+        {
+          "id": "four-times",
+          "text": "It becomes four times larger",
+          "correct": false,
+          "explanation": "Quadrupling would need d to be quartered, not halved."
+        }
+      ]
     },
     {
       "id": "exam-corner",
@@ -217,6 +330,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: introduces light as a wave, superposition and path difference before the double-slit geometry, derives β = λD/d through a worked example, then uses the interference lab, a reverse-calculation example and board-pattern practice."
   }
 }

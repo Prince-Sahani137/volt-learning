@@ -7,12 +7,196 @@
   "chapter": "wave-optics",
   "title": "Diffraction and polarisation",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "diffraction-intro",
+      "type": "explain",
+      "say": "Look at a street lamp through almost-closed fingers: light streaks out sideways. That is diffraction.",
+      "title": "Light spreads when it passes a narrow gap",
+      "body": "Light travels as a wave. A wave is a disturbance that carries energy; its wavelength λ is the distance between successive crests. Visible light has λ between about 400 nm and 700 nm, where 1 nm = 10⁻⁹ m. In everyday life light seems to travel in straight rays because λ is tiny compared with doors and windows.\n\nWhen a wave meets an obstacle or a gap whose size is comparable to its wavelength, it bends around the edges and spreads into the region behind. This spreading is called diffraction. A single narrow slit of width a produces a broad central bright band with weaker bright and dark bands on either side.\n\nThis lesson explains the diffraction pattern of one slit and then a second wave property, polarisation, which shows that light is a transverse wave. Both effects need the wave picture; ray diagrams alone cannot explain them.",
+      "keyPoints": [
+        "Diffraction is the spreading of a wave after it passes an obstacle or a narrow gap.",
+        "It is noticeable when the gap is comparable to the wavelength.",
+        "A single slit gives a wide central maximum with weaker bands on each side."
+      ]
+    },
+    {
+      "id": "single-slit-minima",
+      "type": "explain",
+      "say": "For a single slit, the first dark band sits where a sin θ = λ.",
+      "title": "Where the single-slit pattern goes dark",
+      "body": "For a slit of width a, the first dark point on either side of the centre occurs at an angle θ given by a sin θ = λ. The central bright band lies between these two first minima, so its angular width is 2θ. Further minima occur at a sin θ = nλ for n = 1, 2, 3, …; the bright bands between them are much weaker than the central one.\n\nA useful way to see the condition is to imagine the slit divided into pairs of points. At the first minimum, the wave from the top of the slit and the wave from the middle are half a wavelength out of step, so each pair cancels. The angle grows with λ and shrinks as the slit widens.\n\nThe formula assumes parallel rays, a slit narrow compared with the screen distance, and small angles. In that limit sin θ ≈ θ, and the linear half-width of the central band on a screen a distance D away is y ≈ λD/a.",
+      "workedExample": {
+        "title": "Width of the central maximum",
+        "problem": "Light of wavelength 600 nm passes through a slit 0.10 mm wide. The screen is 2.0 m away. Find the angle to the first minimum and the width of the central maximum on the screen.",
+        "steps": [
+          "Convert: λ = 6.0 × 10⁻⁷ m, a = 0.10 × 10⁻³ m = 1.0 × 10⁻⁴ m, D = 2.0 m.",
+          "Use a sin θ = λ, so sin θ = λ/a = (6.0 × 10⁻⁷)/(1.0 × 10⁻⁴) = 6.0 × 10⁻³.",
+          "For this small angle, θ ≈ sin θ = 6.0 × 10⁻³ rad = 0.34°.",
+          "The half-width on the screen is y = D tan θ ≈ Dθ = 2.0 × 6.0 × 10⁻³ = 1.2 × 10⁻² m.",
+          "The full central width is 2y = 2.4 × 10⁻² m = 2.4 cm."
+        ],
+        "answer": "θ ≈ 6.0 × 10⁻³ rad (0.34°); central width ≈ 2.4 cm"
+      },
+      "keyPoints": [
+        "First minimum: a sin θ = λ; general minima: a sin θ = nλ.",
+        "The central maximum is twice as wide as the side bands and much brighter.",
+        "Narrower slit a or longer wavelength λ gives a wider pattern."
+      ]
+    },
+    {
+      "id": "diffraction-vs-interference",
+      "type": "predict",
+      "say": "The first minimum sits at sin θ = λ/a. Use that relation to compare slit widths.",
+      "prompt": "In a single-slit diffraction pattern, what happens to the width of the central maximum when the slit is made narrower?",
+      "hint": "a sin θ = λ: a smaller a means a larger θ.",
+      "options": [
+        {
+          "id": "wider",
+          "text": "It becomes wider",
+          "correct": true,
+          "explanation": "sin θ = λ/a. Making a smaller makes sin θ larger, so the first minimum moves farther out and the central maximum widens."
+        },
+        {
+          "id": "narrower",
+          "text": "It becomes narrower",
+          "correct": false,
+          "explanation": "That is the opposite of diffraction. A narrower gap spreads the wave more, not less."
+        },
+        {
+          "id": "same",
+          "text": "It stays the same",
+          "correct": false,
+          "explanation": "The pattern width depends on λ/a, so changing a changes the width."
+        },
+        {
+          "id": "sharp",
+          "text": "It becomes a sharp line",
+          "correct": false,
+          "explanation": "A sharp geometric shadow needs a gap much wider than λ. With a narrow slit, diffraction spreads the light."
+        }
+      ]
+    },
+    {
+      "id": "diffraction-in-real-life",
+      "type": "explain",
+      "say": "Longer wavelengths diffract more. That is why white light through a slit shows coloured edges.",
+      "title": "Diffraction in real life",
+      "body": "Because θ depends on λ, red light diffracts through a larger angle than blue light. White light through a single slit therefore gives a central white band with coloured edges, red outermost. The same effect makes the colours on a CD and the coloured rings around a bright light seen through a fine fabric.\n\nDiffraction also limits what any lens can resolve. Light from a point source does not focus to a perfect point; it spreads into a small diffraction pattern. A larger lens aperture makes this pattern narrower, which is why large telescope mirrors and camera lenses show finer detail.\n\nInterference and diffraction are related but not identical. Interference compares waves from two or more separate sources; diffraction is the interference of many wavelets from different parts of one continuous wavefront. A double-slit pattern is actually a set of interference fringes inside a single-slit diffraction envelope.",
+      "keyPoints": [
+        "Longer wavelengths diffract more, so white light gives coloured fringes.",
+        "A larger aperture gives a narrower diffraction pattern and better resolution.",
+        "Diffraction comes from one wavefront; interference compares separate sources."
+      ]
+    },
+    {
+      "id": "slit-width-numeric",
+      "type": "numeric",
+      "say": "Rearrange a sin θ = λ for the slit width.",
+      "prompt": "In a single-slit diffraction pattern with light of wavelength 600 nm, the first minimum is at an angle with sin θ = 4.0 × 10⁻³. Find the slit width in millimetres.",
+      "unit": "mm",
+      "answer": 0.15,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Use a sin θ = λ, so a = λ/sin θ.",
+        "a = (600 × 10⁻⁹)/(4.0 × 10⁻³) m, then convert to millimetres."
+      ],
+      "commonSlips": [
+        {
+          "value": 0.00015,
+          "explanation": "That is the slit width in metres; the question asks for millimetres."
+        },
+        {
+          "value": 0.075,
+          "explanation": "That is half the width, as if using λ/2. The first minimum uses a full wavelength: a = λ/sin θ."
+        },
+        {
+          "value": 1.5,
+          "explanation": "That is 10 times too large; 600 nm = 6.0 × 10⁻⁷ m, not 6.0 × 10⁻⁶ m."
+        }
+      ],
+      "explanation": "a = (6.0 × 10⁻⁷)/(4.0 × 10⁻³) = 1.5 × 10⁻⁴ m = 0.15 mm."
+    },
+    {
+      "id": "diffraction-order",
+      "type": "order",
+      "say": "Put the steps for measuring wavelength with a single slit in order.",
+      "prompt": "Arrange the steps for measuring the wavelength of light with a single slit.",
+      "items": [
+        {
+          "id": "source",
+          "text": "Shine monochromatic light through the slit"
+        },
+        {
+          "id": "screen",
+          "text": "Place a screen a measured distance D beyond the slit"
+        },
+        {
+          "id": "measure",
+          "text": "Measure the distance from the centre to the first minimum"
+        },
+        {
+          "id": "angle",
+          "text": "Find θ from tan θ = y/D, using sin θ ≈ tan θ for small angles"
+        },
+        {
+          "id": "solve",
+          "text": "Use a sin θ = λ to calculate the wavelength"
+        }
+      ],
+      "correctOrder": [
+        "source",
+        "screen",
+        "measure",
+        "angle",
+        "solve"
+      ],
+      "explanation": "The pattern must be on a screen at known D; measuring y gives θ; then a sin θ = λ gives the wavelength."
+    },
+    {
+      "id": "polarisation-intro",
+      "type": "explain",
+      "say": "Polarising sunglasses cut glare. They show that light is a transverse wave.",
+      "title": "Polarisation: the wave has a direction",
+      "body": "A transverse wave vibrates perpendicular to the direction it travels. Shake a rope up and down and the wave runs along the rope while the rope moves up and down. Light is a transverse wave, but in an ordinary beam the electric vibration points in all directions perpendicular to the beam. Such light is called unpolarised.\n\nA polariser is a filter with a pass axis. It transmits only the component of vibration along that axis and absorbs the perpendicular component. Unpolarised light loses half its intensity at the first polariser; the light that emerges is plane-polarised, vibrating along one line only.\n\nYou meet this in polarising sunglasses, which cut glare reflected from water and roads because that reflected light is partly polarised. Two polaroid sheets with their axes at right angles transmit almost no light: rotate one and the view brightens again.",
+      "keyPoints": [
+        "Light is a transverse wave: its vibration is perpendicular to the direction of travel.",
+        "A polariser transmits only vibrations along its pass axis.",
+        "Unpolarised light loses half its intensity at the first polariser; the output is plane-polarised."
+      ]
+    },
+    {
+      "id": "malus-law",
+      "type": "explain",
+      "say": "Only the component along the analyser axis gets through, and intensity follows its square.",
+      "title": "Malus's law: an analyser at an angle",
+      "body": "An analyser is a second polariser placed after the first. Suppose plane-polarised light of intensity I₀ (the intensity after the first polariser) meets an analyser whose pass axis is at angle θ to the vibration direction. The transmitted amplitude is E₀ cos θ, because only the component along the analyser axis gets through.\n\nIntensity is proportional to the square of amplitude, so I = I₀ cos²θ. At θ = 0° the axes are parallel and all the light passes; at θ = 45°, cos²45° = 0.50, so half passes; at θ = 90° the axes are crossed and cos²90° = 0, so none passes.\n\nThe law assumes ideal polarisers and light that is already plane-polarised before the analyser. If unpolarised light hits the pair, the first polariser already removes half, so the final intensity is (I_unpol/2) cos²θ.",
+      "workedExample": {
+        "title": "Two polarisers in series",
+        "problem": "Unpolarised light of intensity 80 W/m² passes through a polariser and then an analyser at 30° to it. Find the intensity after each.",
+        "steps": [
+          "The first polariser transmits half the unpolarised intensity: I₁ = 80/2 = 40 W/m².",
+          "This light is plane-polarised, so use Malus's law at the analyser: I = I₁ cos²θ.",
+          "θ = 30°, so cos 30° = 0.866 (to three significant figures).",
+          "cos²30° = 0.866² = 0.750.",
+          "I = 40 × 0.750 = 30 W/m²."
+        ],
+        "answer": "40 W/m² after the first polariser; 30 W/m² after the analyser"
+      },
+      "keyPoints": [
+        "I = I₀ cos²θ for plane-polarised light through an analyser.",
+        "θ is the angle between the vibration direction and the analyser axis.",
+        "Unpolarised light is halved by the first polariser before Malus's law applies."
+      ]
+    },
     {
       "id": "malus-25",
       "type": "explore",
-      "say": "Cross two polarisers and the light dims. Turn the analyser until 25% gets through.",
+      "say": "Rotate the analyser until one quarter of the light gets through.",
       "prompt": "Unpolarised light passes a fixed polariser and then an analyser. Rotate the analyser until the transmitted intensity is 25% of the light leaving the first polariser.",
       "widget": {
         "kind": "polariserLab",
@@ -28,19 +212,12 @@
         "op": "==",
         "value": 1
       },
-      "successText": "I = I₀ cos²θ. For I/I₀ = 0.25, cos θ = 0.5, so θ = 60°."
-    },
-    {
-      "id": "malus-law",
-      "type": "explain",
-      "say": "Only the component along the analyser axis gets through.",
-      "title": "Malus's law",
-      "body": "A polariser transmits light vibrating along one axis only. If polarised light of intensity I₀ meets an analyser whose axis is at angle θ, the transmitted amplitude is proportional to cos θ, so the intensity is I = I₀ cos²θ. At θ = 0° all of it passes, at θ = 45° half of it passes, and at θ = 90° the analyser is crossed and no light passes. Unpolarised light loses half its intensity at the first polariser."
+      "successText": "For I/I₀ = 0.25, cos²θ = 0.25, so cos θ = 0.50 and θ = 60°. At 60° the analyser passes one quarter of the polarised light."
     },
     {
       "id": "crossed",
       "type": "predict",
-      "say": "A crossed analyser blocks everything.",
+      "say": "Cross the axes at 90°. What survives the second sheet?",
       "prompt": "Two polarisers are placed one behind the other with their axes at 90°. Unpolarised light shines on the first. What comes out of the second?",
       "hint": "cos 90° = 0.",
       "options": [
@@ -48,32 +225,32 @@
           "id": "none",
           "text": "No light",
           "correct": true,
-          "explanation": "After the first polariser the light vibrates along one axis. The crossed analyser transmits only the perpendicular component, and cos²90° = 0."
+          "explanation": "The first sheet leaves light vibrating along one axis. The crossed analyser has zero component along its axis, and cos²90° = 0, so no light passes."
         },
         {
           "id": "half",
           "text": "Half the original intensity",
           "correct": false,
-          "explanation": "Half is lost at the first polariser. The crossed analyser removes the rest."
+          "explanation": "Half is lost at the first polariser, not at the crossed analyser. The second sheet blocks the remaining light."
         },
         {
           "id": "quarter",
           "text": "A quarter of the original intensity",
           "correct": false,
-          "explanation": "A quarter would need cos²θ = 0.5 after the first polariser, so θ = 45°."
+          "explanation": "A quarter of the original would need an analyser angle of 45° after the first polariser: (1/2) × cos²45° = 1/4."
         },
         {
           "id": "all",
           "text": "The full original intensity",
           "correct": false,
-          "explanation": "The first polariser already halves the intensity, and the crossed second polariser blocks everything."
+          "explanation": "The first polariser already halves the intensity, and the crossed second polariser removes the rest."
         }
       ]
     },
     {
       "id": "malus-30",
       "type": "numeric",
-      "say": "Square the cosine, not the angle.",
+      "say": "Square the cosine; the angle itself is not squared.",
       "prompt": "Polarised light of intensity I₀ passes through an analyser whose axis is at 30° to the polarisation direction. What fraction of I₀ is transmitted? Give the answer as a percentage.",
       "unit": "%",
       "answer": 75,
@@ -93,80 +270,13 @@
         {
           "value": 86.6,
           "explanation": "That is cos 30°, the amplitude ratio. Intensity goes as the square."
+        },
+        {
+          "value": 25,
+          "explanation": "That is cos²60°, using the complementary angle. Here θ = 30°, so cos²30° = 0.75."
         }
       ],
       "explanation": "I/I₀ = cos²30° = (0.866)² = 0.75, so 75%."
-    },
-    {
-      "id": "diffraction",
-      "type": "explain",
-      "say": "A single narrow slit also spreads light into fringes.",
-      "title": "Single-slit diffraction",
-      "body": "When light passes through a single narrow slit of width a, it spreads out and forms a broad central maximum with weaker secondary maxima on each side. The first minimum occurs at angle θ where a sin θ = λ. A narrower slit makes a wider pattern, which is why the central band grows as the slit closes. With white light, each wavelength diffracts by a different amount, so the edges show colour."
-    },
-    {
-      "id": "diffraction-vs-interference",
-      "type": "predict",
-      "say": "Compare the widths of the fringes.",
-      "prompt": "In a single-slit diffraction pattern, what happens to the width of the central maximum when the slit is made narrower?",
-      "hint": "a sin θ = λ: a smaller a means a larger θ.",
-      "options": [
-        {
-          "id": "wider",
-          "text": "It becomes wider",
-          "correct": true,
-          "explanation": "The first minimum is at sin θ = λ/a. A smaller a makes sin θ larger, so the central maximum spreads out more."
-        },
-        {
-          "id": "narrower",
-          "text": "It becomes narrower",
-          "correct": false,
-          "explanation": "That is the opposite of diffraction: narrowing the opening spreads the wave more."
-        },
-        {
-          "id": "same",
-          "text": "It stays the same",
-          "correct": false,
-          "explanation": "The pattern width depends on λ/a, so changing a changes the width."
-        },
-        {
-          "id": "sharp",
-          "text": "It becomes a sharp line",
-          "correct": false,
-          "explanation": "A sharp geometric shadow needs a wide slit; a narrow slit spreads light strongly."
-        }
-      ]
-    },
-    {
-      "id": "diffraction-order",
-      "type": "order",
-      "say": "Put the steps of a single-slit measurement in order.",
-      "prompt": "Arrange the steps for measuring the wavelength of light with a single slit.",
-      "items": [
-        {
-          "id": "source",
-          "text": "Shine monochromatic light through the slit"
-        },
-        {
-          "id": "screen",
-          "text": "Place a screen a measured distance D away"
-        },
-        {
-          "id": "measure",
-          "text": "Measure the distance from the centre to the first minimum"
-        },
-        {
-          "id": "solve",
-          "text": "Use a sin θ = λ with the measured angle"
-        }
-      ],
-      "correctOrder": [
-        "source",
-        "screen",
-        "measure",
-        "solve"
-      ],
-      "explanation": "You need the pattern on a screen at a known distance, then the angle to the first minimum, before the condition a sin θ = λ gives the wavelength."
     },
     {
       "id": "exam-corner",
@@ -196,7 +306,11 @@
           },
           {
             "value": 17.3,
-            "explanation": "That is I₀ cos 60° scaled wrongly. Square the cosine."
+            "explanation": "That is 20 × cos 30° = 17.3; it uses cos instead of cos² and the wrong angle."
+          },
+          {
+            "value": 15,
+            "explanation": "That is 20 × cos²30° = 15, using the complementary angle 30° instead of 60°."
           }
         ],
         "explanation": "I = 20 × cos²60° = 20 × 0.25 = 5 W/m²."
@@ -215,6 +329,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: starts with diffraction as wave spreading, derives the single-slit minimum condition with a worked example, explains polarisation from transverse waves and Malus's law with a second worked example, then applies them in the analyser lab and board-pattern practice."
   }
 }

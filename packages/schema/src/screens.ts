@@ -38,11 +38,20 @@ const screenBase = {
   say: SaySchema.optional(),
 };
 
+export const WorkedExampleSchema = z.strictObject({
+  title: z.string().trim().min(1).max(80).optional(),
+  problem: z.string().trim().min(1).max(500),
+  steps: z.array(z.string().trim().min(1).max(300)).min(1).max(8),
+  answer: z.string().trim().min(1).max(200),
+});
+
 export const ExplainScreenSchema = z.strictObject({
   ...screenBase,
   type: z.literal("explain"),
   title: z.string().trim().min(2).max(80).optional(),
-  body: z.string().trim().min(1).max(900),
+  body: z.string().trim().min(1).max(1800),
+  keyPoints: z.array(z.string().trim().min(1).max(220)).min(1).max(5).optional(),
+  workedExample: WorkedExampleSchema.optional(),
   cta: z.string().trim().min(1).max(30).optional(),
   widget: WidgetSchema.optional(),
 });

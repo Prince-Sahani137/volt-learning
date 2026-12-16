@@ -7,8 +7,20 @@
   "chapter": "electrostatics",
   "title": "Coulomb's law",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "what-the-force-is",
+      "type": "explain",
+      "say": "Two rubbed balloons hung side by side swing apart without touching. Something is pushing them — the electric force.",
+      "title": "The force between charges",
+      "body": "Hang two balloons that have both been rubbed with the same cloth and they swing apart without touching. Each charged balloon pushes the other. This push or pull is called the electrostatic force, and it acts along the line joining the two charges.\n\nThree things control its size: the amount of charge on each body (q₁ and q₂), and the distance r between their centres. Force is measured in newtons (N); one newton is roughly the weight of a small apple. Coulomb measured such forces with a torsion balance, twisting a fine fibre until it balanced the electric push.\n\nThe force is a vector: it has a size and a direction. For two point charges the direction lies along the line joining them, pointing away for like charges and towards each other for unlike charges.",
+      "keyPoints": [
+        "The electrostatic force acts along the line joining two charges and is measured in newtons (N).",
+        "Its size depends on both charges and on the distance between them.",
+        "Like charges repel; unlike charges attract."
+      ]
+    },
     {
       "id": "level-the-beam",
       "type": "explore",
@@ -30,6 +42,37 @@
         "value": 1
       },
       "successText": "Balanced at 0.50 m. The right charges are half the size, so their product is one quarter — the pair must sit half as far to push just as hard."
+    },
+    {
+      "id": "coulomb-law",
+      "type": "explain",
+      "say": "Coulomb found the pattern: the force grows with each charge and falls with the square of the distance.",
+      "title": "Coulomb's law",
+      "body": "Experiment shows the force is directly proportional to each charge and inversely proportional to the square of the distance: F ∝ q₁q₂/r². Writing the constant of proportionality as k gives Coulomb's law,\n\nF = k q₁q₂/r², with k = 1/(4πε₀) ≈ 9 × 10⁹ N m² C⁻².\n\nConditions: the charges must be point charges, or spheres with charge spread uniformly with r measured between centres, at rest, in vacuum or air. Put magnitudes in the formula to get the size of the force, then use the signs to decide attract or repel. In a medium of dielectric constant ε_r, k is replaced by k/ε_r, so the force is weaker.\n\nBecause force is a vector, several charges are handled by adding their forces as vectors, not by adding numbers.",
+      "keyPoints": [
+        "F = k q₁q₂/r² with k ≈ 9 × 10⁹ N m² C⁻².",
+        "Use magnitudes for the size; the signs decide attraction or repulsion.",
+        "Valid for point charges at rest in air or vacuum; in a medium k becomes k/ε_r."
+      ],
+      "cta": "Got it",
+      "widget": {
+        "kind": "coulombGraph",
+        "config": {
+          "initial": { "q1": 1, "q2": 1, "r": 1 }
+        }
+      },
+      "workedExample": {
+        "title": "Force between two 1 µC charges at 1 m",
+        "problem": "Two point charges of +1.0 µC each are 1.0 m apart in air. Find the force between them.",
+        "steps": [
+          "Convert: 1.0 µC = 1.0 × 10⁻⁶ C, and r = 1.0 m.",
+          "Write F = k q₁ q₂ / r².",
+          "Numerator: (9 × 10⁹)(1.0 × 10⁻⁶)(1.0 × 10⁻⁶) = 9 × 10⁻³ N m².",
+          "Denominator: r² = (1.0)² = 1.0 m².",
+          "F = 9 × 10⁻³ / 1.0 = 9 × 10⁻³ N."
+        ],
+        "answer": "F = 9 × 10⁻³ N, repulsive"
+      }
     },
     {
       "id": "half-the-distance",
@@ -64,40 +107,6 @@
       ]
     },
     {
-      "id": "find-the-unknown-charge",
-      "type": "explore",
-      "say": "Distance is locked now. Slide the charge until the beam levels.",
-      "prompt": "The left pair is 2 µC and 3 µC at 1 m. The right pair is an unknown charge and 1 µC at 1 m. Find the unknown charge.",
-      "widget": {
-        "kind": "forceBalance",
-        "config": {
-          "mode": "charge",
-          "left": { "q1": 2, "q2": 3, "r": 1 },
-          "rightCharge": 1,
-          "rightR": 1,
-          "initial": 1.5
-        }
-      },
-      "task": {
-        "description": "Level the beam by changing the right charge.",
-        "metric": "balanced",
-        "op": "==",
-        "value": 1
-      },
-      "successText": "Balanced at 6 µC. The force grows with the product of the charges: 2 × 3 = 6 on the left, so 6 × 1 on the right."
-    },
-    {
-      "id": "the-law",
-      "type": "explain",
-      "say": "You found both rules by hand. Here they are in one line.",
-      "title": "Coulomb's law",
-      "body": "F = k q₁q₂ / r², where k ≈ 9 × 10⁹ N m² C⁻².\n\nDouble one charge and the force doubles. Double the distance and it falls to one quarter. Put magnitudes into the formula; the signs decide whether the force is attractive or repulsive.",
-      "cta": "Got it",
-      "widget": {
-        "kind": "coulombGraph"
-      }
-    },
-    {
       "id": "two-microcoulomb",
       "type": "numeric",
       "say": "Now compute one yourself. Convert units before you substitute.",
@@ -124,6 +133,54 @@
         }
       ],
       "explanation": "F = (9 × 10⁹ × 2 × 10⁻⁶ × 3 × 10⁻⁶) / (0.30)² = 0.054 / 0.09 = 0.6 N. The force is repulsive."
+    },
+    {
+      "id": "direction-and-signs",
+      "type": "explain",
+      "say": "The formula gives a size. The signs give the direction, and the medium changes the strength.",
+      "title": "Direction, signs and media",
+      "body": "Coulomb's law with magnitudes gives only the size of the force. To state the full answer, add the direction: like charges push apart along the joining line, unlike charges pull together. A common habit is to substitute signed charges and then be confused by a negative force; instead, compute the size with magnitudes and describe the direction in words or with a unit vector.\n\nr is measured between centres when the bodies are spheres. If charge is spread uniformly over a sphere, the sphere behaves from outside as if all its charge sat at the centre.\n\nWhen the charges sit in a material rather than air, the material's molecules polarise and partly cancel the field. The force becomes F = k q₁q₂/(ε_r r²), where ε_r is the dielectric constant of the medium (ε_r = 1 for air, about 80 for water).",
+      "keyPoints": [
+        "Compute the size with magnitudes, then state attraction or repulsion from the signs.",
+        "Measure r between centres for uniformly charged spheres.",
+        "A medium of dielectric constant ε_r reduces the force by a factor ε_r."
+      ],
+      "workedExample": {
+        "title": "Attractive force with unlike charges",
+        "problem": "A +2.0 µC charge and a −3.0 µC charge are 10 cm apart in air. Find the magnitude and direction of the force.",
+        "steps": [
+          "Convert: 2.0 µC = 2.0 × 10⁻⁶ C, 3.0 µC = 3.0 × 10⁻⁶ C, r = 10 cm = 0.10 m.",
+          "Use magnitudes: F = k(2.0 × 10⁻⁶)(3.0 × 10⁻⁶)/(0.10)².",
+          "Numerator: 9 × 10⁹ × 6.0 × 10⁻¹² = 5.4 × 10⁻² N m².",
+          "Denominator: (0.10)² = 1.0 × 10⁻² m².",
+          "F = 5.4 × 10⁻² / 1.0 × 10⁻² = 5.4 N.",
+          "The signs are opposite, so each charge is pulled towards the other."
+        ],
+        "answer": "F = 5.4 N, attractive"
+      }
+    },
+    {
+      "id": "find-the-unknown-charge",
+      "type": "explore",
+      "say": "Distance is locked now. Slide the charge until the beam levels.",
+      "prompt": "The left pair is 2 µC and 3 µC at 1 m. The right pair is an unknown charge and 1 µC at 1 m. Find the unknown charge.",
+      "widget": {
+        "kind": "forceBalance",
+        "config": {
+          "mode": "charge",
+          "left": { "q1": 2, "q2": 3, "r": 1 },
+          "rightCharge": 1,
+          "rightR": 1,
+          "initial": 1.5
+        }
+      },
+      "task": {
+        "description": "Level the beam by changing the right charge.",
+        "metric": "balanced",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Balanced at 6 µC. The force grows with the product of the charges: 2 × 3 = 6 on the left, so 6 × 1 on the right."
     },
     {
       "id": "halve-and-triple",
@@ -158,11 +215,16 @@
       ]
     },
     {
-      "id": "using-it-well",
+      "id": "solving-coulomb-problems",
       "type": "explain",
-      "say": "Three habits that stop most mistakes in Coulomb's law problems.",
-      "title": "Using Coulomb's law well",
-      "body": "1. Convert microcoulombs to 10⁻⁶ C and centimetres to metres before substituting.\n2. Substitute magnitudes only; decide direction from the signs.\n3. Measure r between centres for point charges or spherically symmetric bodies.\n\nIn a medium of dielectric constant ε_r, replace k by k/ε_r."
+      "say": "Three habits that prevent most lost marks in Coulomb's law numericals.",
+      "title": "Solving Coulomb problems cleanly",
+      "body": "First, convert everything to SI before substituting: microcoulombs to 10⁻⁶ C and centimetres to metres. A force computed with r in centimetres will be wrong by a factor of 10⁴.\n\nSecond, separate size from direction. Substitute magnitudes into F = k q₁q₂/r², then look at the signs to say whether the force is attractive or repulsive.\n\nThird, square the whole converted distance: (0.30 m)² = 0.090 m², not 0.09 cm². Keep the powers of ten separate from the numbers so you can check them at the end, and give the unit — newtons — with every answer.\n\nFor more than two charges, compute each pair force separately and add them as vectors; Coulomb's law applies to one pair at a time.",
+      "keyPoints": [
+        "Convert µC to C and cm to m before substituting.",
+        "Substitute magnitudes, then decide the direction from the signs.",
+        "Square the converted distance, and add pair forces as vectors."
+      ]
     },
     {
       "id": "exam-corner",
@@ -210,6 +272,6 @@
     "status": "published",
     "reviewers": ["Volt content team (AI-assisted self-review)"],
     "lastReviewed": "2026-12-16",
-    "notes": "Physics recomputed; balance targets checked (0.50 m, 6 µC). Learn-by-doing pilot: two force-balance challenges replace reading screens."
+    "notes": "Rebuilt as a from-scratch lesson: introduces the force and its measurement before the formula, derives Coulomb's law with its conditions, adds two worked examples and key points, then applies it in balance labs."
   }
 }

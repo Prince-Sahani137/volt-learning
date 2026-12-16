@@ -7,12 +7,82 @@
   "chapter": "current-electricity",
   "title": "Series, parallel and internal resistance",
   "language": "en",
-  "estimatedMinutes": 9,
+  "estimatedMinutes": 11,
   "screens": [
     {
-      "id": "series-current",
+      "id": "one-path-or-many",
+      "type": "explain",
+      "say": "Pull one bulb out of an old fairy-light string and every bulb dies. Unscrew one room light and the rest stay on. Why?",
+      "title": "One path or many paths?",
+      "body": "Pull one bulb out of an old fairy-light string and every bulb goes dark. Unscrew one bulb in a room and the other lights stay on. The wire is much the same; what differs is how the bulbs are joined. In a series connection the components sit on a single path, so the same current must pass through each one. In a parallel connection the path branches, and each branch carries its own current.\n\nThree ideas from earlier work, in plain words. Current I is the charge passing a point each second, measured in amperes (A). Potential difference V is the energy given to each coulomb of charge, measured in volts (V). Resistance R is the opposition a component offers to current, measured in ohms (Ω), and for a wire at steady temperature V = IR.\n\nThis lesson answers three practical questions: what single resistance could replace a whole network, how the current and the voltage divide between components, and why the voltage at a real cell's terminals sags when it delivers a large current.",
+      "keyPoints": [
+        "Series: one path, the same current everywhere, resistances add.",
+        "Parallel: branches share the same voltage, and each branch takes its own current.",
+        "A real cell has internal resistance r, so its terminal voltage is V = ε − Ir."
+      ]
+    },
+    {
+      "id": "series-adding",
+      "type": "explain",
+      "say": "In series the resistances simply add up, and the supply voltage splits between them in proportion to resistance.",
+      "title": "Series: add the resistances",
+      "body": "Think of water pushed through two narrow sections of pipe in a row. The same flow passes through both, and the pressure drops add up. Series resistors behave the same way: the same current I passes through each, so the voltages are V₁ = IR₁ and V₂ = IR₂. Adding them gives the supply voltage V = I(R₁ + R₂).\n\nThe single resistor that would draw the same current from the same cell is called the equivalent resistance: R_eq = R₁ + R₂ + … It is always larger than the biggest resistor in the chain, because every component adds more obstruction.\n\nThe voltage divides in the same ratio as the resistances, V₁/V₂ = R₁/R₂, so the larger resistor takes the larger share. And because there is only one path, a break anywhere stops the current everywhere.",
+      "workedExample": {
+        "title": "A two-resistor series network",
+        "problem": "A 4.0 Ω and a 2.0 Ω resistor are joined in series across a 12 V cell of negligible internal resistance. Find the equivalent resistance, the current, and the voltage across each resistor.",
+        "steps": [
+          "Series resistances add: R_eq = R₁ + R₂ = 4.0 Ω + 2.0 Ω = 6.0 Ω.",
+          "Ohm's law for the whole circuit: I = V/R_eq = 12 V / 6.0 Ω = 2.0 A.",
+          "The same 2.0 A passes through both resistors.",
+          "V₁ = I R₁ = 2.0 A × 4.0 Ω = 8.0 V.",
+          "V₂ = I R₂ = 2.0 A × 2.0 Ω = 4.0 V.",
+          "Check: 8.0 V + 4.0 V = 12 V, the cell voltage."
+        ],
+        "answer": "R_eq = 6.0 Ω, I = 2.0 A, V₁ = 8.0 V, V₂ = 4.0 V"
+      },
+      "keyPoints": [
+        "R_eq = R₁ + R₂ + …; the total is larger than the largest resistor.",
+        "The same current flows through every series component, and the voltages add to the supply voltage.",
+        "The larger resistance takes the larger share of the voltage."
+      ]
+    },
+    {
+      "id": "series-split",
+      "type": "predict",
+      "say": "Use the series rules: find the current first, then the voltage across one resistor.",
+      "prompt": "Two resistors, 2.0 Ω and 4.0 Ω, are connected in series across a 12 V cell. What is the potential difference across the 4.0 Ω resistor?",
+      "hint": "Find the current from R_eq = 2.0 + 4.0 = 6.0 Ω, or use V₁/V₂ = R₁/R₂.",
+      "options": [
+        {
+          "id": "eight-volts",
+          "text": "8.0 V",
+          "correct": true,
+          "explanation": "R_eq = 2.0 + 4.0 = 6.0 Ω, so I = 12/6.0 = 2.0 A. Across 4.0 Ω: V = IR = 2.0 × 4.0 = 8.0 V."
+        },
+        {
+          "id": "four-volts",
+          "text": "4.0 V",
+          "correct": false,
+          "explanation": "That is the voltage across the 2.0 Ω resistor. The larger resistance takes the larger share."
+        },
+        {
+          "id": "six-volts",
+          "text": "6.0 V",
+          "correct": false,
+          "explanation": "An equal split needs equal resistances. Here the resistances are 2.0 Ω and 4.0 Ω, so the split is 4 V and 8 V."
+        },
+        {
+          "id": "twelve-volts",
+          "text": "12 V",
+          "correct": false,
+          "explanation": "The full 12 V is shared between the two resistors; neither one takes all of it."
+        }
+      ]
+    },
+    {
+      "id": "series-two-amp",
       "type": "explore",
-      "say": "Two resistors in a row. Set the current to 2 A.",
+      "say": "Two resistors in a row across 12 V. Change them until the ammeter reads 2.0 A.",
       "prompt": "Two resistors are in series across a 12 V cell. Adjust them until the ammeter reads 2.0 A.",
       "widget": {
         "kind": "circuitLab",
@@ -32,14 +102,32 @@
         "op": "==",
         "value": 1
       },
-      "successText": "R1 + R2 = 6 Ω gives 2.0 A. In series the current is the same through both resistors, and the resistances add."
+      "successText": "R₁ + R₂ = 6.0 Ω gives 12 V / 6.0 Ω = 2.0 A, for example 3.0 Ω and 3.0 Ω. Both resistors carry that same 2.0 A."
     },
     {
-      "id": "series-rules",
+      "id": "parallel-rules",
       "type": "explain",
-      "say": "Series means one path, so one current.",
-      "title": "Series circuits",
-      "body": "In series, the same current passes through every component. The supply voltage splits in direct proportion to resistance: V₁/V₂ = R₁/R₂. The equivalent resistance is R_eq = R₁ + R₂ + …, always larger than the biggest resistor. A break anywhere stops the current everywhere."
+      "say": "In parallel every branch sees the full cell voltage, so each branch chooses its own current.",
+      "title": "Parallel: add the currents",
+      "body": "In parallel the branches are joined across the same two points, so each branch has the full cell voltage across it. Each branch then obeys Ohm's law on its own: I₁ = V/R₁ and I₂ = V/R₂. The cell supplies the total current I = I₁ + I₂, and by definition that same total is V/R_eq.\n\nDividing I = V/R₁ + V/R₂ by V gives 1/R_eq = 1/R₁ + 1/R₂ + … Two equal resistors in parallel give half of one resistor, and the equivalent resistance is always smaller than the smallest branch, because extra branches give the charge more ways through.\n\nA parallel branch can fail without stopping the others. That is why household wiring is parallel: one blown lamp does not switch off the house.",
+      "workedExample": {
+        "title": "A two-branch parallel network",
+        "problem": "A 6.0 Ω and a 3.0 Ω resistor are connected in parallel across a 12 V cell of negligible internal resistance. Find the equivalent resistance, the total current and the current in each branch.",
+        "steps": [
+          "1/R_eq = 1/R₁ + 1/R₂ = 1/6.0 + 1/3.0 = 1/6.0 + 2/6.0 = 3/6.0 Ω⁻¹.",
+          "Invert: R_eq = 6.0/3 = 2.0 Ω, which is smaller than the 3.0 Ω branch, as expected.",
+          "Total current: I = V/R_eq = 12 V / 2.0 Ω = 6.0 A.",
+          "Branch 1: I₁ = 12 V / 6.0 Ω = 2.0 A.",
+          "Branch 2: I₂ = 12 V / 3.0 Ω = 4.0 A.",
+          "Check: I₁ + I₂ = 2.0 + 4.0 = 6.0 A, the current from the cell."
+        ],
+        "answer": "R_eq = 2.0 Ω, I = 6.0 A, I₁ = 2.0 A, I₂ = 4.0 A"
+      },
+      "keyPoints": [
+        "1/R_eq = 1/R₁ + 1/R₂ + …; the equivalent resistance is smaller than any branch.",
+        "Every parallel branch has the same voltage; the branch currents add to the cell current.",
+        "The smallest branch carries the largest current, because I = V/R."
+      ]
     },
     {
       "id": "parallel-six",
@@ -75,10 +163,10 @@
       ]
     },
     {
-      "id": "parallel-current",
+      "id": "parallel-two-paths",
       "type": "explore",
-      "say": "Now give the current two paths.",
-      "prompt": "R1 = 6 Ω and R2 = 3 Ω are in parallel. Raise the cell voltage until the ammeter reads 6.0 A. Switch to series and compare.",
+      "say": "Now give the current two paths. Raise the voltage until the ammeter reads 6.0 A.",
+      "prompt": "R₁ = 6 Ω and R₂ = 3 Ω are in parallel. Raise the cell voltage until the ammeter reads 6.0 A, then switch to series and compare.",
       "widget": {
         "kind": "circuitLab",
         "config": {
@@ -98,14 +186,7 @@
         "op": "==",
         "value": 1
       },
-      "successText": "Parallel: 1/R = 1/6 + 1/3, so R = 2 Ω and 12 V drives 6 A. The same pair in series would need 54 V for 6 A."
-    },
-    {
-      "id": "parallel-rules",
-      "type": "explain",
-      "say": "Parallel means the same voltage across every branch.",
-      "title": "Parallel circuits",
-      "body": "In parallel, every branch has the same potential difference. The current splits so that 1/R_eq = 1/R₁ + 1/R₂ + …, and R_eq is smaller than the smallest branch. A parallel branch can fail without stopping the others. Household wiring is parallel for exactly this reason: one blown lamp does not switch off the house."
+      "successText": "Parallel: 1/R = 1/6 + 1/3, so R = 2.0 Ω, and 12 V drives 6.0 A split as 2.0 A and 4.0 A. The same pair in series would need 54 V for 6.0 A."
     },
     {
       "id": "parallel-numeric",
@@ -137,15 +218,33 @@
     {
       "id": "emf-internal",
       "type": "explain",
-      "say": "Real cells have resistance inside them.",
+      "say": "A real cell is not a perfect pump: some of its emf is used up pushing current through the cell itself.",
       "title": "EMF and internal resistance",
-      "body": "A real cell has an emf ε and an internal resistance r. The terminal voltage is V = ε − Ir. When the current is small, V is close to ε. When a large current flows, the lost volts Ir grow and the terminal voltage sags. That is why car headlights dim when the starter motor draws a surge of current."
+      "body": "A cell is a pump for charge. Its emf ε is the energy it gives to each coulomb when no current flows, measured in volts; a 6 V cell gives 6 J of energy to every coulomb. The electrolyte and electrodes inside the cell also resist the current, and this internal resistance r (in ohms) sits in series with the external circuit.\n\nWhen a current I flows, part of the emf is spent inside the cell. These lost volts are Ir. What is left at the terminals is the terminal voltage V = ε − Ir. With a small current V is close to ε; with a large current the terminal voltage sags. That is why car headlights dim when the starter motor draws a surge of current.\n\nThe current itself follows Ohm's law for the whole circuit, external and internal resistance together: I = ε/(R + r).",
+      "workedExample": {
+        "title": "Terminal voltage of a loaded cell",
+        "problem": "A cell of emf 6.0 V and internal resistance 2.0 Ω is connected to a 4.0 Ω resistor. Find the current, the terminal voltage and the power wasted inside the cell.",
+        "steps": [
+          "The internal resistance is in series with the external resistor: total resistance = R + r = 4.0 Ω + 2.0 Ω = 6.0 Ω.",
+          "Current: I = ε/(R + r) = 6.0 V / 6.0 Ω = 1.0 A.",
+          "Lost volts inside the cell: Ir = 1.0 A × 2.0 Ω = 2.0 V.",
+          "Terminal voltage: V = ε − Ir = 6.0 V − 2.0 V = 4.0 V.",
+          "Check with the external resistor: V = IR = 1.0 A × 4.0 Ω = 4.0 V.",
+          "Power wasted inside: P = I²r = (1.0 A)² × 2.0 Ω = 2.0 W."
+        ],
+        "answer": "I = 1.0 A, V = 4.0 V, power inside the cell = 2.0 W"
+      },
+      "keyPoints": [
+        "emf ε is the energy per coulomb supplied by the source, in volts; r is the cell's internal resistance, in ohms.",
+        "Terminal voltage V = ε − Ir, where Ir is the lost volts inside the cell.",
+        "The current is I = ε/(R + r): the internal resistance is in series with the external circuit."
+      ]
     },
     {
       "id": "terminal-4v",
       "type": "explore",
-      "say": "Watch the terminal voltage drop as current flows.",
-      "prompt": "The cell has an emf of 6 V. Add internal resistance and adjust the resistor until the terminal voltage is 4.0 V.",
+      "say": "Watch the terminal voltage sag as current flows through the cell's own resistance.",
+      "prompt": "A cell of emf 6.0 V has an internal resistance you can set. Adjust r and the external resistor until the terminal voltage reads 4.0 V.",
       "widget": {
         "kind": "circuitLab",
         "config": {
@@ -166,7 +265,34 @@
         "op": "==",
         "value": 1
       },
-      "successText": "With r = 2 Ω and R = 4 Ω, I = 1 A, so V = 6 − 1×2 = 4 V. The missing 2 V is dissipated inside the cell."
+      "successText": "With r = 2.0 Ω and R = 4.0 Ω, I = 6.0/6.0 = 1.0 A and V = 6.0 − 1.0 × 2.0 = 4.0 V. The missing 2.0 V is dropped inside the cell."
+    },
+    {
+      "id": "internal-resistance-numeric",
+      "type": "numeric",
+      "say": "The lost volts are the difference between emf and terminal voltage. Divide by the current.",
+      "prompt": "A cell of emf 1.5 V delivers 0.20 A and its terminal voltage is 1.3 V. Find its internal resistance.",
+      "unit": "Ω",
+      "answer": 1,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Lost volts = ε − V = 1.5 − 1.3.",
+        "r = lost volts / I."
+      ],
+      "commonSlips": [
+        {
+          "value": 6.5,
+          "explanation": "That is V/I using the terminal voltage. The internal resistance uses the lost volts, ε − V."
+        },
+        {
+          "value": 0.2,
+          "explanation": "0.2 V is the lost volts, not the resistance. Divide by the current, 0.20 A."
+        }
+      ],
+      "explanation": "r = (ε − V)/I = (1.5 − 1.3)/0.20 = 0.20/0.20 = 1.0 Ω."
     },
     {
       "id": "exam-corner",
@@ -215,6 +341,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New chapter drafted with discovery widgets; physics, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: opens with the fairy-light hook, defines series and parallel in plain language, adds worked examples with every step, then applies them in the circuit lab and board-pattern questions."
   }
 }

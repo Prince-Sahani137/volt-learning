@@ -56,6 +56,48 @@ export function ExplainScreen({
         ))}
       </div>
 
+      {screen.keyPoints && allRevealed ? (
+        <section
+          aria-label="Key points"
+          className="mt-5 rounded-2xl border-2 border-volt/70 bg-volt/10 p-4"
+        >
+          <p className="text-xs font-black uppercase tracking-wide text-ink/60 dark:text-cream/60">Remember this</p>
+          <ul className="mt-2 space-y-1.5 text-sm font-semibold leading-relaxed sm:text-base">
+            {screen.keyPoints.map((point, index) => (
+              <li key={index} className="flex gap-2">
+                <span aria-hidden="true" className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-ink dark:bg-volt" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {screen.workedExample && allRevealed ? (
+        <section
+          aria-label="Worked example"
+          className="mt-4 rounded-2xl border-2 border-sky/35 bg-sky/10 p-4"
+        >
+          <p className="text-xs font-black uppercase tracking-wide text-ink/60 dark:text-cream/60">
+            {screen.workedExample.title ?? "Worked example"}
+          </p>
+          <p className="mt-2 text-sm font-bold leading-relaxed sm:text-base">{screen.workedExample.problem}</p>
+          <ol className="mt-3 space-y-1.5 text-sm font-semibold leading-relaxed sm:text-base">
+            {screen.workedExample.steps.map((step, index) => (
+              <li key={index} className="flex gap-2">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-black text-volt dark:bg-volt dark:text-ink">
+                  {index + 1}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 rounded-xl bg-white/80 px-3 py-2 text-sm font-black sm:text-base dark:bg-ink/50">
+            Answer: {screen.workedExample.answer}
+          </p>
+        </section>
+      ) : null}
+
       {screen.widget && allRevealed ? (
         <div className="mt-6 rounded-3xl border-2 border-ink/10 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-ink-soft sm:p-5">
           <WidgetRenderer widget={screen.widget} onChange={handleWidgetChange} />

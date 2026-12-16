@@ -228,6 +228,18 @@ Planned widget kinds (`fieldLineExplorer`, `tapDiagram`) will be added to the un
 
 - Write in clear Indian English using NCERT symbols and SI units.
 - Numbers in scientific notation with Unicode superscripts are fine for display; numeric answers are plain JSON numbers in SI units.
-- Keep a lesson to one concept per screen; the workspace should dominate, text should be minimal.
+- Keep a lesson to one idea per screen, but give that idea enough room to be taught: an `explain` body can hold up to three short paragraphs (max 1800 characters), and may include `keyPoints` and a `workedExample`. These fields render as separate cards; `workedExample.steps` are shown as a numbered walkthrough.
 - Drafts start with `review.status: "draft"` and `reviewers: []`. The production build ships only `published` lessons; `pnpm dev` still lists drafts so authors can preview them.
 - Sources must link to official/authoritative material (e.g. NCERT). No copied textbook text, diagrams or verbatim exam questions.
+
+### From-scratch lesson standard
+
+Every lesson must teach a student who has not seen the topic before, not revise it. Follow this arc:
+
+1. **Start with an `explain` screen, never a cold task.** Anchor the topic in a concrete everyday phenomenon and state the question the lesson answers. Define every new word in plain language before using its symbol.
+2. **Build vocabulary and the mental model first.** Explain what the quantity means physically, its SI unit and how it is measured, using an analogy where useful. Only then write the formula and state its conditions.
+3. **Show a worked example.** Derive or apply the formula with every arithmetic step written out in `workedExample`, including units.
+4. **Then practise.** Use `predict` checks after a concept is taught, `explore` labs once the student knows what the controls mean, and `numeric` questions only after a worked example. Every `screens` sequence should alternate teaching and doing.
+5. **Finish the teaching before Exam Corner.** The final `exam` screen is board-pattern practice, not the first place a method appears.
+6. **Define prerequisites in-line.** If a lesson uses a previous idea, add one plain sentence reminding the student what it means; never assume they remember it.
+7. **Use `keyPoints`** (2–4 short takeaways) on explanation screens to capture the rule that should survive after the details fade.

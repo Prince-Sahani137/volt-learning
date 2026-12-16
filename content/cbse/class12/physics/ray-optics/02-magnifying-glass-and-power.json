@@ -7,13 +7,94 @@
   "chapter": "ray-optics",
   "title": "The magnifying glass and lens power",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "why-a-magnifying-glass-works",
+      "type": "explain",
+      "say": "A jeweller's loupe makes tiny marks readable. Let's see why the object must sit closer than the focus.",
+      "title": "Why a magnifying glass works",
+      "body": "A magnifying glass is a single converging lens. Recall that a converging lens bends rays that arrive parallel to its axis so they meet at the principal focus; the distance from the lens centre to that focus is the focal length f. Distances are measured from the optical centre, and in the Cartesian convention the object, placed on the incoming side, has a negative object distance u.\n\nHold the lens far from a page and you see a blurred, upside-down patch: the lens is trying to form a real image between you and the page. Bring the lens close, inside one focal length, and the letters become upright and enlarged. The rays leaving the lens now diverge, so no real image forms on the page side.\n\nThis lesson answers two questions: why does the object have to be inside the focal length, and how do opticians turn a focal length into a power in dioptres?",
+      "keyPoints": [
+        "A magnifying glass is a converging lens of focal length f.",
+        "Object distance u is measured from the optical centre and is negative on the incoming side.",
+        "A clear magnified view needs the object inside the focal length."
+      ]
+    },
+    {
+      "id": "virtual-image",
+      "type": "explain",
+      "say": "A virtual image cannot be caught on a screen, but your eye sees it clearly.",
+      "title": "The virtual image inside the focus",
+      "body": "When the object is between the lens and F, the refracted rays leave the lens diverging. They never meet on the far side. Your eye, however, traces them backwards and sees them meeting on the same side as the object. That apparent meeting point is a virtual image.\n\nA virtual image cannot be projected on a screen because no light actually passes through it. It is upright and, inside the focus, magnified. The closer the object is to the focus, the farther away and larger the image becomes. At the focus itself the rays leave parallel, so the image is at infinity; beyond the focus the image turns real and inverted.\n\nThe size is still given by m = v/u. For a virtual image v is negative (same side as the object) and u is negative, so m is positive: the image is upright.",
+      "keyPoints": [
+        "Inside F the refracted rays diverge; their backward extensions form a virtual image on the object side.",
+        "A virtual image is upright and cannot be caught on a screen.",
+        "At F the rays emerge parallel and the image is at infinity."
+      ]
+    },
+    {
+      "id": "at-focus",
+      "type": "predict",
+      "say": "The object sits exactly at F. Where do the refracted rays go?",
+      "prompt": "An object is placed exactly at the focal point of a converging lens. Where does the image form?",
+      "hint": "Rays from the focal point leave the lens parallel to the axis.",
+      "options": [
+        {
+          "id": "infinity",
+          "text": "At infinity",
+          "correct": true,
+          "explanation": "Rays from the focal point emerge parallel, so they meet only at infinity. The image distance tends to infinity."
+        },
+        {
+          "id": "at-f",
+          "text": "At F on the other side",
+          "correct": false,
+          "explanation": "That would need the object at infinity, not at F. Parallel incoming rays focus at F."
+        },
+        {
+          "id": "at-2f",
+          "text": "At 2F on the other side",
+          "correct": false,
+          "explanation": "That happens when the object is at 2F, where the image is also at 2F′ with m = −1."
+        },
+        {
+          "id": "same-spot",
+          "text": "At the focal point itself",
+          "correct": false,
+          "explanation": "The image does not sit on the object when the object is at F. The outgoing rays are parallel, not converging there."
+        }
+      ]
+    },
+    {
+      "id": "lens-formula-virtual",
+      "type": "explain",
+      "say": "Use the same lens formula as before, but keep both u and v negative for a virtual image.",
+      "title": "Finding the virtual image with the lens formula",
+      "body": "The thin-lens formula 1/v − 1/u = 1/f still applies. Keep the Cartesian signs: f is positive for a converging lens, u is negative because the object is on the incoming side, and a virtual image has v negative because it lies on the same side as the object. Magnification is m = v/u.\n\nSubstituting a negative u into 1/v = 1/f + 1/u makes the right-hand side smaller, so v comes out negative. The arithmetic therefore predicts a virtual image without any special rule.\n\nThe formula assumes a thin lens, paraxial rays and air on both sides. It gives positions, not brightness; a real image can be dim or bright depending on how much light the lens collects.",
+      "workedExample": {
+        "title": "Magnification of a magnifying glass",
+        "problem": "A converging lens of focal length 10 cm has an object 5.0 cm in front of it. Find the image distance and magnification.",
+        "steps": [
+          "Signs: f = +10 cm and u = −5.0 cm.",
+          "1/v = 1/f + 1/u = 1/10 + 1/(−5.0).",
+          "1/(−5.0) = −0.20 cm⁻¹, so 1/v = 0.10 − 0.20 = −0.10 cm⁻¹.",
+          "Invert: v = 1/(−0.10) = −10 cm. Negative v means the image is 10 cm from the lens on the object side.",
+          "m = v/u = (−10)/(−5.0) = +2.0. The image is upright and twice as tall."
+        ],
+        "answer": "v = −10 cm, m = +2.0 (virtual, upright, magnified)"
+      },
+      "keyPoints": [
+        "Use 1/v − 1/u = 1/f with u negative and v negative for a virtual image.",
+        "m = v/u; both distances negative gives positive m, so the image is upright.",
+        "Inside F the image is virtual and magnified; at F it moves to infinity."
+      ]
+    },
     {
       "id": "magnify-2x",
       "type": "explore",
-      "say": "Bring the object inside the focus until the image is twice as tall.",
-      "prompt": "Keep the focal length at 10 cm. Move the object inside the focus until the magnification is +2.00: upright and twice as tall.",
+      "say": "Now set the lab so the virtual image is twice as tall as the object.",
+      "prompt": "Keep f = 10 cm. Move the object inside the focus until the magnification is +2.00: upright and twice as tall.",
       "widget": {
         "kind": "lensLab",
         "config": {
@@ -30,52 +111,47 @@
         "op": "==",
         "value": 1
       },
-      "successText": "At u = 5 cm, the image is virtual at 10 cm on the same side, with m = +2. This is how a magnifying glass works."
+      "successText": "At u = −5.0 cm, 1/v = 1/10 − 1/5 = −1/10, so v = −10 cm and m = (−10)/(−5) = +2.0. The virtual image is 10 cm on the object side, upright and twice as tall."
     },
     {
-      "id": "virtual-image",
+      "id": "why-image-grows",
       "type": "explain",
-      "say": "A virtual image cannot be caught on a screen, but your eye sees it clearly.",
-      "title": "The magnifying glass",
-      "body": "When the object is inside the focal length, the refracted rays diverge. Your eye traces them back to a virtual image that is upright and magnified, on the same side as the object. The nearer the object is to the focus, the farther away and larger the image becomes. At the focus itself the rays emerge parallel and the image is at infinity."
+      "say": "Move the object closer to the focus and the image grows quickly. A short formula shows why.",
+      "title": "Why the image grows near the focus",
+      "body": "Combining m = v/u with the lens formula gives a useful shortcut. For a converging lens, m = f/(f + u) when u is signed. With u = −x for an object x cm in front of the lens, m = f/(f − x).\n\nTry f = 10 cm. At x = 5 cm, m = 10/(10 − 5) = +2. At x = 8 cm, m = 10/(10 − 8) = +5. At x = 9 cm, m = +10. As the object moves towards the focus, the denominator shrinks, so the image grows and moves farther away. At x = f the denominator is zero: the image is at infinity.\n\nA practical magnifying glass is therefore used with the object just inside the focus. Moving it slightly changes both the size and the distance your eye must focus on. For comfortable viewing the image is often placed at the near point, about 25 cm from the eye.",
+      "keyPoints": [
+        "For an object x cm in front of a converging lens, m = f/(f − x).",
+        "As x approaches f, the magnification and image distance grow without limit.",
+        "Practical viewing places the object just inside F, often with the image at the near point."
+      ]
     },
     {
-      "id": "at-focus",
-      "type": "predict",
-      "say": "The object sits exactly at F. Where is the image?",
-      "prompt": "An object is placed exactly at the focal point of a converging lens. Where does the image form?",
-      "hint": "The refracted rays become parallel.",
-      "options": [
-        {
-          "id": "infinity",
-          "text": "At infinity",
-          "correct": true,
-          "explanation": "Rays from the focal point emerge parallel, so they meet only at infinity. The image distance tends to infinity."
-        },
-        {
-          "id": "at-f",
-          "text": "At F on the other side",
-          "correct": false,
-          "explanation": "That would need the object at infinity, not at F."
-        },
-        {
-          "id": "at-2f",
-          "text": "At 2F on the other side",
-          "correct": false,
-          "explanation": "That happens when the object is at 2F."
-        },
-        {
-          "id": "same-spot",
-          "text": "At the focal point itself",
-          "correct": false,
-          "explanation": "The image does not sit on the object when the object is at F."
-        }
+      "id": "power",
+      "type": "explain",
+      "say": "The number on a spectacle prescription is power, not focal length. Here is how the two are linked.",
+      "title": "Power: the optician's number",
+      "body": "Lens power P tells how strongly a lens bends light. It is defined as P = 1/f, where f must be in metres. The unit is the dioptre (D): 1 D = 1 m⁻¹. A +2.0 D lens has f = 1/2.0 = 0.50 m = 50 cm; a −4.0 D lens has f = −0.25 m = −25 cm.\n\nThe sign follows the lens: converging lenses have positive power, diverging lenses negative power. A shorter focal length gives a larger power, because the lens turns the rays through a bigger angle in a shorter distance. A prescription of +1.5 D means a converging lens of focal length 1/1.5 m ≈ 67 cm.\n\nPower is additive only for thin lenses in contact and only when both are in air. It is not the same as magnification: a high-power lens is strong, but the magnification you actually see also depends on where you place the object.",
+      "workedExample": {
+        "title": "Power from focal length",
+        "problem": "A diverging spectacle lens has focal length −50 cm. Find its power in dioptres.",
+        "steps": [
+          "Convert the focal length to metres: f = −50 cm = −0.50 m.",
+          "Use P = 1/f with f in metres.",
+          "P = 1/(−0.50 m) = −2.0 m⁻¹.",
+          "Since 1 m⁻¹ = 1 dioptre, P = −2.0 D. The negative sign means the lens diverges light."
+        ],
+        "answer": "P = −2.0 D"
+      },
+      "keyPoints": [
+        "P = 1/f with f in metres; the unit is the dioptre, 1 D = 1 m⁻¹.",
+        "Converging lenses have positive power, diverging lenses negative power.",
+        "Shorter f means higher power; power is not the same as magnification."
       ]
     },
     {
       "id": "power-4d",
       "type": "numeric",
-      "say": "Convert centimetres to metres first.",
+      "say": "Convert 25 cm to metres before dividing.",
       "prompt": "Find the power of a converging lens of focal length 25 cm.",
       "unit": "D",
       "answer": 4,
@@ -90,26 +166,35 @@
       "commonSlips": [
         {
           "value": 0.04,
-          "explanation": "That is 1/f with f in centimetres. Convert to metres first."
+          "explanation": "That is 1/f with f in centimetres. Convert to metres first: f = 0.25 m."
         },
         {
           "value": 25,
           "explanation": "That is the focal length, not the power."
+        },
+        {
+          "value": -4,
+          "explanation": "The lens is converging, so its focal length and power are positive."
         }
       ],
-      "explanation": "P = 1/0.25 = 4 D."
+      "explanation": "P = 1/0.25 m = +4.0 D."
     },
     {
       "id": "contact-lenses",
       "type": "explain",
-      "say": "Two thin lenses touching behave like one lens.",
+      "say": "Two thin lenses touching behave like one lens, and their powers simply add.",
       "title": "Lenses in contact",
-      "body": "For thin lenses in contact, the powers add: P = P₁ + P₂. Equivalently 1/f = 1/f₁ + 1/f₂. A converging lens (+10 D) and a diverging lens (−4 D) in contact give +6 D, so the combination still converges. If the powers cancel exactly, the combination has infinite focal length and behaves like a plain glass plate."
+      "body": "When two thin lenses touch, light passes through them one after the other. The combined power is the algebraic sum P = P₁ + P₂, and the combined focal length obeys 1/f = 1/f₁ + 1/f₂. Add the signed powers, not the focal lengths.\n\nA +10 D converging lens and a −4 D diverging lens give +6 D, so the pair still converges with f = 1/6 m ≈ 17 cm. If the powers are +5 D and −5 D, they cancel: P = 0 and f is infinite, so the pair behaves like a plain glass plate.\n\nThe rule holds for thin lenses in contact and in air. If the lenses are separated by a distance, the simple sum fails because the rays are still converging or diverging as they travel between them.",
+      "keyPoints": [
+        "In contact: P = P₁ + P₂, equivalently 1/f = 1/f₁ + 1/f₂.",
+        "Add signed powers; a diverging lens reduces the total power.",
+        "Equal and opposite powers cancel, leaving a plane glass plate."
+      ]
     },
     {
       "id": "combined-power",
       "type": "numeric",
-      "say": "Add the powers, not the focal lengths.",
+      "say": "Convert each focal length to metres, then add the powers with their signs.",
       "prompt": "A converging lens of focal length 10 cm is placed in contact with a diverging lens of focal length −20 cm. Find the power of the combination.",
       "unit": "D",
       "answer": 5,
@@ -118,8 +203,8 @@
         "value": 0.01
       },
       "hints": [
-        "P = 1/f, with f in metres.",
-        "P₁ = +10 D and P₂ = −5 D."
+        "P = 1/f with f in metres.",
+        "P₁ = +1/0.10 = +10 D and P₂ = 1/(−0.20) = −5.0 D."
       ],
       "commonSlips": [
         {
@@ -129,40 +214,44 @@
         {
           "value": 0.05,
           "explanation": "That is the power in inverse centimetres. Use metres for dioptres."
+        },
+        {
+          "value": 10,
+          "explanation": "That is only the converging lens. The −5.0 D diverging lens reduces the total."
         }
       ],
-      "explanation": "P = 10 + (−5) = 5 D, so the combination has focal length 20 cm."
+      "explanation": "P = +10 D + (−5.0 D) = +5.0 D, so the combination has f = 1/5 = 0.20 m = 20 cm."
     },
     {
       "id": "focus-order",
       "type": "order",
-      "say": "Put the steps for using a magnifying glass in order.",
+      "say": "Put the steps for viewing a small object with a magnifying glass in a sensible order.",
       "prompt": "Arrange the steps for viewing a small object with a magnifying glass.",
       "items": [
+        {
+          "id": "place-inside",
+          "text": "Place the object just inside the focal length of the converging lens"
+        },
         {
           "id": "hold",
           "text": "Hold the lens between the object and your eye"
         },
         {
-          "id": "inside",
-          "text": "Place the object inside the focal length"
-        },
-        {
           "id": "move",
-          "text": "Move the lens until the image looks sharp and large"
+          "text": "Move the lens until the upright image looks large and sharp"
         },
         {
-          "id": "relax",
-          "text": "Keep the image at a comfortable near point"
+          "id": "comfort",
+          "text": "Adjust the distance so the image sits at a comfortable near point"
         }
       ],
       "correctOrder": [
+        "place-inside",
         "hold",
-        "inside",
         "move",
-        "relax"
+        "comfort"
       ],
-      "explanation": "The object must be inside F. Moving the lens changes the virtual image distance until it is sharp at your near point."
+      "explanation": "The object must be inside F; the lens then makes an upright virtual image. Moving the lens changes the image distance until it is sharp at your near point."
     },
     {
       "id": "exam-corner",
@@ -182,7 +271,7 @@
           "value": 0.01
         },
         "hints": [
-          "For a virtual image, v and u are both negative.",
+          "For a virtual image, both u and v are negative.",
           "m = v/u = +2, so v = 2u. Substitute into 1/v − 1/u = 1/f."
         ],
         "commonSlips": [
@@ -195,7 +284,7 @@
             "explanation": "That uses a real-image sign pattern. A virtual image has both u and v negative."
           }
         ],
-        "explanation": "With u = −x and v = −2x: −1/(2x) + 1/x = 1/20, so 1/(2x) = 1/20 and x = 10 cm."
+        "explanation": "With u = −x and v = −2x: −1/(2x) + 1/x = 1/(2x) = 1/20, so x = 10 cm."
       }
     }
   ],
@@ -211,6 +300,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New chapter drafted with a discovery widget; physics, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: explains the converging lens, focal length and virtual image first, then derives the magnification and power relations with worked examples before the lens lab, ordering task and board-pattern question."
   }
 }

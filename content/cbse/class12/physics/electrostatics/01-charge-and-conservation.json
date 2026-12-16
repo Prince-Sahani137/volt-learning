@@ -7,35 +7,31 @@
   "chapter": "electrostatics",
   "title": "Charge and conservation",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 11,
   "screens": [
     {
-      "id": "share-to-two",
-      "type": "explore",
-      "say": "Two identical metal spheres. Move the charge until B reads +2 µC.",
-      "prompt": "A starts with +8 µC and B is neutral. Touching shares the charge equally; earthing drains a sphere. Make B equal +2 µC.",
-      "widget": {
-        "kind": "chargeShare",
-        "config": {
-          "initialA": 8,
-          "initialB": 0,
-          "targetB": 2
-        }
-      },
-      "task": {
-        "description": "Get sphere B to +2 µC.",
-        "metric": "solved",
-        "op": "==",
-        "value": 1
-      },
-      "successText": "Touch, earth A, touch again: 8→4 and 4, then 0 and 4, then 2 and 2. Charge moved, and some left for earth."
+      "id": "what-is-charge",
+      "type": "explain",
+      "say": "Rub a plastic scale on your hair, then hold it over a bit of paper — the paper jumps up. Something invisible has changed.",
+      "title": "What is electric charge?",
+      "body": "Rub a plastic scale on your hair and it will pick up tiny pieces of paper. Rub a balloon and it sticks to a wall. Nothing visible has changed, yet the objects now push or pull other objects. We say they have acquired electric charge — a property of matter that makes objects exert forces on one another.\n\nCharge comes in two kinds, positive and negative. Two charges of the same kind push each other apart (repel); two charges of opposite kinds pull together (attract). The proton inside every atomic nucleus carries positive charge and the electron carries negative charge. An ordinary object has equal amounts of both and is neutral.\n\nWe give charge the symbol Q. Its SI unit is the coulomb (C). One coulomb is a very large amount of charge — a small rubbed scale may carry only about 10⁻⁸ C. A traditional instrument for detecting charge is the electroscope.",
+      "keyPoints": [
+        "Charge is a property of matter that makes objects attract or repel.",
+        "There are two kinds, positive and negative; like charges repel, unlike attract.",
+        "Charge has the symbol Q and is measured in coulombs (C)."
+      ]
     },
     {
-      "id": "charge-only-moves",
+      "id": "how-things-get-charged",
       "type": "explain",
-      "say": "Rubbing moves electrons. It never creates charge.",
-      "title": "Charge only moves",
-      "body": "The total charge of an isolated system is constant. Rubbing transfers electrons from one body to the other, leaving equal and opposite charges behind.\n\nIdentical conductors in contact share their total charge equally. Earthing a conductor lets charge flow to or from the ground."
+      "say": "Rubbing does not create charge. It moves electrons from one body to the other.",
+      "title": "Charging by rubbing: electrons move",
+      "body": "Every atom holds electrons around a nucleus. Electrons are loosely held in some materials, so rubbing two different materials together can pull electrons off one surface and leave them on the other. The body that loses electrons is left with more protons than electrons, so it becomes positively charged. The body that gains those electrons becomes negatively charged by the same amount.\n\nThis is why a glass rod rubbed with silk becomes positive while the silk becomes negative. Protons sit inside nuclei and do not move during rubbing; only electrons are transferred.\n\nBecause the electrons are simply moved, the total charge of the two bodies together does not change. That is our first conservation idea, and the later screens make it precise.",
+      "keyPoints": [
+        "Rubbing transfers electrons; it never creates or destroys charge.",
+        "Losing electrons leaves a body positive; gaining electrons makes it negative.",
+        "Protons stay in the nucleus, so rubbing does not transfer them."
+      ]
     },
     {
       "id": "rod-and-silk",
@@ -70,34 +66,17 @@
       ]
     },
     {
-      "id": "share-negatives",
-      "type": "explore",
-      "say": "No earthing this time. One touch has to finish the job.",
-      "prompt": "A carries +6 µC and B carries −2 µC. After one touch, what charge does each identical sphere hold? Make B equal +2 µC.",
-      "widget": {
-        "kind": "chargeShare",
-        "config": {
-          "initialA": 6,
-          "initialB": -2,
-          "targetB": 2,
-          "allowGround": false
-        }
-      },
-      "task": {
-        "description": "Get sphere B to +2 µC with one touch.",
-        "metric": "solved",
-        "op": "==",
-        "value": 1
-      },
-      "successText": "The total is +6 + (−2) = +4 µC, shared as +2 µC each. The negative charge reduced the total; it did not disappear."
-    },
-    {
       "id": "flip-the-signs",
       "type": "explore",
-      "say": "Turn both charges the same sign. Do they still pull together?",
-      "prompt": "Flip the signs on the two charges until they push each other apart.",
+      "say": "In the sandbox, flip one charge so both have the same sign and watch the force reverse.",
+      "prompt": "The sandbox shows two charges and the force between them. Flip a sign until the two charges push each other apart.",
       "widget": {
-        "kind": "chargeSandbox"
+        "kind": "chargeSandbox",
+        "config": {
+          "initialQ1": 3,
+          "initialQ2": -3,
+          "draggable": true
+        }
       },
       "task": {
         "description": "Give both charges the same sign so they repel.",
@@ -105,14 +84,31 @@
         "op": "==",
         "value": 1
       },
-      "successText": "Same sign repels, opposite sign attracts. That is all 'two kinds of charge' means — no other behaviour is needed."
+      "successText": "Like signs repel and opposite signs attract. That one rule, plus conservation of charge, explains every charging experiment in this lesson."
     },
     {
       "id": "quantised-charge",
       "type": "explain",
-      "say": "Charge comes in whole packets of e — you can never have half an electron's worth.",
-      "title": "Charge is quantised",
-      "body": "Every charge is a whole-number multiple of the elementary charge: Q = ne, where e = 1.6 × 10⁻¹⁹ C and n is an integer. A body cannot carry 0.5e of charge.\n\nCharge is also conserved. Charging only transfers electrons from one body to another; the total charge before and after stays the same."
+      "say": "Charge is not a smooth fluid — it comes in whole packets the size of one electron's charge.",
+      "title": "Charge is quantised: Q = ne",
+      "body": "Careful measurements show that the charge on any body is always a whole-number multiple of one basic amount. That smallest amount is the elementary charge e = 1.6 × 10⁻¹⁹ C, the magnitude of the charge on one electron or one proton. We write Q = ne, where n is a whole number and the sign of Q tells you whether electrons were removed (positive) or added (negative).\n\nSo a body can carry −1e, −2e, −3e and so on, but never −1.5e. The quantum of charge is tiny, which is why charge looks continuous in everyday objects holding around 10⁻⁶ C: that is still about 10¹³ electrons.\n\nTo count electrons, divide the size of the charge by e. Keep the sign for the charge itself and use the magnitude for the count.",
+      "keyPoints": [
+        "Q = ne, with e = 1.6 × 10⁻¹⁹ C and n a whole number.",
+        "Only whole multiples of e are possible — charge is quantised.",
+        "n = |Q|/e gives the number of electrons transferred."
+      ],
+      "workedExample": {
+        "title": "Charge from a number of electrons",
+        "problem": "A body has 2.5 × 10¹⁰ excess electrons. Find the charge on it.",
+        "steps": [
+          "Each excess electron adds −e = −1.6 × 10⁻¹⁹ C.",
+          "Use Q = ne with n = 2.5 × 10¹⁰ electrons added.",
+          "Q = −(2.5 × 10¹⁰)(1.6 × 10⁻¹⁹ C).",
+          "Multiply the numbers: 2.5 × 1.6 = 4.0, and 10¹⁰ × 10⁻¹⁹ = 10⁻⁹.",
+          "Q = −4.0 × 10⁻⁹ C, that is, −4.0 nC."
+        ],
+        "answer": "Q = −4.0 × 10⁻⁹ C"
+      }
     },
     {
       "id": "count-electrons",
@@ -136,6 +132,61 @@
         }
       ],
       "explanation": "3.2 × 10⁻¹⁷ ÷ 1.6 × 10⁻¹⁹ = 200 electrons. Those excess electrons give the body its negative charge."
+    },
+    {
+      "id": "conservation-and-sharing",
+      "type": "explain",
+      "say": "Charge can move between conductors, but the total always adds up to the same number.",
+      "title": "Conservation and sharing",
+      "body": "The total charge of an isolated system never changes. Charges may be transferred from one body to another, or rearranged within a conductor, but if you add them with their signs the total is the same before and after. That is the law of conservation of charge.\n\nWhen two identical conducting spheres touch, charge flows until both are at the same potential, which for identical spheres means the charge is shared equally: each ends with (Q₁ + Q₂)/2. The signs matter — a +6 µC sphere touched to a −2 µC sphere has a total of +4 µC, so each gets +2 µC.\n\nEarthing a conductor connects it to the ground, a huge reservoir that can accept or supply electrons without noticeably changing its own potential. The conductor is then left with zero net charge.",
+      "keyPoints": [
+        "Total charge of an isolated system stays constant; add charges with their signs.",
+        "Identical conductors in contact share the total equally: each gets (Q₁ + Q₂)/2.",
+        "Earthing lets charge flow to or from the ground, leaving the conductor neutral."
+      ]
+    },
+    {
+      "id": "share-to-two",
+      "type": "explore",
+      "say": "Two identical metal spheres. Move the charge until B reads +2 µC.",
+      "prompt": "A starts with +8 µC and B is neutral. Touching shares the charge equally; earthing drains a sphere. Make B equal +2 µC.",
+      "widget": {
+        "kind": "chargeShare",
+        "config": {
+          "initialA": 8,
+          "initialB": 0,
+          "targetB": 2
+        }
+      },
+      "task": {
+        "description": "Get sphere B to +2 µC.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Touch, earth A, touch again: 8→4 and 4, then 0 and 4, then 2 and 2. Charge moved, and some left for earth."
+    },
+    {
+      "id": "share-negatives",
+      "type": "explore",
+      "say": "No earthing this time. One touch has to finish the job.",
+      "prompt": "A carries +6 µC and B carries −2 µC. After one touch, what charge does each identical sphere hold? Make B equal +2 µC.",
+      "widget": {
+        "kind": "chargeShare",
+        "config": {
+          "initialA": 6,
+          "initialB": -2,
+          "targetB": 2,
+          "allowGround": false
+        }
+      },
+      "task": {
+        "description": "Get sphere B to +2 µC with one touch.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "The total is +6 + (−2) = +4 µC, shared as +2 µC each. The negative charge reduced the total; it did not disappear."
     },
     {
       "id": "two-spheres",
@@ -207,6 +258,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Learn-by-doing rollout: charge-sharing puzzles replace reading screens; physics and numeric answers rechecked."
+    "notes": "Rebuilt as a from-scratch lesson: opens with what charge is and how rubbing moves electrons, defines the coulomb and elementary charge, adds worked examples and key points, then applies sharing and conservation in labs."
   }
 }

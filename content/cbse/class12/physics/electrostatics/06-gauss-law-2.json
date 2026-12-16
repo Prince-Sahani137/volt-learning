@@ -7,8 +7,73 @@
   "chapter": "electrostatics",
   "title": "Gauss's law II",
   "language": "en",
-  "estimatedMinutes": 11,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "choosing-a-surface",
+      "type": "explain",
+      "say": "Gauss's law is always true, but it is only useful when symmetry makes the flux easy to write.",
+      "title": "Choosing a Gaussian surface",
+      "body": "Gauss's law says the net flux through any closed surface equals the enclosed charge divided by ε₀: ∮E · dA = q_enclosed/ε₀. That is true for every surface, but most surfaces make the integral impossible to evaluate. To find E from the charge, we choose a closed surface — called a Gaussian surface — on which the flux becomes simple.\n\nThe trick works when E has the same magnitude everywhere on the surface and is either parallel or perpendicular to the surface normal. Then the dot product is constant and the integral collapses to E multiplied by an area. Three shapes cover the standard cases: a sphere for a point charge or charged shell, a coaxial cylinder for a line charge, and a small pillbox for a sheet or a conductor's surface.\n\nThe surface is imaginary and carries no charge. It must match the symmetry of the charge distribution: a sphere around a long line charge would not help, because E is not constant over it.",
+      "keyPoints": [
+        "A Gaussian surface is an imaginary closed surface chosen to make the flux easy to calculate.",
+        "Choose a surface where E is constant in size and parallel or perpendicular to the normal.",
+        "Sphere for a point charge, cylinder for a line charge, pillbox for a sheet."
+      ]
+    },
+    {
+      "id": "field-of-a-point-charge-from-gauss",
+      "type": "explain",
+      "say": "A sphere around a point charge turns Gauss's law into Coulomb's law.",
+      "title": "The field of a point charge",
+      "body": "Surround a point charge q with a spherical Gaussian surface of radius r centred on it. By symmetry, E points radially and has the same magnitude everywhere on the sphere, so E is parallel to the outward normal at every point.\n\nThe flux integral then reduces to E times the sphere's area: ∮E · dA = E(4πr²). Gauss's law sets this equal to q/ε₀:\n\nE(4πr²) = q/ε₀, so E = q/(4πε₀r²) = kq/r².\n\nSo the inverse-square field of a point charge is a consequence of Gauss's law, not an extra assumption. The same argument works outside any uniformly charged sphere: it behaves as if all its charge were at the centre. Inside a uniformly charged thin shell, a Gaussian sphere encloses no charge, so E = 0.",
+      "keyPoints": [
+        "Flux through a sphere of radius r is E(4πr²).",
+        "Gauss's law gives E = q/(4πε₀r²) = kq/r².",
+        "Outside a uniform sphere the field is as if all charge sat at the centre; inside a thin shell it is zero."
+      ],
+      "workedExample": {
+        "title": "Field from a Gaussian sphere",
+        "problem": "A point charge of +8.0 nC sits at the centre of a spherical surface of radius 20 cm. Find E on the surface.",
+        "steps": [
+          "Convert: 8.0 nC = 8.0 × 10⁻⁹ C and r = 0.20 m.",
+          "Use E = kq/r², which follows from Gauss's law.",
+          "Numerator: (9 × 10⁹)(8.0 × 10⁻⁹) = 72 N m²/C.",
+          "Denominator: (0.20)² = 0.040 m².",
+          "E = 72/0.040 = 1800 N/C.",
+          "The charge is positive, so E points radially outwards."
+        ],
+        "answer": "E = 1.8 × 10³ N/C, radially outwards"
+      }
+    },
+    {
+      "id": "field-on-a-gaussian-sphere",
+      "type": "numeric",
+      "say": "Use Gauss's law: the flux is q/ε₀, spread over the surface of the sphere.",
+      "prompt": "A point charge of +8 nC is at the centre of an imaginary spherical surface of radius 20 cm. Find the electric field at a point on this surface.",
+      "unit": "N/C",
+      "answer": 1800,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Gauss's law gives q/ε₀ = E × 4πr², so E = kq/r².",
+        "Use q = 8 × 10⁻⁹ C and r = 0.20 m.",
+        "Numerator: 9 × 10⁹ × 8 × 10⁻⁹ = 72. Divide by (0.20)²."
+      ],
+      "commonSlips": [
+        {
+          "value": 360,
+          "explanation": "You divided by r once (72 ÷ 0.20). The field obeys an inverse-square law: divide by r² = 0.040."
+        },
+        {
+          "value": 0.18,
+          "explanation": "You left r in centimetres. Convert 20 cm to 0.20 m before squaring."
+        }
+      ],
+      "explanation": "E = kq/r² = (9 × 10⁹ × 8 × 10⁻⁹)/(0.20)² = 72/0.04 = 1800 N C⁻¹, directed radially outwards."
+    },
     {
       "id": "shrink-the-surface",
       "type": "explore",
@@ -63,67 +128,16 @@
       ]
     },
     {
-      "id": "choosing-a-surface",
+      "id": "line-charge",
       "type": "explain",
-      "say": "Gauss's law works for any closed surface. Pick one that makes the sum easy.",
-      "title": "Choosing a Gaussian surface",
-      "body": "Gauss's law holds for every closed surface, but to find E we pick one where the flux is easy to write: E is constant in size and either parallel or perpendicular to the surface.\n\nA sphere works for a point charge, a cylinder for a line charge, and a pillbox for a sheet."
-    },
-    {
-      "id": "negative-flux",
-      "type": "explore",
-      "say": "Same surface, opposite sign. What does the flux do?",
-      "prompt": "A −3 nC charge sits outside the surface. Move it inside and make the net flux negative.",
-      "widget": {
-        "kind": "gaussSheet",
-        "config": {
-          "initialQ": -3,
-          "initialRadius": 1.2,
-          "initialEnclosed": false
-        }
-      },
-      "task": {
-        "description": "Enclose the charge and reach a flux below −300 N m²/C.",
-        "metric": "flux",
-        "op": "<=",
-        "value": -300
-      },
-      "successText": "Φ = −3 × 10⁻⁹ / ε₀ ≈ −339 N m²/C. The sign of the flux follows the sign of the enclosed charge."
-    },
-    {
-      "id": "field-on-a-gaussian-sphere",
-      "type": "numeric",
-      "say": "Use Gauss's law: the flux is q/ε₀, spread over the surface of the sphere.",
-      "prompt": "A point charge of +8 nC is at the centre of an imaginary spherical surface of radius 20 cm. Find the electric field at a point on this surface.",
-      "unit": "N/C",
-      "answer": 1800,
-      "tolerance": {
-        "mode": "relative",
-        "value": 0.01
-      },
-      "hints": [
-        "Gauss's law gives q/ε₀ = E × 4πr², so E = kq/r².",
-        "Use q = 8 × 10⁻⁹ C and r = 0.20 m.",
-        "Numerator: 9 × 10⁹ × 8 × 10⁻⁹ = 72. Divide by (0.20)²."
-      ],
-      "commonSlips": [
-        {
-          "value": 360,
-          "explanation": "You divided by r once (72 ÷ 0.20). The field obeys an inverse-square law: divide by r² = 0.040."
-        },
-        {
-          "value": 0.18,
-          "explanation": "You left r in centimetres. Convert 20 cm to 0.20 m before squaring."
-        }
-      ],
-      "explanation": "E = kq/r² = (9 × 10⁹ × 8 × 10⁻⁹)/(0.20)² = 72/0.04 = 1800 N C⁻¹, directed radially outwards."
-    },
-    {
-      "id": "line-and-sheet",
-      "type": "explain",
-      "say": "Two results worth remembering: a line charge gives E ∝ 1/r, and an infinite sheet gives a constant field.",
-      "title": "Line charges and sheets",
-      "body": "Infinite line charge with charge per unit length λ: a coaxial cylindrical Gaussian surface of radius r and length ℓ encloses λℓ. Flux passes only through the curved surface, giving E(2πrℓ) = λℓ/ε₀, so E = λ/(2πε₀r).\n\nInfinite plane sheet with surface charge density σ: a pillbox with caps of area A encloses σA. Both caps contribute EA, so 2EA = σA/ε₀ and E = σ/(2ε₀). This field is uniform — the same at every distance from the sheet."
+      "say": "For a long charged wire, a cylinder around it makes the flux easy to write.",
+      "title": "Field of a line charge",
+      "body": "A long straight wire carrying charge uniformly along its length is described by its linear charge density λ, the charge per metre (unit C/m). Because the wire looks the same all along its length, E must point radially outwards from the wire and have the same size at every point on a cylinder drawn around it.\n\nTake a coaxial cylindrical Gaussian surface of radius r and length ℓ. The field is perpendicular to the curved surface and parallel to the two flat caps, so only the curved surface contributes flux: E(2πrℓ). The charge enclosed is λℓ, since a length ℓ of wire is inside. Gauss's law gives\n\nE(2πrℓ) = λℓ/ε₀, so E = λ/(2πε₀r) = 2kλ/r.\n\nThe ℓ cancels, so the answer does not depend on how long a cylinder you chose. Notice the field falls as 1/r, not 1/r²: the wire is effectively an infinite line of charge, and the exponent changes with the geometry.",
+      "keyPoints": [
+        "λ is charge per unit length, measured in C/m.",
+        "For an infinite line charge, E = λ/(2πε₀r) = 2kλ/r.",
+        "The field falls as 1/r, slower than the 1/r² of a point charge."
+      ]
     },
     {
       "id": "field-near-line-charge",
@@ -154,11 +168,49 @@
       "explanation": "E = 2kλ/r = (2 × 9 × 10⁹ × 2 × 10⁻⁶)/0.10 = 3.6 × 10⁴/0.10 = 3.6 × 10⁵ N C⁻¹, directed radially away from the line."
     },
     {
-      "id": "charged-conductor",
+      "id": "sheet-and-conductor",
       "type": "explain",
-      "say": "Inside a conductor at rest the field is zero. Just outside, it is σ/ε₀, perpendicular to the surface.",
-      "title": "Charged conductors",
-      "body": "In electrostatic equilibrium the field inside a conductor is zero and any excess charge resides on its outer surface. A Gaussian pillbox straddling a small patch of the surface then has only one cap contributing flux: EA = σA/ε₀, so just outside the surface E = σ/ε₀, perpendicular to it.\n\nFor a charged conducting sphere of radius R: E = 0 inside, E = σ/ε₀ = kq/R² at the surface, and E = kq/r² outside — as if all the charge sat at the centre."
+      "say": "A sheet gives σ/2ε₀; the surface of a conductor gives σ/ε₀. The difference is the flux through the second cap.",
+      "title": "Sheets and conductors",
+      "body": "An infinite plane sheet carries surface charge density σ, the charge per unit area (unit C/m²). By symmetry E is perpendicular to the sheet and points away from it on both sides. A pillbox Gaussian surface with one cap on each side of the sheet has flux EA through each cap and none through the curved side, so 2EA = σA/ε₀ and E = σ/(2ε₀). This field is uniform: it does not weaken with distance.\n\nA conductor in electrostatic equilibrium is different. The field inside the metal must be zero, and excess charge sits on the outer surface. A pillbox straddling the surface has one cap inside the metal (where E = 0) and one just outside, so only EA contributes: EA = σA/ε₀, giving E = σ/ε₀ just outside. This field is perpendicular to the surface.\n\nThe factor of 2 is the classic trap. A thin sheet has field on both sides; a conductor has field only outside, so its surface field is twice as strong for the same σ.",
+      "keyPoints": [
+        "For an infinite sheet, E = σ/(2ε₀), uniform on both sides.",
+        "Just outside a conductor, E = σ/ε₀, perpendicular to the surface.",
+        "Inside a conductor in equilibrium, E = 0."
+      ],
+      "workedExample": {
+        "title": "Field just outside a conductor",
+        "problem": "The surface charge density on a charged conductor is 2.0 × 10⁻⁶ C/m². Find E just outside it.",
+        "steps": [
+          "Identify the case: a conductor, so E = σ/ε₀, not σ/(2ε₀).",
+          "Substitute σ = 2.0 × 10⁻⁶ C/m² and ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻².",
+          "Divide: 2.0 × 10⁻⁶ / 8.85 × 10⁻¹².",
+          "2.0/8.85 = 0.226, and 10⁻⁶/10⁻¹² = 10⁶.",
+          "E ≈ 0.226 × 10⁶ = 2.26 × 10⁵ N/C, perpendicular to the surface."
+        ],
+        "answer": "E ≈ 2.3 × 10⁵ N/C"
+      }
+    },
+    {
+      "id": "negative-flux",
+      "type": "explore",
+      "say": "Same surface, opposite sign. What does the flux do?",
+      "prompt": "A −3 nC charge sits outside the surface. Move it inside and make the net flux negative.",
+      "widget": {
+        "kind": "gaussSheet",
+        "config": {
+          "initialQ": -3,
+          "initialRadius": 1.2,
+          "initialEnclosed": false
+        }
+      },
+      "task": {
+        "description": "Enclose the charge and reach a flux below −300 N m²/C.",
+        "metric": "flux",
+        "op": "<=",
+        "value": -300
+      },
+      "successText": "Φ = −3 × 10⁻⁹ / ε₀ ≈ −339 N m²/C. The sign of the flux follows the sign of the enclosed charge."
     },
     {
       "id": "gauss-recipe",
@@ -231,6 +283,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Learn-by-doing rollout: two Gauss puzzles (radius independence, negative flux) replace reading screens; numeric, order and exam answers rechecked."
+    "notes": "Rebuilt as a from-scratch lesson: explains how to choose a Gaussian surface, derives the point-charge, line-charge and sheet results with worked examples, then applies them in the radius and sign labs."
   }
 }

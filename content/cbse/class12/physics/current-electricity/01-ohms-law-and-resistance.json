@@ -7,12 +7,92 @@
   "chapter": "current-electricity",
   "title": "Ohm's law and resistance",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "what-is-current",
+      "type": "explain",
+      "say": "Before any formula, let's see what actually moves through a wire when a bulb lights.",
+      "title": "What is electric current?",
+      "body": "Inside a metal wire there are already huge numbers of free electrons, jiggling in all directions. Connecting a battery does not create them; it sets up an electric field that pushes them along the wire. That ordered drift of charge is what we call electric current.\n\nWe measure current as the amount of charge passing a point per second: I = Q/t. The SI unit is the ampere (A); 1 A means 1 coulomb of charge passes each second (1 A = 1 C/s). By convention, current direction is taken as the direction positive charge would move - opposite to the electron flow. An ammeter measures current and is connected in series in the circuit.",
+      "keyPoints": [
+        "Electric current is the rate of flow of charge: I = Q/t, measured in amperes (A).",
+        "Conventional current points from + to - outside the cell, opposite to electron flow.",
+        "An ammeter is connected in series so the same current passes through it."
+      ]
+    },
+    {
+      "id": "what-is-voltage",
+      "type": "explain",
+      "say": "A cell does not supply charge; it supplies energy per charge. That is voltage.",
+      "title": "Potential difference: the push",
+      "body": "Charges do not flow on their own. A cell acts like a pump that lifts charge from a lower potential to a higher one, giving it electrical potential energy. The potential difference between two points is the work done per unit charge in moving charge between them: V = W/Q. Its unit is the volt (V), where 1 V = 1 J/C.\n\nA 6 V battery gives 6 joules of energy to every coulomb of charge it pushes around the circuit. Voltage is always measured between two points, and a voltmeter is connected in parallel across the component so it compares the two sides. Think of the cell as a water pump maintaining a pressure difference and the wires as pipes.",
+      "keyPoints": [
+        "Potential difference is work per unit charge: V = W/Q, measured in volts (V).",
+        "A cell maintains a potential difference; it does not supply charge.",
+        "A voltmeter is connected in parallel across a component."
+      ]
+    },
+    {
+      "id": "charge-in-five-seconds",
+      "type": "predict",
+      "say": "Use the definition of current as charge per second.",
+      "prompt": "A steady current of 2.0 A flows through a wire for 5.0 s. How much charge passes a point in the wire?",
+      "hint": "Rearrange I = Q/t for Q.",
+      "options": [
+        {
+          "id": "ten-c",
+          "text": "10 C",
+          "correct": true,
+          "explanation": "Q = It = 2.0 A × 5.0 s = 10 C. One ampere is one coulomb per second."
+        },
+        {
+          "id": "zero-point-four",
+          "text": "0.4 C",
+          "correct": false,
+          "explanation": "That is I/t = 2.0/5.0. Current multiplied by time gives charge."
+        },
+        {
+          "id": "two-point-five",
+          "text": "2.5 C",
+          "correct": false,
+          "explanation": "That is 5.0/2.0, time divided by current. Multiply current by time instead."
+        },
+        {
+          "id": "seven",
+          "text": "7 C",
+          "correct": false,
+          "explanation": "That adds the numbers. Current is a rate, so charge = current × time."
+        }
+      ]
+    },
+    {
+      "id": "ohms-law",
+      "type": "explain",
+      "say": "Resistance measures how hard the wire fights the flow. Ohm's law links all three quantities.",
+      "title": "Resistance and Ohm's law",
+      "body": "As charge drifts through a wire, collisions with the atoms of the metal oppose the flow. This opposition is called resistance R. For a given component at constant temperature, the current through it is directly proportional to the potential difference across it. This is Ohm's law: V = IR. The SI unit of resistance is the ohm (Ω); 1 Ω carries 1 A when 1 V is applied.\n\nMaterials that follow this straight-line relation are called ohmic. Diodes, filament lamps whose temperature rises, and electrolytes are not ohmic. Ohm's law is an experimental law for a certain class of conductors, not a universal law for every device.",
+      "workedExample": {
+        "title": "Using V = IR",
+        "problem": "A resistor of 12 Ω is connected across a 6.0 V cell. Find the current through it.",
+        "steps": [
+          "Write Ohm's law: V = IR.",
+          "Rearrange for current: I = V/R.",
+          "Substitute: I = 6.0 V / 12 Ω = 0.50 A.",
+          "Check the unit: volts divided by ohms gives amperes."
+        ],
+        "answer": "I = 0.50 A"
+      },
+      "keyPoints": [
+        "Ohm's law: V = IR for an ohmic conductor at constant temperature.",
+        "Unit: 1 Ω = 1 V/A.",
+        "V and I are directly proportional only when R stays constant."
+      ]
+    },
     {
       "id": "half-amp",
       "type": "explore",
-      "say": "Current is charge flowing per second. Make the ammeter read half an amp.",
+      "say": "Now use the circuit lab to test the relation yourself.",
       "prompt": "Keep the cell at 6 V and change only the resistance until the ammeter reads 0.50 A.",
       "widget": {
         "kind": "circuitLab",
@@ -32,14 +112,7 @@
         "op": "==",
         "value": 1
       },
-      "successText": "6 V across 12 Ω gives 0.50 A. More resistance means less current for the same voltage."
-    },
-    {
-      "id": "ohms-law",
-      "type": "explain",
-      "say": "Ohm's law links voltage, current and resistance.",
-      "title": "I = V/R",
-      "body": "For a conductor at constant temperature, the current is proportional to the potential difference: V = IR, or I = V/R. Resistance R is measured in ohms (Ω); 1 Ω carries 1 A when 1 V is across it. A resistor obeying this straight-line relation is called ohmic. Diodes and filament lamps are not ohmic."
+      "successText": "6 V across 12 Ω gives 0.50 A. For the same voltage, more resistance means less current."
     },
     {
       "id": "double-voltage",
@@ -75,36 +148,27 @@
       ]
     },
     {
-      "id": "set-voltage",
-      "type": "explore",
-      "say": "Now hold the resistance fixed and change the voltage.",
-      "prompt": "Keep R = 24 Ω. Change only the cell voltage until the current is 0.50 A.",
-      "widget": {
-        "kind": "circuitLab",
-        "config": {
-          "mode": "single",
-          "initialR1": 24,
-          "initialR2": 10,
-          "initialV": 6,
-          "targetMetric": "I",
-          "targetValue": 0.5,
-          "tolerance": 0.02
-        }
-      },
-      "task": {
-        "description": "Reach I = 0.50 A.",
-        "metric": "solved",
-        "op": "==",
-        "value": 1
-      },
-      "successText": "12 V across 24 Ω gives 0.50 A. The current-voltage graph is a straight line through the origin."
-    },
-    {
-      "id": "resistance-shape",
+      "id": "what-sets-resistance",
       "type": "explain",
-      "say": "Resistance is a property of the object, not just the material.",
-      "title": "What sets resistance",
-      "body": "For a wire of length L and cross-sectional area A, R = ρL/A, where ρ is the resistivity of the material. A longer wire has more resistance; a thicker wire has less. Resistivity falls in metals as temperature rises only slightly, but rises strongly in semiconductors. Current direction is taken as the flow of positive charge."
+      "say": "Why does a long thin wire have more resistance than a short thick one?",
+      "title": "What sets the resistance of a wire?",
+      "body": "Resistance is not just a property of the material; it also depends on the shape of the conductor. A longer wire forces charge to make more collisions, so R is proportional to length L. A thicker wire offers more paths for charge, so R is inversely proportional to cross-sectional area A. Combining these gives R = ρL/A, where ρ is the resistivity of the material, measured in ohm-metres (Ω m).\n\nThink of water flowing through a pipe: a long narrow pipe resists flow more than a short wide one. Resistivity ρ is a property of the material itself and depends on temperature. Metals have low resistivity; insulators have very high resistivity. For most metals ρ increases slowly with temperature, while for semiconductors it decreases.",
+      "workedExample": {
+        "title": "Resistance from resistivity",
+        "problem": "A wire is 2.0 m long and has cross-sectional area 1.0 × 10⁻⁶ m². Its material has resistivity 1.6 × 10⁻⁸ Ω m. Find its resistance.",
+        "steps": [
+          "Use R = ρL/A.",
+          "Substitute: R = (1.6 × 10⁻⁸ Ω m × 2.0 m) / (1.0 × 10⁻⁶ m²).",
+          "Multiply the numerator: 3.2 × 10⁻⁸ Ω m².",
+          "Divide by 1.0 × 10⁻⁶ m² to get 3.2 × 10⁻² Ω."
+        ],
+        "answer": "R = 0.032 Ω"
+      },
+      "keyPoints": [
+        "R = ρL/A: resistance grows with length and shrinks with area.",
+        "Resistivity ρ is a material property measured in Ω m.",
+        "Dust or corrosion changes the effective area; temperature changes resistivity."
+      ]
     },
     {
       "id": "resistivity-numeric",
@@ -132,6 +196,29 @@
         }
       ],
       "explanation": "R = (1.6 × 10⁻⁸)(2.0)/(1.0 × 10⁻⁶) = 3.2 × 10⁻² Ω."
+    },
+    {
+      "id": "power",
+      "type": "explain",
+      "say": "Once charge flows, energy is transferred. Resistance tells us how fast.",
+      "title": "Electrical power and heating",
+      "body": "When charge Q falls through a potential difference V, the electrical energy transferred is W = VQ. Since current I = Q/t, the power (energy per second) supplied or dissipated is P = VI. Using Ohm's law V = IR lets us write this in two more useful forms: P = I²R and P = V²/R.\n\nIn a resistor this energy becomes heat. That is why a filament bulb glows and why wires can overheat if too much current passes through them. In a series circuit the same current flows through every component, so the largest resistance dissipates the most power (P = I²R). In a parallel circuit the same voltage is across each branch, so the smallest resistance dissipates the most power (P = V²/R). Electrical energy is often billed in kilowatt-hours: 1 kWh = 3.6 × 10⁶ J.",
+      "workedExample": {
+        "title": "Power and energy",
+        "problem": "A 12 V battery drives a current of 2.0 A through a resistor. Find the power dissipated and the energy dissipated in 5.0 minutes.",
+        "steps": [
+          "Power: P = VI = 12 V × 2.0 A = 24 W.",
+          "Time in seconds: t = 5.0 × 60 = 300 s.",
+          "Energy: W = Pt = 24 W × 300 s = 7200 J.",
+          "Equivalently W = VIt = 12 × 2.0 × 300 = 7200 J."
+        ],
+        "answer": "P = 24 W, W = 7200 J"
+      },
+      "keyPoints": [
+        "Power: P = VI = I²R = V²/R, measured in watts (W).",
+        "Series: same I, so larger R dissipates more power.",
+        "Parallel: same V, so smaller R dissipates more power."
+      ]
     },
     {
       "id": "two-wires",
@@ -165,13 +252,6 @@
           "explanation": "A is longer but also thicker. The two effects cancel exactly."
         }
       ]
-    },
-    {
-      "id": "power",
-      "type": "explain",
-      "say": "Resistance also sets how much energy is converted each second.",
-      "title": "Electrical power",
-      "body": "The power converted in a resistor is P = VI = I²R = V²/R. A 12 V supply driving 2 A delivers 24 W. In a series circuit the largest resistance dissipates the most power, because the current is the same. In a parallel circuit the smallest resistance draws the most current and dissipates the most power, because the voltage is the same."
     },
     {
       "id": "exam-corner",
@@ -220,6 +300,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New chapter drafted with discovery widgets; physics, targets and numeric answers rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: starts with current, voltage and resistance in plain language, adds worked examples and key points, then applies them in labs and board-pattern questions."
   }
 }

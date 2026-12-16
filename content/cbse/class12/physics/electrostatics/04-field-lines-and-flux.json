@@ -7,8 +7,44 @@
   "chapter": "electrostatics",
   "title": "Field lines and flux",
   "language": "en",
-  "estimatedMinutes": 9,
+  "estimatedMinutes": 12,
   "screens": [
+    {
+      "id": "what-field-lines-show",
+      "type": "explain",
+      "say": "Field lines are a drawing trick: they show which way a positive charge would be pushed, and how hard.",
+      "title": "Reading electric field lines",
+      "body": "An electric field fills space, but we cannot draw an arrow at every point. Instead we draw field lines. A field line is a curve whose tangent at any point gives the direction of E there, with a small arrow showing the direction a positive charge would be pushed.\n\nField lines begin on positive charges and end on negative charges; they never start or stop in empty space and never cross, because the field has only one direction at each point. Where the lines are close together the field is strong, and where they spread apart it is weak. Around an isolated point charge the lines are radial and evenly spaced in angle, so the field is the same in every direction at a fixed distance.\n\nThe number of lines drawn through a given area is therefore a measure of field strength — an idea we make precise with electric flux.",
+      "keyPoints": [
+        "A field line's tangent gives the direction of E; arrows point the way a positive charge is pushed.",
+        "Lines start on positive charge, end on negative charge, and never cross.",
+        "Crowded lines mean a strong field; spread-out lines mean a weak field."
+      ]
+    },
+    {
+      "id": "what-flux-means",
+      "type": "explain",
+      "say": "Flux counts how many field lines pass through a surface. Tilt the surface and fewer get through.",
+      "title": "Electric flux",
+      "body": "Electric flux answers a simple question: how much field passes through a given surface? Imagine field lines as arrows crossing a frame. The flux Φ is proportional to the number of lines that pass through the frame. Its SI unit is the newton metre squared per coulomb (N m²/C).\n\nFor a flat surface of area A in a uniform field E, only the component of E perpendicular to the surface carries lines through it. If θ is the angle between E and the normal (the line perpendicular to the surface), then\n\nΦ = E A cos θ.\n\nAt θ = 0 the field is along the normal and Φ = EA, the maximum. At θ = 90° the field runs along the surface, no lines cross it, and Φ = 0. A surface tilted away from the field therefore catches less flux even though E and A are unchanged.\n\nArea is treated as a vector A pointing along the normal; then Φ = E · A.",
+      "keyPoints": [
+        "Flux is the amount of field passing through a surface, measured in N m²/C.",
+        "Φ = EA cos θ, with θ measured between E and the normal.",
+        "Maximum flux at θ = 0, zero flux at θ = 90°."
+      ],
+      "workedExample": {
+        "title": "Flux through a tilted surface",
+        "problem": "A uniform field of 200 N/C passes through a flat surface of area 0.50 m². The field makes 60° with the normal. Find the flux.",
+        "steps": [
+          "Write Φ = EA cos θ.",
+          "Substitute E = 200 N/C, A = 0.50 m², θ = 60°.",
+          "cos 60° = 0.50.",
+          "Φ = 200 × 0.50 × 0.50.",
+          "Φ = 50 N m²/C."
+        ],
+        "answer": "Φ = 50 N m²/C"
+      }
+    },
     {
       "id": "flux-half",
       "type": "explore",
@@ -65,38 +101,6 @@
       ]
     },
     {
-      "id": "flux-and-field-lines",
-      "type": "explain",
-      "say": "Flux counts field lines. The angle decides how many get through.",
-      "title": "Flux and field lines",
-      "body": "Field lines start on positive charges and end on negative charges; their density shows how strong the field is.\n\nFor a flat surface in a uniform field, Φ = E · A = EA cos θ, where θ is the angle between E and the normal. Tilt the surface and fewer lines pass through.",
-      "widget": {
-        "kind": "fluxCanvas"
-      }
-    },
-    {
-      "id": "flux-zero",
-      "type": "explore",
-      "say": "Now make the flux zero without changing E or A.",
-      "prompt": "The field is 200 N/C and the area is 1 m². Rotate the surface until no field lines pass through it.",
-      "widget": {
-        "kind": "fluxTilt",
-        "config": {
-          "E": 200,
-          "A": 1,
-          "targetFlux": 0,
-          "initialAngle": 30
-        }
-      },
-      "task": {
-        "description": "Make the flux zero.",
-        "metric": "solved",
-        "op": "==",
-        "value": 1
-      },
-      "successText": "At θ = 90° the surface is edge-on to the field. No lines cross it, so Φ = 0 — even though E is not zero."
-    },
-    {
       "id": "flux-through-square",
       "type": "numeric",
       "say": "Now plug in numbers. Convert centimetres to metres before squaring.",
@@ -123,6 +127,48 @@
         }
       ],
       "explanation": "Φ = EA cos 0° = 500 × (0.20)² = 500 × 0.040 = 20 N m² C⁻¹."
+    },
+    {
+      "id": "angle-from-normal",
+      "type": "explain",
+      "say": "The angle in EA cos θ is always measured from the normal — never from the surface itself.",
+      "title": "Which angle goes in the formula?",
+      "body": "The most common flux error is using the angle between the field and the surface instead of the angle between the field and the normal. The two angles add up to 90°. If a field makes 30° with a sheet, it makes 60° with the normal, so cos 60° = 0.5 goes into the formula, not cos 30° = 0.87.\n\nA quick check: when the field is parallel to the surface it should graze past and give zero flux. The angle to the surface is then 0°, and the angle to the normal is 90°, so cos 90° = 0. The formula passes the check only when the normal is used.\n\nFor a curved surface, divide it into tiny flat patches, compute E A cos θ for each, and add. The widget shows this for a flat patch: change E, A or the tilt and watch the count of lines through the frame.",
+      "keyPoints": [
+        "θ is measured between E and the normal to the surface.",
+        "Angle to the normal = 90° − angle to the surface.",
+        "Field parallel to the surface means θ = 90° and zero flux."
+      ],
+      "widget": {
+        "kind": "fluxCanvas",
+        "config": {
+          "initialE": 300,
+          "initialA": 1.5,
+          "initialAngle": 45
+        }
+      }
+    },
+    {
+      "id": "flux-zero",
+      "type": "explore",
+      "say": "Now make the flux zero without changing E or A.",
+      "prompt": "The field is 200 N/C and the area is 1 m². Rotate the surface until no field lines pass through it.",
+      "widget": {
+        "kind": "fluxTilt",
+        "config": {
+          "E": 200,
+          "A": 1,
+          "targetFlux": 0,
+          "initialAngle": 30
+        }
+      },
+      "task": {
+        "description": "Make the flux zero.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "At θ = 90° the surface is edge-on to the field. No lines cross it, so Φ = 0 — even though E is not zero."
     },
     {
       "id": "closed-bag-in-uniform-field",
@@ -160,9 +206,14 @@
     {
       "id": "signs-and-closed-surfaces",
       "type": "explain",
-      "say": "Closed surfaces need one rule for signs.",
+      "say": "A closed surface has an inside and an outside, so we fix one sign rule: outward is positive.",
       "title": "Signs and closed surfaces",
-      "body": "For an open surface, either side can be called positive; flipping the normal reverses the sign of Φ.\n\nFor a closed surface we always take the outward normal. Lines leaving count positive, lines entering count negative. In a uniform field every line that enters must also leave, so the net flux through an empty closed surface is zero."
+      "body": "For an open surface such as a sheet of paper, either face can be called positive. Flipping the choice of normal reverses the sign of Φ, but nothing physical has changed. Flux through an open surface is therefore only meaningful once you state which way the normal points.\n\nA closed surface — a bag, a box, a sphere — has a clear inside and outside, so we always choose the outward normal. A field line leaving the surface makes a positive contribution; a line entering makes a negative one. This convention makes the net flux tell us whether the surface contains a source of field lines.\n\nIn a uniform field, every line that enters a closed bag must also leave it, so the positive and negative contributions cancel exactly and the net flux is zero. A net flux can only occur if field lines begin or end inside the surface, which happens only when charge is enclosed. That observation is the whole content of Gauss's law.",
+      "keyPoints": [
+        "For a closed surface the outward normal is positive.",
+        "Lines leaving count positive; lines entering count negative.",
+        "In a uniform field every entering line also leaves, so the net flux is zero."
+      ]
     },
     {
       "id": "exam-corner",
@@ -216,6 +267,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Learn-by-doing rollout: tilt-to-target flux puzzles replace reading screens; numeric and exam answers rechecked."
+    "notes": "Rebuilt as a from-scratch lesson: explains what field lines mean, defines flux and the normal before the formula, adds a worked example and key points, then practises with the tilt labs."
   }
 }

@@ -7,13 +7,92 @@
   "chapter": "alternating-current",
   "title": "AC voltage, RMS and phasors",
   "language": "en",
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 12,
   "screens": [
     {
-      "id": "mains-peak",
+      "id": "current-that-reverses",
+      "type": "explain",
+      "say": "A torch cell pushes charge one way. Mains pushes it one way, then the other, 50 times a second.",
+      "title": "Current that keeps reversing",
+      "body": "Plug in a table fan and it runs for hours, yet the wires never fill up with charge. The cell in a torch pushes charge steadily in one direction - that is direct current (DC). The mains supply does something different: it pushes charge one way, then reverses and pushes it back, over and over. That is alternating current (AC). In India the reversal completes 50 cycles every second, written 50 Hz.\n\nTwo words we need. Electric current is the rate at which charge passes a point, measured in amperes (A): 1 A means 1 coulomb of charge passes each second. Voltage, or potential difference, is the energy given to each coulomb, measured in volts (V): 1 V means 1 joule per coulomb. A cell holds a steady voltage; an AC source reverses its voltage, so the current reverses too.\n\nInside the wire the electrons do not race from the socket to the fan. They vibrate back and forth about fixed positions, drifting only a fraction of a millimetre each half cycle. Energy still reaches the fan, carried by the changing electric field. This lesson answers: how do we describe a voltage that keeps changing, and how do we compare it fairly with DC?",
+      "keyPoints": [
+        "Alternating current reverses direction periodically; 50 Hz means 50 complete cycles each second.",
+        "Current is charge per second (A); voltage is energy per coulomb (V).",
+        "In AC the electrons only oscillate; the energy is carried by the changing field."
+      ]
+    },
+    {
+      "id": "sine-shape",
+      "type": "explain",
+      "say": "Plot mains voltage against time and you get a smooth sine wave - the fingerprint of AC.",
+      "title": "The shape of an AC cycle",
+      "body": "Draw the voltage of an AC supply against time and you get a sine curve. At t = 0 the voltage is zero and rising. It reaches its largest value at a quarter of a cycle, returns through zero at half a cycle, reaches the opposite largest value at three-quarters, and is back to zero after one full cycle. That largest value, positive or negative, is the peak value V0, measured in volts.\n\nOne complete pattern is a cycle. The number of cycles per second is the frequency f, measured in hertz (Hz). The time for one cycle is the period T = 1/f, in seconds. Because the pattern repeats, we can also describe the stage of the cycle by an angle that grows steadily at the angular frequency ω = 2πf, measured in radians per second. The voltage at any instant is then v = V0 sin(ωt).\n\nConditions: this form assumes a pure sine wave of constant peak and constant frequency, starting at zero and rising at t = 0. Real mains is very close to this ideal shape.",
+      "workedExample": {
+        "title": "One cycle of 50 Hz mains",
+        "problem": "Indian mains has peak voltage 311 V at 50 Hz. Find the period, the angular frequency, and the voltage at t = 5.0 ms.",
+        "steps": [
+          "Period: T = 1/f = 1/50 s = 0.020 s = 20 ms.",
+          "Angular frequency: ω = 2πf = 2π × 50 = 314 rad/s.",
+          "Quarter period: T/4 = 20/4 = 5.0 ms, so at t = 5.0 ms the wave has reached its first peak.",
+          "v = 311 sin(2π × 50 × 0.005) = 311 sin(π/2) = 311 × 1 = 311 V."
+        ],
+        "answer": "T = 20 ms, ω = 314 rad/s, v = 311 V at t = 5.0 ms"
+      },
+      "keyPoints": [
+        "v = V0 sin(2πft): peak V0 in volts, frequency f in hertz.",
+        "T = 1/f is the period; ω = 2πf is the angular frequency in rad/s.",
+        "At t = T/4 the voltage is at its peak; at T/2 it is back to zero."
+      ]
+    },
+    {
+      "id": "find-first-peak",
       "type": "explore",
-      "say": "Mains electricity is described by its RMS value, but the oscilloscope shows the peak.",
-      "prompt": "Adjust the peak voltage V0 until the RMS readout is 220 V.",
+      "say": "The cursor reads v = V0 sin(2πft). Slide it until the red dot sits on the first crest.",
+      "prompt": "With V0 = 100 V and f = 50 Hz, move the time cursor until the instantaneous voltage reads 100 V.",
+      "widget": {
+        "kind": "acScope",
+        "config": {
+          "initialPeak": 100,
+          "initialFrequency": 50,
+          "initialCursorMs": 0
+        }
+      },
+      "task": {
+        "description": "Move the cursor to the first peak, where v = 100 V.",
+        "metric": "instant",
+        "op": ">=",
+        "value": 99.5
+      },
+      "successText": "At 50 Hz the period is 20 ms, so the first peak arrives at T/4 = 5 ms. There sin(2πft) = sin(π/2) = 1 and v = V0 = 100 V."
+    },
+    {
+      "id": "why-rms",
+      "type": "explain",
+      "say": "The average of a sine wave is zero, so it cannot describe heating. RMS solves that problem.",
+      "title": "RMS: the DC equivalent",
+      "body": "Average the voltage of a sine wave over a full cycle and you get zero, because the positive half cancels the negative half. That average tells us nothing about how strongly a heater heats or a bulb glows. Heating depends on the square of the current, which is always positive, so we square first, average the squares, then take the square root. The result is the root-mean-square value.\n\nFor a sine wave the algebra gives V_rms = V0/√2 ≈ 0.707 V0, and likewise I_rms = I0/√2. Its meaning is practical: V_rms is the steady DC voltage that would produce exactly the same average heating in a resistor. That is why a 220 V AC supply and a 220 V DC supply light the same bulb equally brightly.\n\nAC voltmeters and ammeters are calibrated to read RMS values, and appliance ratings are RMS. So when we say \"220 V mains\", the peak is really 311 V. The relation V_rms = V0/√2 holds only for sine waves; other waveforms need their own calculation.",
+      "workedExample": {
+        "title": "From RMS to peak and back",
+        "problem": "Mains in India is quoted as 220 V RMS. Find the peak voltage. Then check that a wave with 100 V peak has an RMS value of about 70.7 V.",
+        "steps": [
+          "Rearrange V_rms = V0/√2 to get V0 = √2 × V_rms.",
+          "√2 ≈ 1.414, so V0 = 1.414 × 220 V = 311 V.",
+          "Other way round: V_rms = 100/√2 = 100/1.414 = 70.7 V.",
+          "Units check: volts divided by a pure number stays in volts."
+        ],
+        "answer": "V0 = 311 V; a 100 V peak corresponds to 70.7 V RMS"
+      },
+      "keyPoints": [
+        "V_rms = V0/√2 ≈ 0.707 V0 for a sine wave; the peak is √2 times the RMS value.",
+        "RMS is the DC value that gives the same heating in a resistor.",
+        "Meters and appliance ratings quote RMS, not peak."
+      ]
+    },
+    {
+      "id": "mains-rms",
+      "type": "explore",
+      "say": "The scope shows the peak; the meter shows the RMS. Make them agree with 220 V mains.",
+      "prompt": "Increase the peak voltage until the RMS readout shows 220 V.",
       "widget": {
         "kind": "acScope",
         "config": {
@@ -30,80 +109,69 @@
         "op": "==",
         "value": 1
       },
-      "successText": "220 V RMS corresponds to a peak of about 311 V, because V0 = √2 V_rms. Indian mains is 220 V RMS at 50 Hz."
+      "successText": "220 V RMS needs a peak of 311 V, because V0 = √2 × 220. The peak is always about 1.41 times the RMS value for a sine wave."
     },
     {
-      "id": "sine-wave",
-      "type": "explain",
-      "say": "An AC voltage is a sine wave with a fixed peak and frequency.",
-      "title": "Describing an alternating voltage",
-      "body": "A sinusoidal voltage is v = V0 sin(ωt), where V0 is the peak value and ω = 2πf is the angular frequency. The period is T = 1/f. The average of a sine wave over one full cycle is zero, so we use the RMS (root-mean-square) value: V_rms = V0/√2 ≈ 0.707 V0. RMS is the value of DC that would produce the same heating in a resistor."
-    },
-    {
-      "id": "rms-peak-predict",
+      "id": "rms-to-peak",
       "type": "predict",
-      "say": "Convert an RMS value to a peak value.",
-      "prompt": "A sinusoidal AC supply has an RMS voltage of 100 V. What is its peak voltage?",
-      "hint": "V0 = √2 V_rms.",
+      "say": "Use V0 = √2 V_rms. The peak is always the larger number.",
+      "prompt": "A sinusoidal supply has an RMS voltage of 100 V. What is its peak voltage?",
+      "hint": "Multiply the RMS value by √2 ≈ 1.414.",
       "options": [
         {
-          "id": "141",
+          "id": "peak-141",
           "text": "141 V",
           "correct": true,
-          "explanation": "V0 = √2 × 100 ≈ 141 V."
+          "explanation": "V0 = √2 × 100 V = 1.414 × 100 = 141 V. The peak is √2 times the RMS value."
         },
         {
-          "id": "100",
+          "id": "peak-100",
           "text": "100 V",
           "correct": false,
-          "explanation": "The peak is larger than the RMS value by a factor of √2."
+          "explanation": "That is the RMS value. The peak is larger by a factor of √2, not equal to it."
         },
         {
-          "id": "70",
+          "id": "peak-70",
           "text": "70.7 V",
           "correct": false,
-          "explanation": "70.7 V is 100/√2, which is the RMS value for a 100 V peak, not the peak for 100 V RMS."
+          "explanation": "70.7 V is 100/√2, the RMS value of a 100 V peak wave. Here we go the other way and multiply."
         },
         {
-          "id": "200",
+          "id": "peak-200",
           "text": "200 V",
           "correct": false,
-          "explanation": "The factor between RMS and peak is √2, not 2."
+          "explanation": "The factor between RMS and peak is √2 ≈ 1.41, not 2. Doubling would be wrong for a sine wave."
         }
       ]
     },
     {
-      "id": "first-peak",
-      "type": "explore",
-      "say": "Watch the red cursor read the instantaneous value on the wave.",
-      "prompt": "With V0 = 100 V and f = 50 Hz, move the time cursor to the first peak so the instantaneous voltage is 100 V.",
-      "widget": {
-        "kind": "acScope",
-        "config": {
-          "initialPeak": 100,
-          "initialFrequency": 50,
-          "initialCursorMs": 0
-        }
-      },
-      "task": {
-        "description": "Move the cursor to the first peak (v = 100 V).",
-        "metric": "instant",
-        "op": ">=",
-        "value": 99.5
-      },
-      "successText": "At 50 Hz the period is 20 ms, so the first peak comes at T/4 = 5 ms, where sin(ωt) = 1."
-    },
-    {
-      "id": "phasors",
+      "id": "reactance",
       "type": "explain",
-      "say": "Resistors, inductors and capacitors respond differently to AC.",
-      "title": "Phasors and reactance",
-      "body": "In a resistor, voltage and current are in phase. In a pure inductor, voltage leads current by 90° (current lags) and the inductive reactance is XL = ωL = 2πfL. In a pure capacitor, current leads voltage by 90° (voltage lags) and the capacitive reactance is XC = 1/(ωC) = 1/(2πfC). Reactances are measured in ohms. XL rises with frequency while XC falls with frequency."
+      "say": "A capacitor and an inductor oppose AC by different amounts - and both depend on frequency.",
+      "title": "Reactance: frequency-dependent opposition",
+      "body": "A resistor opposes current through collisions and turns electrical energy into heat. Capacitors and inductors oppose current differently, often without dissipating energy. A capacitor stores charge on two plates separated by an insulator; an inductor stores energy in the magnetic field of a coil. Under AC the voltage keeps changing, so the capacitor keeps charging and discharging while the inductor keeps fighting every change in current. This frequency-dependent opposition is called reactance, measured in ohms (Ω).\n\nFor an inductor, X_L = ωL = 2πfL: a higher frequency means a faster change of current, so more opposition. For a capacitor, X_C = 1/(ωC) = 1/(2πfC): a higher frequency leaves less time to charge, so less opposition. Here L is inductance in henries (H) and C is capacitance in farads (F).\n\nPhase matters too. In a resistor, voltage and current peak together. In a pure inductor the current lags the voltage by 90 degrees; in a pure capacitor the current leads by 90 degrees. A useful memory aid is CIVIL: in a Capacitor, I leads V; in an Inductor, V leads I.",
+      "workedExample": {
+        "title": "Reactance at 50 Hz",
+        "problem": "A 0.10 H inductor and a 10 µF capacitor are used on a 50 Hz supply. Find X_L and X_C.",
+        "steps": [
+          "ω = 2πf = 2π × 50 = 314 rad/s.",
+          "X_L = ωL = 314 × 0.10 = 31.4 Ω.",
+          "Convert C: 10 µF = 10 × 10⁻⁶ F = 1.0 × 10⁻⁵ F.",
+          "X_C = 1/(ωC) = 1/(314 × 1.0 × 10⁻⁵) = 1/(3.14 × 10⁻³) = 318 Ω.",
+          "Check: at this frequency the capacitor opposes the current far more than the inductor does."
+        ],
+        "answer": "X_L = 31.4 Ω, X_C ≈ 318 Ω"
+      },
+      "keyPoints": [
+        "Reactance is AC opposition measured in ohms: X_L = 2πfL, X_C = 1/(2πfC).",
+        "X_L grows with frequency; X_C shrinks with frequency.",
+        "Current lags voltage in an inductor and leads it in a capacitor by 90 degrees."
+      ]
     },
     {
       "id": "instant-value",
       "type": "numeric",
-      "say": "Substitute carefully into v = V0 sin(2πft).",
+      "say": "Substitute carefully into v = V0 sin(2πft), with t in seconds.",
       "prompt": "A mains supply has peak voltage 311 V and frequency 50 Hz. Find the instantaneous voltage at t = 2.5 ms.",
       "unit": "V",
       "answer": 220,
@@ -112,68 +180,84 @@
         "value": 0.02
       },
       "hints": [
-        "Compute the phase 2πft, with t in seconds.",
+        "Compute the phase 2πft, with t converted to seconds.",
         "2π × 50 × 0.0025 = π/4, and sin(π/4) = 1/√2."
       ],
       "commonSlips": [
         {
           "value": 155.5,
-          "explanation": "That uses sin 30° = 0.5 (peak/2). At t = 2.5 ms the phase is 45°, so sin 45° = 1/√2."
+          "explanation": "That uses sin 30° = 0.5. At t = 2.5 ms the phase is 45°, so sin 45° = 1/√2, giving 220 V."
         },
         {
           "value": 311,
-          "explanation": "The peak occurs at t = 5 ms (a quarter period), not at 2.5 ms."
+          "explanation": "The peak occurs at t = 5 ms, a quarter period, not at 2.5 ms."
         }
       ],
       "explanation": "Phase = 2π(50)(0.0025) = π/4. v = 311 sin(π/4) = 311/√2 ≈ 220 V."
     },
     {
-      "id": "rms-meaning",
+      "id": "ac-power",
+      "type": "explain",
+      "say": "When current and voltage are out of step, only the in-step part delivers real power.",
+      "title": "Power in an AC circuit",
+      "body": "Power is energy transferred per second, measured in watts (W). In a DC circuit it is simply P = VI. In AC both V and I change every instant, so we use average power: P = V_rms I_rms cos φ, where φ is the phase angle between voltage and current and cos φ is called the power factor.\n\nIf the load is a pure resistor, φ = 0, cos φ = 1 and P = V_rms I_rms. If the load is a pure inductor or a pure capacitor, φ = ±90 degrees, cos φ = 0 and the average power is zero: energy flows in during one quarter cycle and returns during the next. Such a current is called wattless, even though it can be large.\n\nReal coils and motors contain resistance too, so 0 < cos φ < 1. The product V_rms I_rms is the apparent power in volt-amperes (VA), while V_rms I_rms cos φ is the real power in watts. Supply companies penalise a low power factor because the extra current heats cables without doing useful work.",
+      "workedExample": {
+        "title": "Real power with a power factor",
+        "problem": "A motor draws 0.50 A RMS from a 220 V RMS supply, and the current lags the voltage by 60 degrees. Find the real power and the apparent power.",
+        "steps": [
+          "Apparent power: V_rms I_rms = 220 V × 0.50 A = 110 VA.",
+          "Power factor: cos 60° = 0.50.",
+          "Real power: P = 110 VA × 0.50 = 55 W.",
+          "So 55 W does useful work while the remaining 55 VA shuttles back and forth each cycle."
+        ],
+        "answer": "P = 55 W; apparent power = 110 VA"
+      },
+      "keyPoints": [
+        "Average AC power: P = V_rms I_rms cos φ, with cos φ the power factor.",
+        "A pure resistor has cos φ = 1; a pure L or C has cos φ = 0 and zero average power.",
+        "V_rms I_rms is apparent power (VA); only the cos φ part is real power (W)."
+      ]
+    },
+    {
+      "id": "frequency-effect",
       "type": "predict",
-      "say": "Why do electricians quote RMS rather than peak?",
-      "prompt": "Which statement best describes the RMS value of an alternating current?",
-      "hint": "Think about the heating effect in a resistor.",
+      "say": "Raise the frequency and watch which reactance grows and which shrinks.",
+      "prompt": "An inductor and a capacitor are connected to the same AC source. The frequency is increased. What happens to their reactances?",
+      "hint": "X_L = 2πfL and X_C = 1/(2πfC).",
       "options": [
         {
-          "id": "equivalent-dc",
-          "text": "The steady DC current that produces the same average heating in a resistor",
+          "id": "xl-up-xc-down",
+          "text": "X_L increases and X_C decreases",
           "correct": true,
-          "explanation": "RMS is defined through the average power: I_rms²R equals the average AC heating power I²R."
+          "explanation": "X_L is proportional to f, so it rises. X_C is inversely proportional to f, so the capacitor has less time to charge and its reactance falls."
         },
         {
-          "id": "average",
-          "text": "The simple average of the current over one cycle",
+          "id": "both-increase",
+          "text": "Both reactances increase",
           "correct": false,
-          "explanation": "The simple average of a sine wave over a full cycle is zero, which is why RMS is used."
+          "explanation": "Only X_L rises with frequency. X_C = 1/(2πfC) falls as f grows."
         },
         {
-          "id": "peak",
-          "text": "The maximum value reached during the cycle",
+          "id": "both-decrease",
+          "text": "Both reactances decrease",
           "correct": false,
-          "explanation": "That is the peak (amplitude) value, which is √2 times the RMS value."
+          "explanation": "X_L = 2πfL increases with frequency; it does not decrease."
         },
         {
-          "id": "half-peak",
-          "text": "Half the peak value",
+          "id": "xl-down-xc-up",
+          "text": "X_L decreases and X_C increases",
           "correct": false,
-          "explanation": "RMS is V0/√2 ≈ 0.707 V0, not half the peak."
+          "explanation": "This is the reverse of the formulas: X_L ∝ f and X_C ∝ 1/f."
         }
       ]
     },
     {
-      "id": "ac-power",
-      "type": "explain",
-      "say": "Reactances shift current out of step with voltage, changing the power.",
-      "title": "Power in an AC circuit",
-      "body": "Average power in an AC circuit is P = V_rms I_rms cos φ, where φ is the phase angle between voltage and current and cos φ is the power factor. A pure resistor has φ = 0 and cos φ = 1. A pure inductor or capacitor has φ = ±90° and cos φ = 0, so it consumes zero average power; its current is called wattless. Real coils and motors have resistance as well, so their power factor lies between 0 and 1."
-    },
-    {
       "id": "exam-corner",
       "type": "exam",
-      "say": "Exam Corner. A concept question on AC power.",
+      "say": "Exam Corner. A concept question on average power in an AC circuit.",
       "meta": {
         "source": "pyq-inspired",
-        "note": "Adapted from CBSE board-pattern questions on power in AC circuits."
+        "note": "Adapted from CBSE board-pattern questions on power in AC circuits and the power factor."
       },
       "question": {
         "kind": "mcq",
@@ -184,25 +268,25 @@
             "id": "zero",
             "text": "Zero",
             "correct": true,
-            "explanation": "In a pure inductor, voltage and current differ in phase by 90°, so cos φ = 0 and P = V_rms I_rms cos φ = 0."
+            "explanation": "In a pure inductor voltage and current differ in phase by 90°, so cos φ = 0 and P = V_rms I_rms cos φ = 0."
           },
           {
             "id": "vrms-irms",
             "text": "V_rms × I_rms",
             "correct": false,
-            "explanation": "That would be true only if voltage and current were in phase, as in a pure resistor."
+            "explanation": "That would need voltage and current in phase, as in a pure resistor where cos φ = 1."
           },
           {
-            "id": "half",
+            "id": "half-product",
             "text": "½ V_rms I_rms",
             "correct": false,
-            "explanation": "The factor ½ applies to peak-to-RMS conversion for power in a resistor, not to a pure inductor's zero average power."
+            "explanation": "The factor ½ appears when converting peak to RMS power in a resistor; it does not make a pure inductor consume power."
           },
           {
-            "id": "v2-r",
+            "id": "v-squared-by-xl",
             "text": "V_rms² / (ωL)",
             "correct": false,
-            "explanation": "V_rms/(ωL) is the RMS current, but the phase angle still makes the average power zero."
+            "explanation": "V_rms/(ωL) is the RMS current, but the 90° phase still makes the average power zero."
           }
         ]
       }
@@ -220,6 +304,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New lesson drafted with oscilloscope discovery tasks; peak-RMS conversion, instantaneous value and power-factor physics rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: starts from what AC is, defines current, voltage, peak, frequency and period before symbols, derives RMS as the DC heating equivalent, then teaches reactance and power factor with worked examples before the labs and exam question."
   }
 }

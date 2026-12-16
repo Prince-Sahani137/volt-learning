@@ -101,6 +101,44 @@ describe("base lesson", () => {
   });
 });
 
+describe("explain screens", () => {
+  it("accepts multi-paragraph teaching with key points and a worked example", () => {
+    const screen = {
+      id: "teach",
+      type: "explain",
+      title: "Building the idea",
+      body: "First paragraph.\n\nSecond paragraph.",
+      keyPoints: ["Point one.", "Point two."],
+      workedExample: {
+        problem: "Find the current when V = 6 V and R = 12 Ω.",
+        steps: ["Use I = V/R.", "Substitute: I = 6/12 = 0.50 A."],
+        answer: "0.50 A",
+      },
+    };
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+  });
+
+  it("limits body length and key point count", () => {
+    expect(LessonSchema.safeParse(withScreen({ id: "long-body", type: "explain", body: "x".repeat(1801) })).success).toBe(false);
+    expect(
+      LessonSchema.safeParse(
+        withScreen({ id: "too-many-points", type: "explain", body: "Body.", keyPoints: ["a", "b", "c", "d", "e", "f"] }),
+      ).success,
+    ).toBe(false);
+    expect(LessonSchema.safeParse(withScreen({ id: "empty-point", type: "explain", body: "Body.", keyPoints: ["  "] })).success).toBe(false);
+  });
+
+  it("requires at least one step in a worked example", () => {
+    const screen = {
+      id: "bad-example",
+      type: "explain",
+      body: "Body.",
+      workedExample: { problem: "A problem.", steps: [], answer: "An answer." },
+    };
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
+  });
+});
+
 describe("predict screens", () => {
   it("accepts exactly one correct option with explanations", () => {
     expect(LessonSchema.safeParse(withScreen(predictScreen())).success).toBe(true);
@@ -383,6 +421,17 @@ describe("sample content", () => {
       if (!result.success) continue;
       expect(result.data.review.lastReviewed).toBeTruthy();
       expect(result.data.review.reviewers.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("teaches every lesson from scratch before practice", () => {
+    for (const { file, result } of parsed) {
+      if (!result.success) continue;
+      const screens = result.data.screens;
+      expect(screens[0]?.type, `${file} should start with an explain screen`).toBe("explain");
+      const explains = screens.filter((screen) => screen.type === "explain");
+      expect(explains.some((screen) => (screen.keyPoints?.length ?? 0) > 0), `${file} needs keyPoints`).toBe(true);
+      expect(explains.some((screen) => Boolean(screen.workedExample)), `${file} needs a worked example`).toBe(true);
     }
   });
 });

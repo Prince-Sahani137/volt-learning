@@ -7,12 +7,128 @@
   "chapter": "electromagnetic-waves",
   "title": "Displacement current and EM waves",
   "language": "en",
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 11,
   "screens": [
+    {
+      "id": "light-without-a-medium",
+      "type": "explain",
+      "say": "Sunlight crosses 150 million kilometres of empty space. What exactly is waving?",
+      "title": "A wave with nothing to wave",
+      "body": "Sound needs air and water waves need water. Sunlight needs nothing: it crosses the vacuum between the Sun and your skin in about eight minutes and warms you. Radio signals from a satellite do the same. Both are electromagnetic waves - a travelling pattern of electric and magnetic fields.\n\nTwo prerequisites in plain words. A field is the region around a charge where another charge feels a force. The electric field E is the force per unit positive charge, measured in newtons per coulomb (N/C), which is the same as volts per metre (V/m). The magnetic field B is the force on a charge moving with unit speed, measured in tesla (T). A wave is a disturbance that carries energy without carrying matter; its wavelength λ is the distance between crests, in metres, and its frequency f is the number of crests passing a point each second, in hertz (Hz).\n\nOne earlier fact we build on: a changing magnetic field creates an electric field (Faraday's law), and a current or a changing electric field creates a magnetic field (Ampere's law). The question is whether these two effects can keep each other alive in empty space. Maxwell showed that they can.",
+      "keyPoints": [
+        "An electromagnetic wave is a travelling pair of electric and magnetic fields; it needs no medium.",
+        "E is measured in V/m (or N/C) and B in tesla (T).",
+        "Changing B makes E (Faraday) and changing E makes B (Ampere-Maxwell)."
+      ]
+    },
+    {
+      "id": "missing-current",
+      "type": "explain",
+      "say": "Charge piles up on the capacitor plates but never crosses the gap. So what keeps the magnetic field going?",
+      "title": "Maxwell's missing current",
+      "body": "Charge a capacitor through a wire. Around the wire a magnetic field appears, as Ampere's law predicts. Now look at the gap between the plates: no charge crosses it, yet a magnetic field is measured there too. Ampere's law written only in terms of conduction current predicts no field in the gap. Something is missing.\n\nMaxwell's fix was to treat a changing electric flux as a current. Electric flux Φ_E measures how much electric field passes through a surface: for a flat area A with the field E perpendicular to it, Φ_E = EA, measured in N m²/C. If the flux changes with time, it acts like a current of magnitude I_d = ε0 dΦ_E/dt, where ε0 = 8.85 × 10⁻¹² C²/(N m²). This is the displacement current, measured in amperes just like ordinary current.\n\nWith the displacement current added, the total current is continuous: the conduction current in the wire equals the displacement current in the gap, so the magnetic field is continuous too. For a changing signal, a capacitor is not a break in the circuit.",
+      "workedExample": {
+        "title": "Displacement current in a capacitor",
+        "problem": "A parallel-plate capacitor has plates of area 1.0 × 10⁻² m². The electric field between them is increasing at 2.0 × 10¹² V/(m s). Find the displacement current.",
+        "steps": [
+          "Flux is Φ_E = EA, so its rate of change is dΦ_E/dt = A dE/dt.",
+          "Substitute: dΦ_E/dt = (1.0 × 10⁻² m²)(2.0 × 10¹² V/(m s)) = 2.0 × 10¹⁰ V m/s.",
+          "Units check: V m/s is the same as (V/m)(m²/s) = N m²/(C s).",
+          "I_d = ε0 dΦ_E/dt = (8.85 × 10⁻¹²)(2.0 × 10¹⁰) A.",
+          "Multiply: 8.85 × 2.0 = 17.7 and 10⁻¹² × 10¹⁰ = 10⁻², so I_d = 0.177 A ≈ 0.18 A."
+        ],
+        "answer": "I_d ≈ 0.18 A"
+      },
+      "keyPoints": [
+        "Displacement current I_d = ε0 dΦ_E/dt, measured in amperes.",
+        "Electric flux Φ_E = EA cos θ, in N m²/C.",
+        "The conduction current in the wire is matched by the displacement current in the gap."
+      ]
+    },
+    {
+      "id": "steady-flux",
+      "type": "predict",
+      "say": "Once the capacitor is fully charged, the current stops. Does the displacement current survive?",
+      "prompt": "A capacitor is fully charged and the charging current has fallen to zero. What is the displacement current between its plates at that moment?",
+      "hint": "I_d depends on how fast the electric flux is changing.",
+      "options": [
+        {
+          "id": "zero",
+          "text": "Zero",
+          "correct": true,
+          "explanation": "The field between the plates is now constant, so dΦ_E/dt = 0 and I_d = 0. A steady flux creates no magnetic field."
+        },
+        {
+          "id": "equals-conduction",
+          "text": "Equal to the conduction current in the wire",
+          "correct": false,
+          "explanation": "That is true only while the capacitor is charging, when the flux is still changing and the two currents match."
+        },
+        {
+          "id": "maximum",
+          "text": "At its maximum value",
+          "correct": false,
+          "explanation": "The displacement current is largest when the field changes fastest, early in the charging, not at the end."
+        },
+        {
+          "id": "infinite",
+          "text": "Infinite",
+          "correct": false,
+          "explanation": "A constant flux has zero rate of change, so the displacement current is zero, not infinite."
+        }
+      ]
+    },
+    {
+      "id": "fields-leapfrog",
+      "type": "explain",
+      "say": "A changing E makes B, a changing B makes E. In step, they travel - that is light.",
+      "title": "How the two fields make a wave",
+      "body": "Suppose an electric field changes at some place. Maxwell's term says it creates a magnetic field there. That magnetic field is itself changing, so Faraday's law says it creates an electric field a little farther out. The new electric field changes, creating another magnetic field, and so on. The two fields keep handing energy to each other and the pattern moves forward. This self-sustaining disturbance is an electromagnetic wave.\n\nThe geometry is fixed: the electric field, the magnetic field and the direction of travel are mutually perpendicular. If E is along y and the wave travels along x, then B is along z. The fields oscillate in phase - both are maximum together and zero together - and the wave is transverse, with no component along the direction of travel.\n\nMaxwell's equations give the speed in vacuum as c = 1/√(μ0ε0), where μ0 = 4π × 10⁻⁷ T m/A and ε0 = 8.85 × 10⁻¹² C²/(N m²). Numerically this is 3.00 × 10⁸ m/s, the measured speed of light - the first strong evidence that light itself is an electromagnetic wave.",
+      "workedExample": {
+        "title": "Calculating c from μ0 and ε0",
+        "problem": "Use μ0 = 4π × 10⁻⁷ T m/A and ε0 = 8.85 × 10⁻¹² C²/(N m²) to estimate the speed of electromagnetic waves in vacuum.",
+        "steps": [
+          "Product: μ0ε0 = (1.257 × 10⁻⁶)(8.85 × 10⁻¹²) = 1.11 × 10⁻¹⁷ s²/m².",
+          "Square root: √(1.11 × 10⁻¹⁷) = √(11.1 × 10⁻¹⁸) = 3.33 × 10⁻⁹ s/m.",
+          "Invert: c = 1/(3.33 × 10⁻⁹) = 3.00 × 10⁸ m/s.",
+          "This matches the measured speed of light, so light is an electromagnetic wave."
+        ],
+        "answer": "c ≈ 3.0 × 10⁸ m/s"
+      },
+      "keyPoints": [
+        "A changing E creates B and a changing B creates E, so the wave sustains itself.",
+        "E, B and the direction of travel are mutually perpendicular; the fields oscillate in phase.",
+        "In vacuum c = 1/√(μ0ε0) = 3.00 × 10⁸ m/s."
+      ]
+    },
+    {
+      "id": "field-ratio",
+      "type": "explain",
+      "say": "The two amplitudes are locked in a fixed ratio: E0/B0 = c. That is why B looks so small.",
+      "title": "Field amplitudes and intensity",
+      "body": "For a plane wave in vacuum the two amplitudes are not independent. At every instant the electric and magnetic contributions are matched, and their ratio is the wave speed: E0/B0 = c. So B0 = E0/c and E0 = cB0. Because c = 3 × 10⁸ m/s is huge, a large electric amplitude comes with a tiny magnetic amplitude: 300 V/m corresponds to only 1 µT.\n\nThe wave carries energy. The average electric energy density is ¼ε0E0² and the average magnetic energy density is the same, so the total average energy density is u = ½ε0E0², in J/m³. Multiplying by the speed c gives the intensity - the average energy crossing unit area per second - I = ½ε0cE0², in W/m².\n\nThese relations hold for a plane wave in vacuum, and in air to good approximation. In a material medium, c is replaced by the speed in that medium and the ratio E0/B0 changes accordingly.",
+      "workedExample": {
+        "title": "From E0 to B0 and intensity",
+        "problem": "A plane wave in vacuum has E0 = 600 V/m. Find B0 in microtesla and the intensity.",
+        "steps": [
+          "B0 = E0/c = 600/(3.00 × 10⁸) = 2.00 × 10⁻⁶ T.",
+          "Convert: 1 µT = 10⁻⁶ T, so B0 = 2.00 µT.",
+          "Intensity: I = ½ε0cE0² = 0.5 × (8.85 × 10⁻¹²) × (3.00 × 10⁸) × (3.6 × 10⁵).",
+          "Coefficients: 0.5 × 8.85 × 3.00 × 3.6 = 47.8; powers of ten: 10⁻¹²⁺⁸⁺⁵ = 10¹.",
+          "So I = 47.8 × 10¹ ≈ 4.8 × 10² W/m²."
+        ],
+        "answer": "B0 = 2.00 µT, I ≈ 4.8 × 10² W/m²"
+      },
+      "keyPoints": [
+        "E0/B0 = c, so B0 = E0/c and E0 = cB0.",
+        "Average energy density u = ½ε0E0², split equally between the E and B fields.",
+        "Intensity I = ½ε0cE0², measured in W/m²."
+      ]
+    },
     {
       "id": "set-b0",
       "type": "explore",
-      "say": "Electric and magnetic field amplitudes in a light wave are locked together.",
+      "say": "The readout shows B0. Slide E0 until the magnetic amplitude is 2.00 µT.",
       "prompt": "A plane wave travels in vacuum. Change the electric field amplitude E0 until the magnetic field amplitude reads 2.00 µT.",
       "widget": {
         "kind": "emWaveLab",
@@ -30,52 +146,12 @@
         "op": "==",
         "value": 1
       },
-      "successText": "B0 = E0/c, so 2.00 µT needs E0 = B0 c = (2.00 × 10⁻⁶)(3 × 10⁸) = 600 V/m."
-    },
-    {
-      "id": "maxwell",
-      "type": "explain",
-      "say": "A changing electric field acts like a current and creates a magnetic field.",
-      "title": "Displacement current",
-      "body": "Ampere's law had a gap: a charging capacitor has a magnetic field between its plates even though no charge flows there. Maxwell added the displacement current Id = ε0 dΦE/dt, where ΦE is the electric flux between the plates. With this term, a changing electric field produces a magnetic field, and Faraday's law says a changing magnetic field produces an electric field. Each changing field can sustain the other, so the wave travels through empty space."
-    },
-    {
-      "id": "wave-geometry",
-      "type": "predict",
-      "say": "In an EM wave both fields are perpendicular to the direction of travel and to each other.",
-      "prompt": "A plane electromagnetic wave in vacuum has E and B oscillating in phase. Which statement is correct?",
-      "hint": "EM waves are transverse: E ⊥ B ⊥ direction of propagation.",
-      "options": [
-        {
-          "id": "perpendicular",
-          "text": "E and B are perpendicular to each other and to the propagation direction",
-          "correct": true,
-          "explanation": "EM waves are transverse, with E ⊥ B and both perpendicular to the velocity c."
-        },
-        {
-          "id": "parallel",
-          "text": "E and B are parallel to each other and perpendicular to the propagation direction",
-          "correct": false,
-          "explanation": "E and B are perpendicular to each other, not parallel."
-        },
-        {
-          "id": "parallel-velocity",
-          "text": "E is along the propagation direction and B is perpendicular to it",
-          "correct": false,
-          "explanation": "A longitudinal E field would not give a self-sustaining transverse EM wave in vacuum."
-        },
-        {
-          "id": "out-of-phase",
-          "text": "E and B oscillate 90° out of phase",
-          "correct": false,
-          "explanation": "In a plane EM wave in vacuum, E and B oscillate in phase: they peak and vanish together."
-        }
-      ]
+      "successText": "B0 = E0/c, so 2.00 µT needs E0 = B0c = (2.00 × 10⁻⁶)(3.00 × 10⁸) = 600 V/m."
     },
     {
       "id": "set-wavelength",
       "type": "explore",
-      "say": "Frequency and wavelength are tied by λ = c/f.",
+      "say": "Frequency and wavelength are tied by c = fλ. Tune this wave to 3.00 m.",
       "prompt": "Tune the frequency until this vacuum wave has a wavelength of 3.00 m.",
       "widget": {
         "kind": "emWaveLab",
@@ -93,14 +169,7 @@
         "op": "==",
         "value": 1
       },
-      "successText": "λ = 3.00 m means f = c/λ = (3 × 10⁸)/3 = 1.00 × 10⁸ Hz = 100 MHz, right in the FM radio band."
-    },
-    {
-      "id": "field-ratio",
-      "type": "explain",
-      "say": "The ratio E0/B0 is always the speed of light in vacuum.",
-      "title": "E0, B0 and intensity",
-      "body": "For a plane electromagnetic wave in vacuum, E0/B0 = c = 3 × 10⁸ m/s. So B0 = E0/c and E0 = B0c. The wave carries energy: the electric and magnetic energy densities are equal on average, and the intensity (average energy crossing unit area per second) is I = ½ε0cE0². Because c is so large, even a large electric amplitude corresponds to a tiny magnetic amplitude."
+      "successText": "λ = 3.00 m means f = c/λ = (3.00 × 10⁸)/3.00 = 1.00 × 10⁸ Hz = 100 MHz, in the FM radio band."
     },
     {
       "id": "b-from-e",
@@ -114,27 +183,43 @@
         "value": 0.01
       },
       "hints": [
-        "Use B0 = E0/c with c = 3 × 10⁸ m/s.",
-        "900/(3 × 10⁸) = 3 × 10⁻⁶ T. Now convert to µT."
+        "Use B0 = E0/c with c = 3.00 × 10⁸ m/s.",
+        "900/(3.00 × 10⁸) = 3.0 × 10⁻⁶ T. Now convert to µT."
       ],
       "commonSlips": [
         {
           "value": 0.000003,
-          "explanation": "That is 3 × 10⁻⁶ T in tesla. The question asks for microtesla, so multiply by 10⁶ to get 3 µT."
+          "explanation": "That is 3 × 10⁻⁶ T left in tesla. The question asks for microtesla, so multiply by 10⁶ to get 3 µT."
         },
         {
           "value": 0.3,
           "explanation": "Check the conversion: 1 µT = 10⁻⁶ T, so 3 × 10⁻⁶ T is 3 µT, not 0.3 µT."
         }
       ],
-      "explanation": "B0 = E0/c = 900/(3 × 10⁸) = 3.0 × 10⁻⁶ T = 3.0 µT."
+      "explanation": "B0 = E0/c = 900/(3.00 × 10⁸) = 3.0 × 10⁻⁶ T = 3.0 µT."
     },
     {
       "id": "radiation-pressure",
       "type": "explain",
-      "say": "Electromagnetic waves carry momentum as well as energy.",
-      "title": "Energy and momentum of EM waves",
-      "body": "An EM wave of energy U carries linear momentum p = U/c. When radiation is absorbed or reflected by a surface, it exerts radiation pressure. For total absorption the pressure is I/c; for complete reflection it is 2I/c. This tiny pressure is measurable in the lab and is important for comet tails and solar sails. The total energy density of a plane wave in vacuum is u = ε0E0², split equally between electric and magnetic fields on average."
+      "say": "Light carries momentum as well as energy, so it can push. The force is small but real.",
+      "title": "Energy, momentum and radiation pressure",
+      "body": "An electromagnetic wave carries energy and also momentum. For a burst of energy U the momentum is p = U/c, in kg m/s. Because c is huge, the momentum for ordinary energies is tiny: 1 J of light carries only about 3.3 × 10⁻⁹ kg m/s. Over large areas and long times, though, the push adds up.\n\nWhen radiation strikes a surface it exerts a pressure. If the surface absorbs everything, the pressure is I/c, where I is the intensity. If it reflects everything straight back, the momentum change is twice as large, so the pressure is 2I/c. Pressure is measured in pascals (Pa), where 1 Pa = 1 N/m².\n\nThese pressures are around a millionth of a pascal in sunlight, yet they shape comet tails, push fine dust out of planetary systems and drive proposed solar sails. Radiation pressure is one reason a comet's tail always points away from the Sun.",
+      "workedExample": {
+        "title": "Radiation pressure of sunlight",
+        "problem": "Sunlight reaching Earth has an intensity of about 1.0 × 10³ W/m². Find the radiation pressure on a perfectly absorbing surface and on a perfectly reflecting one.",
+        "steps": [
+          "Absorbing surface: p = I/c = (1.0 × 10³)/(3.00 × 10⁸) N/m².",
+          "Divide: 1.0/3.00 = 0.333 and 10³/10⁸ = 10⁻⁵.",
+          "So p = 3.3 × 10⁻⁶ Pa for total absorption.",
+          "Reflecting surface doubles the momentum change: p = 2 × 3.3 × 10⁻⁶ = 6.7 × 10⁻⁶ Pa."
+        ],
+        "answer": "3.3 × 10⁻⁶ Pa absorbing; 6.7 × 10⁻⁶ Pa reflecting"
+      },
+      "keyPoints": [
+        "Momentum of a wave: p = U/c.",
+        "Radiation pressure is I/c for total absorption and 2I/c for total reflection.",
+        "The effect is tiny on Earth but important for dust, comet tails and solar sails."
+      ]
     },
     {
       "id": "propagation-axis",
@@ -145,27 +230,27 @@
       "options": [
         {
           "id": "z-axis",
-          "text": "z axis",
+          "text": "The z axis",
           "correct": true,
-          "explanation": "y × z = x, so if E is along y and the wave travels along +x, B must be along z."
+          "explanation": "y × z = x, so if E is along y and the wave travels along +x, B must be along z. Both fields stay perpendicular to the motion."
         },
         {
           "id": "x-axis",
-          "text": "x axis",
+          "text": "The x axis",
           "correct": false,
-          "explanation": "B cannot be along the propagation direction; EM waves are transverse."
+          "explanation": "B cannot lie along the propagation direction; electromagnetic waves are transverse."
         },
         {
           "id": "y-axis",
-          "text": "y axis",
+          "text": "The y axis",
           "correct": false,
-          "explanation": "B is perpendicular to E, so it cannot also lie along y."
+          "explanation": "B must be perpendicular to E, so it cannot also lie along y."
         },
         {
           "id": "none",
           "text": "B has no oscillation direction",
           "correct": false,
-          "explanation": "A plane EM wave always has both an oscillating E field and an oscillating B field."
+          "explanation": "A plane electromagnetic wave always has both an oscillating E field and an oscillating B field."
         }
       ]
     },
@@ -184,27 +269,27 @@
         "options": [
           {
             "id": "changing-e",
-            "text": "A changing electric field (and hence changing electric flux) between the plates",
+            "text": "A changing electric field, and hence a changing electric flux, between the plates",
             "correct": true,
-            "explanation": "Id = ε0 dΦE/dt. As the capacitor charges, the electric flux between the plates changes and acts like a current."
+            "explanation": "I_d = ε0 dΦ_E/dt. As the capacitor charges, the electric flux between the plates changes and acts like a current."
           },
           {
             "id": "flowing-charges",
             "text": "Charges flowing across the gap between the plates",
             "correct": false,
-            "explanation": "No charges cross the gap in an ideal capacitor; the current in the wires is matched by displacement current in the gap."
+            "explanation": "No charges cross the gap of an ideal capacitor; the current in the wires is matched by displacement current in the gap."
           },
           {
             "id": "changing-b",
             "text": "A changing magnetic flux through the capacitor",
             "correct": false,
-            "explanation": "Changing magnetic flux induces an electric field (Faraday), not displacement current."
+            "explanation": "A changing magnetic flux induces an electric field (Faraday's law); it does not create displacement current."
           },
           {
             "id": "static-charge",
             "text": "The static charge sitting on the plates",
             "correct": false,
-            "explanation": "A static charge gives a constant electric field and zero displacement current."
+            "explanation": "A static charge gives a constant electric field, so dΦ_E/dt = 0 and the displacement current is zero."
           }
         ]
       }
@@ -222,6 +307,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "New lesson drafted with EM-wave discovery tasks; E0-B0 ratio, wavelength-frequency link, units and exam concepts rechecked by hand."
+    "notes": "Rebuilt as a from-scratch lesson: begins with sunlight crossing vacuum, defines field, wavelength and frequency in plain words, derives displacement current and the wave speed with worked arithmetic, then applies E0/B0 and radiation pressure before the labs and exam question."
   }
 }

@@ -7,28 +7,43 @@
   "chapter": "electrostatics",
   "title": "Gauss's law I",
   "language": "en",
-  "estimatedMinutes": 8,
+  "estimatedMinutes": 11,
   "screens": [
     {
-      "id": "enclose-the-charge",
-      "type": "explore",
-      "say": "Drag the charge inside the closed surface. Watch the flux jump.",
-      "prompt": "A +2 nC charge sits outside a spherical Gaussian surface. Move it inside and see what the flux becomes.",
-      "widget": {
-        "kind": "gaussSheet",
-        "config": {
-          "initialQ": 2,
-          "initialRadius": 1.2,
-          "initialEnclosed": false
-        }
-      },
-      "task": {
-        "description": "Enclose the charge and reach a flux above 200 N m²/C.",
-        "metric": "flux",
-        "op": ">=",
-        "value": 200
-      },
-      "successText": "Φ = q/ε₀ = 2 × 10⁻⁹ / 8.854 × 10⁻¹² ≈ 226 N m²/C. The radius did not matter — only the enclosed charge did."
+      "id": "flux-through-a-closed-surface",
+      "type": "explain",
+      "say": "Wrap a surface around a charge and count the lines crossing it. The answer is always the same.",
+      "title": "Net flux through a closed surface",
+      "body": "In the last lesson, flux was the amount of field passing through a surface: Φ = EA cos θ, with θ measured from the normal. Now imagine the surface is closed, like a balloon, and a charge sits inside it. Every field line that leaves the charge must cross the balloon once, on its way out.\n\nBecause the surface is closed, we count flux with the outward normal. Lines leaving the surface contribute positively; lines entering contribute negatively. The net flux is the algebraic sum over the whole closed surface, written ∮E · dA.\n\nHere is the surprising fact: if you make the balloon bigger, the field at each point gets weaker, but the area grows by exactly the same factor, so the net flux does not change. The flux through any closed surface depends only on how much charge is inside it — not on the size or shape of the surface.",
+      "keyPoints": [
+        "For a closed surface, flux is counted with the outward normal.",
+        "Outward lines are positive, inward lines negative; add them algebraically.",
+        "The net flux does not depend on the size or shape of the closed surface."
+      ]
+    },
+    {
+      "id": "gauss-law-statement",
+      "type": "explain",
+      "say": "Gauss's law: net flux through any closed surface equals the enclosed charge divided by ε₀.",
+      "title": "Gauss's law",
+      "body": "Gauss's law states that the net flux through any closed surface equals the net charge enclosed divided by the permittivity of free space:\n\n∮E · dA = q_enclosed/ε₀, with ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².\n\nThe permittivity ε₀ measures how readily a field can be set up in vacuum; it is related to Coulomb's constant by k = 1/(4πε₀) ≈ 9 × 10⁹ N m² C⁻². Because ε₀ is small, a nanocoulomb of charge produces a few hundred N m²/C of flux.\n\nThe law holds for every closed surface, however irregular. Charges outside the surface contribute zero net flux, because each of their field lines enters and leaves. Charge inside contributes q/ε₀ with its sign, so a negative enclosed charge gives negative flux. Gauss's law gives the flux easily, but finding E itself needs a symmetric surface — that comes in the next lesson.",
+      "keyPoints": [
+        "∮E · dA = q_enclosed/ε₀, with ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+        "Only the net charge inside matters; outside charges contribute zero net flux.",
+        "The sign of the flux follows the sign of the enclosed charge."
+      ],
+      "workedExample": {
+        "title": "Flux from a 2 nC charge",
+        "problem": "A closed surface encloses a net charge of +2.0 nC and nothing else. Find the net flux through it.",
+        "steps": [
+          "Convert: 2.0 nC = 2.0 × 10⁻⁹ C.",
+          "Write Φ = q_enclosed/ε₀.",
+          "Substitute: Φ = (2.0 × 10⁻⁹)/(8.854 × 10⁻¹²).",
+          "Divide: 2.0/8.854 = 0.226, and 10⁻⁹/10⁻¹² = 10³.",
+          "Φ ≈ 0.226 × 10³ = 226 N m²/C."
+        ],
+        "answer": "Φ ≈ 2.3 × 10² N m²/C"
+      }
     },
     {
       "id": "bigger-surface",
@@ -64,32 +79,25 @@
       ]
     },
     {
-      "id": "gauss-law",
-      "type": "explain",
-      "say": "Gauss's law: the net flux through any closed surface equals the enclosed charge divided by ε₀.",
-      "title": "Gauss's law",
-      "body": "Gauss's law: ∮ E · dA = q_enclosed / ε₀, where ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻² is the permittivity of free space.\n\nThe law holds for every closed surface, whatever its size or shape. Charges outside contribute nothing to the net flux because every line that enters also leaves. Only the net charge enclosed matters — and remember that 1/(4πε₀) = k ≈ 9 × 10⁹ N m² C⁻²."
-    },
-    {
-      "id": "remove-the-charge",
+      "id": "enclose-the-charge",
       "type": "explore",
-      "say": "The charge is inside. Drag it out without touching the surface.",
-      "prompt": "A +3 nC charge is enclosed by the Gaussian surface. Move the charge outside and watch the net flux.",
+      "say": "Drag the charge inside the closed surface. Watch the flux jump.",
+      "prompt": "A +2 nC charge sits outside a spherical Gaussian surface. Move it inside and see what the flux becomes.",
       "widget": {
         "kind": "gaussSheet",
         "config": {
-          "initialQ": 3,
+          "initialQ": 2,
           "initialRadius": 1.2,
-          "initialEnclosed": true
+          "initialEnclosed": false
         }
       },
       "task": {
-        "description": "Get the net flux back to zero.",
+        "description": "Enclose the charge and reach a flux above 200 N m²/C.",
         "metric": "flux",
-        "op": "<=",
-        "value": 0.1
+        "op": ">=",
+        "value": 200
       },
-      "successText": "Flux fell to zero without the surface moving. A charge outside sends in as many field lines as it sends out."
+      "successText": "Φ = q/ε₀ = 2 × 10⁻⁹ / 8.854 × 10⁻¹² ≈ 226 N m²/C. The radius did not matter — only the enclosed charge did."
     },
     {
       "id": "flux-enclosed-charge",
@@ -118,6 +126,39 @@
         }
       ],
       "explanation": "Φ = (5 × 10⁻⁹)/(8.85 × 10⁻¹²) ≈ 565 N m² C⁻¹. It is positive because the enclosed charge is positive."
+    },
+    {
+      "id": "why-outside-charges-dont-count",
+      "type": "explain",
+      "say": "A charge outside the surface still makes a field there, yet it adds no net flux.",
+      "title": "Why outside charges do not count",
+      "body": "Put a charge just outside a closed box. Its field lines pass through the box: some enter one face and leave through another. Each entering line contributes negative flux and each leaving line contributes positive flux of the same size, so the pair cancels. The box encloses no charge from that source, and its net flux stays zero.\n\nThis is why Gauss's law is so powerful. You may know nothing about the complicated field of distant charges, but their total contribution to the flux through your surface is zero. Only charge actually inside the surface survives in the sum.\n\nThe same cancellation explains a charged conductor: charge sits on its outer surface, and a Gaussian surface drawn entirely inside the metal encloses no net charge, so the field there is zero.",
+      "keyPoints": [
+        "Lines from an outside charge enter and leave, so their fluxes cancel.",
+        "Net flux depends only on the charge enclosed, not on outside charges.",
+        "The field at the surface may be large even when the net flux is zero."
+      ]
+    },
+    {
+      "id": "remove-the-charge",
+      "type": "explore",
+      "say": "The charge is inside. Drag it out without touching the surface.",
+      "prompt": "A +3 nC charge is enclosed by the Gaussian surface. Move the charge outside and watch the net flux.",
+      "widget": {
+        "kind": "gaussSheet",
+        "config": {
+          "initialQ": 3,
+          "initialRadius": 1.2,
+          "initialEnclosed": true
+        }
+      },
+      "task": {
+        "description": "Get the net flux back to zero.",
+        "metric": "flux",
+        "op": "<=",
+        "value": 0.1
+      },
+      "successText": "Flux fell to zero without the surface moving. A charge outside sends in as many field lines as it sends out."
     },
     {
       "id": "charge-outside-box",
@@ -157,7 +198,12 @@
       "type": "explain",
       "say": "Zero net flux does not mean zero field. Positive and negative fluxes simply cancel.",
       "title": "Zero flux is not zero field",
-      "body": "Add the charges inside a closed surface algebraically. A surface enclosing +3 nC and −3 nC has q_enclosed = 0, so the net flux is zero — but E is not zero at every point. Field lines still leave the +3 nC and end on the −3 nC; the positive and negative fluxes cancel.\n\nGauss's law always connects flux to enclosed charge. Turning it around to find E itself needs symmetry in the charge distribution — that is the craft in the next lesson."
+      "body": "Add the charges inside a closed surface algebraically. A surface enclosing +3 nC and −3 nC has q_enclosed = 0, so the net flux is zero — but E is not zero at every point. Field lines still leave the +3 nC and end on the −3 nC; the positive and negative fluxes cancel.\n\nSo a zero flux reading tells you only that the net enclosed charge is zero. It does not mean the surface sits in a field-free region, and it does not let you conclude E = 0 anywhere.\n\nGauss's law always connects flux to enclosed charge. Turning it around to find E itself needs symmetry in the charge distribution — that is the craft in the next lesson.",
+      "keyPoints": [
+        "Net flux zero means net enclosed charge is zero, not that E is zero.",
+        "A surface enclosing +q and −q has zero net flux but a strong field between them.",
+        "Using Gauss's law to find E requires a symmetric charge distribution."
+      ]
     },
     {
       "id": "exam-corner",
@@ -206,6 +252,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Learn-by-doing rollout: drag-the-charge Gauss puzzles replace the sandbox task; numeric and exam answers rechecked."
+    "notes": "Rebuilt as a from-scratch lesson: recaps flux in one line, builds the closed-surface idea before stating Gauss's law, adds a worked example and key points, then tests it with the drag-the-charge labs."
   }
 }
