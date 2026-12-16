@@ -287,8 +287,8 @@ export function LessonPage() {
         <div className={cn("mx-auto w-full px-4 py-3", teacherMode ? "max-w-5xl" : "max-w-3xl")}>
           <div className="flex items-center gap-3">
             <Link
-              to="/"
-              aria-label="Back to all lessons"
+              to={`/class/${meta.class}/${meta.subject}/${meta.chapter}`}
+              aria-label="Back to chapter"
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink/10 bg-white text-ink transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky/50 dark:border-white/10 dark:bg-ink-soft dark:text-cream"
             >
               <ArrowLeftIcon className="h-5 w-5" />
@@ -416,10 +416,10 @@ function CompletionView({
       <Confetti />
       <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4">
         <Link
-          to="/"
+          to={`/class/${meta.class}/${meta.subject}/${meta.chapter}`}
           className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-white px-3 py-1.5 text-sm font-extrabold transition hover:border-ink/30 dark:border-white/10 dark:bg-ink-soft"
         >
-          <ArrowLeftIcon className="h-4 w-4" /> All lessons
+          <ArrowLeftIcon className="h-4 w-4" /> Back to chapter
         </Link>
         <SoundThemeToggles />
       </header>

@@ -2,7 +2,7 @@
 
 Free, open-source, interactive CBSE learning in the browser. Predict → explore → solve → understand. No login required.
 
-**Status:** Phase 4 build complete — all six CBSE Class 12 Electrostatics lessons are published and playable, with teacher mode, per-screen classroom feedback, and optional account-free sync. The player has nine physics widgets (`coulombGraph`, `chargeSandbox`, `vectorAdder`, `fluxCanvas`, `gaussSheet`, `forceBalance`, `chargeShare`, `nullPoint`, `fluxTilt`), Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, installable offline PWA support, and a silent projector mode with arrow-key navigation. See `docs/lesson-schema.md` for the lesson format and `docs/sync-api.md` for the sync API.
+**Status:** Phase 4 build complete — all six CBSE Class 12 Electrostatics lessons are published and playable, with class → subject → chapter → lesson browsing, teacher mode, per-screen classroom feedback, and optional account-free sync. The player has nine physics widgets (`coulombGraph`, `chargeSandbox`, `vectorAdder`, `fluxCanvas`, `gaussSheet`, `forceBalance`, `chargeShare`, `nullPoint`, `fluxTilt`), Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, installable offline PWA support, and a silent projector mode with arrow-key navigation. See `docs/lesson-schema.md` for the lesson format and `docs/sync-api.md` for the sync API.
 
 ## Scope (v1)
 
@@ -46,6 +46,7 @@ pnpm preview        # serve the production build locally
 
 ## How the player works
 
+- **Browse by class, subject, chapter, lesson.** The home page shows Class 10 / Class 12 shelves, subjects for the selected class, chapters for a subject, and the lesson list for a chapter. All of it is built from `/lessons/manifest.json`, so publishing a lesson in a new class or chapter makes it appear automatically — no navigation code to edit.
 - **Lesson data stays data.** Lessons live in `content/` and are served as static JSON at `/lessons/...`; the Vite plugin emits them plus `/lessons/manifest.json` into the build and workbox precaches them so installed copies work offline.
 - **One idea per screen.** Volt (inline SVG lightning mascot) speaks each screen's `say` line in a bubble. Screens: `explain`, `explore` (widget + task metric unlock), `predict` (one-tap MCQ), `order` (tap-to-order), `numeric` (friendly parser: decimals, `2.7e6`, `2.7 × 10^-17`, superscripts; tolerance checking + common-slip feedback), `exam` (Exam Corner).
 - **Gamification.** XP per screen (explain 5, explore/predict/order 10, numeric 15, exam 20), ×1.5 for first try with no hints, +25 lesson completion bonus. 8 Indian-flavoured levels (`Curious` → `Legend of Volt`), 15 badges including one per lesson topic, IST day streaks with one automatic weekly freeze. No public leaderboard.

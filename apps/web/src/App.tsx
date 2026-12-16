@@ -1,11 +1,13 @@
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Volt } from "@/components/Volt";
 import { unlockAudio } from "@/lib/sound";
 import { useSettingsStore } from "@/lib/store";
+import { ChapterPage } from "@/screens/ChapterPage";
 import { HomePage } from "@/screens/HomePage";
 import { LessonPage } from "@/screens/LessonPage";
+import { SubjectPage } from "@/screens/SubjectPage";
 import { SyncPage } from "@/screens/SyncPage";
 
 function NotFoundPage() {
@@ -21,6 +23,11 @@ function NotFoundPage() {
       </ButtonLink>
     </main>
   );
+}
+
+function ClassRedirect() {
+  const { classId } = useParams<{ classId: string }>();
+  return <Navigate to={classId === "10" ? "/?class=10" : "/"} replace />;
 }
 
 export function App() {
@@ -46,6 +53,9 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/class/:classId" element={<ClassRedirect />} />
+        <Route path="/class/:classId/:subject" element={<SubjectPage />} />
+        <Route path="/class/:classId/:subject/:chapterId" element={<ChapterPage />} />
         <Route path="/lesson/:lessonId" element={<LessonPage />} />
         <Route path="/data" element={<SyncPage />} />
         <Route path="*" element={<NotFoundPage />} />
