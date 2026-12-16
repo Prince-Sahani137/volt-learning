@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-magnetism-matter-01",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "magnetism-matter",
+  "title": "Bar magnets and Earth's magnetism",
+  "language": "en",
+  "estimatedMinutes": 10,
+  "screens": [
+    {
+      "id": "axial-target",
+      "type": "explore",
+      "say": "A bar magnet behaves like a magnetic dipole. Move the probe to feel how its field dies away.",
+      "prompt": "The magnet has moment 1 A m². Keep the probe on the axis and move it until the field reads 25.0 µT.",
+      "widget": {
+        "kind": "magnetField",
+        "config": {
+          "moment": 1,
+          "initialDistance": 45,
+          "initialLine": "axial",
+          "targetValue": 25,
+          "tolerance": 0.03
+        }
+      },
+      "task": {
+        "description": "Reach B = 25.0 µT on the axis.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "25 µT on the axis comes at r = 20 cm. Doubling the distance would cut the field to one eighth."
+    },
+    {
+      "id": "dipole-field",
+      "type": "explain",
+      "say": "The field of a short bar magnet is an inverse-cube law.",
+      "title": "Field of a magnetic dipole",
+      "body": "A short bar magnet of magnetic moment M (A m²) produces a field on its axis B = (μ0/4π)(2M/r³) and on its equatorial line B = (μ0/4π)(M/r³). Here μ0/4π = 10⁻⁷ T m A⁻¹. At the same distance the axial field is twice the equatorial field, and both fall as 1/r³."
+    },
+    {
+      "id": "axial-vs-equatorial",
+      "type": "predict",
+      "say": "Compare the two lines without moving the probe.",
+      "prompt": "At the same distance from the centre of a short bar magnet, how does the axial field compare with the equatorial field?",
+      "hint": "Write both formulas and divide one by the other.",
+      "options": [
+        {
+          "id": "twice",
+          "text": "The axial field is twice the equatorial field",
+          "correct": true,
+          "explanation": "Axial B = (μ0/4π)(2M/r³), equatorial B = (μ0/4π)(M/r³). The ratio is 2."
+        },
+        {
+          "id": "same",
+          "text": "They are equal",
+          "correct": false,
+          "explanation": "They would be equal only if the dipole formulas were identical, but the axial one carries a factor of 2."
+        },
+        {
+          "id": "half",
+          "text": "The axial field is half the equatorial field",
+          "correct": false,
+          "explanation": "That reverses the ratio. The axial field is the stronger one at the same distance."
+        },
+        {
+          "id": "four",
+          "text": "The axial field is four times the equatorial field",
+          "correct": false,
+          "explanation": "The factor is 2, not 4. The 1/r³ dependence affects both lines equally."
+        }
+      ]
+    },
+    {
+      "id": "equatorial-target",
+      "type": "explore",
+      "say": "Now test the equatorial line with the same magnet.",
+      "prompt": "Switch the probe to the equatorial line and set its distance until the field reads 12.5 µT.",
+      "widget": {
+        "kind": "magnetField",
+        "config": {
+          "moment": 1,
+          "initialDistance": 45,
+          "initialLine": "equatorial",
+          "targetValue": 12.5,
+          "tolerance": 0.03
+        }
+      },
+      "task": {
+        "description": "Reach B = 12.5 µT on the equatorial line.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "12.5 µT on the equatorial line is also at r = 20 cm - exactly half the axial field there."
+    },
+    {
+      "id": "earth-field",
+      "type": "explain",
+      "say": "Earth itself acts like a huge tilted bar magnet.",
+      "title": "Earth's magnetic elements",
+      "body": "Earth's field is described by three numbers at a place. Declination D is the angle between geographic north and magnetic north in the horizontal plane. Dip δ is the angle the total field makes with the horizontal. The horizontal and vertical components are BH = B cos δ and BV = B sin δ, so tan δ = BV/BH and B = √(BH² + BV²)."
+    },
+    {
+      "id": "dip-target",
+      "type": "explore",
+      "say": "Adjust the two components and watch the dip needle swing.",
+      "prompt": "Set BH and BV so the dip angle reads 60°. Keep BH at 20 µT and change BV.",
+      "widget": {
+        "kind": "dipNeedle",
+        "config": {
+          "initialBH": 20,
+          "initialBV": 20,
+          "declination": 11,
+          "targetDip": 60,
+          "tolerance": 2
+        }
+      },
+      "task": {
+        "description": "Reach a dip angle of 60°.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "tan 60° = √3, so BV = 20√3 ≈ 35 µT. The needle points steeply downward."
+    },
+    {
+      "id": "total-field",
+      "type": "numeric",
+      "say": "Use the component formula. Work in microtesla.",
+      "prompt": "At a place on Earth, BH = 24 µT and BV = 32 µT. Find the total magnetic field B.",
+      "unit": "µT",
+      "answer": 40,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "B² = BH² + BV².",
+        "Use the 3-4-5 triple scaled by 8: 24, 32, 40."
+      ],
+      "commonSlips": [
+        {
+          "value": 8,
+          "explanation": "That is BH − BV. The components are perpendicular, so they add in quadrature."
+        },
+        {
+          "value": 56,
+          "explanation": "That is BH + BV. Total field uses Pythagoras, not plain addition."
+        }
+      ],
+      "explanation": "B = √(24² + 32²) = √(576 + 1024) = √1600 = 40 µT."
+    },
+    {
+      "id": "curie",
+      "type": "explain",
+      "say": "Heating can switch a magnet off.",
+      "title": "Magnetic materials and temperature",
+      "body": "Diamagnetic materials have a tiny negative susceptibility and are weakly repelled by a magnet. Paramagnetic materials have a small positive susceptibility and are weakly attracted; their χ falls as 1/T (Curie's law). Ferromagnetic materials have a very large positive susceptibility and form domains. Above the Curie temperature, thermal motion destroys the domains and the material becomes paramagnetic."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. A board-pattern dip-angle question.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on Earth's magnetism and dip angle."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "At a place, Earth's horizontal magnetic component is 18 µT and its vertical component is 18√3 µT. Find the angle of dip.",
+        "unit": "°",
+        "answer": 60,
+        "tolerance": {
+          "mode": "absolute",
+          "value": 0.5
+        },
+        "hints": [
+          "tan δ = BV / BH.",
+          "tan δ = (18√3)/18 = √3."
+        ],
+        "commonSlips": [
+          {
+            "value": 30,
+            "explanation": "That is the complementary angle. tan 60° = √3, while tan 30° = 1/√3."
+          },
+          {
+            "value": 45,
+            "explanation": "45° would need BH = BV. Here BV is √3 times BH."
+          }
+        ],
+        "explanation": "tan δ = BV/BH = 18√3/18 = √3, so δ = 60°."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 5: Magnetism and Matter",
+      "url": "https://ncert.nic.in/textbook/pdf/leph105.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New lesson drafted with discovery widgets; field formulas, targets and numeric answers rechecked by hand."
+  }
+}

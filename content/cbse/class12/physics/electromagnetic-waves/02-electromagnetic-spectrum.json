@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electromagnetic-waves-02",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electromagnetic-waves",
+  "title": "The electromagnetic spectrum",
+  "language": "en",
+  "estimatedMinutes": 10,
+  "screens": [
+    {
+      "id": "find-visible",
+      "type": "explore",
+      "say": "One spectrum, seven bands, stretching from kilometres to picometres.",
+      "prompt": "Slide the wavelength marker into the visible band.",
+      "widget": {
+        "kind": "spectrumLab",
+        "config": {
+          "initialWavelength": 1,
+          "targetBand": "visible"
+        }
+      },
+      "task": {
+        "description": "Land in the visible band.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Visible light is a tiny window from about 400 nm (violet) to 700 nm (red), roughly in the middle of the logarithmic spectrum."
+    },
+    {
+      "id": "spectrum-order",
+      "type": "explain",
+      "say": "The bands are ordered by wavelength, and frequency runs the opposite way.",
+      "title": "Seven bands, one continuous family",
+      "body": "In order of decreasing wavelength (increasing frequency and energy): radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. All travel at the same speed c in vacuum. Because c = fλ, shorter wavelength means higher frequency f. Visible light spans only roughly 400 nm to 700 nm, a very narrow slice on a logarithmic scale."
+    },
+    {
+      "id": "highest-frequency",
+      "type": "predict",
+      "say": "Higher frequency goes with shorter wavelength.",
+      "prompt": "Which of these electromagnetic waves has the highest frequency?",
+      "hint": "Look at the short-wavelength end of the spectrum.",
+      "options": [
+        {
+          "id": "gamma",
+          "text": "Gamma rays",
+          "correct": true,
+          "explanation": "Gamma rays have the shortest wavelengths (below about 10 pm) and therefore the highest frequencies and photon energies."
+        },
+        {
+          "id": "xray",
+          "text": "X-rays",
+          "correct": false,
+          "explanation": "X-rays are high-frequency, but gamma rays are even shorter in wavelength and higher in frequency."
+        },
+        {
+          "id": "infrared",
+          "text": "Infrared",
+          "correct": false,
+          "explanation": "Infrared lies just below visible light in frequency, far below gamma rays."
+        },
+        {
+          "id": "radio",
+          "text": "Radio waves",
+          "correct": false,
+          "explanation": "Radio waves have the longest wavelengths and lowest frequencies."
+        }
+      ]
+    },
+    {
+      "id": "find-xray",
+      "type": "explore",
+      "say": "Jump to the high-energy side of the spectrum.",
+      "prompt": "Move the wavelength marker until it lies in the X-ray band (about 0.01 nm to 10 nm).",
+      "widget": {
+        "kind": "spectrumLab",
+        "config": {
+          "initialWavelength": 5.5e-7,
+          "targetBand": "xray"
+        }
+      },
+      "task": {
+        "description": "Land in the X-ray band.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "X-rays sit between ultraviolet and gamma rays, around 10⁻⁸ m to 10⁻¹¹ m. Their frequency is in the 10¹⁷–10¹⁹ Hz range."
+    },
+    {
+      "id": "uses",
+      "type": "explain",
+      "say": "Each band interacts differently with matter, which gives it a job.",
+      "title": "Sources and uses",
+      "body": "Radio waves are produced by oscillating circuits and antennas and are used for broadcasting and mobile communication. Microwaves suit radar, satellite links and microwave ovens, which excite water molecules. Infrared is emitted by warm bodies and used in remote controls and thermal imaging. Visible light drives vision and photosynthesis. Ultraviolet sterilises surfaces and produces vitamin D but causes sunburn. X-rays image bones and diffract from crystals. Gamma rays, from nuclear transitions, are used in cancer therapy and sterilisation."
+    },
+    {
+      "id": "order-bands",
+      "type": "order",
+      "say": "Put the seven bands in order from longest wavelength to shortest.",
+      "prompt": "Arrange the electromagnetic bands from longest wavelength to shortest wavelength.",
+      "hint": "Long wavelength means low frequency. Start with radio and finish with gamma.",
+      "items": [
+        { "id": "radio", "text": "Radio waves" },
+        { "id": "microwave", "text": "Microwaves" },
+        { "id": "infrared", "text": "Infrared" },
+        { "id": "visible", "text": "Visible light" },
+        { "id": "ultraviolet", "text": "Ultraviolet" },
+        { "id": "xray", "text": "X-rays" },
+        { "id": "gamma", "text": "Gamma rays" }
+      ],
+      "correctOrder": ["radio", "microwave", "infrared", "visible", "ultraviolet", "xray", "gamma"],
+      "explanation": "Wavelength decreases from radio (kilometres) down to gamma (picometres or less), while frequency and photon energy increase."
+    },
+    {
+      "id": "photon-energy",
+      "type": "explain",
+      "say": "A photon's energy is proportional to its frequency.",
+      "title": "Photon energy: E = hf = hc/λ",
+      "body": "Light carries energy in packets called photons. A photon of frequency f has energy E = hf, where h = 6.63 × 10⁻³⁴ J s. Using λ = c/f gives E = hc/λ. A handy value is hc ≈ 1240 eV nm, so E(eV) ≈ 1240 / λ(nm). High-frequency ultraviolet, X-ray and gamma photons ionise atoms; low-frequency radio and microwave photons do not."
+    },
+    {
+      "id": "energy-calc",
+      "type": "numeric",
+      "say": "Use hc ≈ 1240 eV nm to keep the arithmetic tidy.",
+      "prompt": "Find the energy of a photon of wavelength 620 nm in electron-volts (eV). Use hc = 1240 eV nm.",
+      "unit": "eV",
+      "answer": 2,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "hints": [
+        "Use E = hc/λ with λ in nanometres.",
+        "E = 1240 / 620."
+      ],
+      "commonSlips": [
+        {
+          "value": 0.5,
+          "explanation": "That is λ/hc, the reciprocal. Photon energy is hc/λ, not λ/hc."
+        },
+        {
+          "value": 2.48,
+          "explanation": "That uses 500 nm (visible green) instead of the given 620 nm. Divide 1240 by 620 to get 2.0 eV."
+        }
+      ],
+      "explanation": "E = 1240 eV nm / 620 nm = 2.0 eV, the energy of a red photon."
+    },
+    {
+      "id": "vacuum-speed",
+      "type": "predict",
+      "say": "All EM waves share the same vacuum speed.",
+      "prompt": "Red light and violet light travel through vacuum. How do their speeds compare?",
+      "hint": "In vacuum, c is the same for every frequency of electromagnetic radiation.",
+      "options": [
+        {
+          "id": "same",
+          "text": "They have the same speed c",
+          "correct": true,
+          "explanation": "In vacuum every EM wave travels at c = 3 × 10⁸ m/s. Red and violet differ in frequency and wavelength, not speed."
+        },
+        {
+          "id": "red-faster",
+          "text": "Red is faster because its wavelength is longer",
+          "correct": false,
+          "explanation": "Longer wavelength comes with lower frequency so that the product c = fλ stays the same."
+        },
+        {
+          "id": "violet-faster",
+          "text": "Violet is faster because its frequency is higher",
+          "correct": false,
+          "explanation": "Higher frequency comes with shorter wavelength, keeping the speed equal to c in vacuum."
+        },
+        {
+          "id": "intensity",
+          "text": "It depends on which light is brighter",
+          "correct": false,
+          "explanation": "Brightness changes intensity and photon count, not the speed of light in vacuum."
+        }
+      ]
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. A spectrum-application question.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on uses of electromagnetic radiation."
+      },
+      "question": {
+        "kind": "mcq",
+        "prompt": "Which electromagnetic radiation is used in remote controls and in thermal imaging?",
+        "hint": "Warm objects emit this radiation strongly.",
+        "options": [
+          {
+            "id": "infrared",
+            "text": "Infrared rays",
+            "correct": true,
+            "explanation": "TV remotes use infrared LEDs, and thermal cameras detect infrared emitted by warm objects."
+          },
+          {
+            "id": "ultraviolet",
+            "text": "Ultraviolet rays",
+            "correct": false,
+            "explanation": "UV is used for sterilisation and vitamin D production; it is not the basis of remote controls or thermal imaging."
+          },
+          {
+            "id": "xray",
+            "text": "X-rays",
+            "correct": false,
+            "explanation": "X-rays are used in medical imaging of bones and crystal diffraction, not in remote controls."
+          },
+          {
+            "id": "gamma",
+            "text": "Gamma rays",
+            "correct": false,
+            "explanation": "Gamma rays are used in cancer therapy and sterilisation, not in remotes or thermal cameras."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 8: Electromagnetic Waves",
+      "url": "https://ncert.nic.in/textbook/pdf/leph108.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New lesson drafted with log-spectrum discovery tasks and an ordering screen; band boundaries, photon-energy value and uses rechecked by hand."
+  }
+}

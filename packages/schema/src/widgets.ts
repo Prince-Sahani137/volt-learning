@@ -212,6 +212,105 @@ const PolariserLabConfigSchema = z
     "Unpolarised light through a fixed polariser and an analyser rotated by theta. Emits metrics: intensity (% of the first polariser), angle (°), solved (1 or 0).",
   );
 
+const MagnetFieldConfigSchema = z
+  .strictObject({
+    moment: z.number().min(0.1).max(5).optional(),
+    initialDistance: z.number().min(10).max(60).optional(),
+    initialLine: z.enum(["axial", "equatorial"]).optional(),
+    targetValue: z.number().positive().max(1000).optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "A bar magnet with magnetic moment M (A m²) and a probe at distance r (cm) on the axial or equatorial line. Emits metrics: B (µT), r (cm), axial (1 or 0), solved (1 or 0).",
+  );
+
+const DipNeedleConfigSchema = z
+  .strictObject({
+    initialBH: z.number().min(0).max(50).optional(),
+    initialBV: z.number().min(0).max(60).optional(),
+    declination: z.number().min(-30).max(30).optional(),
+    targetDip: z.number().min(0).max(90).optional(),
+    tolerance: z.number().min(0.5).max(5).optional(),
+  })
+  .describe(
+    "Earth's magnetic field components BH and BV (µT), a dip needle showing the dip angle and a top-view compass showing declination. Emits metrics: BH, BV, dip (degrees), B (µT), solved (1 or 0).",
+  );
+
+const InductionLabConfigSchema = z
+  .strictObject({
+    initialTurns: z.number().int().min(50).max(500).optional(),
+    initialSpeed: z.number().min(0).max(2).optional(),
+    initialDirection: z.enum(["towards", "away"]).optional(),
+    targetEmf: z
+      .number()
+      .min(-10)
+      .max(10)
+      .refine((value) => value !== 0, { message: "targetEmf must be non-zero." })
+      .optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "A bar magnet moving towards or away from a coil of N turns. Emits metrics: emf (mV, signed), turns, speed (m/s), direction (1 towards, -1 away), solved (1 or 0).",
+  );
+
+const LenzLabConfigSchema = z
+  .strictObject({
+    targetFace: z.enum(["north", "south"]).optional(),
+    initialPole: z.enum(["N", "S"]).optional(),
+    initialMotion: z.enum(["towards", "away", "stationary"]).optional(),
+    initialSpeed: z.number().min(0).max(2).optional(),
+  })
+  .describe(
+    "A magnet facing a coil, with selectable pole, motion and speed. Computes the induced near-face polarity from Lenz's law. Emits metrics: faceNorth (1 or 0), repel (1 or 0), current (0-100 %), motion (1 towards, 0 stationary, -1 away), pole (1 N, -1 S), solved (1 or 0).",
+  );
+
+const AcScopeConfigSchema = z
+  .strictObject({
+    initialPeak: z.number().min(10).max(400).optional(),
+    initialFrequency: z.number().min(10).max(100).optional(),
+    initialCursorMs: z.number().min(0).max(20).optional(),
+    targetRms: z.number().positive().max(500).optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "An oscilloscope showing v = V0 sin(2πft) with peak voltage V0 (V), frequency f (Hz) and a time cursor (ms). Emits metrics: V0, rms (V), freq (Hz), period (ms), instant (V), cursor (ms), solved (1 or 0).",
+  );
+
+const LcrLabConfigSchema = z
+  .strictObject({
+    resistance: z.number().min(1).max(100).optional(),
+    voltage: z.number().min(1).max(500).optional(),
+    initialL: z.number().min(0.01).max(0.2).optional(),
+    initialC: z.number().min(1).max(50).optional(),
+    initialFrequency: z.number().min(50).max(600).optional(),
+    targetCurrent: z.number().positive().max(50).optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "Series LCR circuit driven by an AC source of fixed RMS voltage. Sliders set frequency f (Hz), inductance L (H) and capacitance C (µF). Emits metrics: I (A), Z, XL, XC (Ω), phase (degrees), f0 (Hz), freq (Hz), solved (1 or 0).",
+  );
+
+const EmWaveLabConfigSchema = z
+  .strictObject({
+    initialE0: z.number().min(10).max(1000).optional(),
+    initialFrequency: z.number().min(10).max(300).optional(),
+    targetMetric: z.enum(["B0", "lambda"]).optional(),
+    targetValue: z.number().positive().optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "A plane electromagnetic wave in vacuum with electric field amplitude E0 (V/m) and frequency (MHz). Emits metrics: E0 (V/m), B0 (µT), freq (MHz), lambda (m), intensity (W/m²), solved (1 or 0).",
+  );
+
+const SpectrumLabConfigSchema = z
+  .strictObject({
+    initialWavelength: z.number().min(1e-12).max(1e4).optional(),
+    targetBand: z.enum(["radio", "microwave", "infrared", "visible", "ultraviolet", "xray", "gamma"]).optional(),
+  })
+  .describe(
+    "A logarithmic wavelength slider across the electromagnetic spectrum. Emits metrics: lambda (m), freq (Hz), energyEv (eV), band (0 radio to 6 gamma), solved (1 or 0).",
+  );
+
 export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("coulombGraph"), config: CoulombGraphConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("chargeSandbox"), config: ChargeSandboxConfigSchema.optional() }),
@@ -229,6 +328,14 @@ export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("lensLab"), config: LensLabConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("interferenceLab"), config: InterferenceLabConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("polariserLab"), config: PolariserLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("magnetField"), config: MagnetFieldConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("dipNeedle"), config: DipNeedleConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("inductionLab"), config: InductionLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("lenzLab"), config: LenzLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("acScope"), config: AcScopeConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("lcrLab"), config: LcrLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("emWaveLab"), config: EmWaveLabConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("spectrumLab"), config: SpectrumLabConfigSchema.optional() }),
 ]);
 
 export type Widget = z.infer<typeof WidgetSchema>;
@@ -252,6 +359,14 @@ export const WIDGET_METRICS = {
   lensLab: ["u", "v", "f", "m", "solved"],
   interferenceLab: ["beta", "lambda", "d", "D", "solved"],
   polariserLab: ["intensity", "angle", "solved"],
+  magnetField: ["B", "r", "axial", "solved"],
+  dipNeedle: ["BH", "BV", "dip", "B", "solved"],
+  inductionLab: ["emf", "turns", "speed", "direction", "solved"],
+  lenzLab: ["faceNorth", "repel", "current", "motion", "pole", "solved"],
+  acScope: ["V0", "rms", "freq", "period", "instant", "cursor", "solved"],
+  lcrLab: ["I", "Z", "XL", "XC", "phase", "f0", "freq", "solved"],
+  emWaveLab: ["E0", "B0", "freq", "lambda", "intensity", "solved"],
+  spectrumLab: ["lambda", "freq", "energyEv", "band", "solved"],
 } as const satisfies Record<WidgetKind, readonly string[]>;
 
 export const TaskOpSchema = z.enum([">=", "<=", ">", "<", "==", "!="]);

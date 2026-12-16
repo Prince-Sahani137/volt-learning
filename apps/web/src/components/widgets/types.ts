@@ -21,6 +21,14 @@ export type MagneticForceWidget = Extract<Widget, { kind: "magneticForce" }>;
 export type LensLabWidget = Extract<Widget, { kind: "lensLab" }>;
 export type InterferenceLabWidget = Extract<Widget, { kind: "interferenceLab" }>;
 export type PolariserLabWidget = Extract<Widget, { kind: "polariserLab" }>;
+export type MagnetFieldWidget = Extract<Widget, { kind: "magnetField" }>;
+export type DipNeedleWidget = Extract<Widget, { kind: "dipNeedle" }>;
+export type InductionLabWidget = Extract<Widget, { kind: "inductionLab" }>;
+export type LenzLabWidget = Extract<Widget, { kind: "lenzLab" }>;
+export type AcScopeWidget = Extract<Widget, { kind: "acScope" }>;
+export type LcrLabWidget = Extract<Widget, { kind: "lcrLab" }>;
+export type EmWaveLabWidget = Extract<Widget, { kind: "emWaveLab" }>;
+export type SpectrumLabWidget = Extract<Widget, { kind: "spectrumLab" }>;
 
 export function formatForce(newtons: number): string {
   if (newtons === 0) return "0 N";

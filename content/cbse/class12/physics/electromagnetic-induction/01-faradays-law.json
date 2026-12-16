@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-electromagnetic-induction-01",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electromagnetic-induction",
+  "title": "Magnetic flux and Faraday's law",
+  "language": "en",
+  "estimatedMinutes": 10,
+  "screens": [
+    {
+      "id": "reach-emf",
+      "type": "explore",
+      "say": "Only a changing flux drives a current. Make the galvanometer swing.",
+      "prompt": "A magnet moves towards the coil. Change the turns and speed until the induced EMF is 3.00 mV.",
+      "widget": {
+        "kind": "inductionLab",
+        "config": {
+          "initialTurns": 200,
+          "initialSpeed": 0.5,
+          "initialDirection": "towards",
+          "targetEmf": 3,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach an induced EMF of 3.00 mV.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "300 turns at 1.0 m/s, or 500 turns at 0.6 m/s, both give 3.00 mV. EMF depends on turns × speed."
+    },
+    {
+      "id": "faraday",
+      "type": "explain",
+      "say": "Faraday turned this lab effect into an equation.",
+      "title": "Flux and Faraday's law",
+      "body": "Magnetic flux through a loop is Φ = BA cos θ, measured in webers (Wb). Faraday's law says the induced EMF in a coil of N turns is ε = −N ΔΦ/Δt. The minus sign is Lenz's law: the induced EMF opposes the change in flux. A larger N, a stronger field, a bigger area, or a faster change all increase the EMF."
+    },
+    {
+      "id": "stationary-magnet",
+      "type": "predict",
+      "say": "Hold the magnet perfectly still just in front of the coil.",
+      "prompt": "A magnet is held stationary with its N pole just outside a coil. What is the induced EMF?",
+      "hint": "Faraday's law depends on a rate of change of flux.",
+      "options": [
+        {
+          "id": "zero",
+          "text": "Zero",
+          "correct": true,
+          "explanation": "The flux through the coil is not changing, so ΔΦ/Δt = 0 and ε = 0."
+        },
+        {
+          "id": "steady-positive",
+          "text": "A steady positive EMF",
+          "correct": false,
+          "explanation": "A steady flux produces no EMF. Only a changing flux does."
+        },
+        {
+          "id": "alternating",
+          "text": "A steadily alternating EMF",
+          "correct": false,
+          "explanation": "Nothing is moving or changing, so there is no oscillation to drive an alternating EMF."
+        },
+        {
+          "id": "max",
+          "text": "Maximum at the coil face",
+          "correct": false,
+          "explanation": "Being close to the coil does not matter if the flux is constant; there is no EMF."
+        }
+      ]
+    },
+    {
+      "id": "reverse-emf",
+      "type": "explore",
+      "say": "Reversing the motion flips the sign of the EMF.",
+      "prompt": "Make the induced EMF read −2.00 mV by changing the magnet's direction, turns and speed.",
+      "widget": {
+        "kind": "inductionLab",
+        "config": {
+          "initialTurns": 200,
+          "initialSpeed": 0.5,
+          "initialDirection": "towards",
+          "targetEmf": -2,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach an induced EMF of −2.00 mV.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Moving away reverses the flux change, so the EMF is negative. For example, 200 turns at 1.0 m/s away gives −2.00 mV."
+    },
+    {
+      "id": "motional-emf",
+      "type": "explain",
+      "say": "A rod moving through a field is a small generator.",
+      "title": "Motional EMF and energy",
+      "body": "A straight conductor of length l moving with speed v perpendicular to a field B has motional EMF ε = Blv. If the rod slides on rails in a circuit of resistance R, the induced current I = Blv/R experiences a magnetic force that opposes the motion. You must do work to keep the rod moving, and that work becomes electrical energy. Induction never creates energy; it converts mechanical energy into electrical energy."
+    },
+    {
+      "id": "flux-change",
+      "type": "numeric",
+      "say": "Apply Faraday's law to a fixed coil.",
+      "prompt": "A 100-turn coil has its magnetic flux change uniformly from 5.0 × 10⁻³ Wb to 1.0 × 10⁻³ Wb in 0.20 s. Find the magnitude of the induced EMF.",
+      "unit": "V",
+      "answer": 2,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.01
+      },
+      "hints": [
+        "Use |ε| = N |ΔΦ| / Δt.",
+        "|ΔΦ| = (5.0 − 1.0) × 10⁻³ Wb."
+      ],
+      "commonSlips": [
+        {
+          "value": 0.02,
+          "explanation": "That is |ΔΦ|/Δt for one turn. Multiply by N = 100."
+        },
+        {
+          "value": 0.4,
+          "explanation": "Check your arithmetic: 0.02 × 100 = 2 V, not 0.4 V."
+        }
+      ],
+      "explanation": "|ΔΦ| = 4.0 × 10⁻³ Wb, so |ε| = 100 × (4.0 × 10⁻³)/0.20 = 2.0 V."
+    },
+    {
+      "id": "eddy-currents",
+      "type": "explain",
+      "say": "Changing flux also swirls inside solid metals.",
+      "title": "Eddy currents",
+      "body": "A changing magnetic flux through a solid conductor induces swirling currents called eddy currents. Their heating effect is useful in induction cooking and induction furnaces. Damping by eddy currents is used in electromagnetic brakes and in dead-beat galvanometers. To reduce unwanted eddy-current heating, transformer cores are built from thin laminated sheets separated by insulation, which breaks the long current paths."
+    },
+    {
+      "id": "double-speed",
+      "type": "predict",
+      "say": "Use ε = −N ΔΦ/Δt qualitatively.",
+      "prompt": "A magnet is moved into a coil at speed v and produces an EMF ε. If the same magnet is moved into the same coil at speed 2v, what is the new EMF (magnitude)?",
+      "hint": "Faster motion cuts the time in half for the same flux change.",
+      "options": [
+        {
+          "id": "double",
+          "text": "2ε",
+          "correct": true,
+          "explanation": "Doubling the speed halves Δt, so ΔΦ/Δt doubles and the magnitude of EMF doubles."
+        },
+        {
+          "id": "half",
+          "text": "ε/2",
+          "correct": false,
+          "explanation": "Halving the speed would halve the EMF. Here the speed increases."
+        },
+        {
+          "id": "same",
+          "text": "ε",
+          "correct": false,
+          "explanation": "EMF depends on the rate of change of flux, so changing speed changes EMF."
+        },
+        {
+          "id": "four",
+          "text": "4ε",
+          "correct": false,
+          "explanation": "Flux changes by the same amount; quadrupling EMF would need a fourth of the time or four times the turns."
+        }
+      ]
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. A classic coil-in-a-collapsing-field problem.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on Faraday's law and changing magnetic flux."
+      },
+      "question": {
+        "kind": "numeric",
+        "prompt": "A coil of 50 turns and area 0.020 m² lies perpendicular to a uniform magnetic field of 0.40 T. The field drops uniformly to zero in 0.10 s. Find the magnitude of the induced EMF.",
+        "unit": "V",
+        "answer": 4,
+        "tolerance": {
+          "mode": "relative",
+          "value": 0.01
+        },
+        "hints": [
+          "Initial flux through one turn is Φ = BA.",
+          "Use |ε| = N Φ / Δt since the final flux is zero."
+        ],
+        "commonSlips": [
+          {
+            "value": 0.08,
+            "explanation": "That is BA/Δt for a single turn. Multiply by N = 50."
+          },
+          {
+            "value": 0.004,
+            "explanation": "Check the products: 50 × 0.40 × 0.020 / 0.10 = 4 V."
+          }
+        ],
+        "explanation": "Φ = BA = 0.40 × 0.020 = 8.0 × 10⁻³ Wb per turn. |ε| = NΦ/Δt = 50 × 8.0 × 10⁻³ / 0.10 = 4.0 V."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 6: Electromagnetic Induction",
+      "url": "https://ncert.nic.in/textbook/pdf/leph106.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New lesson drafted with induction-lab discovery tasks; EMF scaling, Faraday-law numerics and slips rechecked by hand."
+  }
+}

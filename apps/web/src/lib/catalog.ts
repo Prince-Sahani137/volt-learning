@@ -68,6 +68,22 @@ const CHAPTER_COPY: Record<string, ChapterCopy> = {
     title: "Moving Charges and Magnetism",
     blurb: "Magnetic force, circular motion, the cyclotron and velocity selectors.",
   },
+  "magnetism-matter": {
+    title: "Magnetism and Matter",
+    blurb: "Bar magnets, Earth's magnetism, dip needles and magnetic materials.",
+  },
+  "electromagnetic-induction": {
+    title: "Electromagnetic Induction",
+    blurb: "Flux, Faraday's law, Lenz's law, self-inductance and mutual inductance.",
+  },
+  "alternating-current": {
+    title: "Alternating Current",
+    blurb: "RMS values, phasors, reactance, series LCR circuits and resonance.",
+  },
+  "electromagnetic-waves": {
+    title: "Electromagnetic Waves",
+    blurb: "Displacement current, plane EM waves and the electromagnetic spectrum.",
+  },
   "ray-optics": {
     title: "Ray Optics and Optical Instruments",
     blurb: "Lenses, image formation, magnification, power and magnifying glasses.",
@@ -84,6 +100,10 @@ const CHAPTER_ORDER: Record<SubjectId, string[]> = {
     "electrostatic-potential",
     "current-electricity",
     "moving-charges-magnetism",
+    "magnetism-matter",
+    "electromagnetic-induction",
+    "alternating-current",
+    "electromagnetic-waves",
     "ray-optics",
     "wave-optics",
   ],

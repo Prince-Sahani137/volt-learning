@@ -2,11 +2,11 @@
 
 Free, open-source, interactive CBSE learning in the browser. Predict → explore → solve → understand. No login required.
 
-**Status:** all sixteen CBSE Class 12 Physics lessons across six chapters are published and playable, with class → subject → chapter → lesson browsing, teacher mode, per-screen classroom feedback, and optional account-free sync. The player has sixteen physics widgets (`coulombGraph`, `chargeSandbox`, `vectorAdder`, `fluxCanvas`, `gaussSheet`, `forceBalance`, `chargeShare`, `nullPoint`, `fluxTilt`, `potentialMap`, `capacitorLab`, `circuitLab`, `magneticForce`, `lensLab`, `interferenceLab`, `polariserLab`), Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, installable offline PWA support, and a silent projector mode with arrow-key navigation. See `docs/lesson-schema.md` for the lesson format, `docs/sync-api.md` for the sync API and `docs/security.md` for the security model (CSP, headers, key handling) and `docs/deploy.md` for the Cloudflare Pages + Worker deployment steps.
+**Status:** all twenty-four CBSE Class 12 Physics lessons across ten chapters are published and playable, with class → subject → chapter → lesson browsing, teacher mode, per-screen classroom feedback, and optional account-free sync. The player has twenty-four physics widgets (`coulombGraph`, `chargeSandbox`, `vectorAdder`, `fluxCanvas`, `gaussSheet`, `forceBalance`, `chargeShare`, `nullPoint`, `fluxTilt`, `potentialMap`, `capacitorLab`, `circuitLab`, `magneticForce`, `lensLab`, `interferenceLab`, `polariserLab`, `magnetField`, `dipNeedle`, `inductionLab`, `lenzLab`, `acScope`, `lcrLab`, `emWaveLab`, `spectrumLab`), Volt the mascot, XP/levels/badges/IST streaks, WebAudio SFX + Web Speech voice, dark mode, installable offline PWA support, and a silent projector mode with arrow-key navigation. See `docs/lesson-schema.md` for the lesson format, `docs/sync-api.md` for the sync API and `docs/security.md` for the security model (CSP, headers, key handling) and `docs/deploy.md` for the Cloudflare Pages + Worker deployment steps.
 
 ## Scope (v1)
 
-- **CBSE Class 12 Physics**, 6 chapters, 16 lessons × 8–12 screens:
+- **CBSE Class 12 Physics**, 10 chapters, 24 lessons × 8–12 screens:
   - **Electric Charges and Fields**
     1. Charge and conservation
     2. Coulomb's law
@@ -23,12 +23,24 @@ Free, open-source, interactive CBSE learning in the browser. Predict → explore
   - **Moving Charges and Magnetism**
     11. Force on a moving charge
     12. Circular motion and the cyclotron
+  - **Magnetism and Matter**
+    13. Bar magnets and Earth's magnetism
+    14. Magnetic materials and the dip needle
+  - **Electromagnetic Induction**
+    15. Magnetic flux and Faraday's law
+    16. Lenz's law and inductance
+  - **Alternating Current**
+    17. AC voltage, RMS and phasors
+    18. Series LCR circuits and resonance
+  - **Electromagnetic Waves**
+    19. Displacement current and EM waves
+    20. The electromagnetic spectrum
   - **Ray Optics and Optical Instruments**
-    13. Lenses and image formation
-    14. The magnifying glass and lens power
+    21. Lenses and image formation
+    22. The magnifying glass and lens power
   - **Wave Optics**
-    15. Young's double slit
-    16. Diffraction and polarisation
+    23. Young's double slit
+    24. Diffraction and polarisation
 - Each lesson ends with an **Exam Corner** screen: PYQ-inspired / board-pattern questions, adapted in our own words and attributed — never copied verbatim.
 - Free and open source. **Code:** AGPL-3.0 (`LICENSE`). **Lessons:** CC BY-SA 4.0 (`content/LICENSE`).
 - No-login-first: progress stays in the browser; optional anonymous sync key plus JSON export/import when you want a second device.
@@ -41,7 +53,9 @@ apps/web/                                              Vite + React + TS + Tailw
   src/screens/                                         Explain, Explore, Predict (MCQ), Order, Numeric, Exam + teacher navigation
   src/components/widgets/                              coulombGraph, chargeSandbox, vectorAdder, fluxCanvas, gaussSheet, forceBalance,
                                                       chargeShare, nullPoint, fluxTilt, potentialMap, capacitorLab, circuitLab,
-                                                      magneticForce, lensLab, interferenceLab, polariserLab
+                                                      magneticForce, lensLab, interferenceLab, polariserLab,
+                                                      magnetField, dipNeedle, inductionLab, lenzLab, acScope, lcrLab,
+                                                      emWaveLab, spectrumLab
   src/lib/                                             content loader, Zustand stores, gamification, sound, numeric parser, feedback, sync
 packages/schema/                                       zod schema, types, content validator
 content/cbse/class12/physics/*/*.json

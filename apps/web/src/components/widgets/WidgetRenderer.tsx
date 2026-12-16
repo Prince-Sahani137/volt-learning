@@ -1,4 +1,7 @@
 import type { Widget } from "@volt/schema";
+import { AcScope } from "./AcScope";
+import { DipNeedle } from "./DipNeedle";
+import { EmWaveLab } from "./EmWaveLab";
 import { CapacitorLab } from "./CapacitorLab";
 import { ChargeSandbox } from "./ChargeSandbox";
 import { ChargeShare } from "./ChargeShare";
@@ -8,11 +11,16 @@ import { FluxCanvas } from "./FluxCanvas";
 import { FluxTilt } from "./FluxTilt";
 import { ForceBalance } from "./ForceBalance";
 import { GaussSheet } from "./GaussSheet";
+import { InductionLab } from "./InductionLab";
 import { InterferenceLab } from "./InterferenceLab";
+import { LcrLab } from "./LcrLab";
 import { LensLab } from "./LensLab";
+import { LenzLab } from "./LenzLab";
+import { MagnetField } from "./MagnetField";
 import { MagneticForce } from "./MagneticForce";
 import { NullPoint } from "./NullPoint";
 import { PolariserLab } from "./PolariserLab";
+import { SpectrumLab } from "./SpectrumLab";
 import { PotentialMap } from "./PotentialMap";
 import { VectorAdder } from "./VectorAdder";
 
@@ -56,5 +64,21 @@ export function WidgetRenderer({
       return <InterferenceLab widget={widget} onChange={onChange} />;
     case "polariserLab":
       return <PolariserLab widget={widget} onChange={onChange} />;
+    case "magnetField":
+      return <MagnetField widget={widget} onChange={onChange} />;
+    case "dipNeedle":
+      return <DipNeedle widget={widget} onChange={onChange} />;
+    case "inductionLab":
+      return <InductionLab widget={widget} onChange={onChange} />;
+    case "lenzLab":
+      return <LenzLab widget={widget} onChange={onChange} />;
+    case "acScope":
+      return <AcScope widget={widget} onChange={onChange} />;
+    case "lcrLab":
+      return <LcrLab widget={widget} onChange={onChange} />;
+    case "emWaveLab":
+      return <EmWaveLab widget={widget} onChange={onChange} />;
+    case "spectrumLab":
+      return <SpectrumLab widget={widget} onChange={onChange} />;
   }
 }

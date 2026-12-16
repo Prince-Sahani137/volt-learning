@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-alternating-current-01",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "alternating-current",
+  "title": "AC voltage, RMS and phasors",
+  "language": "en",
+  "estimatedMinutes": 10,
+  "screens": [
+    {
+      "id": "mains-peak",
+      "type": "explore",
+      "say": "Mains electricity is described by its RMS value, but the oscilloscope shows the peak.",
+      "prompt": "Adjust the peak voltage V0 until the RMS readout is 220 V.",
+      "widget": {
+        "kind": "acScope",
+        "config": {
+          "initialPeak": 170,
+          "initialFrequency": 50,
+          "initialCursorMs": 5,
+          "targetRms": 220,
+          "tolerance": 0.02
+        }
+      },
+      "task": {
+        "description": "Reach V_rms = 220 V.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "220 V RMS corresponds to a peak of about 311 V, because V0 = √2 V_rms. Indian mains is 220 V RMS at 50 Hz."
+    },
+    {
+      "id": "sine-wave",
+      "type": "explain",
+      "say": "An AC voltage is a sine wave with a fixed peak and frequency.",
+      "title": "Describing an alternating voltage",
+      "body": "A sinusoidal voltage is v = V0 sin(ωt), where V0 is the peak value and ω = 2πf is the angular frequency. The period is T = 1/f. The average of a sine wave over one full cycle is zero, so we use the RMS (root-mean-square) value: V_rms = V0/√2 ≈ 0.707 V0. RMS is the value of DC that would produce the same heating in a resistor."
+    },
+    {
+      "id": "rms-peak-predict",
+      "type": "predict",
+      "say": "Convert an RMS value to a peak value.",
+      "prompt": "A sinusoidal AC supply has an RMS voltage of 100 V. What is its peak voltage?",
+      "hint": "V0 = √2 V_rms.",
+      "options": [
+        {
+          "id": "141",
+          "text": "141 V",
+          "correct": true,
+          "explanation": "V0 = √2 × 100 ≈ 141 V."
+        },
+        {
+          "id": "100",
+          "text": "100 V",
+          "correct": false,
+          "explanation": "The peak is larger than the RMS value by a factor of √2."
+        },
+        {
+          "id": "70",
+          "text": "70.7 V",
+          "correct": false,
+          "explanation": "70.7 V is 100/√2, which is the RMS value for a 100 V peak, not the peak for 100 V RMS."
+        },
+        {
+          "id": "200",
+          "text": "200 V",
+          "correct": false,
+          "explanation": "The factor between RMS and peak is √2, not 2."
+        }
+      ]
+    },
+    {
+      "id": "first-peak",
+      "type": "explore",
+      "say": "Watch the red cursor read the instantaneous value on the wave.",
+      "prompt": "With V0 = 100 V and f = 50 Hz, move the time cursor to the first peak so the instantaneous voltage is 100 V.",
+      "widget": {
+        "kind": "acScope",
+        "config": {
+          "initialPeak": 100,
+          "initialFrequency": 50,
+          "initialCursorMs": 0
+        }
+      },
+      "task": {
+        "description": "Move the cursor to the first peak (v = 100 V).",
+        "metric": "instant",
+        "op": ">=",
+        "value": 99.5
+      },
+      "successText": "At 50 Hz the period is 20 ms, so the first peak comes at T/4 = 5 ms, where sin(ωt) = 1."
+    },
+    {
+      "id": "phasors",
+      "type": "explain",
+      "say": "Resistors, inductors and capacitors respond differently to AC.",
+      "title": "Phasors and reactance",
+      "body": "In a resistor, voltage and current are in phase. In a pure inductor, voltage leads current by 90° (current lags) and the inductive reactance is XL = ωL = 2πfL. In a pure capacitor, current leads voltage by 90° (voltage lags) and the capacitive reactance is XC = 1/(ωC) = 1/(2πfC). Reactances are measured in ohms. XL rises with frequency while XC falls with frequency."
+    },
+    {
+      "id": "instant-value",
+      "type": "numeric",
+      "say": "Substitute carefully into v = V0 sin(2πft).",
+      "prompt": "A mains supply has peak voltage 311 V and frequency 50 Hz. Find the instantaneous voltage at t = 2.5 ms.",
+      "unit": "V",
+      "answer": 220,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "hints": [
+        "Compute the phase 2πft, with t in seconds.",
+        "2π × 50 × 0.0025 = π/4, and sin(π/4) = 1/√2."
+      ],
+      "commonSlips": [
+        {
+          "value": 155.5,
+          "explanation": "That uses sin 30° = 0.5 (peak/2). At t = 2.5 ms the phase is 45°, so sin 45° = 1/√2."
+        },
+        {
+          "value": 311,
+          "explanation": "The peak occurs at t = 5 ms (a quarter period), not at 2.5 ms."
+        }
+      ],
+      "explanation": "Phase = 2π(50)(0.0025) = π/4. v = 311 sin(π/4) = 311/√2 ≈ 220 V."
+    },
+    {
+      "id": "rms-meaning",
+      "type": "predict",
+      "say": "Why do electricians quote RMS rather than peak?",
+      "prompt": "Which statement best describes the RMS value of an alternating current?",
+      "hint": "Think about the heating effect in a resistor.",
+      "options": [
+        {
+          "id": "equivalent-dc",
+          "text": "The steady DC current that produces the same average heating in a resistor",
+          "correct": true,
+          "explanation": "RMS is defined through the average power: I_rms²R equals the average AC heating power I²R."
+        },
+        {
+          "id": "average",
+          "text": "The simple average of the current over one cycle",
+          "correct": false,
+          "explanation": "The simple average of a sine wave over a full cycle is zero, which is why RMS is used."
+        },
+        {
+          "id": "peak",
+          "text": "The maximum value reached during the cycle",
+          "correct": false,
+          "explanation": "That is the peak (amplitude) value, which is √2 times the RMS value."
+        },
+        {
+          "id": "half-peak",
+          "text": "Half the peak value",
+          "correct": false,
+          "explanation": "RMS is V0/√2 ≈ 0.707 V0, not half the peak."
+        }
+      ]
+    },
+    {
+      "id": "ac-power",
+      "type": "explain",
+      "say": "Reactances shift current out of step with voltage, changing the power.",
+      "title": "Power in an AC circuit",
+      "body": "Average power in an AC circuit is P = V_rms I_rms cos φ, where φ is the phase angle between voltage and current and cos φ is the power factor. A pure resistor has φ = 0 and cos φ = 1. A pure inductor or capacitor has φ = ±90° and cos φ = 0, so it consumes zero average power; its current is called wattless. Real coils and motors have resistance as well, so their power factor lies between 0 and 1."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. A concept question on AC power.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions on power in AC circuits."
+      },
+      "question": {
+        "kind": "mcq",
+        "prompt": "A pure inductor is connected to an AC source. What is the average power consumed over one complete cycle?",
+        "hint": "What is the phase angle between voltage and current in a pure inductor?",
+        "options": [
+          {
+            "id": "zero",
+            "text": "Zero",
+            "correct": true,
+            "explanation": "In a pure inductor, voltage and current differ in phase by 90°, so cos φ = 0 and P = V_rms I_rms cos φ = 0."
+          },
+          {
+            "id": "vrms-irms",
+            "text": "V_rms × I_rms",
+            "correct": false,
+            "explanation": "That would be true only if voltage and current were in phase, as in a pure resistor."
+          },
+          {
+            "id": "half",
+            "text": "½ V_rms I_rms",
+            "correct": false,
+            "explanation": "The factor ½ applies to peak-to-RMS conversion for power in a resistor, not to a pure inductor's zero average power."
+          },
+          {
+            "id": "v2-r",
+            "text": "V_rms² / (ωL)",
+            "correct": false,
+            "explanation": "V_rms/(ωL) is the RMS current, but the phase angle still makes the average power zero."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 7: Alternating Current",
+      "url": "https://ncert.nic.in/textbook/pdf/leph107.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New lesson drafted with oscilloscope discovery tasks; peak-RMS conversion, instantaneous value and power-factor physics rechecked by hand."
+  }
+}

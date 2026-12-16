@@ -199,10 +199,18 @@ Always the final screen. Holds a board-pattern / PYQ-inspired question plus attr
 | `lensLab` | `initialF` (cm), `initialU` (cm), `targetMetric` (`v` or `m`), `targetValue`, `tolerance` | `u`, `v` (cm, signed), `f` (cm), `m`, `solved` (1 or 0) |
 | `interferenceLab` | `initialLambda` (nm), `initialSlitSeparation` (mm), `initialScreenDistance` (m), `targetBeta` (mm), `tolerance` | `beta` (mm), `lambda` (nm), `d` (mm), `D` (m), `solved` (1 or 0) |
 | `polariserLab` | `initialAngle` (°), `targetIntensity` (% of first polariser), `tolerance` | `intensity` (%), `angle` (°), `solved` (1 or 0) |
+| `magnetField` | `moment` (A m²), `initialDistance` (cm), `initialLine` (`axial` or `equatorial`), `targetValue` (µT), `tolerance` | `B` (µT), `r` (cm), `axial` (1 or 0), `solved` (1 or 0) |
+| `dipNeedle` | `initialBH`, `initialBV` (µT), `declination` (°), `targetDip` (°), `tolerance` | `BH`, `BV`, `B` (µT), `dip` (°), `solved` (1 or 0) |
+| `inductionLab` | `initialTurns`, `initialSpeed` (m/s), `initialDirection` (`towards` or `away`), `targetEmf` (mV, non-zero), `tolerance` | `emf` (mV, signed), `turns`, `speed` (m/s), `direction` (1 or −1), `solved` (1 or 0) |
+| `lenzLab` | `initialPole` (`N` or `S`), `initialMotion` (`towards`, `away` or `stationary`), `initialSpeed` (m/s), `targetFace` (`north` or `south`) | `faceNorth` (1 or 0), `repel` (1 or 0), `current` (%), `motion` (1/0/−1), `pole` (1/0), `solved` (1 or 0) |
+| `acScope` | `initialPeak` (V), `initialFrequency` (Hz), `initialCursorMs` (ms), `targetRms` (V), `tolerance` | `V0`, `rms`, `instant` (V), `freq` (Hz), `period`, `cursor` (ms), `solved` (1 or 0) |
+| `lcrLab` | `resistance` (Ω), `voltage` (V RMS), `initialL` (H), `initialC` (µF), `initialFrequency` (Hz), `targetCurrent` (A), `tolerance` | `I` (A), `Z`, `XL`, `XC` (Ω), `phase` (°), `f0`, `freq` (Hz), `solved` (1 or 0) |
+| `emWaveLab` | `initialE0` (V/m), `initialFrequency` (MHz), `targetMetric` (`B0` or `lambda`), `targetValue`, `tolerance` | `E0` (V/m), `B0` (µT), `freq` (MHz), `lambda` (m), `intensity` (W/m²), `solved` (1 or 0) |
+| `spectrumLab` | `initialWavelength` (m), `targetBand` (`radio`, `microwave`, `infrared`, `visible`, `ultraviolet`, `xray` or `gamma`) | `lambda` (m), `freq` (Hz), `energyEv` (eV), `band` (0–6), `solved` (1 or 0) |
 
 `forceBalance` is the learn-by-doing widget: a two-pan balance where the student levels the beam by dragging a separation (`distance` mode) or sliding a charge (`charge` mode). Exact force values stay hidden until the beam is level, so the puzzle teaches the inverse-square and charge-product rules before the formula appears.
 
-`magneticForce`, `lensLab`, `interferenceLab` and `polariserLab` are slider labs as well: the diagram, the ray construction or the fringe pattern redraws as the student moves the controls, and the target relation is only explained on the next screen.
+`magneticForce`, `lensLab`, `interferenceLab`, `polariserLab`, `magnetField`, `dipNeedle`, `inductionLab`, `lenzLab`, `acScope`, `lcrLab`, `emWaveLab` and `spectrumLab` are slider labs as well: the diagram, the ray construction, the wave trace or the fringe pattern redraws as the student moves the controls, and the target relation is only explained on the next screen.
 
 `potentialMap` works the same way with a draggable probe: the student hunts for a target potential (or the zero-potential line of a dipole) before the scalar-addition explanation appears. `capacitorLab` and `circuitLab` put the sliders in the student's hands and hide the target relation until the readout hits it.
 

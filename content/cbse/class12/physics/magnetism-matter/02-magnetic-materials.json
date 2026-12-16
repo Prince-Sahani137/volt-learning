@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-magnetism-matter-02",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "magnetism-matter",
+  "title": "Magnetic materials and the dip needle",
+  "language": "en",
+  "estimatedMinutes": 9,
+  "screens": [
+    {
+      "id": "magnetic-equator",
+      "type": "explore",
+      "say": "A dip needle tells you the vertical share of Earth's field.",
+      "prompt": "At Earth's magnetic equator the field is horizontal. Keep BH at 20 µT and adjust BV until the dip needle lies flat (δ = 0°).",
+      "widget": {
+        "kind": "dipNeedle",
+        "config": {
+          "initialBH": 20,
+          "initialBV": 20,
+          "declination": 0,
+          "targetDip": 0,
+          "tolerance": 2
+        }
+      },
+      "task": {
+        "description": "Reach a dip angle of 0°.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "BV = 0 gives δ = 0°: the needle sits horizontal at the magnetic equator."
+    },
+    {
+      "id": "three-classes",
+      "type": "explain",
+      "say": "Almost every material responds to a magnet in one of three ways.",
+      "title": "Diamagnetic, paramagnetic and ferromagnetic",
+      "body": "Diamagnetic materials (copper, bismuth, water) have χ slightly less than 0 and are weakly repelled. Paramagnetic materials (aluminium, sodium, oxygen) have small positive χ and are weakly attracted. Ferromagnetic materials (iron, cobalt, nickel) have very large positive χ, form magnetic domains and are strongly attracted. Relative permeability μr = 1 + χ, so μr < 1 for diamagnets and μr ≫ 1 for ferromagnets."
+    },
+    {
+      "id": "which-repelled",
+      "type": "predict",
+      "say": "Think about the sign of susceptibility.",
+      "prompt": "Which material is weakly repelled by a strong magnet?",
+      "hint": "A repelled material lowers the flux passing through it.",
+      "options": [
+        {
+          "id": "bismuth",
+          "text": "Bismuth",
+          "correct": true,
+          "explanation": "Bismuth is strongly diamagnetic for a diamagnet, with χ < 0, so it is repelled."
+        },
+        {
+          "id": "aluminium",
+          "text": "Aluminium",
+          "correct": false,
+          "explanation": "Aluminium is paramagnetic (χ > 0), so it is weakly attracted."
+        },
+        {
+          "id": "iron",
+          "text": "Iron",
+          "correct": false,
+          "explanation": "Iron is ferromagnetic and is strongly attracted, not repelled."
+        },
+        {
+          "id": "nickel",
+          "text": "Nickel",
+          "correct": false,
+          "explanation": "Nickel is ferromagnetic and is attracted strongly."
+        }
+      ]
+    },
+    {
+      "id": "curie-law",
+      "type": "explain",
+      "say": "Thermal jostling weakens paramagnetism.",
+      "title": "Curie's law and the Curie temperature",
+      "body": "For a paramagnetic material, χ ∝ 1/T: heating makes it less magnetic. A ferromagnetic material stays strongly magnetic only below its Curie temperature. Above it, the domain order breaks up and the material becomes paramagnetic. The hysteresis loop records how a ferromagnet responds to a changing magnetising field: retentivity is the leftover magnetism at zero applied field, and coercivity is the reverse field needed to demagnetise it."
+    },
+    {
+      "id": "magnetic-pole",
+      "type": "explore",
+      "say": "Now go to the other extreme of Earth's field.",
+      "prompt": "At Earth's magnetic pole the field is vertical. Keep BV at 24 µT and adjust BH until the dip needle hangs straight down (δ = 90°).",
+      "widget": {
+        "kind": "dipNeedle",
+        "config": {
+          "initialBH": 20,
+          "initialBV": 24,
+          "declination": 0,
+          "targetDip": 90,
+          "tolerance": 2
+        }
+      },
+      "task": {
+        "description": "Reach a dip angle of 90°.",
+        "metric": "solved",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "BH = 0 gives δ = 90°: the needle points straight down at the magnetic pole."
+    },
+    {
+      "id": "heated-iron",
+      "type": "predict",
+      "say": "Use the Curie temperature idea.",
+      "prompt": "A piece of iron is heated well above its Curie temperature. What does it become?",
+      "hint": "Above the Curie point, thermal motion destroys the domain alignment.",
+      "options": [
+        {
+          "id": "paramagnetic",
+          "text": "Paramagnetic",
+          "correct": true,
+          "explanation": "Domains break up above the Curie temperature; the moments only align weakly with an applied field, so it becomes paramagnetic."
+        },
+        {
+          "id": "diamagnetic",
+          "text": "Diamagnetic",
+          "correct": false,
+          "explanation": "Heating does not remove the atomic moments, so it does not become diamagnetic."
+        },
+        {
+          "id": "ferromagnetic",
+          "text": "Still strongly ferromagnetic",
+          "correct": false,
+          "explanation": "Ferromagnetic order disappears above the Curie temperature."
+        },
+        {
+          "id": "nonmagnetic",
+          "text": "Completely nonmagnetic at all fields",
+          "correct": false,
+          "explanation": "It still responds weakly as a paramagnet; it is not immune to magnetic fields."
+        }
+      ]
+    },
+    {
+      "id": "retentivity",
+      "type": "explain",
+      "say": "Different ferromagnets suit different jobs.",
+      "title": "Hysteresis: soft vs hard magnets",
+      "body": "A soft ferromagnet such as soft iron has a narrow hysteresis loop: low retentivity and low coercivity, so it magnetises and demagnetises easily. It is ideal for transformer cores and electromagnets. A hard ferromagnet such as steel or alnico has a wide loop: high retentivity and high coercivity, so it keeps its magnetism and suits permanent magnets. Energy lost as heat per cycle is the area enclosed by the hysteresis loop."
+    },
+    {
+      "id": "magnetisation",
+      "type": "numeric",
+      "say": "Magnetisation M measures magnetic dipole moment per unit volume.",
+      "prompt": "A paramagnetic material has susceptibility χ = 3.0 × 10⁻⁵. In a magnetic field of intensity H = 2.0 × 10⁵ A/m, find its magnetisation M.",
+      "unit": "A/m",
+      "answer": 6,
+      "tolerance": {
+        "mode": "relative",
+        "value": 0.02
+      },
+      "hints": [
+        "Magnetisation is M = χH.",
+        "Multiply 3.0 × 10⁻⁵ by 2.0 × 10⁵."
+      ],
+      "commonSlips": [
+        {
+          "value": 0.6,
+          "explanation": "Check the powers of ten: 10⁻⁵ × 10⁵ = 1, so M is 3 × 2 = 6 A/m."
+        },
+        {
+          "value": 1.2e-9,
+          "explanation": "That divides instead of multiplying. M = χH, so multiply susceptibility by field intensity."
+        }
+      ],
+      "explanation": "M = χH = (3.0 × 10⁻⁵)(2.0 × 10⁵) = 6.0 A/m."
+    },
+    {
+      "id": "exam-corner",
+      "type": "exam",
+      "say": "Exam Corner. A quick concept question on diamagnetism.",
+      "meta": {
+        "source": "pyq-inspired",
+        "note": "Adapted from CBSE board-pattern questions comparing magnetic materials."
+      },
+      "question": {
+        "kind": "mcq",
+        "prompt": "Which statement about a diamagnetic substance is correct?",
+        "hint": "Recall the sign of susceptibility and the value of relative permeability.",
+        "options": [
+          {
+            "id": "negative-chi",
+            "text": "It has a small negative susceptibility and relative permeability slightly less than 1",
+            "correct": true,
+            "explanation": "Diamagnets have χ < 0 and μr = 1 + χ, which is slightly less than 1, so they are weakly repelled."
+          },
+          {
+            "id": "large-positive",
+            "text": "It has a very large positive susceptibility and is strongly attracted",
+            "correct": false,
+            "explanation": "That describes a ferromagnetic material such as iron."
+          },
+          {
+            "id": "small-positive",
+            "text": "It has a small positive susceptibility that falls with rising temperature",
+            "correct": false,
+            "explanation": "That is paramagnetism (χ = C/T), not diamagnetism."
+          },
+          {
+            "id": "negative-perm",
+            "text": "It has negative relative permeability",
+            "correct": false,
+            "explanation": "Relative permeability is slightly less than 1, not negative. Susceptibility is negative."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 5: Magnetism and Matter",
+      "url": "https://ncert.nic.in/textbook/pdf/leph105.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-16",
+    "notes": "New lesson drafted with dip-needle discovery tasks; material properties and numeric answers rechecked by hand."
+  }
+}
