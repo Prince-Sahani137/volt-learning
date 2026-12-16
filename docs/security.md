@@ -43,7 +43,7 @@ script-src 'self';
 style-src 'self' 'unsafe-inline';
 img-src 'self' data: blob:;
 font-src 'self';
-connect-src 'self' https:;
+connect-src 'self' https://sync.princesahani.site;
 worker-src 'self';
 manifest-src 'self';
 media-src 'self';
@@ -55,9 +55,9 @@ frame-ancestors 'none'
 
 - `style-src 'unsafe-inline'` is required because widgets set inline SVG/style
   attributes. There is no user-controlled CSS.
-- `connect-src https:` keeps optional sync working without hard-coding a Worker
-  hostname. If you deploy sync, tighten it to your Worker origin, for example
-  `connect-src 'self' https://volt-sync.example.workers.dev`.
+- `connect-src` allows the sync Worker's custom domain
+  (`https://sync.princesahani.site`). If you deploy the Worker under
+  `*.workers.dev` instead, add that origin or sync is blocked.
 - `script-src 'self'` is the important one: no inline `<script>`, no `eval`.
 
 Verify headers after deploying:
@@ -87,8 +87,7 @@ curl -sI https://your-site/ | grep -iE "content-security|frame|referrer|permissi
 
 - [ ] `ALLOWED_ORIGIN` set to the real site origin, not `*`.
 - [ ] D1 `database_id` replaced in `workers/sync/wrangler.toml`.
-- [ ] CSP `connect-src` narrowed to the Worker origin, or `https:` kept on
-      purpose.
+- [ ] CSP `connect-src` matches the deployed sync origin.
 - [ ] Headers verified with `curl -sI` and the browser network panel.
 - [ ] A WAF rate-limiting rule on `/v1/sync`.
 - [ ] `pnpm audit --prod` clean.

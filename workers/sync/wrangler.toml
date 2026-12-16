@@ -2,8 +2,8 @@ name = "volt-sync"
 main = "src/worker.ts"
 compatibility_date = "2026-12-15"
 
-# Set this to your Pages origin (for example "https://volt.pages.dev").
-# "*" is fine while testing, but tightening it after deploy is better.
+# "*" is fine for local development. Deploy with the real Pages origin:
+#   pnpm exec wrangler deploy --var ALLOWED_ORIGIN:https://study.princesahani.site
 [vars]
 ALLOWED_ORIGIN = "*"
 
