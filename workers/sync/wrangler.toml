@@ -2,14 +2,17 @@ name = "volt-sync"
 main = "src/worker.ts"
 compatibility_date = "2026-12-15"
 
-# "*" is fine for local development. Deploy with the real Pages origin:
-#   pnpm exec wrangler deploy --var ALLOWED_ORIGIN:https://study.princesahani.site
+routes = [
+  { pattern = "sync.princesahani.site", custom_domain = true }
+]
+
+# Production origin. For local development run:
+#   pnpm exec wrangler dev --local --port 8788 --var ALLOWED_ORIGIN:*
 [vars]
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://study.princesahani.site"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "volt-sync"
-# Replace with the id printed by: wrangler d1 create volt-sync
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "2c8bb70b-74bc-450a-9a80-d15b57f72cfe"
 migrations_dir = "migrations"
