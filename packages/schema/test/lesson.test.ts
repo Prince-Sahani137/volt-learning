@@ -348,7 +348,14 @@ describe("sample content", () => {
         if (screen.type === "explain" && screen.widget) kinds.add(screen.widget.kind);
       }
     }
-    expect([...kinds].sort()).toEqual(["chargeSandbox", "coulombGraph", "fluxCanvas", "gaussSheet", "vectorAdder"]);
+    expect([...kinds].sort()).toEqual([
+      "chargeSandbox",
+      "coulombGraph",
+      "fluxCanvas",
+      "forceBalance",
+      "gaussSheet",
+      "vectorAdder",
+    ]);
   });
 
   it("has all six lessons published with a review date", () => {

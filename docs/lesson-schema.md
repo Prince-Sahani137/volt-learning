@@ -188,6 +188,13 @@ Always the final screen. Holds a board-pattern / PYQ-inspired question plus attr
 | `vectorAdder` | `initialAngle` (0–180°) | `resultant` (0–2), `angle` (0–180°) |
 | `fluxCanvas` | `initialE` (50–1000 N/C), `initialA` (0.5–5 m²), `initialAngle` (0–180°) | `E`, `A`, `angle`, `flux` (N m²/C) |
 | `gaussSheet` | `initialQ` (−10 to 10 nC), `initialRadius` (0.4–1.5 m), `initialEnclosed` | `q` (nC), `enclosed` (1 or 0), `radius` (m), `flux` (N m²/C) |
+| `forceBalance` | `mode` (`distance` or `charge`), `left: { q1, q2, r }`, `rightCharge`, `rightR`, `initial`, `range`, `tolerance` | `r` (m), `q` (µC), `leftForce`, `rightForce` (N), `tilt` (°), `balanced` (1 or 0) |
+
+`forceBalance` is the learn-by-doing widget: a two-pan balance where the student levels the beam by dragging a separation (`distance` mode) or sliding a charge (`charge` mode). Exact force values stay hidden until the beam is level, so the puzzle teaches the inverse-square and charge-product rules before the formula appears. Pair it with a task on `balanced`:
+
+```json
+{ "description": "Level the beam by changing the right separation.", "metric": "balanced", "op": "==", "value": 1 }
+```
 
 Planned widget kinds (`fieldLineExplorer`, `tapDiagram`) will be added to the union as their components are built — additive, no breaking change to `schemaVersion: 1`.
 

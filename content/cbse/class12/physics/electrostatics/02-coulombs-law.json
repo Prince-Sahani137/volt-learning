@@ -7,62 +7,95 @@
   "chapter": "electrostatics",
   "title": "Coulomb's law",
   "language": "en",
-  "estimatedMinutes": 9,
+  "estimatedMinutes": 8,
   "screens": [
     {
-      "id": "force-between-charges",
-      "type": "explain",
-      "say": "Two point charges push or pull each other. How hard? Coulomb's law tells us.",
-      "title": "Coulomb's law",
-      "body": "Two point charges attract or repel with a force that grows with each charge and falls with the square of the distance between them:\n\nF = k q₁ q₂ / r², where k ≈ 9 × 10⁹ N m² C⁻².\n\nThe force acts along the line joining the charges. Use magnitudes in the formula and decide attraction or repulsion from the signs."
-    },
-    {
-      "id": "coulomb-explorer",
+      "id": "level-the-beam",
       "type": "explore",
-      "say": "Slide the charges and the distance. Watch what happens to the force.",
-      "prompt": "Explore how the force depends on the charges and their separation. Then take the challenge.",
+      "say": "No formula yet. Move the right pair until the beam sits level.",
+      "prompt": "The left pair pushes with a fixed force. Drag the right pair closer or farther until both pushes match.",
       "widget": {
-        "kind": "coulombGraph"
+        "kind": "forceBalance",
+        "config": {
+          "mode": "distance",
+          "left": { "q1": 2, "q2": 2, "r": 1 },
+          "rightCharge": 1,
+          "initial": 2.6
+        }
       },
       "task": {
-        "description": "Set both charges to 1 µC and move them close enough that the force reaches at least 9 mN.",
-        "metric": "F",
-        "op": ">=",
-        "value": 0.009
+        "description": "Level the beam by changing the right separation.",
+        "metric": "balanced",
+        "op": "==",
+        "value": 1
       },
-      "successText": "At q₁ = q₂ = 1 µC and r = 1 m, F = 9 × 10⁹ × (10⁻⁶)² / 1² = 9 × 10⁻³ N. Halve r and the force becomes four times larger."
+      "successText": "Balanced at 0.50 m. The right charges are half the size, so their product is one quarter — the pair must sit half as far to push just as hard."
     },
     {
-      "id": "doubling-both",
+      "id": "half-the-distance",
       "type": "predict",
-      "say": "Predict first. What if you double both charges and the distance too?",
-      "prompt": "Two point charges are at a fixed separation. If both charges are doubled and the separation is also doubled, the force becomes:",
+      "say": "You just halved a distance. What did that do to the force?",
+      "prompt": "Two point charges are a distance r apart. Move them to r/2. The force between them becomes:",
       "options": [
         {
-          "id": "unchanged",
-          "text": "Unchanged",
+          "id": "four-times",
+          "text": "4F",
           "correct": true,
-          "explanation": "F ∝ q₁q₂/r². Doubling both charges multiplies F by 4; doubling r divides it by 4. The net factor is 4 ÷ 4 = 1."
+          "explanation": "Distance sits in the denominator squared: (r/2)² = r²/4. Dividing by a quarter multiplies the force by 4."
         },
         {
-          "id": "doubled",
-          "text": "Doubled",
+          "id": "double",
+          "text": "2F",
           "correct": false,
-          "explanation": "If only r were doubled, the force would fall to F/4. Doubling both charges as well multiplies it by 4, cancelling out — the force is unchanged, not doubled."
+          "explanation": "Halving r would double the force only if F fell as 1/r. It falls as 1/r², so the change is 4×, not 2×."
         },
         {
-          "id": "halved",
-          "text": "Halved",
+          "id": "half",
+          "text": "F/2",
           "correct": false,
-          "explanation": "Check the factors: q₁q₂ contributes 2² = 4 and r² contributes 2² = 4, so they cancel exactly."
+          "explanation": "Bringing charges closer makes the force stronger, not weaker. Only increasing r reduces it."
         },
         {
-          "id": "quadrupled",
-          "text": "Four times larger",
+          "id": "quarter",
+          "text": "F/4",
           "correct": false,
-          "explanation": "The ×4 from doubling both charges is cancelled by the ÷4 from doubling the distance, leaving the force unchanged."
+          "explanation": "F/4 is what happens when you double the distance. Halving it does the opposite: the force grows four times."
         }
       ]
+    },
+    {
+      "id": "find-the-unknown-charge",
+      "type": "explore",
+      "say": "Distance is locked now. Slide the charge until the beam levels.",
+      "prompt": "The left pair is 2 µC and 3 µC at 1 m. The right pair is an unknown charge and 1 µC at 1 m. Find the unknown charge.",
+      "widget": {
+        "kind": "forceBalance",
+        "config": {
+          "mode": "charge",
+          "left": { "q1": 2, "q2": 3, "r": 1 },
+          "rightCharge": 1,
+          "rightR": 1,
+          "initial": 1.5
+        }
+      },
+      "task": {
+        "description": "Level the beam by changing the right charge.",
+        "metric": "balanced",
+        "op": "==",
+        "value": 1
+      },
+      "successText": "Balanced at 6 µC. The force grows with the product of the charges: 2 × 3 = 6 on the left, so 6 × 1 on the right."
+    },
+    {
+      "id": "the-law",
+      "type": "explain",
+      "say": "You found both rules by hand. Here they are in one line.",
+      "title": "Coulomb's law",
+      "body": "F = k q₁q₂ / r², where k ≈ 9 × 10⁹ N m² C⁻².\n\nDouble one charge and the force doubles. Double the distance and it falls to one quarter. Put magnitudes into the formula; the signs decide whether the force is attractive or repulsive.",
+      "cta": "Got it",
+      "widget": {
+        "kind": "coulombGraph"
+      }
     },
     {
       "id": "two-microcoulomb",
@@ -91,13 +124,6 @@
         }
       ],
       "explanation": "F = (9 × 10⁹ × 2 × 10⁻⁶ × 3 × 10⁻⁶) / (0.30)² = 0.054 / 0.09 = 0.6 N. The force is repulsive."
-    },
-    {
-      "id": "force-is-a-vector",
-      "type": "explain",
-      "say": "The formula gives the size. The signs of the charges give the direction.",
-      "title": "Force is a vector",
-      "body": "Coulomb's law gives a magnitude; the direction follows the signs. Like signs push the charges apart along the line joining them; opposite signs pull them together.\n\nThe two forces form an action–reaction pair: each charge feels the same magnitude of force, whatever its mass or charge."
     },
     {
       "id": "halve-and-triple",
@@ -136,7 +162,7 @@
       "type": "explain",
       "say": "Three habits that stop most mistakes in Coulomb's law problems.",
       "title": "Using Coulomb's law well",
-      "body": "Three habits prevent most errors:\n\n1. Convert microcoulombs to 10⁻⁶ C and centimetres to metres before substituting.\n2. Substitute magnitudes only; decide direction from the signs.\n3. Measure r from the centres for point charges or spherically symmetric bodies.\n\nIn a medium of dielectric constant ε_r, replace k by k/ε_r."
+      "body": "1. Convert microcoulombs to 10⁻⁶ C and centimetres to metres before substituting.\n2. Substitute magnitudes only; decide direction from the signs.\n3. Measure r between centres for point charges or spherically symmetric bodies.\n\nIn a medium of dielectric constant ε_r, replace k by k/ε_r."
     },
     {
       "id": "exam-corner",
@@ -182,10 +208,8 @@
   ],
   "review": {
     "status": "published",
-    "reviewers": [
-      "Volt content team (AI-assisted self-review)"
-    ],
-    "lastReviewed": "2026-12-15",
-    "notes": "Physics recomputed, every option and numeric checked, schema validated. Classroom testing planned for phase 3."
+    "reviewers": ["Volt content team (AI-assisted self-review)"],
+    "lastReviewed": "2026-12-16",
+    "notes": "Physics recomputed; balance targets checked (0.50 m, 6 µC). Learn-by-doing pilot: two force-balance challenges replace reading screens."
   }
 }

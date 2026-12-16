@@ -2,6 +2,7 @@ import type { Widget } from "@volt/schema";
 import { ChargeSandbox } from "./ChargeSandbox";
 import { CoulombGraph } from "./CoulombGraph";
 import { FluxCanvas } from "./FluxCanvas";
+import { ForceBalance } from "./ForceBalance";
 import { GaussSheet } from "./GaussSheet";
 import { VectorAdder } from "./VectorAdder";
 
@@ -23,5 +24,7 @@ export function WidgetRenderer({
       return <FluxCanvas widget={widget} onChange={onChange} />;
     case "gaussSheet":
       return <GaussSheet widget={widget} onChange={onChange} />;
+    case "forceBalance":
+      return <ForceBalance widget={widget} onChange={onChange} />;
   }
 }

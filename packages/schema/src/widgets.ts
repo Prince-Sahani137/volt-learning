@@ -64,12 +64,33 @@ const GaussSheetConfigSchema = z
     "A point charge q in nanocoulombs and a circular Gaussian surface of radius R in metres. Emits metrics: q (nC), enclosed (1 or 0), radius (m), flux (N m²/C).",
   );
 
+const ForceBalanceConfigSchema = z
+  .strictObject({
+    mode: z.enum(["distance", "charge"]).optional(),
+    left: z
+      .strictObject({
+        q1: z.number().min(-10).max(10),
+        q2: z.number().min(-10).max(10),
+        r: z.number().min(0.2).max(5),
+      })
+      .optional(),
+    rightCharge: z.number().min(0.1).max(10).optional(),
+    rightR: z.number().min(0.2).max(5).optional(),
+    initial: z.number().min(0.05).max(10).optional(),
+    range: RangeSchema.optional(),
+    tolerance: z.number().min(0.005).max(0.2).optional(),
+  })
+  .describe(
+    "A two-pan balance comparing two Coulomb forces. Left pan: charges q1, q2 (µC) at separation r (m). Right pan: in 'distance' mode the separation is the unknown; in 'charge' mode the right charge is the unknown and rightR is fixed. Emits metrics: r, q, leftForce, rightForce, tilt, balanced (1 or 0).",
+  );
+
 export const WidgetSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("coulombGraph"), config: CoulombGraphConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("chargeSandbox"), config: ChargeSandboxConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("vectorAdder"), config: VectorAdderConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("fluxCanvas"), config: FluxCanvasConfigSchema.optional() }),
   z.strictObject({ kind: z.literal("gaussSheet"), config: GaussSheetConfigSchema.optional() }),
+  z.strictObject({ kind: z.literal("forceBalance"), config: ForceBalanceConfigSchema.optional() }),
 ]);
 
 export type Widget = z.infer<typeof WidgetSchema>;
@@ -82,6 +103,7 @@ export const WIDGET_METRICS = {
   vectorAdder: ["resultant", "angle"],
   fluxCanvas: ["E", "A", "angle", "flux"],
   gaussSheet: ["q", "enclosed", "radius", "flux"],
+  forceBalance: ["r", "q", "leftForce", "rightForce", "tilt", "balanced"],
 } as const satisfies Record<WidgetKind, readonly string[]>;
 
 export const TaskOpSchema = z.enum([">=", "<=", ">", "<", "==", "!="]);
