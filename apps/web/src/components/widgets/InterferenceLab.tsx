@@ -89,7 +89,7 @@ export function InterferenceLab({ widget, onChange }: WidgetProps<InterferenceLa
             </text>
           </g>
 
-          <text x="16" y="H - 14" className="fill-ink/50 text-[9px] font-bold dark:fill-white/50">
+          <text x="16" y={H - 14} className="fill-ink/50 text-[9px] font-bold dark:fill-white/50">
             λ = {lambda} nm · D = {distance.toFixed(1)} m · β = λD/d
           </text>
         </svg>

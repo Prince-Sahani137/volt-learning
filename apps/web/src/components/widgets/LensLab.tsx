@@ -124,7 +124,7 @@ export function LensLab({ widget, onChange }: WidgetProps<LensLabWidget>) {
             ) : null}
           </g>
 
-          <text x="16" y="H - 14" className="fill-ink/50 text-[10px] font-bold dark:fill-white/50">
+          <text x="16" y={H - 14} className="fill-ink/50 text-[10px] font-bold dark:fill-white/50">
             {Number.isFinite(image)
               ? image > 0
                 ? `Real image ${Math.abs(image).toFixed(1)} cm past the lens`
