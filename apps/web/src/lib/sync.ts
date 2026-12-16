@@ -1,4 +1,4 @@
-import type { ScreenType, WidgetKind } from "@volt/schema";
+import { WIDGET_METRICS, type ScreenType, type WidgetKind } from "@volt/schema";
 import { isFeedbackReason, normalizeFeedbackNote, type FeedbackEntry } from "./feedback";
 import type { LessonProgress, ProgressData, ScreenOutcome } from "./gamification";
 import { useFeedbackStore, useProgressStore } from "./store";
@@ -8,13 +8,7 @@ export const SYNC_KEY_BYTES = 32;
 const SYNC_KEY_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 
 const SCREEN_TYPES: readonly ScreenType[] = ["explain", "explore", "predict", "order", "numeric", "exam"];
-const WIDGET_KINDS: readonly WidgetKind[] = [
-  "coulombGraph",
-  "chargeSandbox",
-  "vectorAdder",
-  "fluxCanvas",
-  "gaussSheet",
-];
+const WIDGET_KINDS = Object.keys(WIDGET_METRICS) as WidgetKind[];
 
 const SYNC_URL = (import.meta.env.VITE_SYNC_URL as string | undefined)?.trim().replace(/\/+$/, "") ?? "";
 

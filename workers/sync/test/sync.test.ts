@@ -141,6 +141,42 @@ describe("sync API", () => {
     expect(store.records.size).toBe(0);
   });
 
+  it("sets no-store and nosniff on every response", async () => {
+    const unauthorized = await send(store, "GET", { key: null });
+    expect(unauthorized.headers.get("cache-control")).toBe("no-store");
+    expect(unauthorized.headers.get("x-content-type-options")).toBe("nosniff");
+
+    const put = await send(store, "PUT", { body: JSON.stringify(snapshot) });
+    expect(put.headers.get("cache-control")).toBe("no-store");
+    const get = await send(store, "GET");
+    expect(get.headers.get("cache-control")).toBe("no-store");
+    expect(get.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
+  });
+
+  it("rejects non-JSON uploads", async () => {
+    const request = new Request("https://sync.test/v1/sync", {
+      method: "PUT",
+      headers: new Headers({ authorization: `Bearer ${KEY}`, "content-type": "text/plain" }),
+      body: JSON.stringify(snapshot),
+    });
+    const response = await handleSyncRequest(request, store);
+    expect(response.status).toBe(415);
+    expect(await response.json()).toEqual({ error: "unsupported_media_type" });
+    expect(store.records.size).toBe(0);
+  });
+
+  it("returns a clean 500 when a stored snapshot is corrupt", async () => {
+    store.records.set(await hashKey(KEY), {
+      keyHash: await hashKey(KEY),
+      snapshot: "{broken",
+      createdAt: "2026-12-15T10:00:00.000Z",
+      updatedAt: "2026-12-15T10:00:00.000Z",
+    });
+    const response = await send(store, "GET");
+    expect(response.status).toBe(500);
+    expect(await response.json()).toEqual({ error: "stored_snapshot_invalid" });
+  });
+
   it("deletes idempotently", async () => {
     await send(store, "PUT", { body: JSON.stringify(snapshot) });
     expect(await (await send(store, "DELETE")).json()).toEqual({ deleted: true });

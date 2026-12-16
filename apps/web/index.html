@@ -11,16 +11,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Volt — Learn by doing</title>
-    <script>
-      // Apply saved theme before first paint to avoid a flash.
-      (function () {
-        try {
-          var raw = localStorage.getItem("volt.settings.v1");
-          var theme = raw && JSON.parse(raw).state && JSON.parse(raw).state.theme;
-          if (theme === "dark") document.documentElement.classList.add("dark");
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

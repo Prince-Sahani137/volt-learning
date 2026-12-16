@@ -10,7 +10,8 @@
     "preview": "pnpm --filter @volt/web preview",
     "validate": "pnpm --filter @volt/schema validate",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "audit": "pnpm audit --prod"
   },
   "engines": {
     "node": ">=22"

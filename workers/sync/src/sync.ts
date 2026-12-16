@@ -105,6 +105,13 @@ export function isSnapshot(value: unknown): boolean {
   return typeof value.progress.totalXp === "number" && Number.isFinite(value.progress.totalXp);
 }
 
+const SECURITY_HEADERS: Record<string, string> = {
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+};
+
 function corsHeaders(origin: string): Record<string, string> {
   return {
     "access-control-allow-origin": origin,
@@ -118,7 +125,7 @@ function corsHeaders(origin: string): Record<string, string> {
 function json(body: unknown, status: number, cors: Record<string, string>, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", ...cors, ...extra },
+    headers: { "content-type": "application/json; charset=utf-8", ...SECURITY_HEADERS, ...cors, ...extra },
   });
 }
 
@@ -135,7 +142,7 @@ export async function handleSyncRequest(
   const method = request.method.toUpperCase();
 
   if (method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: cors });
+    return new Response(null, { status: 204, headers: { ...SECURITY_HEADERS, ...cors } });
   }
 
   const { pathname } = new URL(request.url);
@@ -161,10 +168,21 @@ export async function handleSyncRequest(
   if (method === "GET") {
     const record = await store.get(keyHash);
     if (!record) return json({ error: "not_found" }, 404, cors);
-    return json({ updatedAt: record.updatedAt, snapshot: JSON.parse(record.snapshot) }, 200, cors);
+    let snapshot: unknown;
+    try {
+      snapshot = JSON.parse(record.snapshot);
+    } catch {
+      return json({ error: "stored_snapshot_invalid" }, 500, cors);
+    }
+    return json({ updatedAt: record.updatedAt, snapshot }, 200, cors);
   }
 
   if (method === "PUT") {
+    const contentType = request.headers.get("content-type") ?? "";
+    if (!/^application\/json\b/i.test(contentType)) {
+      return json({ error: "unsupported_media_type" }, 415, cors);
+    }
+
     const declaredLength = Number(request.headers.get("content-length") ?? "0");
     if (Number.isFinite(declaredLength) && declaredLength > MAX_PAYLOAD_BYTES) {
       return json({ error: "payload_too_large" }, 413, cors);
