@@ -12,59 +12,95 @@
     {
       "id": "magnet-and-coil",
       "type": "explain",
-      "say": "Push a magnet into a coil and the galvanometer twitches - with no battery anywhere in the circuit.",
+      "say": "Push a magnet into a coil and the needle jumps. No battery is connected. What invisible push is making the current flow?",
       "title": "A current with no battery",
-      "body": "Connect a coil to a galvanometer and push a bar magnet into it. The needle kicks one way; hold the magnet still and it falls back to zero; pull it out and it kicks the other way. Nothing is connected to a battery, yet a current flows. The changing magnetism itself drives the charges.\n\nThat driven voltage is called an induced electromotive force (EMF), written ε and measured in volts. An EMF is not a force: it is the energy given to each coulomb of charge, so 1 V = 1 J/C. When the coil is part of a closed circuit the EMF drives an induced current I = ε/R, where R is the resistance of the whole circuit.\n\nOnly a change produces this effect. A magnet sitting still beside the coil, however close, gives nothing. To say how much magnetism passes through the coil we need a new quantity, magnetic flux, which the next screen defines.",
-      "keyPoints": [
-        "A changing magnetic situation induces an EMF in a coil even with no battery.",
-        "EMF ε is measured in volts: energy per unit charge, 1 V = 1 J/C.",
-        "Steady field and steady flux give no induced EMF - only change counts."
-      ],
+      "body": "Take a coil of wire - just a wire wound round and round like a spring - and join its two ends to a galvanometer. A galvanometer is a very sensitive current detector: a small needle that flicks when even a tiny current flows. Now push a bar magnet into the coil. The needle jumps. Hold the magnet still and the needle falls back to zero. Pull the magnet out and it jumps the other way. There is no battery anywhere, so what is pushing the charges?\n\nCurrent is simply charge on the move. Charge is the tiny electrical stuff inside every piece of metal; you do not need to know more about it yet. In a wire, charge is already there, and a push makes it drift along. The push that appears in the coil is called an induced electromotive force, or EMF for short. The name is clumsy: an EMF is not a force. It is a push measured in volts, and one volt means one joule of energy given to each coulomb of charge.\n\nOnly a change creates this push. A magnet lying still next to the coil, however close, gives nothing. Move it, and the push appears; move it faster, and the push grows. To explain how much magnetism passes through the coil, we need a way to count it. That count is called magnetic flux, and it is the next idea.",
       "animation": {
         "kind": "magnetCoil",
-        "caption": "Move a magnet near a coil and the galvanometer kicks, even with no battery."
-      }
+        "caption": "Move a magnet near a coil and the needle flicks, even with no battery."
+      },
+      "analogy": "Think of a pond. A stone sitting on the bottom does nothing. Drop it in, or move it about, and ripples spread. The magnet is like the stone: only its movement makes the ripples (the push) in the coil.",
+      "keyPoints": [
+        "A changing magnet near a coil makes a voltage, even with no battery.",
+        "That voltage is called an induced EMF and is measured in volts.",
+        "A still magnet gives no push; only change counts."
+      ]
     },
     {
       "id": "magnetic-flux",
       "type": "explain",
-      "say": "Flux counts how much field passes through a loop. Tilt the loop and less gets through.",
-      "title": "Magnetic flux",
-      "body": "Magnetic flux Φ measures how much magnetic field passes through a surface. For a flat loop of area A in a uniform field B, Φ = BA cos θ, where θ is the angle between the field and the normal (the perpendicular) to the loop's face - not the angle with the plane of the loop.\n\nFlux is measured in webers (Wb); 1 Wb = 1 T m². One weber is the flux through 1 m² held perpendicular to a 1 T field. Maximum flux passes when the loop faces the field head-on (θ = 0°, cos θ = 1); no flux passes when the field lies in the plane of the loop (θ = 90°, cos θ = 0).\n\nFlux can change in three ways: change B, change A, or rotate the loop so that θ changes. Real generators and sensors use all three.",
-      "workedExample": {
-        "title": "Flux through a loop",
-        "problem": "A single loop of area 0.020 m² is held perpendicular to a uniform field of 0.40 T. Find the flux through it. What is the flux if the loop is turned so that its normal makes 60° with the field?",
-        "steps": [
-          "At θ = 0°: Φ = BA cos 0° = 0.40 T × 0.020 m² × 1.",
-          "Φ = 8.0 × 10⁻³ Wb.",
-          "At θ = 60°: cos 60° = 0.50.",
-          "Φ = 0.40 × 0.020 × 0.50 = 4.0 × 10⁻³ Wb.",
-          "Unit check: T × m² = Wb."
-        ],
-        "answer": "Φ = 8.0 × 10⁻³ Wb head-on, 4.0 × 10⁻³ Wb at 60°"
-      },
-      "keyPoints": [
-        "Φ = BA cos θ, with θ measured from the normal to the loop.",
-        "Unit: 1 Wb = 1 T m².",
-        "Flux changes if B, A or θ changes."
-      ],
+      "say": "Magnetic flux just counts how many field lines poke through a loop. Tilt the loop and fewer get through.",
+      "title": "Magnetic flux: counting field lines",
+      "body": "A magnet has an invisible magnetic field around it - a region where it can push or pull other magnets. We draw field lines to show it. Magnetic flux is a count of how many of those field lines pass through a loop of wire. The word flux just means flow or passing through.\n\nFor a flat loop of area A in a field B, the flux is Φ = BA cos θ. Here θ is the angle between the field and the normal, which is the arrow sticking straight out of the loop's face. When the loop faces the field head-on, θ = 0°, cos θ = 1, and you catch the most lines. When the loop is edge-on, θ = 90°, cos θ = 0, and no lines pass through. At 60°, cos 60° = 0.50, so you catch half as many.\n\nFlux is measured in webers (Wb). One weber is the flux through one square metre held square-on to a one tesla field. You can change the flux in three ways: make the field stronger or weaker, make the loop bigger or smaller, or turn the loop.",
       "animation": {
         "kind": "magnetCoil",
-        "caption": "Flux counts the field lines passing through the coil loop; moving the magnet changes it."
-      }
+        "caption": "Flux counts the field lines passing through the loop; moving the magnet changes the count."
+      },
+      "formula": {
+        "expression": "Φ = B A cos θ",
+        "plain": "Flux equals the field strength times the loop area times a tilt factor.",
+        "why": "A stronger field or a bigger loop catches more field lines; tilting the loop makes it catch fewer, and cos θ is the tilt factor between 1 and 0.",
+        "symbols": [
+          {
+            "symbol": "Φ",
+            "meaning": "flux: how much magnetic field passes through the loop",
+            "unit": "weber (Wb)"
+          },
+          {
+            "symbol": "B",
+            "meaning": "magnetic field strength",
+            "unit": "tesla (T)"
+          },
+          {
+            "symbol": "A",
+            "meaning": "area of the loop",
+            "unit": "square metre (m²)"
+          },
+          {
+            "symbol": "θ",
+            "meaning": "angle between the field and the normal to the loop",
+            "unit": "degree (°)"
+          },
+          {
+            "symbol": "cos θ",
+            "meaning": "tilt factor: 1 when face-on, 0 when edge-on",
+            "unit": "no unit"
+          }
+        ]
+      },
+      "analogy": "Think of rain falling through a hoop. Hold the hoop flat and it catches the most rain. Tilt it and less rain gets through. Turn it edge-on and no rain passes. Flux works the same way with field lines.",
+      "workedExample": {
+        "title": "Flux through a tilted loop",
+        "problem": "A single loop of area 0.020 m² sits square-on to a field of 0.40 T. Find the flux. Then the loop is turned so its normal makes 60° with the field. Find the new flux.",
+        "steps": [
+          "Write the formula: Φ = B A cos θ.",
+          "Square-on means θ = 0°, and cos 0° = 1.",
+          "Put in the numbers with units: Φ = 0.40 T × 0.020 m² × 1.",
+          "Multiply: 0.40 × 0.020 = 8.0 × 10⁻³, so Φ = 8.0 × 10⁻³ Wb.",
+          "Now θ = 60°, and cos 60° = 0.50.",
+          "Φ = 0.40 T × 0.020 m² × 0.50 = 4.0 × 10⁻³ Wb.",
+          "Unit check: T × m² = Wb."
+        ],
+        "answer": "Φ = 8.0 × 10⁻³ Wb face-on; 4.0 × 10⁻³ Wb at 60°"
+      },
+      "keyPoints": [
+        "Flux counts the field lines passing through a loop: Φ = BA cos θ.",
+        "θ is measured from the normal, the arrow straight out of the loop.",
+        "1 Wb = 1 T m²; change B, A or θ to change the flux."
+      ]
     },
     {
       "id": "tilted-loop",
       "type": "predict",
-      "say": "Use cos θ, measured from the normal, not from the plane.",
-      "prompt": "A loop sits perpendicular to a field, then is turned until its normal makes 60° with the field. What happens to the flux?",
-      "hint": "cos 60° = 0.50.",
+      "say": "Use the tilt factor cos θ. At 60° it is 0.50.",
+      "prompt": "A loop starts square-on to a field, then turns until its normal makes 60° with the field. What happens to the flux?",
+      "hint": "cos 60° = 0.50, so the flux is multiplied by 0.50.",
       "options": [
         {
           "id": "halves",
           "text": "It halves",
           "correct": true,
-          "explanation": "Φ = BA cos θ. At 60° the cosine is 0.50, so the flux is half its head-on value."
+          "explanation": "Φ = BA cos θ. At 60° the cosine is 0.50, so the flux is half its face-on value."
         },
         {
           "id": "same",
@@ -76,7 +112,7 @@
           "id": "double",
           "text": "It doubles",
           "correct": false,
-          "explanation": "A cosine never exceeds 1, so tilting can only reduce the flux below its maximum."
+          "explanation": "A cosine never goes above 1, so tilting can only reduce the flux below its maximum."
         },
         {
           "id": "zero",
@@ -90,35 +126,66 @@
       "id": "faradays-law",
       "type": "explain",
       "say": "Faraday's law turns 'the flux is changing' into a number of volts.",
-      "title": "Faraday's law of induction",
-      "body": "Faraday's law says the induced EMF equals the rate at which the flux through the coil changes, multiplied by the number of turns: ε = −N ΔΦ/Δt. Here ΔΦ is the change in flux through one turn, Δt is the time it takes, and N is the number of turns - each turn contributes its own share and they add in series.\n\nThe minus sign records the direction, which is Lenz's law: the induced EMF opposes the change that produced it. For magnitudes, use |ε| = N |ΔΦ|/Δt. The formula gives an average EMF over Δt; for the EMF at an instant, replace ΔΦ/Δt by dΦ/dt.\n\nA larger N, a larger change of flux, or a shorter time all give a bigger EMF. That is why a magnet jerked quickly through a coil lights a bulb that a slowly moving magnet cannot.",
+      "title": "Faraday's law: change makes voltage",
+      "body": "Faraday's law tells us how big the induced EMF is. It says the EMF equals the number of turns in the coil multiplied by how fast the flux through one turn changes. In symbols, ε = −N ΔΦ/Δt. The Greek letter Δ (delta) just means 'change in', so ΔΦ is the change in flux and Δt is the time it takes. ΔΦ/Δt is a rate, like how much money you save each week.\n\nN is the number of turns. Each turn is a separate loop, and the pushes add up like extra cells in a torch, so more turns means more EMF. A bigger change of flux, or the same change in a shorter time, also means more EMF. That is why a magnet jerked quickly through a coil lights a bulb that a slowly moving magnet cannot.\n\nThe minus sign is a direction clue. It reminds us that the induced EMF opposes the change that made it. For now we use the size: |ε| = N |ΔΦ|/Δt. The vertical bars mean 'size only, ignore the sign'.",
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "The induced voltage equals the rate at which flux through the coil changes."
+      },
+      "formula": {
+        "expression": "ε = −N ΔΦ / Δt",
+        "plain": "The induced voltage equals minus the number of turns times how fast the flux changes.",
+        "why": "More turns or a faster change gives a bigger push; the minus sign says the push fights the change.",
+        "symbols": [
+          {
+            "symbol": "ε",
+            "meaning": "induced EMF: the push given to charge",
+            "unit": "volt (V)"
+          },
+          {
+            "symbol": "N",
+            "meaning": "number of turns of wire in the coil",
+            "unit": "no unit"
+          },
+          {
+            "symbol": "ΔΦ",
+            "meaning": "change in flux through one turn",
+            "unit": "weber (Wb)"
+          },
+          {
+            "symbol": "Δt",
+            "meaning": "time taken for that change",
+            "unit": "second (s)"
+          }
+        ]
+      },
+      "analogy": "Think of pocket money. Having 100 rupees in your pocket is not the same as getting 100 rupees every week. Faraday's law cares how fast the flux changes, not how much flux there is.",
       "workedExample": {
         "title": "Average EMF from a changing flux",
-        "problem": "A coil of 100 turns has the flux through each turn fall uniformly from 5.0 × 10⁻³ Wb to 1.0 × 10⁻³ Wb in 0.20 s. Find the average induced EMF.",
+        "problem": "A coil of 100 turns has the flux through each turn fall from 5.0 × 10⁻³ Wb to 1.0 × 10⁻³ Wb in 0.20 s. Find the average induced EMF.",
         "steps": [
-          "Change in flux per turn: ΔΦ = 1.0 × 10⁻³ − 5.0 × 10⁻³ = −4.0 × 10⁻³ Wb.",
-          "Divide by the time: ΔΦ/Δt = −4.0 × 10⁻³ / 0.20 = −2.0 × 10⁻² Wb/s.",
-          "Multiply by the turns: ε = −N ΔΦ/Δt = −100 × (−2.0 × 10⁻²) = +2.0 V.",
-          "Magnitude: |ε| = 2.0 V; the sign only fixes the direction.",
+          "Write the formula for size: |ε| = N |ΔΦ| / Δt.",
+          "Find the change in flux: ΔΦ = 1.0 × 10⁻³ − 5.0 × 10⁻³ = −4.0 × 10⁻³ Wb.",
+          "Take the size: |ΔΦ| = 4.0 × 10⁻³ Wb.",
+          "Put in the numbers with units: |ε| = 100 × (4.0 × 10⁻³ Wb) / 0.20 s.",
+          "Divide first: 4.0 × 10⁻³ / 0.20 = 2.0 × 10⁻² Wb/s.",
+          "Multiply by the turns: 100 × 2.0 × 10⁻² = 2.0 V.",
           "Unit check: Wb/s = V."
         ],
         "answer": "|ε| = 2.0 V"
       },
       "keyPoints": [
-        "ε = −N ΔΦ/Δt; for magnitudes |ε| = N |ΔΦ|/Δt.",
-        "Unit: 1 Wb/s = 1 V.",
-        "More turns, a bigger flux change or a shorter time all raise the EMF."
-      ],
-      "animation": {
-        "kind": "magnetCoil",
-        "caption": "Induced emf equals the rate at which magnetic flux through the coil changes."
-      }
+        "Faraday's law: ε = −N ΔΦ/Δt; use size |ε| = N |ΔΦ|/Δt.",
+        "Δ means 'change in'; ΔΦ/Δt is how fast the flux changes.",
+        "More turns, a bigger flux change, or less time all give more EMF.",
+        "1 Wb/s = 1 V."
+      ]
     },
     {
       "id": "reach-emf",
       "type": "explore",
-      "say": "Now make the galvanometer swing to a target value. In this lab the EMF grows with turns × speed.",
-      "prompt": "A magnet moves towards the coil. Change the turns and the magnet's speed until the induced EMF reads 3.00 mV.",
+      "say": "Now make the needle swing to 3.00 mV. The EMF grows with turns × speed.",
+      "prompt": "A magnet moves towards a coil. Change the number of turns and the magnet's speed until the induced EMF reads 3.00 mV.",
       "widget": {
         "kind": "inductionLab",
         "config": {
@@ -135,14 +202,14 @@
         "op": "==",
         "value": 1
       },
-      "successText": "300 turns at 1.0 m/s gives 3.00 mV, and 500 turns at 0.6 m/s gives the same. Doubling either the turns or the speed doubles the rate of change of flux."
+      "successText": "300 turns at 1.0 m/s gives 3.00 mV, and 500 turns at 0.6 m/s gives the same. Twice the turns or twice the speed doubles the EMF."
     },
     {
       "id": "stationary-magnet",
       "type": "predict",
-      "say": "Hold the magnet perfectly still just in front of the coil.",
+      "say": "Hold the magnet perfectly still just outside the coil.",
       "prompt": "A magnet is held stationary with its N pole just outside a coil. What is the induced EMF?",
-      "hint": "Faraday's law depends on a rate of change of flux.",
+      "hint": "Faraday's law needs a change of flux.",
       "options": [
         {
           "id": "zero",
@@ -160,7 +227,7 @@
           "id": "alternating",
           "text": "A steadily alternating EMF",
           "correct": false,
-          "explanation": "Nothing is moving or changing, so there is no oscillation to drive an alternating EMF."
+          "explanation": "Nothing is moving or changing, so there is no back-and-forth change to drive an alternating EMF."
         },
         {
           "id": "max",
@@ -173,7 +240,7 @@
     {
       "id": "reverse-emf",
       "type": "explore",
-      "say": "Reversing the motion flips the sign of the EMF. Watch the needle swing the other way.",
+      "say": "Moving the magnet away flips the sign. Watch the needle swing the other way.",
       "prompt": "Make the induced EMF read −2.00 mV by changing the magnet's direction, the turns and the speed.",
       "widget": {
         "kind": "inductionLab",
@@ -196,37 +263,68 @@
     {
       "id": "motional-emf",
       "type": "explain",
-      "say": "Slide a metal rod across a field and the rod itself becomes a battery.",
-      "title": "Motional EMF",
-      "body": "A straight conductor of length l moving with speed v perpendicular to a uniform field B has an EMF induced across its ends: ε = Blv. The free electrons in the rod travel with it, so the magnetic force pushes them towards one end until the charge separation balances the push.\n\nJoin the rod to rails and a resistor R and a current I = ε/R = Blv/R flows. That current sits in the same field, so the rod feels a magnetic force F = BIl that opposes its motion. To keep it moving you must pull with an equal and opposite force, doing work at rate Fv = B²l²v²/R - exactly the electrical power I²R dissipated in the resistor.\n\nThis is the simplest generator, and it shows the bookkeeping of induction: mechanical work in, electrical energy out. Induction never creates energy.",
+      "say": "Slide a metal rod across a magnetic field and the rod itself acts like a battery.",
+      "title": "Motional EMF: a rod as a battery",
+      "body": "Imagine two metal rails with a metal rod lying across them, and a resistor joining the far ends. Slide the rod along the rails through a magnetic field. The rod, rails and resistor make a closed loop, and the area of that loop is changing. So the flux through the loop is changing, and Faraday's law says an EMF appears.\n\nFor a rod of length l moving at speed v at right angles to a field B, the EMF is ε = Blv. A longer rod sweeps more field lines each second, a stronger field gives more lines to sweep, and a faster rod sweeps them faster, so each of B, l and v makes the EMF bigger. If the circuit has resistance R, the EMF drives a current. That current sits in the same magnetic field, so the field pushes back on the rod. You have to pull the rod to keep it moving, and the work you do turns into heat in the resistor.\n\nThis is the simplest generator, and it shows the energy bookkeeping: you put in mechanical work and get out electrical energy. Induction changes energy from one form to another; it never creates energy.",
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "A rod sweeping through a field changes the flux and drives a current."
+      },
+      "formula": {
+        "expression": "ε = B l v",
+        "plain": "The EMF from a moving rod equals the field strength times the rod's length times its speed.",
+        "why": "A longer rod, a stronger field or a faster motion sweeps more field lines each second, so the push is bigger.",
+        "symbols": [
+          {
+            "symbol": "ε",
+            "meaning": "induced EMF along the rod",
+            "unit": "volt (V)"
+          },
+          {
+            "symbol": "B",
+            "meaning": "magnetic field strength",
+            "unit": "tesla (T)"
+          },
+          {
+            "symbol": "l",
+            "meaning": "length of the rod inside the field",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "v",
+            "meaning": "speed of the rod at right angles to the field",
+            "unit": "metre per second (m/s)"
+          }
+        ]
+      },
+      "analogy": "Think of rowing a boat. The faster you row, the more water you push back each second. A faster rod sweeps more field lines each second, so it makes a bigger EMF.",
       "workedExample": {
         "title": "Rod sliding on rails",
-        "problem": "A 0.20 m rod slides at 2.0 m/s across a 0.50 T field, on rails joined by a 0.40 Ω resistor. Find the EMF, the current, the opposing force and the power dissipated.",
+        "problem": "A 0.20 m rod slides at 2.0 m/s across a 0.50 T field. The rails are joined by a 0.40 Ω resistor. Find the EMF, the current, the opposing force and the power.",
         "steps": [
-          "EMF: ε = Blv = 0.50 T × 0.20 m × 2.0 m/s = 0.20 V.",
-          "Current: I = ε/R = 0.20 V / 0.40 Ω = 0.50 A.",
-          "Opposing force: F = BIl = 0.50 × 0.50 × 0.20 = 0.050 N.",
-          "Mechanical power needed: Fv = 0.050 N × 2.0 m/s = 0.10 W.",
-          "Electrical power: I²R = (0.50)² × 0.40 = 0.10 W. The two match, as energy conservation demands."
+          "Write the EMF formula: ε = B l v.",
+          "Put in the numbers with units: ε = 0.50 T × 0.20 m × 2.0 m/s.",
+          "Multiply: 0.50 × 0.20 = 0.10, and 0.10 × 2.0 = 0.20, so ε = 0.20 V.",
+          "Current: I = ε / R = 0.20 V / 0.40 Ω = 0.50 A.",
+          "Opposing force: F = B I l = 0.50 T × 0.50 A × 0.20 m = 0.050 N.",
+          "Mechanical power: P = F v = 0.050 N × 2.0 m/s = 0.10 W.",
+          "Electrical power: P = I² R = (0.50 A)² × 0.40 Ω = 0.25 × 0.40 = 0.10 W.",
+          "The two powers match, so energy is conserved."
         ],
         "answer": "ε = 0.20 V, I = 0.50 A, F = 0.050 N, P = 0.10 W"
       },
       "keyPoints": [
-        "Motional EMF: ε = Blv, with l, v and B mutually perpendicular.",
-        "Current I = Blv/R, and the magnetic force BIl opposes the motion.",
-        "Mechanical power Fv equals the electrical power I²R: induction converts energy, it never creates it."
-      ],
-      "animation": {
-        "kind": "magnetCoil",
-        "caption": "Pushing a rod through a field sweeps out flux and drives a current."
-      }
+        "Motional EMF: ε = Blv when the rod, field and motion are at right angles.",
+        "The induced current feels a magnetic force that opposes the motion.",
+        "The work you do pulling the rod equals the electrical energy produced."
+      ]
     },
     {
       "id": "double-speed",
       "type": "predict",
-      "say": "Use ε = −N ΔΦ/Δt qualitatively.",
+      "say": "Use the rate idea: twice the speed means half the time for the same flux change.",
       "prompt": "A magnet is moved into a coil at speed v and produces an EMF ε. If the same magnet is moved into the same coil at speed 2v, what is the new EMF magnitude?",
-      "hint": "Faster motion cuts the time in half for the same flux change.",
+      "hint": "Doubling the speed halves Δt, so ΔΦ/Δt doubles.",
       "options": [
         {
           "id": "double",
@@ -250,14 +348,14 @@
           "id": "four",
           "text": "4ε",
           "correct": false,
-          "explanation": "The flux change is the same; quadrupling the EMF would need a quarter of the time or four times the turns."
+          "explanation": "The flux change is the same; four times the EMF would need a quarter of the time or four times the turns."
         }
       ]
     },
     {
       "id": "flux-change",
       "type": "numeric",
-      "say": "Apply Faraday's law to a fixed coil. Find the flux change first.",
+      "say": "Find the flux change first, then divide by the time and multiply by the turns.",
       "prompt": "A 100-turn coil has its magnetic flux change uniformly from 5.0 × 10⁻³ Wb to 1.0 × 10⁻³ Wb in 0.20 s. Find the magnitude of the induced EMF.",
       "unit": "V",
       "answer": 2,
@@ -284,23 +382,57 @@
     {
       "id": "eddy-currents",
       "type": "explain",
-      "say": "The same law swirls currents inside solid metal - useful for cooking, a nuisance in transformer cores.",
-      "title": "Eddy currents",
-      "body": "A changing flux through a solid conductor induces currents that swirl in closed loops inside the metal; these are eddy currents. They obey Faraday's law just like a coil, but their paths spread through the bulk of the metal, so their resistance is low and the heating I²R can be large.\n\nUseful effects: induction cooking heats the base of a pan directly, induction furnaces melt metal without contact, and electromagnetic brakes slow a train by dragging on eddy currents in its wheels or rails. Unwanted effect: a transformer core sits in an alternating flux, so eddy currents would make it hot and waste energy.\n\nThe cure is lamination - build the core from thin insulated sheets stacked together. The insulation breaks the long current loops, raising the resistance of each path and cutting the loss, while the magnetic properties are unchanged.",
-      "keyPoints": [
-        "Eddy currents are induced currents circulating inside a bulk conductor when the flux through it changes.",
-        "They heat the metal (I²R): useful in induction cooking and brakes, wasteful in transformer cores.",
-        "Laminating the core with insulated sheets breaks the current loops and reduces the loss."
-      ],
+      "say": "The same law makes currents swirl inside solid metal - useful in a cooker, wasteful in a transformer.",
+      "title": "Eddy currents: whirlpools in metal",
+      "body": "A changing magnetic field can also push currents around inside a solid piece of metal. These currents swirl in closed loops, like little whirlpools, so we call them eddy currents. They follow Faraday's law just as a coil does, but their paths are wide and have little resistance, so they can be large.\n\nA current flowing through resistance makes heat. The heat per second is P = I²R, so doubling the current makes four times as much heat. Induction cookers use this: the changing field makes eddy currents in the base of the pan, and the pan gets hot directly. Electromagnetic brakes use it too: eddy currents in a metal wheel or rail oppose the motion and slow the train.\n\nIn a transformer, the core is in a changing magnetic field all the time. Eddy currents there would heat the core and waste energy. The cure is to build the core from thin sheets of metal glued together with insulation between them. The insulation breaks up the big loops, so the eddy currents are small and the waste is cut.",
       "animation": {
         "kind": "magnetCoil",
-        "caption": "Changing flux in a solid metal induces swirls of current that oppose the motion."
-      }
+        "caption": "Changing flux in solid metal makes currents swirl and heat it."
+      },
+      "formula": {
+        "expression": "P = I² R",
+        "plain": "The heat made each second equals the current squared times the resistance.",
+        "why": "Doubling the current makes four times the heat, because the current is multiplied by itself.",
+        "symbols": [
+          {
+            "symbol": "P",
+            "meaning": "power: heat made each second",
+            "unit": "watt (W)"
+          },
+          {
+            "symbol": "I",
+            "meaning": "current flowing through the metal",
+            "unit": "ampere (A)"
+          },
+          {
+            "symbol": "R",
+            "meaning": "resistance of the path",
+            "unit": "ohm (Ω)"
+          }
+        ]
+      },
+      "analogy": "Think of stirring a cup of tea. The spoon makes the tea swirl in circles. A changing magnetic field makes electrons swirl in circles inside metal in the same way.",
+      "workedExample": {
+        "title": "Heating from an eddy current",
+        "problem": "An eddy current of 2.0 A flows through a path of resistance 0.50 Ω. Find the heat produced each second.",
+        "steps": [
+          "Write the formula: P = I² R.",
+          "Square the current: I² = (2.0 A)² = 4.0 A².",
+          "Multiply by the resistance: P = 4.0 A² × 0.50 Ω = 2.0 W.",
+          "So 2.0 J of heat appears every second."
+        ],
+        "answer": "P = 2.0 W"
+      },
+      "keyPoints": [
+        "Eddy currents are swirling induced currents inside solid metal.",
+        "They heat the metal: P = I²R, so doubling the current gives four times the heat.",
+        "Thin insulated sheets (lamination) break the loops and reduce the waste."
+      ]
     },
     {
       "id": "exam-corner",
       "type": "exam",
-      "say": "Exam Corner. A coil sitting in a collapsing field - find the flux per turn first.",
+      "say": "Exam Corner. A coil in a field that dies away. Find the flux per turn first.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Faraday's law and changing magnetic flux."
@@ -344,6 +476,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: opens with the battery-free galvanometer kick, defines EMF and flux before Faraday's law, then applies it in the induction lab, motional EMF and eddy currents. All numerics rechecked."
+    "notes": "Kid-friendly rebuild: starts from a coil, a magnet and a needle, defines charge, current, EMF and flux in plain words, explains every formula symbol by symbol, and walks through each worked example without skipping arithmetic. Targets and answers rechecked."
   }
 }

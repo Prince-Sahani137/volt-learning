@@ -12,9 +12,9 @@
     {
       "id": "what-is-charge",
       "type": "explain",
-      "say": "Rub a plastic scale on your hair, then hold it over a bit of paper — the paper jumps up. Something invisible has changed.",
+      "say": "Rub a balloon on your hair and it sticks to a wall. That invisible pull is electric charge.",
       "title": "What is electric charge?",
-      "body": "Rub a plastic scale on your hair and it will pick up tiny pieces of paper. Rub a balloon and it sticks to a wall. Nothing visible has changed, yet the objects now push or pull other objects. We say they have acquired electric charge — a property of matter that makes objects exert forces on one another.\n\nCharge comes in two kinds, positive and negative. Two charges of the same kind push each other apart (repel); two charges of opposite kinds pull together (attract). The proton inside every atomic nucleus carries positive charge and the electron carries negative charge. An ordinary object has equal amounts of both and is neutral.\n\nWe give charge the symbol Q. Its SI unit is the coulomb (C). One coulomb is a very large amount of charge — a small rubbed scale may carry only about 10⁻⁸ C. A traditional instrument for detecting charge is the electroscope.",
+      "body": "Rub a balloon on your hair, then hold it against a wall and let go. The balloon stays stuck! Rub a plastic scale on your hair and it picks up tiny bits of paper. Nothing looks different, yet something invisible is pulling or pushing. We call that something electric charge.\n\nCharge comes in two kinds: positive and negative. Two charges of the same kind push each other away (they repel). Two charges of opposite kinds pull each other closer (they attract). That one rule explains all the pushes and pulls in this chapter.\n\nEvery atom has tiny positive parts called protons in its centre and tiny negative parts called electrons around it. In an ordinary object the positives and negatives balance out, so we say it is neutral. An object becomes charged when it gains or loses some electrons. Charge is given the symbol Q and is measured in coulombs (C). One coulomb is a huge amount of charge; a rubbed scale holds only about 10⁻⁸ C.",
       "keyPoints": [
         "Charge is a property of matter that makes objects attract or repel.",
         "There are two kinds, positive and negative; like charges repel, unlike attract.",
@@ -23,14 +23,15 @@
       "animation": {
         "kind": "fieldLines",
         "caption": "Two kinds of charge: like charges push apart, opposites pull together."
-      }
+      },
+      "analogy": "Think of two magnets. Put two north ends together and they push apart; put a north and a south end together and they snap close. Charge has two kinds, positive and negative, that behave the same way: same kind pushes away, different kinds pull together."
     },
     {
       "id": "how-things-get-charged",
       "type": "explain",
-      "say": "Rubbing does not create charge. It moves electrons from one body to the other.",
+      "say": "Rubbing does not create charge. It moves tiny electrons from one object to another.",
       "title": "Charging by rubbing: electrons move",
-      "body": "Every atom holds electrons around a nucleus. Electrons are loosely held in some materials, so rubbing two different materials together can pull electrons off one surface and leave them on the other. The body that loses electrons is left with more protons than electrons, so it becomes positively charged. The body that gains those electrons becomes negatively charged by the same amount.\n\nThis is why a glass rod rubbed with silk becomes positive while the silk becomes negative. Protons sit inside nuclei and do not move during rubbing; only electrons are transferred.\n\nBecause the electrons are simply moved, the total charge of the two bodies together does not change. That is our first conservation idea, and the later screens make it precise.",
+      "body": "Everything is made of atoms. Each atom has a tight centre holding positive protons and tiny negative electrons moving around it. In some materials the electrons are held loosely, so rubbing two different materials together can pull some electrons off one surface and leave them on the other.\n\nThe object that loses electrons is left with more protons than electrons, so it becomes positively charged. The object that gains those extra electrons has more negatives, so it becomes negatively charged by exactly the same amount. For example, rubbing a glass rod with silk moves electrons from the rod to the silk. The glass rod becomes positive and the silk becomes negative.\n\nProtons stay locked in the centre of atoms, so only electrons move during rubbing. Charge was not created; it was only moved from one place to another. That means the total charge of the two objects together stays the same: something we call conservation of charge.",
       "keyPoints": [
         "Rubbing transfers electrons; it never creates or destroys charge.",
         "Losing electrons leaves a body positive; gaining electrons makes it negative.",
@@ -39,7 +40,8 @@
       "animation": {
         "kind": "fieldLines",
         "caption": "Rubbing transfers electrons, leaving one body positive and the other equally negative."
-      }
+      },
+      "analogy": "Think of sharing marbles. If you take 3 marbles from a friend, you have 3 more and your friend has 3 fewer. The total number of marbles has not changed. Electron transfer works the same way."
     },
     {
       "id": "rod-and-silk",
@@ -97,9 +99,9 @@
     {
       "id": "quantised-charge",
       "type": "explain",
-      "say": "Charge is not a smooth fluid — it comes in whole packets the size of one electron's charge.",
+      "say": "Charge comes in tiny whole packets, like money comes in coins. The smallest packet is e.",
       "title": "Charge is quantised: Q = ne",
-      "body": "Careful measurements show that the charge on any body is always a whole-number multiple of one basic amount. That smallest amount is the elementary charge e = 1.6 × 10⁻¹⁹ C, the magnitude of the charge on one electron or one proton. We write Q = ne, where n is a whole number and the sign of Q tells you whether electrons were removed (positive) or added (negative).\n\nSo a body can carry −1e, −2e, −3e and so on, but never −1.5e. The quantum of charge is tiny, which is why charge looks continuous in everyday objects holding around 10⁻⁶ C: that is still about 10¹³ electrons.\n\nTo count electrons, divide the size of the charge by e. Keep the sign for the charge itself and use the magnitude for the count.",
+      "body": "Careful experiments show that charge can never be divided into any smaller amount than a single electron or proton. The size of one such packet is called the elementary charge, written e. It is e = 1.6 × 10⁻¹⁹ C. An electron carries −e and a proton carries +e.\n\nSo the charge on any object is always a whole-number multiple of e: Q = ne. Here n is a whole number (an integer) and it tells us how many electrons were added or removed. The sign of Q tells which happened: adding electrons makes Q negative, removing them leaves Q positive. A body can have −2e or +3e, but never +1.5e, because you cannot have half an electron transferred.\n\nThe packet e is extremely tiny. An everyday charged object holding 1 µC has about 10¹³ extra electrons, so charge looks continuous to us. To find the number of electrons, divide the size of the charge by e.",
       "keyPoints": [
         "Q = ne, with e = 1.6 × 10⁻¹⁹ C and n a whole number.",
         "Only whole multiples of e are possible — charge is quantised.",
@@ -120,7 +122,30 @@
       "animation": {
         "kind": "fieldLines",
         "caption": "Charge comes in whole multiples of e: you add or remove electrons, never split them."
-      }
+      },
+      "formula": {
+        "expression": "Q = n e",
+        "plain": "The total charge on an object equals a whole number n multiplied by the charge of one electron, e.",
+        "why": "Charge only moves in whole electrons or protons, each carrying the same tiny packet e. So any charge must be a whole-number multiple of e.",
+        "symbols": [
+          {
+            "symbol": "Q",
+            "meaning": "total charge on the object",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "n",
+            "meaning": "whole number of electrons added or removed",
+            "unit": "no unit"
+          },
+          {
+            "symbol": "e",
+            "meaning": "elementary charge, 1.6 × 10⁻¹⁹ C",
+            "unit": "coulomb (C)"
+          }
+        ]
+      },
+      "analogy": "Think of coins. You can pay 1 rupee, 2 rupees or 3 rupees, but not 1.5 rupees, because the smallest coin is 1 rupee. Charge is the same: each electron brings a fixed packet e, so total charge only comes in whole packets."
     },
     {
       "id": "count-electrons",
@@ -148,9 +173,9 @@
     {
       "id": "conservation-and-sharing",
       "type": "explain",
-      "say": "Charge can move between conductors, but the total always adds up to the same number.",
+      "say": "Charge is never created or destroyed, only moved around. When identical metal spheres touch, they share charge equally.",
       "title": "Conservation and sharing",
-      "body": "The total charge of an isolated system never changes. Charges may be transferred from one body to another, or rearranged within a conductor, but if you add them with their signs the total is the same before and after. That is the law of conservation of charge.\n\nWhen two identical conducting spheres touch, charge flows until both are at the same potential, which for identical spheres means the charge is shared equally: each ends with (Q₁ + Q₂)/2. The signs matter — a +6 µC sphere touched to a −2 µC sphere has a total of +4 µC, so each gets +2 µC.\n\nEarthing a conductor connects it to the ground, a huge reservoir that can accept or supply electrons without noticeably changing its own potential. The conductor is then left with zero net charge.",
+      "body": "If you take a closed box of charged objects and add up all the charges with their signs, the total never changes. Charges can move from one body to another or rearrange inside a conductor, but the total stays the same. This is the law of conservation of charge.\n\nWhen two identical metal spheres touch, charge flows from one to the other until both have the same potential. Because the spheres are identical, that means they end up with equal charge: each gets (Q₁ + Q₂)/2. Signs matter. If a +6 µC sphere touches a −2 µC sphere, the total is +4 µC, so each ends with +2 µC.\n\nEarthing a conductor means connecting it by a wire to the ground (the Earth), which is huge and can give or take electrons without changing its own potential noticeably. The conductor then ends up with zero net charge, as the extra charge runs away to the ground.",
       "keyPoints": [
         "Total charge of an isolated system stays constant; add charges with their signs.",
         "Identical conductors in contact share the total equally: each gets (Q₁ + Q₂)/2.",
@@ -159,7 +184,30 @@
       "animation": {
         "kind": "fieldLines",
         "caption": "Total charge is conserved; identical conducting spheres share it equally."
-      }
+      },
+      "formula": {
+        "expression": "Q_each = (Q₁ + Q₂) / 2",
+        "plain": "When two identical conducting spheres touch, each one ends with half of the total charge.",
+        "why": "Charge flows until both identical spheres have the same charge, and the total charge is conserved, so the total is split equally between the two.",
+        "symbols": [
+          {
+            "symbol": "Q_each",
+            "meaning": "final charge on each identical sphere",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "Q₁",
+            "meaning": "initial charge on the first sphere",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "Q₂",
+            "meaning": "initial charge on the second sphere",
+            "unit": "coulomb (C)"
+          }
+        ]
+      },
+      "analogy": "Think of two identical glasses of water. If you pour both into a big jug and split equally back into the two glasses, each glass ends with the average amount. Identical metal spheres share charge in the same way."
     },
     {
       "id": "share-to-two",
@@ -274,6 +322,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: opens with what charge is and how rubbing moves electrons, defines the coulomb and elementary charge, adds worked examples and key points, then applies sharing and conservation in labs."
+    "notes": "Kid-friendly rebuild: starts from everyday examples, explains every term and formula symbol by symbol with analogies, then steps through worked examples before practice."
   }
 }

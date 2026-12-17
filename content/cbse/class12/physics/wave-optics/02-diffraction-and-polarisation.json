@@ -12,9 +12,9 @@
     {
       "id": "diffraction-intro",
       "type": "explain",
-      "say": "Look at a street lamp through almost-closed fingers: light streaks out sideways. That is diffraction.",
+      "say": "Peek at a street lamp through nearly closed fingers and the light smears out sideways. That spreading is called diffraction.",
       "title": "Light spreads when it passes a narrow gap",
-      "body": "Light travels as a wave. A wave is a disturbance that carries energy; its wavelength λ is the distance between successive crests. Visible light has λ between about 400 nm and 700 nm, where 1 nm = 10⁻⁹ m. In everyday life light seems to travel in straight rays because λ is tiny compared with doors and windows.\n\nWhen a wave meets an obstacle or a gap whose size is comparable to its wavelength, it bends around the edges and spreads into the region behind. This spreading is called diffraction. A single narrow slit of width a produces a broad central bright band with weaker bright and dark bands on either side.\n\nThis lesson explains the diffraction pattern of one slit and then a second wave property, polarisation, which shows that light is a transverse wave. Both effects need the wave picture; ray diagrams alone cannot explain them.",
+      "body": "Light travels as a wave, and the wavelength λ is the distance from one crest to the next. Visible light has a wavelength between about 400 nm and 700 nm, where 1 nm = 10⁻⁹ m. That is thousands of times smaller than a door or a window, which is why light usually seems to travel in straight rays.\n\nBut when a wave meets an edge or a gap about the same size as its wavelength, it bends around and spreads into the region behind. This spreading is called diffraction. It is easy to see with water waves in a harbour. With light you need a very narrow slit, a fine fabric, or a sharp edge.\n\nA single narrow slit of width a gives a wide bright band in the middle, called the central maximum, with much weaker bright and dark bands on either side. The pattern looks nothing like a simple shadow, and no ray diagram can explain it.\n\nThis lesson works out where the dark bands of a single slit fall. Then it turns to a second wave property, polarisation, which shows that light is a transverse wave.",
       "keyPoints": [
         "Diffraction is the spreading of a wave after it passes an obstacle or a narrow gap.",
         "It is noticeable when the gap is comparable to the wavelength.",
@@ -23,14 +23,15 @@
       "animation": {
         "kind": "doubleSlit",
         "caption": "Light bends around narrow edges and spreads into the shadow."
-      }
+      },
+      "analogy": "Think of sea waves hitting a gap in a harbour wall. On the far side the waves fan out in a wide arc instead of marching straight on. Light waves spread through a narrow slit in the same way."
     },
     {
       "id": "single-slit-minima",
       "type": "explain",
-      "say": "For a single slit, the first dark band sits where a sin θ = λ.",
+      "say": "For a single slit, the dark bands sit where a sin θ = nλ. A narrower slit pushes the pattern wider.",
       "title": "Where the single-slit pattern goes dark",
-      "body": "For a slit of width a, the first dark point on either side of the centre occurs at an angle θ given by a sin θ = λ. The central bright band lies between these two first minima, so its angular width is 2θ. Further minima occur at a sin θ = nλ for n = 1, 2, 3, …; the bright bands between them are much weaker than the central one.\n\nA useful way to see the condition is to imagine the slit divided into pairs of points. At the first minimum, the wave from the top of the slit and the wave from the middle are half a wavelength out of step, so each pair cancels. The angle grows with λ and shrinks as the slit widens.\n\nThe formula assumes parallel rays, a slit narrow compared with the screen distance, and small angles. In that limit sin θ ≈ θ, and the linear half-width of the central band on a screen a distance D away is y ≈ λD/a.",
+      "body": "Take a slit of width a and shine one colour through it. The first dark point on either side of the centre occurs at an angle θ given by a sin θ = λ. The bright central band sits between these two first dark points, so its angular width is twice θ. Further dark points occur at a sin θ = nλ for n = 1, 2, 3 and so on. The bright bands between them are much weaker than the central one.\n\nWhy does the light cancel? Imagine the slit divided into pairs of points, one in the top half and one directly below it in the bottom half. At the first minimum, the wave from the top point and the wave from the middle point are half a wavelength out of step, so each pair cancels. The whole slit pairs up and the light vanishes in that direction.\n\nThe angle grows with the wavelength and shrinks as the slit widens. That makes sense: a wide slit looks more like a big open window, so light passes almost straight through with only a narrow spread. For small angles, sin θ is almost θ, and the half-width of the central band on a screen a distance D away is about λD/a.",
       "workedExample": {
         "title": "Width of the central maximum",
         "problem": "Light of wavelength 600 nm passes through a slit 0.10 mm wide. The screen is 2.0 m away. Find the angle to the first minimum and the width of the central maximum on the screen.",
@@ -51,7 +52,35 @@
       "animation": {
         "kind": "doubleSlit",
         "caption": "Minima occur where a sin θ = mλ, with m a non-zero integer."
-      }
+      },
+      "formula": {
+        "expression": "a sin θ = n λ",
+        "plain": "A dark band appears at an angle where the slit width times the sine of the angle equals a whole number of wavelengths.",
+        "why": "At these angles the light from the top half of the slit cancels the light from the bottom half, pair by pair.",
+        "symbols": [
+          {
+            "symbol": "a",
+            "meaning": "width of the slit",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "θ",
+            "meaning": "angle from the centre to the dark band",
+            "unit": "degree (°) or radian (rad)"
+          },
+          {
+            "symbol": "n",
+            "meaning": "a whole number: 1, 2, 3, ... (not zero)",
+            "unit": "no unit"
+          },
+          {
+            "symbol": "λ",
+            "meaning": "wavelength of the light",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of a choir where half the singers are half a beat behind the other half. At the right moment their sounds cancel and you hear almost nothing. The two halves of the slit cancel light in the same way."
     },
     {
       "id": "diffraction-vs-interference",
@@ -89,9 +118,9 @@
     {
       "id": "diffraction-in-real-life",
       "type": "explain",
-      "say": "Longer wavelengths diffract more. That is why white light through a slit shows coloured edges.",
+      "say": "Red light spreads more than blue. That is why white light through a slit shows coloured edges, and why every camera lens has a sharpness limit.",
       "title": "Diffraction in real life",
-      "body": "Because θ depends on λ, red light diffracts through a larger angle than blue light. White light through a single slit therefore gives a central white band with coloured edges, red outermost. The same effect makes the colours on a CD and the coloured rings around a bright light seen through a fine fabric.\n\nDiffraction also limits what any lens can resolve. Light from a point source does not focus to a perfect point; it spreads into a small diffraction pattern. A larger lens aperture makes this pattern narrower, which is why large telescope mirrors and camera lenses show finer detail.\n\nInterference and diffraction are related but not identical. Interference compares waves from two or more separate sources; diffraction is the interference of many wavelets from different parts of one continuous wavefront. A double-slit pattern is actually a set of interference fringes inside a single-slit diffraction envelope.",
+      "body": "Because the angle of diffraction depends on wavelength, red light spreads through a larger angle than blue. White light through a single slit therefore gives a central white band with coloured edges, red on the outside. The same effect makes the rainbow colours on a CD and the coloured rings you see around a bright street lamp through a fine curtain.\n\nDiffraction also sets a limit on every lens. Light from a tiny point source does not focus to a perfect dot; it spreads into a small diffraction pattern. A bigger lens opening makes that pattern narrower, so a large telescope mirror or a wide camera aperture shows finer detail. This is why astronomers build enormous mirrors.\n\nInterference and diffraction are related but not the same. Interference compares waves from two or more separate sources. Diffraction is the interference of many wavelets coming from different parts of one continuous wavefront. In a real double-slit experiment you see interference fringes sitting inside a single-slit diffraction envelope, which is why the fringes fade near the edges.",
       "keyPoints": [
         "Longer wavelengths diffract more, so white light gives coloured fringes.",
         "A larger aperture gives a narrower diffraction pattern and better resolution.",
@@ -100,7 +129,8 @@
       "animation": {
         "kind": "doubleSlit",
         "caption": "Diffraction limits detail in cameras and explains coloured rings around lights."
-      }
+      },
+      "analogy": "Think of looking through a tiny keyhole versus a wide open window. Through the keyhole the view is blurry and spread out; through the window it is sharp. A wider lens opening does the same for light: less spreading and finer detail."
     },
     {
       "id": "slit-width-numeric",
@@ -172,9 +202,9 @@
     {
       "id": "polarisation-intro",
       "type": "explain",
-      "say": "Polarising sunglasses cut glare. They show that light is a transverse wave.",
+      "say": "Polarising sunglasses cut glare because light is a transverse wave: it wiggles sideways. A polariser lets only one wiggle direction through.",
       "title": "Polarisation: the wave has a direction",
-      "body": "A transverse wave vibrates perpendicular to the direction it travels. Shake a rope up and down and the wave runs along the rope while the rope moves up and down. Light is a transverse wave, but in an ordinary beam the electric vibration points in all directions perpendicular to the beam. Such light is called unpolarised.\n\nA polariser is a filter with a pass axis. It transmits only the component of vibration along that axis and absorbs the perpendicular component. Unpolarised light loses half its intensity at the first polariser; the light that emerges is plane-polarised, vibrating along one line only.\n\nYou meet this in polarising sunglasses, which cut glare reflected from water and roads because that reflected light is partly polarised. Two polaroid sheets with their axes at right angles transmit almost no light: rotate one and the view brightens again.",
+      "body": "A transverse wave vibrates at right angles to the direction it travels. Shake a rope up and down and the wave runs along the rope while the rope itself moves up and down. Light is a transverse wave too, but in an ordinary beam the electric vibration points in every direction around the beam. Such light is called unpolarised.\n\nA polariser is a filter with a pass axis. It lets through only the part of the vibration along that axis and absorbs the rest. Shine unpolarised light through one polariser and half the intensity is lost. What comes out is plane-polarised: it vibrates along one line only.\n\nThis is exactly what polarising sunglasses do. Glare reflected from water or a wet road is partly polarised horizontally, so a vertical pass axis blocks it while letting normal light through. Two polaroid sheets with their axes at right angles block almost everything. Rotate one sheet and the view brightens again.\n\nPolarisation cannot be explained by a wave that pushes along its direction of travel. Only a transverse wave can be polarised, and that is one of the clearest proofs of light's transverse nature.",
       "keyPoints": [
         "Light is a transverse wave: its vibration is perpendicular to the direction of travel.",
         "A polariser transmits only vibrations along its pass axis.",
@@ -183,14 +213,15 @@
       "animation": {
         "kind": "polariserFilter",
         "caption": "Polarisation means the electric field vibrates in one direction only."
-      }
+      },
+      "analogy": "Think of a rope threaded through a picket fence. Shake it up and down and the wave cannot pass through the horizontal gaps. Shake it sideways and it slides through. A polariser is a fence for the direction light wiggles."
     },
     {
       "id": "malus-law",
       "type": "explain",
-      "say": "Only the component along the analyser axis gets through, and intensity follows its square.",
+      "say": "Turn the second polariser to an angle θ and the brightness falls as cos²θ. At 90° no light gets through at all.",
       "title": "Malus's law: an analyser at an angle",
-      "body": "An analyser is a second polariser placed after the first. Suppose plane-polarised light of intensity I₀ (the intensity after the first polariser) meets an analyser whose pass axis is at angle θ to the vibration direction. The transmitted amplitude is E₀ cos θ, because only the component along the analyser axis gets through.\n\nIntensity is proportional to the square of amplitude, so I = I₀ cos²θ. At θ = 0° the axes are parallel and all the light passes; at θ = 45°, cos²45° = 0.50, so half passes; at θ = 90° the axes are crossed and cos²90° = 0, so none passes.\n\nThe law assumes ideal polarisers and light that is already plane-polarised before the analyser. If unpolarised light hits the pair, the first polariser already removes half, so the final intensity is (I_unpol/2) cos²θ.",
+      "body": "An analyser is a second polariser placed after the first. Suppose light of intensity I₀, already plane-polarised by the first polariser, meets an analyser whose pass axis is at an angle θ to the vibration direction. Only the component along the analyser axis gets through, and that component is E₀ cos θ.\n\nIntensity is proportional to the square of amplitude, so the transmitted intensity is I = I₀ cos²θ. This is Malus's law. At θ = 0° the axes are parallel and all the light passes. At θ = 45°, cos²45° = 0.5, so half passes. At θ = 90° the axes are crossed and cos²90° = 0, so nothing passes.\n\nThe law assumes ideal polarisers and light that is already plane-polarised when it reaches the analyser. If you start with unpolarised light, the first polariser throws away half, so the final intensity is (I_unpolarised/2) cos²θ. That extra factor of one half is the most common mistake in exam questions.",
       "workedExample": {
         "title": "Two polarisers in series",
         "problem": "Unpolarised light of intensity 80 W/m² passes through a polariser and then an analyser at 30° to it. Find the intensity after each.",
@@ -211,7 +242,30 @@
       "animation": {
         "kind": "polariserFilter",
         "caption": "A second polariser at angle θ transmits intensity I = I₀ cos²θ."
-      }
+      },
+      "formula": {
+        "expression": "I = I₀ cos² θ",
+        "plain": "The intensity after an analyser equals the intensity before it multiplied by the square of the cosine of the angle between their axes.",
+        "why": "Only the component of the vibration along the analyser axis passes, and intensity is proportional to the square of that component.",
+        "symbols": [
+          {
+            "symbol": "I",
+            "meaning": "intensity after the analyser",
+            "unit": "watt per square metre (W/m²)"
+          },
+          {
+            "symbol": "I₀",
+            "meaning": "intensity of the plane-polarised light before the analyser",
+            "unit": "watt per square metre (W/m²)"
+          },
+          {
+            "symbol": "θ",
+            "meaning": "angle between the vibration direction and the analyser axis",
+            "unit": "degree (°)"
+          }
+        ]
+      },
+      "analogy": "Think of two slatted fences held one behind the other. If the slats line up you can see through both. Turn one fence by 90° and the view goes completely dark. Polaroid sheets work like that for light."
     },
     {
       "id": "malus-25",
@@ -348,7 +402,7 @@
     "reviewers": [
       "Volt content team (AI-assisted self-review)"
     ],
-    "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: starts with diffraction as wave spreading, derives the single-slit minimum condition with a worked example, explains polarisation from transverse waves and Malus's law with a second worked example, then applies them in the analyser lab and board-pattern practice."
+    "lastReviewed": "2026-12-17",
+    "notes": "Kid-friendly rebuild: starts from everyday examples, explains every term and formula symbol by symbol with analogies, then steps through worked examples before practice."
   }
 }

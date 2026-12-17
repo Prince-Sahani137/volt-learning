@@ -12,46 +12,110 @@
     {
       "id": "light-without-a-medium",
       "type": "explain",
-      "say": "Sunlight crosses 150 million kilometres of empty space. What exactly is waving?",
+      "say": "Sunlight crosses empty space and warms your skin. What is waving? Start with a rope.",
       "title": "A wave with nothing to wave",
-      "body": "Sound needs air and water waves need water. Sunlight needs nothing: it crosses the vacuum between the Sun and your skin in about eight minutes and warms you. Radio signals from a satellite do the same. Both are electromagnetic waves - a travelling pattern of electric and magnetic fields.\n\nTwo prerequisites in plain words. A field is the region around a charge where another charge feels a force. The electric field E is the force per unit positive charge, measured in newtons per coulomb (N/C), which is the same as volts per metre (V/m). The magnetic field B is the force on a charge moving with unit speed, measured in tesla (T). A wave is a disturbance that carries energy without carrying matter; its wavelength λ is the distance between crests, in metres, and its frequency f is the number of crests passing a point each second, in hertz (Hz).\n\nOne earlier fact we build on: a changing magnetic field creates an electric field (Faraday's law), and a current or a changing electric field creates a magnetic field (Ampere's law). The question is whether these two effects can keep each other alive in empty space. Maxwell showed that they can.",
-      "keyPoints": [
-        "An electromagnetic wave is a travelling pair of electric and magnetic fields; it needs no medium.",
-        "E is measured in V/m (or N/C) and B in tesla (T).",
-        "Changing B makes E (Faraday) and changing E makes B (Ampere-Maxwell)."
-      ],
+      "body": "Hold one end of a rope and flick it. A bump runs along the rope. That travelling bump is a wave: a word that just means a pattern carrying energy from one place to another. Water ripples and sound are waves too.\n\nSunlight is a wave as well, and it is special: it needs nothing to travel through. It crosses the empty space between the Sun and you in about eight minutes and warms your skin. Radio from a satellite does the same. These are electromagnetic waves: a travelling pattern of an electric field and a magnetic field.\n\nAn electric field is the invisible push or pull around a charge, the thing that makes a rubbed balloon grab your hair. A magnetic field is the push a magnet gives to a moving charge or to another magnet. Both are real, and both carry energy.\n\nTwo lengths describe any wave. The wavelength λ (say lambda) is the distance from one crest to the next. The frequency f is how many crests pass a point each second, measured in hertz (Hz). One crest per second is 1 Hz.\n\nA wave's speed is how far it runs each second. In one second, f crests pass and each crest is λ long, so the wave covers f × λ metres. That gives c = fλ for light in vacuum, with c = 3.00 × 10⁸ m/s: about seven times around the Earth in one second.",
       "animation": {
         "kind": "emWave",
-        "caption": "A changing electric field makes a magnetic field, which makes an electric field, travelling as a wave."
-      }
+        "caption": "A changing electric field makes a magnetic field, which makes an electric field, and the pattern travels."
+      },
+      "formula": {
+        "expression": "c = f × λ",
+        "plain": "The speed of light equals how many crests pass each second multiplied by the length of one crest.",
+        "why": "In one second f crests go past and each is λ long, so the wave moves f × λ metres in that second.",
+        "symbols": [
+          {
+            "symbol": "c",
+            "meaning": "speed of the wave in empty space",
+            "unit": "metre per second (m/s)"
+          },
+          {
+            "symbol": "f",
+            "meaning": "frequency: crests passing each second",
+            "unit": "hertz (Hz)"
+          },
+          {
+            "symbol": "λ",
+            "meaning": "wavelength: distance from crest to crest",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of a line of people passing buckets. The gap between buckets is the wavelength, and the number arriving each second is the frequency. Speed is how fast the line delivers them.",
+      "workedExample": {
+        "title": "Wavelength of an FM radio wave",
+        "problem": "An FM station broadcasts at 100 MHz. Radio waves travel at c = 3.00 × 10⁸ m/s in vacuum. Find the wavelength.",
+        "steps": [
+          "Write the formula: c = f × λ.",
+          "We want λ alone. Divide both sides by f: λ = c / f.",
+          "Change the frequency to hertz: 100 MHz = 100 × 10⁶ Hz = 1.00 × 10⁸ Hz.",
+          "Put in the numbers with units: λ = (3.00 × 10⁸ m/s) / (1.00 × 10⁸ Hz).",
+          "Divide: 3.00 / 1.00 = 3.00, and 10⁸ / 10⁸ = 1. So λ = 3.00 m.",
+          "Check: f × λ = (1.00 × 10⁸ Hz)(3.00 m) = 3.00 × 10⁸ m/s = c."
+        ],
+        "answer": "λ = 3.00 m"
+      },
+      "keyPoints": [
+        "A wave carries energy from place to place; light is an electromagnetic wave, a travelling electric and magnetic field.",
+        "Wavelength λ is crest-to-crest distance in metres; frequency f is crests per second in hertz.",
+        "In vacuum c = fλ = 3.00 × 10⁸ m/s, so a bigger frequency means a shorter wavelength."
+      ]
     },
     {
       "id": "missing-current",
       "type": "explain",
-      "say": "Charge piles up on the capacitor plates but never crosses the gap. So what keeps the magnetic field going?",
+      "say": "Charge a capacitor and a compass in the gap still turns. Nothing crosses the gap, so what current is there?",
       "title": "Maxwell's missing current",
-      "body": "Charge a capacitor through a wire. Around the wire a magnetic field appears, as Ampere's law predicts. Now look at the gap between the plates: no charge crosses it, yet a magnetic field is measured there too. Ampere's law written only in terms of conduction current predicts no field in the gap. Something is missing.\n\nMaxwell's fix was to treat a changing electric flux as a current. Electric flux Φ_E measures how much electric field passes through a surface: for a flat area A with the field E perpendicular to it, Φ_E = EA, measured in N m²/C. If the flux changes with time, it acts like a current of magnitude I_d = ε0 dΦ_E/dt, where ε0 = 8.85 × 10⁻¹² C²/(N m²). This is the displacement current, measured in amperes just like ordinary current.\n\nWith the displacement current added, the total current is continuous: the conduction current in the wire equals the displacement current in the gap, so the magnetic field is continuous too. For a changing signal, a capacitor is not a break in the circuit.",
+      "body": "A capacitor is two metal plates facing each other with a gap between them. Push charge onto one plate and take it from the other, and an electric field grows in the gap. Current flows in the wires, but nothing at all crosses the gap.\n\nAround a wire carrying current there is a magnetic field: a compass needle near the wire turns. The old law of Ampere said magnetic fields come from current. But a compass placed in the gap also turns while the plates charge. No charge crosses the gap, yet there is a magnetic field. Something is missing.\n\nMaxwell's idea was that a changing electric field in the gap acts like a current. He called it the displacement current. It is measured in amperes, just like ordinary current, and it flows only while the field is changing.\n\nTo write it we need electric flux. Flux just means how much electric field passes through a surface. For a flat area A with the field passing straight through, the flux is E × A. If the flux changes in a time Δt, the displacement current is ε0 times the rate of change. The number ε0, about 8.85 × 10⁻¹², is a fixed constant of nature.\n\nWith this extra term the total current is continuous: the current in the wire equals the displacement current in the gap, so the magnetic field is continuous too. For a changing signal, a capacitor is not a break in the circuit.",
+      "animation": {
+        "kind": "capacitorCharge",
+        "caption": "While the plates charge, the electric field in the gap changes and acts like a current."
+      },
+      "formula": {
+        "expression": "I_d = ε₀ × ΔΦ_E / Δt",
+        "plain": "The displacement current equals a fixed number of nature times how fast the electric flux through the gap changes.",
+        "why": "A fast change of field acts like a big current; a field that is not changing gives no displacement current at all.",
+        "symbols": [
+          {
+            "symbol": "I_d",
+            "meaning": "displacement current in the gap",
+            "unit": "ampere (A)"
+          },
+          {
+            "symbol": "ε₀",
+            "meaning": "a fixed number of nature, 8.85 × 10⁻¹²",
+            "unit": "C²/(N m²)"
+          },
+          {
+            "symbol": "ΔΦ_E",
+            "meaning": "change in electric flux through the gap",
+            "unit": "N m²/C"
+          },
+          {
+            "symbol": "Δt",
+            "meaning": "time taken for that change",
+            "unit": "second (s)"
+          }
+        ]
+      },
+      "analogy": "Think of passing bricks along a line. At a gap, a rubber sheet stretches and pushes the next hand. No brick crosses the gap, yet the push travels on. The changing field is that push.",
       "workedExample": {
         "title": "Displacement current in a capacitor",
-        "problem": "A parallel-plate capacitor has plates of area 1.0 × 10⁻² m². The electric field between them is increasing at 2.0 × 10¹² V/(m s). Find the displacement current.",
+        "problem": "A parallel-plate capacitor has plates of area 1.0 × 10⁻² m². The electric field between them grows at 2.0 × 10¹² V/(m s). Find the displacement current.",
         "steps": [
-          "Flux is Φ_E = EA, so its rate of change is dΦ_E/dt = A dE/dt.",
-          "Substitute: dΦ_E/dt = (1.0 × 10⁻² m²)(2.0 × 10¹² V/(m s)) = 2.0 × 10¹⁰ V m/s.",
-          "Units check: V m/s is the same as (V/m)(m²/s) = N m²/(C s).",
-          "I_d = ε0 dΦ_E/dt = (8.85 × 10⁻¹²)(2.0 × 10¹⁰) A.",
-          "Multiply: 8.85 × 2.0 = 17.7 and 10⁻¹² × 10¹⁰ = 10⁻², so I_d = 0.177 A ≈ 0.18 A."
+          "Flux is E × A, so its rate of change is A × (rate of change of E).",
+          "Substitute: ΔΦ_E/Δt = (1.0 × 10⁻² m²)(2.0 × 10¹² V/(m s)) = 2.0 × 10¹⁰ N m²/(C s).",
+          "Multiply by ε₀: I_d = (8.85 × 10⁻¹²)(2.0 × 10¹⁰) A.",
+          "Numbers: 8.85 × 2.0 = 17.7. Powers of ten: 10⁻¹² × 10¹⁰ = 10⁻².",
+          "So I_d = 17.7 × 10⁻² A = 0.177 A, about 0.18 A."
         ],
         "answer": "I_d ≈ 0.18 A"
       },
       "keyPoints": [
-        "Displacement current I_d = ε0 dΦ_E/dt, measured in amperes.",
-        "Electric flux Φ_E = EA cos θ, in N m²/C.",
-        "The conduction current in the wire is matched by the displacement current in the gap."
-      ],
-      "animation": {
-        "kind": "capacitorCharge",
-        "caption": "Between charging plates the electric field changes, and that changing field acts like a current."
-      }
+        "A changing electric field in the gap acts like a current: the displacement current.",
+        "I_d = ε₀ ΔΦ_E/Δt, measured in amperes like any current.",
+        "Wire current and gap displacement current match, so the magnetic field is continuous."
+      ]
     },
     {
       "id": "steady-flux",
@@ -64,13 +128,13 @@
           "id": "zero",
           "text": "Zero",
           "correct": true,
-          "explanation": "The field between the plates is now constant, so dΦ_E/dt = 0 and I_d = 0. A steady flux creates no magnetic field."
+          "explanation": "The field between the plates is now steady, so it is not changing and the displacement current is zero. A steady field makes no magnetic field."
         },
         {
           "id": "equals-conduction",
           "text": "Equal to the conduction current in the wire",
           "correct": false,
-          "explanation": "That is true only while the capacitor is charging, when the flux is still changing and the two currents match."
+          "explanation": "That is true only while the capacitor is charging, when the field is still changing and the two currents match."
         },
         {
           "id": "maximum",
@@ -82,64 +146,111 @@
           "id": "infinite",
           "text": "Infinite",
           "correct": false,
-          "explanation": "A constant flux has zero rate of change, so the displacement current is zero, not infinite."
+          "explanation": "A steady flux changes at zero rate, so the displacement current is zero, not infinite."
         }
       ]
     },
     {
       "id": "fields-leapfrog",
       "type": "explain",
-      "say": "A changing E makes B, a changing B makes E. In step, they travel - that is light.",
+      "say": "A changing E makes B, and a changing B makes E. Together they walk through empty space as light.",
       "title": "How the two fields make a wave",
-      "body": "Suppose an electric field changes at some place. Maxwell's term says it creates a magnetic field there. That magnetic field is itself changing, so Faraday's law says it creates an electric field a little farther out. The new electric field changes, creating another magnetic field, and so on. The two fields keep handing energy to each other and the pattern moves forward. This self-sustaining disturbance is an electromagnetic wave.\n\nThe geometry is fixed: the electric field, the magnetic field and the direction of travel are mutually perpendicular. If E is along y and the wave travels along x, then B is along z. The fields oscillate in phase - both are maximum together and zero together - and the wave is transverse, with no component along the direction of travel.\n\nMaxwell's equations give the speed in vacuum as c = 1/√(μ0ε0), where μ0 = 4π × 10⁻⁷ T m/A and ε0 = 8.85 × 10⁻¹² C²/(N m²). Numerically this is 3.00 × 10⁸ m/s, the measured speed of light - the first strong evidence that light itself is an electromagnetic wave.",
-      "workedExample": {
-        "title": "Calculating c from μ0 and ε0",
-        "problem": "Use μ0 = 4π × 10⁻⁷ T m/A and ε0 = 8.85 × 10⁻¹² C²/(N m²) to estimate the speed of electromagnetic waves in vacuum.",
-        "steps": [
-          "Product: μ0ε0 = (1.257 × 10⁻⁶)(8.85 × 10⁻¹²) = 1.11 × 10⁻¹⁷ s²/m².",
-          "Square root: √(1.11 × 10⁻¹⁷) = √(11.1 × 10⁻¹⁸) = 3.33 × 10⁻⁹ s/m.",
-          "Invert: c = 1/(3.33 × 10⁻⁹) = 3.00 × 10⁸ m/s.",
-          "This matches the measured speed of light, so light is an electromagnetic wave."
-        ],
-        "answer": "c ≈ 3.0 × 10⁸ m/s"
-      },
-      "keyPoints": [
-        "A changing E creates B and a changing B creates E, so the wave sustains itself.",
-        "E, B and the direction of travel are mutually perpendicular; the fields oscillate in phase.",
-        "In vacuum c = 1/√(μ0ε0) = 3.00 × 10⁸ m/s."
-      ],
+      "body": "A changing electric field makes a magnetic field. A changing magnetic field makes an electric field. So imagine a place where the electric field starts to change. It creates a magnetic field beside it. That magnetic field is changing too, so it creates a new electric field a little farther along. The new field changes, makes another magnetic field, and the pattern walks forward on its own.\n\nThis self-moving pattern is the electromagnetic wave. The two fields always stand at right angles to each other, and both stand at right angles to the direction the wave travels. They rise and fall together: both biggest at the same moment, both zero at the same moment. A wave whose vibration is sideways to its motion is called transverse.\n\nMaxwell worked out the speed of this pattern from two constants of nature. μ0 (4π × 10⁻⁷) says how strongly currents make magnetic fields. ε0 (8.85 × 10⁻¹²) says how strongly charges make electric fields. His answer was 3.00 × 10⁸ m/s, exactly the measured speed of light. That was the moment light turned out to be an electromagnetic wave.",
       "animation": {
         "kind": "emWave",
-        "caption": "E and B keep regenerating each other; they oscillate in phase, perpendicular to travel."
-      }
+        "caption": "E and B keep remaking each other and travel together, at right angles to the motion."
+      },
+      "formula": {
+        "expression": "c = 1 / √(μ₀ ε₀)",
+        "plain": "The speed of the wave is one divided by the square root of a product of two fixed numbers of nature.",
+        "why": "These numbers say how strongly changing fields make each other, and that sets how fast the pattern hands energy forward.",
+        "symbols": [
+          {
+            "symbol": "c",
+            "meaning": "speed of the wave in empty space",
+            "unit": "metre per second (m/s)"
+          },
+          {
+            "symbol": "μ₀",
+            "meaning": "magnetic constant, 4π × 10⁻⁷",
+            "unit": "T m/A"
+          },
+          {
+            "symbol": "ε₀",
+            "meaning": "electric constant, 8.85 × 10⁻¹²",
+            "unit": "C²/(N m²)"
+          }
+        ]
+      },
+      "analogy": "Think of a line of dominoes. Each falling domino topples the next, so the topple runs along the line even though no domino travels far. A changing E topples B, and B topples the next E.",
+      "workedExample": {
+        "title": "Working out the speed of light",
+        "problem": "Use μ₀ = 4π × 10⁻⁷ T m/A and ε₀ = 8.85 × 10⁻¹² C²/(N m²) to find the speed of electromagnetic waves in vacuum.",
+        "steps": [
+          "Multiply the two constants: μ₀ε₀ = (1.26 × 10⁻⁶)(8.85 × 10⁻¹²) s²/m².",
+          "1.26 × 8.85 = 11.2, and 10⁻⁶ × 10⁻¹² = 10⁻¹⁸, so μ₀ε₀ = 11.2 × 10⁻¹⁸ s²/m².",
+          "Take the square root: √(11.2 × 10⁻¹⁸) = 3.35 × 10⁻⁹ s/m.",
+          "Invert: c = 1 / (3.35 × 10⁻⁹ s/m) = 0.299 × 10⁹ m/s.",
+          "Write it neatly: c = 2.99 × 10⁸ m/s, about 3.00 × 10⁸ m/s."
+        ],
+        "answer": "c ≈ 3.00 × 10⁸ m/s"
+      },
+      "keyPoints": [
+        "A changing E makes B and a changing B makes E, so the wave keeps itself going.",
+        "E, B and the direction of travel are all at right angles; both fields peak together.",
+        "In vacuum c = 1/√(μ₀ε₀) = 3.00 × 10⁸ m/s, the measured speed of light."
+      ]
     },
     {
       "id": "field-ratio",
       "type": "explain",
-      "say": "The two amplitudes are locked in a fixed ratio: E0/B0 = c. That is why B looks so small.",
-      "title": "Field amplitudes and intensity",
-      "body": "For a plane wave in vacuum the two amplitudes are not independent. At every instant the electric and magnetic contributions are matched, and their ratio is the wave speed: E0/B0 = c. So B0 = E0/c and E0 = cB0. Because c = 3 × 10⁸ m/s is huge, a large electric amplitude comes with a tiny magnetic amplitude: 300 V/m corresponds to only 1 µT.\n\nThe wave carries energy. The average electric energy density is ¼ε0E0² and the average magnetic energy density is the same, so the total average energy density is u = ½ε0E0², in J/m³. Multiplying by the speed c gives the intensity - the average energy crossing unit area per second - I = ½ε0cE0², in W/m².\n\nThese relations hold for a plane wave in vacuum, and in air to good approximation. In a material medium, c is replaced by the speed in that medium and the ratio E0/B0 changes accordingly.",
-      "workedExample": {
-        "title": "From E0 to B0 and intensity",
-        "problem": "A plane wave in vacuum has E0 = 600 V/m. Find B0 in microtesla and the intensity.",
-        "steps": [
-          "B0 = E0/c = 600/(3.00 × 10⁸) = 2.00 × 10⁻⁶ T.",
-          "Convert: 1 µT = 10⁻⁶ T, so B0 = 2.00 µT.",
-          "Intensity: I = ½ε0cE0² = 0.5 × (8.85 × 10⁻¹²) × (3.00 × 10⁸) × (3.6 × 10⁵).",
-          "Coefficients: 0.5 × 8.85 × 3.00 × 3.6 = 47.8; powers of ten: 10⁻¹²⁺⁸⁺⁵ = 10¹.",
-          "So I = 47.8 × 10¹ ≈ 4.8 × 10² W/m²."
-        ],
-        "answer": "B0 = 2.00 µT, I ≈ 4.8 × 10² W/m²"
-      },
-      "keyPoints": [
-        "E0/B0 = c, so B0 = E0/c and E0 = cB0.",
-        "Average energy density u = ½ε0E0², split equally between the E and B fields.",
-        "Intensity I = ½ε0cE0², measured in W/m²."
-      ],
+      "say": "Fix the electric size and the magnetic size is fixed too. Their ratio is always the speed of light.",
+      "title": "How big the two fields are",
+      "body": "Here is a surprising fact. For a plane wave in vacuum you cannot choose the electric size and the magnetic size separately. Once one is fixed, the other is fixed: their ratio is always c.\n\nE0 is the biggest value the electric field reaches, in volts per metre (V/m). B0 is the biggest value the magnetic field reaches, in tesla (T). Divide E0 by B0 and you always get 3.00 × 10⁸ m/s. Because that number is huge, a big electric field comes with a tiny magnetic field: 300 V/m goes with only 1 µT, and one microtesla is a millionth of a tesla.\n\nWhy must they be locked? In the wave, the changing E is what makes B, and the changing B is what makes E. If one were too big for the other, the two could not keep handing the same energy back and forth, and the wave would not travel steadily. The fixed ratio is what keeps the pattern alive.\n\nThe wave also carries energy. A bigger E0 means a brighter wave: more energy crosses each square metre every second. That flow of energy is called the intensity, measured in watts per square metre (W/m²).",
       "animation": {
         "kind": "emWave",
         "caption": "E₀ and B₀ are locked in the ratio E₀/B₀ = c for every electromagnetic wave."
-      }
+      },
+      "formula": {
+        "expression": "E₀ / B₀ = c",
+        "plain": "The biggest electric field divided by the biggest magnetic field always equals the speed of light.",
+        "why": "Each field keeps creating the other, and only one ratio lets them hand the same energy back and forth steadily.",
+        "symbols": [
+          {
+            "symbol": "E₀",
+            "meaning": "largest value of the electric field",
+            "unit": "volt per metre (V/m)"
+          },
+          {
+            "symbol": "B₀",
+            "meaning": "largest value of the magnetic field",
+            "unit": "tesla (T)"
+          },
+          {
+            "symbol": "c",
+            "meaning": "speed of light in vacuum",
+            "unit": "metre per second (m/s)"
+          }
+        ]
+      },
+      "analogy": "Think of two dancers holding a rope. However fast one moves, the other must move in step, or the rope goes slack. E and B are locked in step by c.",
+      "workedExample": {
+        "title": "From E₀ to B₀",
+        "problem": "A plane wave in vacuum has E₀ = 600 V/m. Find B₀ in microtesla.",
+        "steps": [
+          "Write the formula: E₀ / B₀ = c.",
+          "Multiply both sides by B₀ and divide by c: B₀ = E₀ / c.",
+          "Substitute: B₀ = (600 V/m) / (3.00 × 10⁸ m/s).",
+          "Divide: 600 / 3.00 = 200, and 1/10⁸ = 10⁻⁸, so B₀ = 200 × 10⁻⁸ T = 2.00 × 10⁻⁶ T.",
+          "Convert: 1 µT = 10⁻⁶ T, so B₀ = 2.00 µT."
+        ],
+        "answer": "B₀ = 2.00 µT"
+      },
+      "keyPoints": [
+        "For a plane wave in vacuum E₀/B₀ = c, so B₀ = E₀/c.",
+        "A huge E₀ comes with a tiny B₀: 300 V/m goes with 1 µT.",
+        "A bigger E₀ means a brighter wave carrying more energy each second."
+      ]
     },
     {
       "id": "set-b0",
@@ -167,7 +278,7 @@
     {
       "id": "set-wavelength",
       "type": "explore",
-      "say": "Frequency and wavelength are tied by c = fλ. Tune this wave to 3.00 m.",
+      "say": "Frequency and wavelength are tied by c = fλ. Tune this wave until it is 3.00 m long.",
       "prompt": "Tune the frequency until this vacuum wave has a wavelength of 3.00 m.",
       "widget": {
         "kind": "emWaveLab",
@@ -190,7 +301,7 @@
     {
       "id": "b-from-e",
       "type": "numeric",
-      "say": "Divide by c, then convert tesla to microtesla.",
+      "say": "Divide by c, then change tesla into microtesla.",
       "prompt": "A plane electromagnetic wave in vacuum has electric field amplitude E0 = 900 V/m. Find the magnetic field amplitude B0 in microtesla (µT).",
       "unit": "µT",
       "answer": 3,
@@ -217,54 +328,78 @@
     {
       "id": "radiation-pressure",
       "type": "explain",
-      "say": "Light carries momentum as well as energy, so it can push. The force is small but real.",
+      "say": "Light carries a push as well as energy. The push is tiny, but it is real.",
       "title": "Energy, momentum and radiation pressure",
-      "body": "An electromagnetic wave carries energy and also momentum. For a burst of energy U the momentum is p = U/c, in kg m/s. Because c is huge, the momentum for ordinary energies is tiny: 1 J of light carries only about 3.3 × 10⁻⁹ kg m/s. Over large areas and long times, though, the push adds up.\n\nWhen radiation strikes a surface it exerts a pressure. If the surface absorbs everything, the pressure is I/c, where I is the intensity. If it reflects everything straight back, the momentum change is twice as large, so the pressure is 2I/c. Pressure is measured in pascals (Pa), where 1 Pa = 1 N/m².\n\nThese pressures are around a millionth of a pascal in sunlight, yet they shape comet tails, push fine dust out of planetary systems and drive proposed solar sails. Radiation pressure is one reason a comet's tail always points away from the Sun.",
+      "body": "Light carries energy. It also carries momentum, the same oomph that a moving ball has. Because light moves so fast, the momentum packed into ordinary amounts of energy is tiny, but it is there.\n\nWhen light lands on a surface it gives up that momentum and pushes. The push on each square metre is called radiation pressure, measured in pascals (Pa). One pascal is one newton of force on each square metre.\n\nIf the surface soaks up all the light, the pressure is the intensity divided by c. If the surface is a mirror and sends the light straight back, the light's momentum changes by twice as much, so the pressure doubles.\n\nIn ordinary sunlight the pressure is a few millionths of a pascal, far too small to feel. But over huge areas and long times it matters: it shapes the tails of comets, blows fine dust out of the Solar System, and is the idea behind solar sails.",
+      "animation": {
+        "kind": "emWave",
+        "caption": "Carrying energy at speed c means carrying momentum, which pushes on a surface."
+      },
+      "formula": {
+        "expression": "p = I / c",
+        "plain": "The push of light on a surface that soaks it up equals the light's intensity divided by the speed of light.",
+        "why": "Momentum arrives with the energy, so dividing the energy arriving each second by c gives the push it delivers.",
+        "symbols": [
+          {
+            "symbol": "p",
+            "meaning": "radiation pressure on the surface",
+            "unit": "pascal (Pa)"
+          },
+          {
+            "symbol": "I",
+            "meaning": "intensity: energy crossing 1 m² each second",
+            "unit": "watt per square metre (W/m²)"
+          },
+          {
+            "symbol": "c",
+            "meaning": "speed of light",
+            "unit": "metre per second (m/s)"
+          }
+        ]
+      },
+      "analogy": "Think of a hose spraying water on a wall. The water pushes the wall as it stops. Light is like a very fast, very light spray, so each second carries only a tiny push.",
       "workedExample": {
         "title": "Radiation pressure of sunlight",
-        "problem": "Sunlight reaching Earth has an intensity of about 1.0 × 10³ W/m². Find the radiation pressure on a perfectly absorbing surface and on a perfectly reflecting one.",
+        "problem": "Sunlight at Earth has intensity about 1.0 × 10³ W/m². Find the pressure on a surface that absorbs all of it, and on a mirror that reflects all of it.",
         "steps": [
-          "Absorbing surface: p = I/c = (1.0 × 10³)/(3.00 × 10⁸) N/m².",
-          "Divide: 1.0/3.00 = 0.333 and 10³/10⁸ = 10⁻⁵.",
-          "So p = 3.3 × 10⁻⁶ Pa for total absorption.",
-          "Reflecting surface doubles the momentum change: p = 2 × 3.3 × 10⁻⁶ = 6.7 × 10⁻⁶ Pa."
+          "Write the formula for a surface that absorbs everything: p = I / c.",
+          "Substitute: p = (1.0 × 10³ W/m²) / (3.00 × 10⁸ m/s).",
+          "Divide: 1.0 / 3.00 = 0.333, and 10³ / 10⁸ = 10⁻⁵, so p = 3.3 × 10⁻⁶ Pa.",
+          "A mirror sends the light straight back, so the momentum change doubles.",
+          "Double it: 2 × 3.3 × 10⁻⁶ = 6.7 × 10⁻⁶ Pa."
         ],
         "answer": "3.3 × 10⁻⁶ Pa absorbing; 6.7 × 10⁻⁶ Pa reflecting"
       },
       "keyPoints": [
-        "Momentum of a wave: p = U/c.",
-        "Radiation pressure is I/c for total absorption and 2I/c for total reflection.",
-        "The effect is tiny on Earth but important for dust, comet tails and solar sails."
-      ],
-      "animation": {
-        "kind": "emWave",
-        "caption": "Carrying energy at speed c means carrying momentum, which pushes on a surface."
-      }
+        "Light carries momentum as well as energy, so it can push.",
+        "p = I/c for a surface that absorbs light; 2I/c for a mirror.",
+        "Tiny on Earth, but it shapes comet tails and could drive solar sails."
+      ]
     },
     {
       "id": "propagation-axis",
       "type": "predict",
-      "say": "Use the right-hand rule for E × B.",
+      "say": "The wave travels along +x and E is along y. Which way does B point?",
       "prompt": "A plane electromagnetic wave travels along the +x axis. Its electric field oscillates along the y axis. Along which axis does the magnetic field oscillate?",
-      "hint": "E × B points along the propagation direction, +x.",
+      "hint": "E, B and the direction of travel are all at right angles to one another.",
       "options": [
         {
           "id": "z-axis",
           "text": "The z axis",
           "correct": true,
-          "explanation": "y × z = x, so if E is along y and the wave travels along +x, B must be along z. Both fields stay perpendicular to the motion."
+          "explanation": "E is along y and the wave moves along +x, so B must be along z. That keeps all three directions at right angles."
         },
         {
           "id": "x-axis",
           "text": "The x axis",
           "correct": false,
-          "explanation": "B cannot lie along the propagation direction; electromagnetic waves are transverse."
+          "explanation": "B cannot lie along the direction of travel; electromagnetic waves are transverse."
         },
         {
           "id": "y-axis",
           "text": "The y axis",
           "correct": false,
-          "explanation": "B must be perpendicular to E, so it cannot also lie along y."
+          "explanation": "B must be at right angles to E, so it cannot also lie along y."
         },
         {
           "id": "none",
@@ -277,7 +412,7 @@
     {
       "id": "exam-corner",
       "type": "exam",
-      "say": "Exam Corner. A question on the origin of displacement current.",
+      "say": "Exam Corner. A question on where displacement current comes from.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on displacement current and Maxwell's correction to Ampere's law."
@@ -309,7 +444,7 @@
             "id": "static-charge",
             "text": "The static charge sitting on the plates",
             "correct": false,
-            "explanation": "A static charge gives a constant electric field, so dΦ_E/dt = 0 and the displacement current is zero."
+            "explanation": "A static charge gives a steady electric field, so the flux is not changing and the displacement current is zero."
           }
         ]
       }
@@ -327,6 +462,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: begins with sunlight crossing vacuum, defines field, wavelength and frequency in plain words, derives displacement current and the wave speed with worked arithmetic, then applies E0/B0 and radiation pressure before the labs and exam question."
+    "notes": "Kid-friendly rebuild: starts from a rope wave, defines field, wavelength and frequency in plain words, then explains displacement current, c = fλ, c = 1/√(μ0ε0), E0/B0 = c and radiation pressure with symbol-by-symbol formulas and stepped worked examples."
   }
 }

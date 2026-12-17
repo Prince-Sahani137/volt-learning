@@ -12,9 +12,9 @@
     {
       "id": "tuning-a-radio",
       "type": "explain",
-      "say": "A radio picks one station out of hundreds using a circuit that responds strongly to one frequency.",
+      "say": "Turn the tuning knob of an old radio and stations slide past. Inside, a simple circuit is picking one frequency.",
       "title": "Why a circuit can pick one frequency",
-      "body": "Turn the tuning knob of an old radio and stations slide past one another. Inside, a coil (an inductor), a capacitor and some resistance sit in one series loop, driven by the tiny AC voltage picked up by the antenna. This is a series LCR circuit: L for inductance, C for capacitance, R for resistance. At most frequencies it opposes the signal strongly; at one particular frequency it lets the current through easily, and that station is heard.\n\nRecall what each part does. Resistance R, in ohms (Ω), opposes current and turns electrical energy into heat. Reactance is the frequency-dependent opposition of a coil or capacitor, also in ohms: X_L = 2πfL grows with frequency, while X_C = 1/(2πfC) falls with frequency. Here L is in henries (H), C in farads (F) and f in hertz (Hz). Because the parts are in series, the same current flows through all three at every instant, but the voltages across them do not peak together.\n\nThis lesson answers two questions: how do we combine three out-of-step voltages into a single impedance, and why does the current peak at one special frequency?",
+      "body": "Old radios have a tuning knob. As you turn it, different stations come in and out. Inside the radio there is a simple circuit called a series LCR circuit: a coil, a capacitor and a resistor joined one after another in a single loop. The aerial picks up tiny AC voltages from many stations at once, all with different frequencies.\n\nThe circuit does not treat all frequencies equally. At most frequencies it fights the current strongly, so almost nothing flows. At one special frequency the fight becomes very small and current flows easily. When that special frequency matches a station, the radio amplifies that station and you hear it. Turning the knob changes the circuit's special frequency.\n\nRemember the three parts. The resistor R (in ohms, Ω) turns electrical energy into heat. The inductor L stores energy in a magnetic field and fights changes in current; its opposition is X_L = 2πfL. The capacitor C stores energy in an electric field and fights changes in voltage; its opposition is X_C = 1/(2πfC). Both reactances are measured in ohms.",
       "keyPoints": [
         "A series LCR circuit has one current but three voltages that peak at different times.",
         "X_L = 2πfL rises with f; X_C = 1/(2πfC) falls with f; both are in ohms.",
@@ -23,14 +23,15 @@
       "animation": {
         "kind": "lcrResonance",
         "caption": "A tuned circuit responds strongly to one frequency and damps the rest."
-      }
+      },
+      "analogy": "Think of a radio circuit like a child on a swing. You can give tiny pushes at many different timings, but the swing only goes high when you push at just the right rhythm. The tuned circuit is like that: it swings strongly only for its favourite frequency."
     },
     {
       "id": "adding-out-of-step",
       "type": "explain",
-      "say": "You cannot add voltages that peak at different times as plain numbers. Add them as arrows.",
+      "say": "In a series LCR circuit the voltages do not all point the same way. You have to add them like arrows at right angles.",
       "title": "Impedance: adding the voltages correctly",
-      "body": "In a series circuit the current is the same everywhere, so take it as the reference. The resistor's voltage V_R is in phase with the current. The inductor's voltage V_L leads the current by 90 degrees, and the capacitor's voltage V_C lags by 90 degrees. So V_L and V_C point in opposite directions and partly cancel: their net effect is |V_L − V_C|. The resistor's voltage is at right angles to that net reactive voltage.\n\nAdding two perpendicular arrows uses Pythagoras, giving the source voltage V = √(V_R² + (V_L − V_C)²). Divide every voltage by the common current I and you get the impedance Z = √(R² + (X_L − X_C)²), measured in ohms. The circuit then obeys an Ohm's-law-like relation for RMS values: I_rms = V_rms/Z.\n\nThe phase angle between source voltage and current follows from tan φ = (X_L − X_C)/R. Positive φ means the circuit is inductive and voltage leads current; negative φ means it is capacitive and current leads. Never add X_L and X_C - they subtract.",
+      "body": "In a series circuit the current is the same everywhere, so we use the current as our starting arrow. The resistor's voltage points along the current. The coil's voltage points 90 degrees ahead of the current, and the capacitor's voltage points 90 degrees behind. So the coil voltage and capacitor voltage pull in opposite directions along the same line, and they partly cancel.\n\nThe resistor voltage is at right angles to what is left of the reactive voltage. Two arrows at right angles add like the sides of a rectangle: the total is found with Pythagoras' rule. This total voltage divided by the current gives the impedance Z, measured in ohms. Impedance is the total opposition to AC from resistance and reactance together.\n\nThe phase angle φ tells us how far the current lags behind the voltage. If the coil's reactance is bigger than the capacitor's, the circuit is inductive and the current lags. If the capacitor's reactance is bigger, the circuit is capacitive and the current leads.",
       "workedExample": {
         "title": "Impedance, current and phase",
         "problem": "A series LCR circuit has R = 30 Ω, X_L = 60 Ω and X_C = 20 Ω. It is connected to a 200 V RMS source. Find Z, the RMS current and the phase angle.",
@@ -51,7 +52,35 @@
       "animation": {
         "kind": "lcrResonance",
         "caption": "XL and XC point opposite ways on the phasor diagram, leaving only R and Z."
-      }
+      },
+      "formula": {
+        "expression": "Z = √(R² + (X_L − X_C)²)",
+        "plain": "Impedance is the square root of resistance squared plus the square of the difference between the two reactances.",
+        "why": "The two reactances point opposite ways, so their net effect is their difference. Resistance is at right angles to that, so the two are combined with Pythagoras.",
+        "symbols": [
+          {
+            "symbol": "Z",
+            "meaning": "impedance: total opposition to AC",
+            "unit": "ohm (Ω)"
+          },
+          {
+            "symbol": "R",
+            "meaning": "resistance",
+            "unit": "ohm (Ω)"
+          },
+          {
+            "symbol": "X_L",
+            "meaning": "inductive reactance of the coil",
+            "unit": "ohm (Ω)"
+          },
+          {
+            "symbol": "X_C",
+            "meaning": "capacitive reactance of the capacitor",
+            "unit": "ohm (Ω)"
+          }
+        ]
+      },
+      "analogy": "Think of two friends pulling a rope sideways in opposite directions while a third friend pulls straight ahead. The two sideways pulls partly cancel, leaving just the difference. The forward pull and the leftover sideways pull combine diagonally, and that diagonal is the impedance."
     },
     {
       "id": "off-resonance-current",
@@ -81,9 +110,9 @@
     {
       "id": "resonance",
       "type": "explain",
-      "say": "At one frequency the two reactances cancel exactly. The circuit becomes purely resistive.",
+      "say": "At one special frequency the coil and capacitor cancel each other out and the current becomes as big as possible.",
       "title": "Resonance: when the reactances cancel",
-      "body": "As the frequency rises, X_L grows and X_C shrinks. Somewhere between them the two become equal. At that frequency X_L − X_C = 0, so Z = √(R² + 0) = R: the impedance is at its smallest possible value and the current is at its largest. The circuit behaves as if only the resistor were present, and voltage and current are in phase. This condition is called resonance.\n\nSetting 2πf0L = 1/(2πf0C) and solving gives the resonant frequency f0 = 1/(2π√(LC)), in hertz when L is in henries and C in farads. Notice that f0 depends only on L and C, not on R or on the source voltage. R sets how large the peak current is, not where the peak occurs.\n\nConditions: this is a series circuit and we treat L and C as ideal. At resonance the voltages across L and C can each be much larger than the source voltage, because they are equal and opposite and cancel only in the sum.",
+      "body": "As you raise the frequency of the AC supply, the coil's reactance X_L grows and the capacitor's reactance X_C shrinks. Somewhere in between there is one frequency where they are exactly equal. At that frequency X_L − X_C = 0.\n\nThen the impedance becomes just R: Z = √(R² + 0) = R. It is the smallest the impedance can ever be, so the current is at its largest. Voltage and current rise and fall together, so the power factor is 1. The circuit behaves as if only the resistor is there. This special condition is called resonance, and the frequency where it happens is the resonant frequency f₀.\n\nThe formula comes from making the two reactances equal: 2πf₀L = 1/(2πf₀C). Solving gives f₀ = 1/(2π√(LC)). Notice that f₀ depends only on L and C, not on R or the supply voltage. The resistance only controls how tall the current peak is, not where it sits.",
       "workedExample": {
         "title": "Finding the resonant frequency",
         "problem": "A series LCR circuit uses L = 0.05 H and C = 10 µF, with R = 30 Ω and a 120 V RMS source. Find f0 and the current at resonance.",
@@ -105,7 +134,30 @@
       "animation": {
         "kind": "lcrResonance",
         "caption": "At f₀ the reactances cancel: Z = R and the current peaks."
-      }
+      },
+      "formula": {
+        "expression": "f₀ = 1 / (2π√(LC))",
+        "plain": "The resonant frequency is one divided by 2π times the square root of the inductance multiplied by the capacitance.",
+        "why": "Resonance happens where the coil and capacitor reactances are equal. Setting 2πfL equal to 1/(2πfC) and solving for f gives this formula.",
+        "symbols": [
+          {
+            "symbol": "f₀",
+            "meaning": "resonant frequency: frequency of the current peak",
+            "unit": "hertz (Hz)"
+          },
+          {
+            "symbol": "L",
+            "meaning": "inductance of the coil",
+            "unit": "henry (H)"
+          },
+          {
+            "symbol": "C",
+            "meaning": "capacitance of the capacitor",
+            "unit": "farad (F)"
+          }
+        ]
+      },
+      "analogy": "A swing has one natural rhythm at which small pushes make it go very high. L and C set that natural rhythm. R is like friction: it makes the swings smaller, but it does not change the rhythm."
     },
     {
       "id": "resonant-frequency",
@@ -196,9 +248,9 @@
     {
       "id": "power-factor-and-q",
       "type": "explain",
-      "say": "A sharp peak tunes precisely; a broad peak is easier to hit. Q measures that sharpness.",
+      "say": "Only the resistor uses up energy. Q tells us how sharp the resonance peak is, which is how a radio picks one station.",
       "title": "Power factor and sharpness",
-      "body": "Real power in a series LCR circuit is P = V_rms I_rms cos φ, and because V_rms cos φ = I_rms R this is also P = I_rms² R. Only the resistor dissipates energy; the coil and capacitor store energy and return it. The power factor is cos φ = R/Z. At resonance Z = R, so cos φ = 1 and the source delivers the largest possible power for that current.\n\nThe sharpness of the current peak is described by the quality factor Q = ω0L/R = (1/R)√(L/C), a pure number. A high-Q circuit has a tall, narrow peak: it responds to a narrow band of frequencies and rejects nearby stations, exactly what a radio tuner needs. A low-Q circuit has a broad, gentle peak.\n\nQ is also the ratio f0/Δf, where Δf is the full width of the resonance curve at half the maximum power, that is, at current I_max/√2. A circuit with Q = 50 at f0 = 500 Hz therefore has Δf = 10 Hz.",
+      "body": "Real power is the energy actually changed into heat or work each second. In a series LCR circuit, P = V_rms I_rms cos φ. Since V_rms cos φ = I_rms R, we can also write P = I_rms² R. Only the resistor turns energy into heat. The coil and capacitor store energy and hand it back, so they do not use it up. The power factor is cos φ = R/Z. At resonance Z = R, so cos φ = 1 and the circuit uses the largest possible power for its current.\n\nThe quality factor Q tells us how sharp the resonance peak is. A high-Q circuit responds strongly only to a very narrow band of frequencies around f₀. A low-Q circuit has a broad, gentle peak. Radio tuners want high Q so one station is picked out clearly without the next station leaking in.\n\nQ is defined as Q = ω₀L / R, where ω₀ = 2πf₀ is the resonant angular frequency. With a little rearrangement it is also Q = (1/R)√(L/C). Q has no unit because it is a ratio of two quantities both measured in ohms. Higher L and smaller R give a sharper peak.",
       "workedExample": {
         "title": "Power factor and Q",
         "problem": "For the circuit with R = 30 Ω, L = 0.05 H and C = 10 µF (f0 ≈ 225 Hz, I = 4.0 A at resonance), find the power factor, the real power at resonance and Q.",
@@ -219,7 +271,40 @@
       "animation": {
         "kind": "lcrResonance",
         "caption": "A sharp resonance peak means high Q and a power factor near 1 only at f₀."
-      }
+      },
+      "formula": {
+        "expression": "Q = ω₀L / R = (1 / R)√(L / C)",
+        "plain": "The quality factor equals the resonant angular frequency times inductance divided by resistance, which also equals one over R times the square root of L over C.",
+        "why": "A bigger L stores more energy for the same current, and a smaller R wastes less energy each cycle, so the circuit rings for longer and the peak is sharper.",
+        "symbols": [
+          {
+            "symbol": "Q",
+            "meaning": "quality factor: sharpness of the resonance peak",
+            "unit": "no unit"
+          },
+          {
+            "symbol": "ω₀",
+            "meaning": "angular frequency at resonance (2πf₀)",
+            "unit": "radian per second (rad/s)"
+          },
+          {
+            "symbol": "L",
+            "meaning": "inductance of the coil",
+            "unit": "henry (H)"
+          },
+          {
+            "symbol": "R",
+            "meaning": "resistance",
+            "unit": "ohm (Ω)"
+          },
+          {
+            "symbol": "C",
+            "meaning": "capacitance of the capacitor",
+            "unit": "farad (F)"
+          }
+        ]
+      },
+      "analogy": "Think of a bell. A high-Q bell rings for a long time at one clear note; a low-Q bell just makes a dull thud across many notes. A radio circuit wants to be like a clear bell."
     },
     {
       "id": "lcr-current",
@@ -328,6 +413,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: opens with the radio-tuning problem, revises resistance and reactance in plain language, builds impedance by phasor addition with a fully worked example, then derives resonance, Q and power factor before the tuning labs."
+    "notes": "Kid-friendly rebuild: starts from everyday examples, explains every term and formula symbol by symbol with analogies, then steps through worked examples before practice."
   }
 }

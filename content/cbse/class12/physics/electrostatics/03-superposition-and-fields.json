@@ -12,9 +12,9 @@
     {
       "id": "what-is-a-field",
       "type": "explain",
-      "say": "How does one charge push another across empty space? Physicists say each charge fills the space around it with a field.",
+      "say": "A charge pushes another charge without touching it. We say the first charge fills the space around it with an electric field.",
       "title": "The electric field",
-      "body": "Two charges push each other without touching. To describe this, we imagine that every charge creates an electric field in the space around it, and a second charge feels a force because it sits in that field. The field is the middleman.\n\nThe electric field E at a point is defined as the force per unit positive charge placed there: E = F/q₀, where q₀ is a small test charge. Force is in newtons and charge in coulombs, so E is measured in newtons per coulomb (N/C). E is a vector: it points the way a positive test charge would be pushed, away from a positive source charge and towards a negative one.\n\nFor a single point charge Q, the field at distance r has magnitude E = k|Q|/r², the same inverse-square pattern as Coulomb's law. The test charge must be small so that it does not disturb the charges creating the field.",
+      "body": "Two charges push or pull each other without touching. To explain how, we imagine that every charge creates an electric field in the space all around it. A second charge feels a force because it sits in that field. The field is like a middleman that carries the push.\n\nThe electric field E at a point is defined as the force per unit positive charge placed there: E = F/q₀. Here q₀ is a very small positive test charge. Force is in newtons and charge in coulombs, so E is measured in newtons per coulomb (N/C). Field is a vector: it points the way a positive test charge would be pushed, away from a positive source charge and towards a negative one.\n\nFor a single point charge Q, the field at distance r has size E = k|Q|/r². Notice the r² on the bottom: double the distance and the field becomes four times weaker. The test charge must be tiny so that it does not change the field it is measuring.",
       "keyPoints": [
         "E = F/q₀ is the force per unit positive charge, measured in N/C.",
         "E points away from positive charge and towards negative charge.",
@@ -36,7 +36,30 @@
       "animation": {
         "kind": "fieldLines",
         "caption": "The electric field is the force per unit positive test charge at a point."
-      }
+      },
+      "formula": {
+        "expression": "E = F / q₀",
+        "plain": "Electric field strength is the force on a small positive test charge divided by the size of that test charge.",
+        "why": "A bigger test charge feels a bigger force in the same field, so dividing force by charge gives the push per unit charge, which depends only on the field.",
+        "symbols": [
+          {
+            "symbol": "E",
+            "meaning": "electric field strength",
+            "unit": "newton per coulomb (N/C)"
+          },
+          {
+            "symbol": "F",
+            "meaning": "force felt by the test charge",
+            "unit": "newton (N)"
+          },
+          {
+            "symbol": "q₀",
+            "meaning": "small positive test charge placed at the point",
+            "unit": "coulomb (C)"
+          }
+        ]
+      },
+      "analogy": "Think of a heater. You do not have to touch the heater to feel warmth; the space around it carries the warmth to you. A charge fills the space around it with an electric field, and another charge feels that field as a push or pull."
     },
     {
       "id": "field-at-twice-distance",
@@ -73,9 +96,9 @@
     {
       "id": "superposition",
       "type": "explain",
-      "say": "With several charges, compute each field separately and add them as arrows.",
+      "say": "Each charge makes its own field. At any point, add the arrows tip to tail to get the total field.",
       "title": "Superposition: fields add as vectors",
-      "body": "Each charge creates its field as if all the other charges were absent. The net field at a point is the vector sum of the individual fields: E = E₁ + E₂ + E₃ + … This is the principle of superposition.\n\nAdding vectors is not the same as adding numbers. Two fields of 3 N/C and 4 N/C give 7 N/C if they point the same way, 1 N/C if they point opposite ways, and 5 N/C if they are perpendicular. The widget lets you change the angle between two equal vectors and watch the resultant shrink from 2 to 0.\n\nThe practical recipe is to resolve each field into x and y components, add the x components, add the y components, then combine the two totals with Pythagoras. Directions come from the sign of each source charge: field points away from positive charges and towards negative ones.",
+      "body": "When several charges are present, each charge creates its own electric field as if the others were not there. The total field at a point is the vector sum of all these individual fields: E = E₁ + E₂ + E₃ + ... This rule is called the principle of superposition.\n\nAdding vectors is not the same as adding ordinary numbers. Two fields of 3 N/C and 4 N/C give 7 N/C if they point the same way, 1 N/C if they point opposite ways, and 5 N/C if they are at right angles. You can see this in the vector widget: change the angle between two equal arrows and watch the resultant grow or shrink.\n\nThe reliable method is to split each field arrow into a horizontal (x) part and a vertical (y) part, add all the x parts, add all the y parts, then combine the two totals using Pythagoras' rule. The direction is simple: field arrows point away from positive charges and towards negative charges.",
       "keyPoints": [
         "Net field is the vector sum of the fields from each charge.",
         "Same direction adds, opposite directions subtract, perpendicular directions combine by Pythagoras.",
@@ -90,7 +113,30 @@
       "animation": {
         "kind": "fieldLines",
         "caption": "Fields are vectors: add them tip to tail at the point of interest."
-      }
+      },
+      "formula": {
+        "expression": "E_total = E₁ + E₂ + E₃ + ...",
+        "plain": "The total electric field at a point is the vector sum of the fields made by each charge on its own.",
+        "why": "The electric fields simply overlap without disturbing each other, and forces add as vectors, so the field contributions add as arrows.",
+        "symbols": [
+          {
+            "symbol": "E_total",
+            "meaning": "net electric field at the point",
+            "unit": "newton per coulomb (N/C)"
+          },
+          {
+            "symbol": "E₁",
+            "meaning": "field from the first charge",
+            "unit": "newton per coulomb (N/C)"
+          },
+          {
+            "symbol": "E₂",
+            "meaning": "field from the second charge",
+            "unit": "newton per coulomb (N/C)"
+          }
+        ]
+      },
+      "analogy": "Think of two friends pulling a box with ropes. If both pull the same way, their pulls add. If they pull opposite ways, the pulls partly cancel. If they pull at right angles, the box moves diagonally between them. Electric fields add like those pull arrows."
     },
     {
       "id": "field-of-three-microcoulomb",
@@ -145,9 +191,9 @@
     {
       "id": "null-point-method",
       "type": "explain",
-      "say": "Where can the fields cancel? Set the two magnitudes equal and solve for the position.",
+      "say": "Between two like charges, their fields point opposite ways. Somewhere between them they cancel to zero.",
       "title": "Finding a null point",
-      "body": "Between two like charges the fields point in opposite directions, so there is a point where they cancel. Call the distance from the larger charge x and the separation L. At the null point the magnitudes are equal:\n\nk q₁/x² = k q₂/(L − x)².\n\nCancel k and take the positive square root of both sides: √q₁/x = √q₂/(L − x). Solving gives x = L√q₁/(√q₁ + √q₂).\n\nThe null point always lies between two like charges, closer to the smaller charge. For unlike charges the fields point the same way between them, so no null point exists there; one lies outside the pair, on the side of the smaller magnitude. Check your answer by substituting back: the two fields should be equal in size and opposite in direction.",
+      "body": "Between two like charges, each charge pushes a positive test charge away from itself. So in the space between them the two pushes point in opposite directions. Somewhere between them there is a special point where the two pushes are exactly equal in size and opposite in direction. There the total field is zero. We call it a null point.\n\nTo find it, let x be the distance from one charge (say q₁) and let L be the distance between the charges. At the null point the sizes of the two fields are equal: kq₁/x² = kq₂/(L − x)². Cancel k from both sides and take the positive square root: √q₁/x = √q₂/(L − x). Solving gives x = L√q₁ / (√q₁ + √q₂). The null point is always between two like charges and closer to the smaller charge.\n\nFor unlike charges the fields point the same way between them, so there is no null point between them. Instead a null point can lie outside the pair on the side of the smaller charge. Always check your answer by substituting back: the two field sizes should come out equal.",
       "keyPoints": [
         "At a null point the two field magnitudes are equal and the directions opposite.",
         "For like charges, x = L√q₁/(√q₁ + √q₂) from the larger charge.",
@@ -169,7 +215,35 @@
       "animation": {
         "kind": "fieldLines",
         "caption": "Where two fields are equal and opposite, they cancel to zero."
-      }
+      },
+      "formula": {
+        "expression": "x = L √q₁ / (√q₁ + √q₂)",
+        "plain": "The null point is at a distance x from charge q₁ equal to the gap L times the square root of q₁, divided by the sum of the square roots of both charges.",
+        "why": "At the null point the two field sizes kq₁/x² and kq₂/(L − x)² are equal. Taking square roots turns this into a simple ratio of distances.",
+        "symbols": [
+          {
+            "symbol": "x",
+            "meaning": "distance from charge q₁ to the null point",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "L",
+            "meaning": "distance between the two charges",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "q₁",
+            "meaning": "first (larger) charge",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "q₂",
+            "meaning": "second (smaller) charge",
+            "unit": "coulomb (C)"
+          }
+        ]
+      },
+      "analogy": "Think of two friends pushing a trolley from opposite sides. If one is stronger, the balance point moves closer to the weaker friend. The null point between two like charges behaves the same way: it sits closer to the smaller charge."
     },
     {
       "id": "null-point-nine-four",
@@ -315,6 +389,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: defines the field and the test charge first, teaches vector addition and the null-point derivation with worked examples, then applies them in the null-point labs."
+    "notes": "Kid-friendly rebuild: starts from everyday examples, explains every term and formula symbol by symbol with analogies, then steps through worked examples before practice."
   }
 }

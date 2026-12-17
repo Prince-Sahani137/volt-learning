@@ -12,45 +12,70 @@
     {
       "id": "one-family",
       "type": "explain",
-      "say": "Radio, oven heat, sunlight and X-rays are the same kind of wave - only the wavelength differs.",
+      "say": "An X-ray, a heater's warmth and the light on this screen are the same kind of wave. Only the length changes.",
       "title": "One family of waves",
-      "body": "An X-ray at the dentist, the warmth of a heater, the signal reaching your phone and the light from this screen look completely different. They are all electromagnetic waves: the same travelling pair of electric and magnetic fields, moving at the same speed in vacuum, differing only in wavelength and frequency.\n\nWavelength λ is the distance from one crest to the next, measured in metres; for these waves we often use nanometres (1 nm = 10⁻⁹ m) or picometres (1 pm = 10⁻¹² m). Frequency f is the number of cycles passing a point each second, in hertz (Hz). The two are tied by c = fλ, with c = 3.00 × 10⁸ m/s in vacuum. A short wavelength therefore always means a high frequency.\n\nThe range is enormous, from kilometres down to sizes smaller than an atomic nucleus, so we plot the spectrum on a logarithmic scale and divide it into seven named bands. The names are a convenience: the underlying physics is continuous and neighbouring bands blend into each other.",
-      "workedExample": {
-        "title": "Wavelength of an FM signal",
-        "problem": "An FM radio station broadcasts at 100 MHz. Find the wavelength of its waves in vacuum.",
-        "steps": [
-          "Convert the frequency to hertz: 100 MHz = 100 × 10⁶ Hz = 1.00 × 10⁸ Hz.",
-          "Use c = fλ, so λ = c/f.",
-          "Substitute: λ = (3.00 × 10⁸ m/s)/(1.00 × 10⁸ Hz).",
-          "Divide: λ = 3.00 m. Check: fλ = (1.00 × 10⁸)(3.00) = 3.00 × 10⁸ m/s = c."
-        ],
-        "answer": "λ = 3.00 m"
-      },
-      "keyPoints": [
-        "All electromagnetic waves are E and B fields travelling at c = 3.00 × 10⁸ m/s in vacuum.",
-        "c = fλ: a shorter wavelength means a higher frequency.",
-        "λ is measured in metres (often nm or pm); f is measured in hertz."
-      ],
+      "body": "An X-ray at the dentist, the warmth of a heater, the signal reaching your phone and the light from this screen feel completely different. Yet they are all electromagnetic waves: a travelling electric field and magnetic field, moving at the same speed in empty space. The only difference is the length of the wave.\n\nTwo words first. The wavelength λ (say lambda) is the distance from one crest of the wave to the next, measured in metres. The frequency f is how many crests pass a point each second, measured in hertz (Hz). A short wavelength must come with a high frequency, because more crests squeeze past each second.\n\nThe numbers here are extreme. Radio waves can be kilometres long, while gamma rays are shorter than an atom's nucleus. Because the range is so wide, we draw the spectrum on a logarithmic scale, where each equal step multiplies by ten, and we give seven bands names. The names are only labels for convenient slices: the physics is one continuous family, and neighbouring bands blend into each other.",
       "animation": {
         "kind": "spectrumBands",
         "caption": "Radio, light, X-rays and gamma rays are the same wave at different wavelengths."
-      }
+      },
+      "formula": {
+        "expression": "c = f × λ",
+        "plain": "The speed of light equals how many crests pass each second multiplied by the length of one crest.",
+        "why": "In one second f crests go past and each is λ long, so the wave moves f × λ metres in that second.",
+        "symbols": [
+          {
+            "symbol": "c",
+            "meaning": "speed of every electromagnetic wave in vacuum",
+            "unit": "metre per second (m/s)"
+          },
+          {
+            "symbol": "f",
+            "meaning": "frequency: crests passing each second",
+            "unit": "hertz (Hz)"
+          },
+          {
+            "symbol": "λ",
+            "meaning": "wavelength: distance from crest to crest",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of skipping ropes laid end to end. A long rope turning slowly is a radio wave; a tiny rope turning very fast is a gamma ray. Same rope family, different length and turning rate.",
+      "workedExample": {
+        "title": "Wavelength of a Wi-Fi signal",
+        "problem": "A Wi-Fi router sends waves at 2.4 GHz. Find their wavelength in vacuum, using c = 3.00 × 10⁸ m/s.",
+        "steps": [
+          "Write the formula: c = f × λ.",
+          "Divide both sides by f: λ = c / f.",
+          "Change gigahertz to hertz: 2.4 GHz = 2.4 × 10⁹ Hz.",
+          "Substitute: λ = (3.00 × 10⁸ m/s) / (2.4 × 10⁹ Hz).",
+          "Divide: 3.00 / 2.4 = 1.25, and 10⁸ / 10⁹ = 10⁻¹, so λ = 1.25 × 10⁻¹ m.",
+          "That is λ = 0.125 m, about 12.5 cm."
+        ],
+        "answer": "λ = 0.125 m (12.5 cm)"
+      },
+      "keyPoints": [
+        "All electromagnetic waves are the same pair of fields travelling at c in vacuum.",
+        "c = fλ: a shorter wavelength means a higher frequency.",
+        "The seven band names are convenient labels on one continuous spectrum."
+      ]
     },
     {
       "id": "seven-bands",
       "type": "explain",
-      "say": "From long radio waves to tiny gamma rays, the seven bands form one continuous ladder.",
+      "say": "From long radio waves to tiny gamma rays, the seven bands form one ladder.",
       "title": "The seven bands in order",
-      "body": "Order the bands by decreasing wavelength: radio waves (longer than about 0.3 m), microwaves (0.3 m down to 1 mm), infrared (1 mm to 700 nm), visible light (700 nm to 400 nm), ultraviolet (400 nm to 10 nm), X-rays (10 nm to 0.01 nm) and gamma rays (shorter than 0.01 nm). Frequency and photon energy increase in exactly the opposite direction, so gamma rays sit at the top of both scales.\n\nVisible light is a remarkably narrow window. Within it, red is the long-wavelength end (about 700 nm) and violet the short end (about 400 nm), with the colours VIBGYOR in between. All seven bands travel at the same speed in vacuum, so the colour of light is set by its frequency, not by its speed.\n\nThe boundaries are conventions, not walls: a 1 mm wave may be called a microwave or a far-infrared wave depending on the textbook. What matters is the trend - as wavelength falls by a factor of ten, frequency and photon energy each rise by a factor of ten.",
-      "keyPoints": [
-        "Order: radio, microwave, infrared, visible, ultraviolet, X-rays, gamma.",
-        "Wavelength falls while frequency and photon energy rise.",
-        "Visible light is only about 400-700 nm wide, from violet to red."
-      ],
+      "body": "Line the bands up from longest wavelength to shortest. First radio waves, longer than about 0.3 m. Then microwaves, from 0.3 m down to 1 mm. Next infrared, from 1 mm down to 700 nm, then visible light from 700 nm to 400 nm. Then ultraviolet, 400 nm down to 10 nm; X-rays, 10 nm down to 0.01 nm; and finally gamma rays, shorter than 0.01 nm. Here 1 nm = 10⁻⁹ m and 1 pm = 10⁻¹² m.\n\nAs wavelength falls, frequency rises. Photon energy rises too, in exactly the opposite direction, so gamma rays sit at the top of both scales.\n\nVisible light is a tiny window: red is the long end at about 700 nm and violet the short end at about 400 nm, with orange, yellow, green, blue and indigo in between. Every band travels at the same speed in vacuum, so colour is set by frequency, not speed.\n\nThe boundaries are conventions, not walls. A wave near 1 mm might be called a microwave or a far-infrared wave depending on the book. What matters is the trend: when wavelength falls ten times, frequency and photon energy each rise ten times.",
       "animation": {
         "kind": "spectrumBands",
         "caption": "The bands sit in order of wavelength, from radio waves to gamma rays."
-      }
+      },
+      "keyPoints": [
+        "Order: radio, microwave, infrared, visible, ultraviolet, X-rays, gamma.",
+        "Wavelength falls while frequency and photon energy rise.",
+        "Visible light is only about 400–700 nm wide, from violet to red."
+      ]
     },
     {
       "id": "find-visible",
@@ -70,7 +95,7 @@
         "op": "==",
         "value": 1
       },
-      "successText": "Visible light runs from about 400 nm (violet) to 700 nm (red) - a tiny slice of a spectrum that stretches from kilometres to picometres."
+      "successText": "Visible light runs from about 400 nm (violet) to 700 nm (red): a tiny slice of a spectrum stretching from kilometres to picometres."
     },
     {
       "id": "one-centimetre",
@@ -108,34 +133,59 @@
     {
       "id": "photon-energy",
       "type": "explain",
-      "say": "Light arrives in packets. The energy of one packet grows with frequency.",
+      "say": "Light arrives in little packets called photons. A faster-vibrating packet carries more energy.",
       "title": "Photon energy: E = hf = hc/λ",
-      "body": "Light is absorbed and emitted in discrete packets called photons. A photon of frequency f carries energy E = hf, where h = 6.63 × 10⁻³⁴ J s is Planck's constant. Since c = fλ, this is also E = hc/λ. Energy is measured in joules, but for atoms and photons the electron-volt is handier: 1 eV = 1.60 × 10⁻¹⁹ J.\n\nFor quick work use hc ≈ 1240 eV nm. Then E in eV is about 1240 divided by λ in nm. A 620 nm red photon carries 1240/620 = 2.0 eV, while a 400 nm violet photon carries 3.1 eV. Because energy rises as wavelength falls, ultraviolet, X-ray and gamma photons can break chemical bonds and ionise atoms, while radio and microwave photons cannot.\n\nConditions: these formulas describe a single photon. A brighter beam has more photons, not more energetic ones. Brightness is intensity; colour and ionising power are set by frequency.",
-      "workedExample": {
-        "title": "Energy of a visible photon",
-        "problem": "Find the photon energy of green light of wavelength 500 nm, in electron-volts and in joules.",
-        "steps": [
-          "Use E = hc/λ with hc = 1240 eV nm and λ = 500 nm.",
-          "E = 1240/500 = 2.48 eV.",
-          "Convert to joules: E = 2.48 × 1.60 × 10⁻¹⁹ J.",
-          "2.48 × 1.60 = 3.97, so E ≈ 3.97 × 10⁻¹⁹ J."
-        ],
-        "answer": "E ≈ 2.48 eV ≈ 4.0 × 10⁻¹⁹ J"
-      },
-      "keyPoints": [
-        "Photon energy E = hf = hc/λ, with h = 6.63 × 10⁻³⁴ J s.",
-        "Handy form: E in eV ≈ 1240/λ in nm.",
-        "Short wavelength means high photon energy and more ionising power."
-      ],
+      "body": "Light does not arrive as a smooth trickle. It arrives in tiny packets called photons: one lump of light energy. A dim beam has fewer photons each second; a bright beam has more. But every photon of the same colour carries exactly the same energy.\n\nHow much? It depends on how fast the wave vibrates. A photon of frequency f carries energy E = h f. The letter h is a fixed number of nature called Planck's constant, h = 6.63 × 10⁻³⁴ J s. Since c = fλ, we can also write E = hc/λ: a short wavelength means a high-frequency photon, so a bigger packet of energy.\n\nA joule is huge for one photon, so we use a smaller unit, the electron-volt: 1 eV = 1.60 × 10⁻¹⁹ J. A handy shortcut follows: with λ in nanometres, E in eV is about 1240/λ. Red light at 620 nm gives about 2.0 eV; violet at 400 nm gives about 3.1 eV.\n\nThis is why colour matters. Radio and microwave photons are gentle and cannot break a molecule. Ultraviolet, X-ray and gamma photons carry enough energy to break chemical bonds and knock electrons out of atoms. Brightness only means more photons, not more energetic ones.",
       "animation": {
         "kind": "spectrumBands",
-        "caption": "Shorter wavelength means higher frequency and higher photon energy E = hf."
-      }
+        "caption": "Shorter wavelength means higher frequency and a more energetic photon, E = hf."
+      },
+      "formula": {
+        "expression": "E = h × f",
+        "plain": "The energy of one photon equals a fixed number of nature multiplied by the wave's frequency.",
+        "why": "A wave that vibrates faster packs its energy into sharper pushes, so each packet carries more.",
+        "symbols": [
+          {
+            "symbol": "E",
+            "meaning": "energy of one photon",
+            "unit": "joule (J)"
+          },
+          {
+            "symbol": "h",
+            "meaning": "Planck's constant, 6.63 × 10⁻³⁴",
+            "unit": "joule second (J s)"
+          },
+          {
+            "symbol": "f",
+            "meaning": "frequency of the light",
+            "unit": "hertz (Hz)"
+          }
+        ]
+      },
+      "analogy": "Think of throwing rice grains at a drum. More grains each second is a brighter beam. A harder grain is a higher-frequency photon. Brightness adds grains; it does not make each grain harder.",
+      "workedExample": {
+        "title": "Energy of a visible photon",
+        "problem": "Find the photon energy of green light of wavelength 500 nm, in joules and in electron-volts.",
+        "steps": [
+          "First find the frequency. c = fλ gives f = c/λ.",
+          "f = (3.00 × 10⁸ m/s) / (5.00 × 10⁻⁷ m) = 6.00 × 10¹⁴ Hz.",
+          "Now E = hf = (6.63 × 10⁻³⁴ J s)(6.00 × 10¹⁴ Hz).",
+          "Multiply: 6.63 × 6.00 = 39.8 and 10⁻³⁴ × 10¹⁴ = 10⁻²⁰, so E = 39.8 × 10⁻²⁰ J = 3.98 × 10⁻¹⁹ J.",
+          "Change to electron-volts: divide by 1.60 × 10⁻¹⁹ J/eV. E = 3.98/1.60 = 2.49 eV.",
+          "Shortcut check: hc ≈ 1240 eV nm, so E ≈ 1240/500 = 2.48 eV. Same answer."
+        ],
+        "answer": "E ≈ 2.49 eV ≈ 3.98 × 10⁻¹⁹ J"
+      },
+      "keyPoints": [
+        "Light comes in packets called photons; each carries E = hf.",
+        "E = hc/λ: a shorter wavelength means a more energetic photon.",
+        "1 eV = 1.60 × 10⁻¹⁹ J, and E in eV is about 1240 divided by λ in nm."
+      ]
     },
     {
       "id": "energy-calc",
       "type": "numeric",
-      "say": "Use hc ≈ 1240 eV nm to keep the arithmetic tidy.",
+      "say": "Use E = hc/λ with hc ≈ 1240 eV nm to keep the arithmetic tidy.",
       "prompt": "Find the energy of a photon of wavelength 620 nm in electron-volts (eV). Use hc = 1240 eV nm.",
       "unit": "eV",
       "answer": 2,
@@ -164,16 +214,17 @@
       "type": "explain",
       "say": "Each band is made by a different process, so each finds a different job.",
       "title": "Where each band comes from, and what it does",
-      "body": "Radio waves come from oscillating currents in antennas and circuits; they carry broadcasts, mobile calls and Wi-Fi. Microwaves come from very fast oscillating currents in devices such as magnetrons and klystrons; they serve radar, satellite links and microwave ovens, where they make water molecules rotate and heat food. Infrared is radiated by any warm object, so it appears in remote controls (an infrared LED), thermal cameras and night vision.\n\nVisible light comes from hot objects and from electron transitions in atoms; it drives vision, photosynthesis and photography. Ultraviolet also comes from the Sun and from electrical discharges; it sterilises water and equipment, triggers vitamin D production in skin and causes sunburn. X-rays are produced when fast electrons strike a metal target; they pass through soft tissue, image bones and diffract from crystals. Gamma rays come from nuclear transitions and radioactive decay; they are used in cancer therapy and to sterilise medical equipment.\n\nNotice the pattern: higher frequency means higher photon energy, so the short-wavelength bands are the ionising, penetrating ones and must be handled with shielding.",
-      "keyPoints": [
-        "Radio and microwave: oscillating currents; communication, radar, heating.",
-        "Infrared: warm objects; remotes and thermal imaging. Visible: vision and photosynthesis.",
-        "UV, X-rays and gamma rays: high photon energy; sterilising, imaging, therapy - and biological damage."
-      ],
+      "body": "Radio waves come from electric currents sloshing back and forth in antennas and circuits. They carry radio stations, mobile calls and Wi-Fi. Microwaves come from very fast oscillating currents in devices like magnetrons. They serve radar, satellite links and microwave ovens, where they make water molecules twist and heat food.\n\nInfrared means just below red. Any warm object glows in infrared, so it appears in remote controls with an infrared LED, thermal cameras and night vision. Visible light comes from hot objects and from electrons jumping in atoms; it drives vision, photosynthesis and photography. Ultraviolet comes from the Sun and from sparks; it sterilises water and equipment, makes vitamin D in skin and also causes sunburn.\n\nX-rays are made when fast electrons hit a metal target. They pass through soft tissue and show bones, and they diffract from crystals. Gamma rays come from nuclear changes and radioactive decay; they are used in cancer therapy and to sterilise medical equipment.\n\nNotice the pattern. Higher frequency means a more energetic photon. So the short-wavelength bands are the ionising, penetrating ones, and people shield against them.",
       "animation": {
         "kind": "spectrumBands",
         "caption": "Each band comes from a different source and is used in its own way."
-      }
+      },
+      "analogy": "Think of a toolbox. The long, gentle waves are like soft brushes for carrying messages and warming things. The tiny, energetic waves are like sharp drills: useful for cutting, but needing care to handle.",
+      "keyPoints": [
+        "Radio and microwave: oscillating currents; communication, radar and heating.",
+        "Infrared: warm objects; remotes and thermal imaging. Visible: vision and photosynthesis.",
+        "UV, X-rays and gamma: high photon energy; sterilising, imaging and therapy, with biological damage."
+      ]
     },
     {
       "id": "order-bands",
@@ -220,7 +271,7 @@
         "xray",
         "gamma"
       ],
-      "explanation": "Wavelength decreases from radio (kilometres) down to gamma (picometres or less), while frequency and photon energy increase."
+      "explanation": "Wavelength decreases from radio (metres or longer) down to gamma (picometres or less), while frequency and photon energy increase."
     },
     {
       "id": "find-xray",
@@ -240,7 +291,7 @@
         "op": "==",
         "value": 1
       },
-      "successText": "X-rays sit between ultraviolet and gamma rays, around 10⁻⁸ m to 10⁻¹¹ m. Their frequencies are in the 10¹⁷-10¹⁹ Hz range."
+      "successText": "X-rays sit between ultraviolet and gamma rays, around 10⁻⁸ m to 10⁻¹¹ m. Their frequencies are in the 10¹⁷–10¹⁹ Hz range."
     },
     {
       "id": "vacuum-speed",
@@ -328,6 +379,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: starts from one family of waves, defines wavelength and frequency before the band names, builds c = fλ and E = hf with worked examples, then explores the spectrum and its uses before the ordering task and exam question."
+    "notes": "Kid-friendly rebuild: starts from one family of waves, defines wavelength and frequency before the band names, builds c = fλ and E = hf symbol by symbol with stepped worked examples, then explores the bands and their uses before ordering and the exam question."
   }
 }

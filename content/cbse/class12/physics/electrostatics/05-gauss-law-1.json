@@ -12,9 +12,9 @@
     {
       "id": "flux-through-a-closed-surface",
       "type": "explain",
-      "say": "Wrap a surface around a charge and count the lines crossing it. The answer is always the same.",
+      "say": "Imagine a balloon around a charge. Every field line leaving the charge must cross the balloon. The total flux does not depend on the balloon size.",
       "title": "Net flux through a closed surface",
-      "body": "In the last lesson, flux was the amount of field passing through a surface: Φ = EA cos θ, with θ measured from the normal. Now imagine the surface is closed, like a balloon, and a charge sits inside it. Every field line that leaves the charge must cross the balloon once, on its way out.\n\nBecause the surface is closed, we count flux with the outward normal. Lines leaving the surface contribute positively; lines entering contribute negatively. The net flux is the algebraic sum over the whole closed surface, written ∮E · dA.\n\nHere is the surprising fact: if you make the balloon bigger, the field at each point gets weaker, but the area grows by exactly the same factor, so the net flux does not change. The flux through any closed surface depends only on how much charge is inside it — not on the size or shape of the surface.",
+      "body": "In the last lesson we learned that electric flux counts the field lines passing through a surface. Now close the surface up into a bag, like an imaginary balloon. Put a positive charge inside it. Every field line that leaves the charge must cross the balloon once on its way out.\n\nFor a closed surface we always measure the normal pointing outward. A field line leaving the surface counts positive; a line entering counts negative. The net flux is the sum over the whole closed surface.\n\nHere is a surprising fact. If you make the balloon bigger, the field gets weaker because it spreads out. But the area of the balloon grows by exactly the same factor, so the two effects cancel. The net flux through any closed surface therefore depends only on the total charge inside it, not on the shape or size of the surface.",
       "keyPoints": [
         "For a closed surface, flux is counted with the outward normal.",
         "Outward lines are positive, inward lines negative; add them algebraically.",
@@ -23,14 +23,15 @@
       "animation": {
         "kind": "fluxSurface",
         "caption": "Every line leaving an enclosed charge crosses the closed surface exactly once."
-      }
+      },
+      "analogy": "Think of water flowing from a tap inside a stretchy bag. If the bag is small, water pushes through strongly at each patch. If the bag is big, the flow through each patch is weaker, but there are more patches. The total water passing out is the same."
     },
     {
       "id": "gauss-law-statement",
       "type": "explain",
-      "say": "Gauss's law: net flux through any closed surface equals the enclosed charge divided by ε₀.",
+      "say": "Gauss's law says the net flux out of any closed surface equals the charge inside divided by ε₀.",
       "title": "Gauss's law",
-      "body": "Gauss's law states that the net flux through any closed surface equals the net charge enclosed divided by the permittivity of free space:\n\n∮E · dA = q_enclosed/ε₀, with ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².\n\nThe permittivity ε₀ measures how readily a field can be set up in vacuum; it is related to Coulomb's constant by k = 1/(4πε₀) ≈ 9 × 10⁹ N m² C⁻². Because ε₀ is small, a nanocoulomb of charge produces a few hundred N m²/C of flux.\n\nThe law holds for every closed surface, however irregular. Charges outside the surface contribute zero net flux, because each of their field lines enters and leaves. Charge inside contributes q/ε₀ with its sign, so a negative enclosed charge gives negative flux. Gauss's law gives the flux easily, but finding E itself needs a symmetric surface — that comes in the next lesson.",
+      "body": "Gauss's law states that the total electric flux through any closed surface equals the net charge trapped inside, divided by ε₀. In symbols, flux_net = q_enclosed / ε₀. The constant ε₀ (say epsilon nought) is called the permittivity of free space and has the value 8.854 × 10⁻¹² F/m. It is tied to the Coulomb constant by k = 1/(4πε₀), about 9 × 10⁹ N m²/C².\n\nThe law holds for any closed surface, no matter how bumpy or strangely shaped. Charges outside the surface add zero to the net flux because their field lines enter and then leave again. A charge inside adds q/ε₀; if the enclosed charge is negative, the net flux is negative.\n\nGauss's law is wonderful for finding the total flux from the enclosed charge. But to find the electric field itself at a point, we usually need some symmetry in the charge arrangement, which is what the next lesson handles.",
       "keyPoints": [
         "∮E · dA = q_enclosed/ε₀, with ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
         "Only the net charge inside matters; outside charges contribute zero net flux.",
@@ -51,7 +52,30 @@
       "animation": {
         "kind": "fluxSurface",
         "caption": "Gauss's law: net flux through a closed surface equals q_enclosed/ε₀."
-      }
+      },
+      "formula": {
+        "expression": "Φ_net = q_enclosed / ε₀",
+        "plain": "The net electric flux through a closed surface equals the total charge inside the surface divided by ε₀.",
+        "why": "Each charge inside sends out q/ε₀ worth of flux. Charges outside send lines in and out equally, so their contributions cancel.",
+        "symbols": [
+          {
+            "symbol": "Φ_net",
+            "meaning": "net electric flux out of the closed surface",
+            "unit": "N m² per coulomb"
+          },
+          {
+            "symbol": "q_enclosed",
+            "meaning": "total charge inside the closed surface",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "ε₀",
+            "meaning": "permittivity of free space, 8.854 × 10⁻¹² F/m",
+            "unit": "farad per metre (F/m)"
+          }
+        ]
+      },
+      "analogy": "Think of counting people leaving a room. Only people who were inside can walk out through the door. People passing along the hallway outside may walk past the door, but they do not change how many were in the room."
     },
     {
       "id": "bigger-surface",
@@ -138,9 +162,9 @@
     {
       "id": "why-outside-charges-dont-count",
       "type": "explain",
-      "say": "A charge outside the surface still makes a field there, yet it adds no net flux.",
+      "say": "A charge outside a box sends field lines in through one side and out through another. The two effects cancel.",
       "title": "Why outside charges do not count",
-      "body": "Put a charge just outside a closed box. Its field lines pass through the box: some enter one face and leave through another. Each entering line contributes negative flux and each leaving line contributes positive flux of the same size, so the pair cancels. The box encloses no charge from that source, and its net flux stays zero.\n\nThis is why Gauss's law is so powerful. You may know nothing about the complicated field of distant charges, but their total contribution to the flux through your surface is zero. Only charge actually inside the surface survives in the sum.\n\nThe same cancellation explains a charged conductor: charge sits on its outer surface, and a Gaussian surface drawn entirely inside the metal encloses no net charge, so the field there is zero.",
+      "body": "Put a charged object just outside a closed box. Its electric field lines pass through the box. Some lines enter through one face and leave through another face. Each entering line contributes negative flux, and each leaving line contributes positive flux of the same size. The two cancel exactly. So a charge outside the box adds zero net flux.\n\nThis is what makes Gauss's law so useful. The world may contain many other charges making a complicated field, but their total contribution to the flux through your imaginary surface is zero. Only charge actually inside the surface survives in the sum.\n\nThe same cancellation explains why the electric field inside a charged conductor is zero. Extra charge sits on the outer surface of the metal. If you draw an imaginary closed surface entirely inside the metal, it contains no charge, so the net flux is zero. By symmetry, the field must be zero at every point inside.",
       "keyPoints": [
         "Lines from an outside charge enter and leave, so their fluxes cancel.",
         "Net flux depends only on the charge enclosed, not on outside charges.",
@@ -149,7 +173,8 @@
       "animation": {
         "kind": "fluxSurface",
         "caption": "An outside charge's lines enter and leave, so its net flux through the surface is zero."
-      }
+      },
+      "analogy": "Think of a room with two windows. If a fly enters through one window and leaves through the other, the room has no net change in flies even though the fly passed through. Field lines from an outside charge behave the same way."
     },
     {
       "id": "remove-the-charge",
@@ -208,9 +233,9 @@
     {
       "id": "zero-flux-not-zero-field",
       "type": "explain",
-      "say": "Zero net flux does not mean zero field. Positive and negative fluxes simply cancel.",
+      "say": "Zero net flux does not mean zero electric field. A surface holding +3 nC and −3 nC has zero net flux, but a field still exists around it.",
       "title": "Zero flux is not zero field",
-      "body": "Add the charges inside a closed surface algebraically. A surface enclosing +3 nC and −3 nC has q_enclosed = 0, so the net flux is zero — but E is not zero at every point. Field lines still leave the +3 nC and end on the −3 nC; the positive and negative fluxes cancel.\n\nSo a zero flux reading tells you only that the net enclosed charge is zero. It does not mean the surface sits in a field-free region, and it does not let you conclude E = 0 anywhere.\n\nGauss's law always connects flux to enclosed charge. Turning it around to find E itself needs symmetry in the charge distribution — that is the craft in the next lesson.",
+      "body": "Add up the charges inside a closed surface with their signs. If a surface encloses +3 nC and −3 nC, the net enclosed charge is zero, so Gauss's law says the net flux is zero. But that does not mean the electric field is zero everywhere. Field lines still leave the +3 nC charge and end on the −3 nC charge. Positive and negative fluxes cancel out in the total.\n\nSo a zero flux reading tells you only that the net charge inside is zero. It does not mean the surface is in a field-free region, and you cannot conclude that E = 0 at any point. For example, halfway between two equal opposite charges the electric field is definitely not zero: the fields from both charges point the same way there and add up.\n\nGauss's law always connects flux to enclosed charge. To find the electric field itself from Gauss's law, you need a symmetric charge distribution; that is the skill in the next lesson.",
       "keyPoints": [
         "Net flux zero means net enclosed charge is zero, not that E is zero.",
         "A surface enclosing +q and −q has zero net flux but a strong field between them.",
@@ -219,7 +244,8 @@
       "animation": {
         "kind": "fluxSurface",
         "caption": "Zero net flux does not mean zero field: lines may enter and leave equally."
-      }
+      },
+      "analogy": "Think of a bank account. If 500 rupees was deposited and 500 rupees was withdrawn, the net change is zero, even though money was moving in and out. Field lines can pass through a surface with zero net flux in the same way."
     },
     {
       "id": "exam-corner",
@@ -268,6 +294,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: recaps flux in one line, builds the closed-surface idea before stating Gauss's law, adds a worked example and key points, then tests it with the drag-the-charge labs."
+    "notes": "Kid-friendly rebuild: starts from everyday examples, explains every term and formula symbol by symbol with analogies, then steps through worked examples before practice."
   }
 }

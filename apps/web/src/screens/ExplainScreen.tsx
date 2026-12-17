@@ -59,6 +59,53 @@ export function ExplainScreen({
         ))}
       </div>
 
+      {screen.analogy && allRevealed ? (
+        <section
+          aria-label="Everyday analogy"
+          className="mt-5 rounded-2xl border-2 border-mint/45 bg-mint/10 p-4"
+        >
+          <p className="text-xs font-black uppercase tracking-wide text-ink/60 dark:text-cream/60">
+            Think of it like this
+          </p>
+          <p className="mt-2 text-sm font-semibold leading-relaxed sm:text-base">{screen.analogy}</p>
+        </section>
+      ) : null}
+
+      {screen.formula && allRevealed ? (
+        <section
+          aria-label="Formula explained"
+          className="mt-4 rounded-2xl border-2 border-ink/15 bg-white p-4 shadow-sm dark:border-white/15 dark:bg-ink-soft"
+        >
+          <p className="text-xs font-black uppercase tracking-wide text-ink/60 dark:text-cream/60">
+            Formula, in plain words
+          </p>
+          <p className="mt-2 rounded-xl bg-volt/20 px-3 py-2 text-center text-xl font-black tracking-tight sm:text-2xl">
+            {screen.formula.expression}
+          </p>
+          <p className="mt-3 text-sm font-semibold leading-relaxed sm:text-base">{screen.formula.plain}</p>
+          {screen.formula.why ? (
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-ink/75 dark:text-cream/75 sm:text-base">
+              {screen.formula.why}
+            </p>
+          ) : null}
+          <dl className="mt-3 space-y-1.5 text-sm sm:text-base">
+            {screen.formula.symbols.map((item) => (
+              <div key={item.symbol} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <dt className="rounded-lg bg-ink px-2 py-0.5 font-black text-volt dark:bg-volt dark:text-ink">
+                  {item.symbol}
+                </dt>
+                <dd className="font-semibold">
+                  {item.meaning}
+                  {item.unit ? (
+                    <span className="text-ink/55 dark:text-cream/55"> · {item.unit}</span>
+                  ) : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+
       {screen.keyPoints && allRevealed ? (
         <section
           aria-label="Key points"

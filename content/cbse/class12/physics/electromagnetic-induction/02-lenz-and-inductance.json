@@ -12,52 +12,84 @@
     {
       "id": "slow-fall",
       "type": "explain",
-      "say": "Drop a strong magnet down a copper pipe and it drifts down as if through honey. No contact, no battery - just induction.",
-      "title": "The coil fights back",
-      "body": "Drop a strong magnet through a vertical copper pipe and it falls far slower than a stone. The moving magnet changes the flux in the copper around it, inducing currents; those currents make their own field, and that field pushes back on the magnet. The faster the magnet tries to fall, the harder it is pushed, so it settles at a slow steady speed.\n\nFaraday's law gives the size of the induced EMF but says nothing about its direction. The direction is fixed by Lenz's law: the induced current always flows so as to oppose the change in flux that created it. That is why the pipe brakes the magnet instead of flinging it faster.\n\nPrerequisite reminder: an EMF is induced only while the flux through a circuit is changing, and its magnitude is N ΔΦ/Δt. Here the flux change comes from the magnet moving.",
-      "keyPoints": [
-        "A changing flux induces a current whose own field opposes the change.",
-        "Faster motion means a larger EMF and stronger opposition, so the falling magnet reaches a steady slow speed.",
-        "Lenz's law fixes the direction; Faraday's law fixes only the size."
-      ],
+      "say": "Drop a strong magnet down a copper pipe and it drifts down like a leaf. No battery, no touching - just induction.",
+      "title": "The pipe that puts on the brakes",
+      "body": "Drop a strong magnet through a vertical copper pipe and it falls much more slowly than a stone. Copper is not magnetic, so it does not simply attract the magnet. Something else is going on.\n\nAs the magnet falls, the magnetic field around the pipe changes. That changing field pushes currents around inside the copper. Those currents make their own magnetic field, and that field pushes back on the falling magnet. The faster the magnet tries to fall, the harder the push back, so it settles at a slow, steady speed. This is the same induction you saw with a coil and a magnet, but here the currents flow in the body of the metal.\n\nFaraday's law tells us the size of the push. It does not tell us its direction. The direction is given by Lenz's law: the induced current always flows so as to oppose the change that made it. That is why the pipe brakes the magnet instead of flinging it faster.\n\nPrerequisite in one line: a changing magnetic flux through a circuit induces an EMF, and the size is set by the number of turns and the rate of change of flux.",
       "animation": {
         "kind": "magnetCoil",
-        "caption": "A falling magnet induces currents whose field pushes back, slowing its fall."
-      }
+        "caption": "A falling magnet makes currents in the pipe, and those currents push back."
+      },
+      "analogy": "Think of running into a strong headwind. The faster you try to run, the harder the wind pushes back, so you settle at a slow speed. The copper pipe does this to the magnet with magnetism, not air.",
+      "keyPoints": [
+        "A changing flux induces currents whose own field opposes the change.",
+        "Faster motion gives a bigger push back, so the magnet reaches a slow steady speed.",
+        "Faraday's law gives the size; Lenz's law gives the direction."
+      ]
     },
     {
       "id": "lenzs-law",
       "type": "explain",
-      "say": "Two rules cover every case: an approaching magnet is repelled, a receding magnet is attracted.",
-      "title": "Lenz's law and the polarity of a coil",
-      "body": "Lenz's law: the induced current flows in the direction that opposes the change in magnetic flux producing it. For a coil facing a magnet, work out the polarity of the near face. A north pole approaching makes the near face north, so the coil repels it and opposes the increase of flux. A north pole receding makes the near face south, so the coil attracts it and opposes the decrease. Likewise a south pole approaching makes the near face south, and a south pole receding makes it north.\n\nIn short: approaching gives a like face (repulsion); receding gives an unlike face (attraction). The near-face polarity also fixes the current direction, because a current seen anticlockwise from a face makes that face north (right-hand rule for a coil).\n\nLenz's law is energy conservation in disguise. If the induced current helped the change, the magnet would speed up for free and we would get electrical energy from nothing. The work you do pushing the magnet in is exactly the electrical energy that appears.",
-      "workedExample": {
-        "title": "Finding the near-face polarity",
-        "problem": "A coil faces a bar magnet whose south pole is being pulled away from it. Which polarity appears on the near face, and does the coil attract or repel the magnet?",
-        "steps": [
-          "Identify the change: the south pole is receding, so the flux through the coil is decreasing.",
-          "Lenz's law demands that the induced current oppose that decrease.",
-          "To oppose a decrease caused by a receding south pole, the near face must attract the south pole, so it becomes north.",
-          "A north face attracts a south pole, which slows the magnet's departure - exactly as Lenz's law requires.",
-          "The induced current therefore flows anticlockwise as seen from the near face."
-        ],
-        "answer": "Near face north; the coil attracts the magnet."
-      },
-      "keyPoints": [
-        "Approaching magnet → like pole on the near face (repulsion).",
-        "Receding magnet → unlike pole on the near face (attraction).",
-        "Viewed from a face, an anticlockwise current makes that face north.",
-        "Lenz's law is a restatement of conservation of energy."
-      ],
+      "say": "Lenz's law in one line: the coil always pushes back against the change. Approach gives repulsion; retreat gives attraction.",
+      "title": "Lenz's law: the coil pushes back",
+      "body": "Lenz's law says: the induced current flows in the direction that opposes the change in magnetic flux. Think of a coil as a stubborn door. Push the magnet towards the coil and the coil pushes back. Pull the magnet away and the coil tries to hold on.\n\nA bar magnet has two ends, called poles: a north pole and a south pole. Like poles repel, and unlike poles attract. When a north pole comes towards a coil, the near face of the coil becomes a north pole, so it repels the magnet and opposes the increase of flux. When a north pole moves away, the near face becomes a south pole, so it attracts the magnet and opposes the decrease. A south pole approaching makes the near face south; a south pole moving away makes it north.\n\nIn short: approaching gives a like face and repulsion; moving away gives an unlike face and attraction. The current direction follows from the face: seen from that face, a current flowing anticlockwise makes the face a north pole. Lenz's law is really energy conservation. If the coil helped the magnet, the magnet would speed up for free and we would get energy from nothing. The work you do pushing the magnet in is the electrical energy that appears.",
       "animation": {
         "kind": "magnetCoil",
         "caption": "The induced current always opposes the change in flux that created it."
-      }
+      },
+      "formula": {
+        "expression": "ε = −N ΔΦ / Δt",
+        "plain": "The induced voltage equals minus the number of turns times how fast the flux changes.",
+        "why": "The size grows with turns and with the rate of change; the minus sign means the voltage opposes the change.",
+        "symbols": [
+          {
+            "symbol": "ε",
+            "meaning": "induced EMF: the push given to charge",
+            "unit": "volt (V)"
+          },
+          {
+            "symbol": "N",
+            "meaning": "number of turns of wire",
+            "unit": "no unit"
+          },
+          {
+            "symbol": "ΔΦ",
+            "meaning": "change in flux through one turn",
+            "unit": "weber (Wb)"
+          },
+          {
+            "symbol": "Δt",
+            "meaning": "time taken for the change",
+            "unit": "second (s)"
+          }
+        ]
+      },
+      "analogy": "Think of a swing. When you push a swing, it pushes back on your hands. The coil pushes back on the magnet in the same way - always against the motion.",
+      "workedExample": {
+        "title": "Polarity and size for a receding south pole",
+        "problem": "A coil of 200 turns faces a bar magnet whose south pole is pulled away. The flux through each turn falls by 2.0 × 10⁻³ Wb in 0.10 s. Find the polarity of the near face, whether it attracts or repels, and the size of the induced EMF.",
+        "steps": [
+          "The south pole is moving away, so the flux through the coil is decreasing.",
+          "Lenz's law says the induced current must oppose that decrease.",
+          "To oppose the loss of a south pole, the near face must attract it, so the near face becomes north.",
+          "A north face attracts the departing south pole, which slows its exit.",
+          "Size: |ε| = N |ΔΦ| / Δt = 200 × (2.0 × 10⁻³ Wb) / 0.10 s.",
+          "Divide first: 2.0 × 10⁻³ / 0.10 = 2.0 × 10⁻² Wb/s.",
+          "Multiply: 200 × 2.0 × 10⁻² = 4.0 V.",
+          "Seen from the near face, the current flows anticlockwise to make that face north."
+        ],
+        "answer": "Near face north; the coil attracts the magnet; |ε| = 4.0 V"
+      },
+      "keyPoints": [
+        "Lenz's law: the induced current opposes the change in flux.",
+        "Approaching magnet: like pole on the near face, so repulsion. Receding magnet: unlike pole, so attraction.",
+        "Seen from a face, an anticlockwise current makes that face north.",
+        "Lenz's law is energy conservation in disguise."
+      ]
     },
     {
       "id": "north-face",
       "type": "explore",
-      "say": "The coil fights back. Use the pole and motion controls to decide which face turns north.",
+      "say": "Use the pole and motion controls. Which combination makes the near face north?",
       "prompt": "Choose the magnet's pole and motion so the coil's near face becomes a north pole while a current flows.",
       "widget": {
         "kind": "lenzLab",
@@ -74,14 +106,14 @@
         "op": "==",
         "value": 1
       },
-      "successText": "Pushing an N pole in, or pulling an S pole away, gives a north face; in both cases the coil opposes the change in flux."
+      "successText": "Pushing an N pole in, or pulling an S pole away, gives a north face. In both cases the coil opposes the change in flux."
     },
     {
       "id": "receding-pole",
       "type": "predict",
-      "say": "Apply Lenz's law to a receding N pole.",
+      "say": "The coil wants to stop the N pole from leaving.",
       "prompt": "A magnet with its N pole facing a coil is pulled away from the coil. What polarity appears on the near face of the coil?",
-      "hint": "The induced face should try to stop the N pole from leaving.",
+      "hint": "The near face should attract the departing N pole.",
       "options": [
         {
           "id": "south",
@@ -112,7 +144,7 @@
     {
       "id": "south-face",
       "type": "explore",
-      "say": "Now flip the rule around. Make the near face south instead.",
+      "say": "Now flip it. Make the near face south instead.",
       "prompt": "Change the pole, motion and speed so the coil's near face becomes a south pole while a current flows.",
       "widget": {
         "kind": "lenzLab",
@@ -129,41 +161,76 @@
         "op": "==",
         "value": 1
       },
-      "successText": "Pulling an N pole away, or pushing an S pole in, gives a south face - the coil attracts the departing N pole or repels the arriving S pole, opposing the change either way."
+      "successText": "Pulling an N pole away, or pushing an S pole in, gives a south face. The coil attracts the departing N pole or repels the arriving S pole, opposing the change either way."
     },
     {
       "id": "self-inductance",
       "type": "explain",
-      "say": "A coil's own current makes flux through itself. Change the current and the coil induces a back-EMF in itself.",
-      "title": "Self-inductance",
-      "body": "Every coil carries flux through its own turns. When its current changes, that flux changes, so Faraday's law gives an EMF induced in the coil itself. The back-EMF opposes the change in current: ε = −L dI/dt. The constant L is the self-inductance, measured in henries (H); 1 H = 1 V s/A, meaning a 1 H coil develops 1 V when its current changes at 1 A/s.\n\nFor a long solenoid of N turns, length l and cross-sectional area A, L = μ0 N² A/l. Notice N²: doubling the turns quadruples the inductance, because both the flux per turn and the number of turns double. An iron core raises L enormously because μr ≫ 1.\n\nThe energy stored in the magnetic field of an inductor carrying current I is U = ½LI². That is why switching off a large electromagnet can make a dangerous spark: the stored energy must go somewhere, and the collapsing field drives a large EMF.",
+      "say": "A coil's own current makes a magnetic field through itself. Change the current and the coil pushes back on itself.",
+      "title": "Self-inductance: a coil fights its own current",
+      "body": "Every coil makes a magnetic field when current flows through it, and that field passes through the coil's own turns. If the current changes, the coil's own flux changes. By Faraday's law, the coil then induces an EMF in itself. This is called self-induction, and the EMF is a back-push that opposes the change in current.\n\nThe size of the back-push is set by the coil's self-inductance, written L and measured in henries (H). A 1 H coil makes 1 V of back-push when its current changes by 1 A each second. A long coil has more self-inductance if it has more turns, a bigger area, or a shorter length. The number of turns matters very strongly: doubling the turns makes L four times bigger. Putting an iron core inside makes L much bigger still.\n\nThe formula for a long coil is L = μ₀N²A/l. Here μ₀ (called mu-nought) is a fixed number, 4π × 10⁻⁷ T m A⁻¹, that tells us how strongly a vacuum responds to magnetism. The magnetic field also stores energy. The energy grows with L and with the square of the current, so a big electromagnet can hold a lot of energy. That is why switching off a large electromagnet can make a spark: the collapsing field must give its energy back, and it can drive a large EMF.",
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "A changing current in a coil induces a back-EMF in the same coil."
+      },
+      "formula": {
+        "expression": "L = μ₀ N² A / l",
+        "plain": "The self-inductance equals a fixed magnetic constant times turns squared times area, divided by length.",
+        "why": "More turns or more area means more flux links the coil; a longer coil spreads the flux out and lowers L.",
+        "symbols": [
+          {
+            "symbol": "L",
+            "meaning": "self-inductance of the coil",
+            "unit": "henry (H)"
+          },
+          {
+            "symbol": "μ₀",
+            "meaning": "a fixed magnetic constant of nature",
+            "unit": "tesla metre per ampere (T m/A)"
+          },
+          {
+            "symbol": "N",
+            "meaning": "number of turns",
+            "unit": "no unit"
+          },
+          {
+            "symbol": "A",
+            "meaning": "area of one turn",
+            "unit": "square metre (m²)"
+          },
+          {
+            "symbol": "l",
+            "meaning": "length of the coil",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of a heavy flywheel. It is hard to speed up and hard to slow down. A coil with high inductance is hard to start and hard to stop changing its current.",
       "workedExample": {
         "title": "Self-inductance of a solenoid",
-        "problem": "A long solenoid has 1000 turns, length 0.50 m and cross-sectional area 2.0 × 10⁻⁴ m². Find its self-inductance. Use μ0 = 4π × 10⁻⁷ T m A⁻¹.",
+        "problem": "A long solenoid has 1000 turns, length 0.50 m and cross-sectional area 2.0 × 10⁻⁴ m². Find its self-inductance. Use μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
         "steps": [
-          "Use L = μ0 N² A/l.",
+          "Write the formula: L = μ₀ N² A / l.",
           "Square the turns: N² = (1000)² = 1.0 × 10⁶.",
-          "Multiply: μ0 N² = (4π × 10⁻⁷)(1.0 × 10⁶) ≈ 1.26 × 10⁻⁶ × 10⁶ = 1.26 T m A⁻¹.",
+          "Multiply by μ₀: 4π × 10⁻⁷ × 1.0 × 10⁶ = 4π × 10⁻¹ ≈ 1.26 T m/A.",
           "Multiply by the area: 1.26 × 2.0 × 10⁻⁴ = 2.5 × 10⁻⁴.",
-          "Divide by the length: L = 2.5 × 10⁻⁴ / 0.50 = 5.0 × 10⁻⁴ H = 0.50 mH."
+          "Divide by the length: L = 2.5 × 10⁻⁴ / 0.50 = 5.0 × 10⁻⁴ H.",
+          "In millihenries: 5.0 × 10⁻⁴ H = 0.50 mH."
         ],
         "answer": "L ≈ 5.0 × 10⁻⁴ H (0.50 mH)"
       },
       "keyPoints": [
-        "Back-EMF ε = −L dI/dt; the unit of L is the henry, 1 H = 1 V s/A.",
-        "Long solenoid: L = μ0 N² A/l, scaling as N².",
-        "Magnetic energy stored in an inductor: U = ½LI²."
-      ],
-      "animation": {
-        "kind": "magnetCoil",
-        "caption": "A changing current in a coil induces a back-emf in the same coil."
-      }
+        "Self-inductance L measures how strongly a coil opposes changes in its own current.",
+        "L = μ₀N²A/l; more turns (especially N²), more area or a shorter coil gives more L.",
+        "The unit is the henry (H); 1 H = 1 V s/A.",
+        "A coil stores magnetic energy, which grows with L and with current squared."
+      ]
     },
     {
       "id": "solenoid-inductance",
       "type": "numeric",
-      "say": "Use the long-solenoid formula and keep SI units.",
-      "prompt": "A long solenoid has 500 turns, length 0.50 m and cross-sectional area 4.0 × 10⁻⁴ m². Find its self-inductance. Use μ0 = 4π × 10⁻⁷ T m A⁻¹.",
+      "say": "Use the long-solenoid formula. Convert everything to SI units first.",
+      "prompt": "A long solenoid has 500 turns, length 0.50 m and cross-sectional area 4.0 × 10⁻⁴ m². Find its self-inductance. Use μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
       "unit": "H",
       "answer": 0.000251,
       "tolerance": {
@@ -171,17 +238,17 @@
         "value": 0.02
       },
       "hints": [
-        "Use L = μ0 N² A / l.",
+        "Use L = μ₀ N² A / l.",
         "N² = 500² = 250000; multiply by the area, then divide by the length."
       ],
       "commonSlips": [
         {
-          "value": 0.125,
-          "explanation": "Check whether you used N instead of N². Inductance scales with the square of the turn count."
+          "value": 0.000000503,
+          "explanation": "That uses N instead of N². Inductance grows with the square of the turn count."
         },
         {
-          "value": 0.000628,
-          "explanation": "That is four times too large: 4π × 10⁻⁷ gives 2.51 × 10⁻⁴ H, not 6.28 × 10⁻⁴ H."
+          "value": 0.000126,
+          "explanation": "That forgets to divide by the length. L = μ₀N²A/l, and l = 0.50 m."
         }
       ],
       "explanation": "L = (4π × 10⁻⁷)(500²)(4.0 × 10⁻⁴)/0.50 = 2.51 × 10⁻⁴ H ≈ 0.25 mH."
@@ -189,37 +256,65 @@
     {
       "id": "mutual-inductance",
       "type": "explain",
-      "say": "Two coils side by side: change the current in one and the other feels it.",
-      "title": "Mutual inductance",
-      "body": "Wind two coils near each other. A changing current I₁ in coil 1 changes the flux through coil 2, so an EMF is induced in coil 2: ε₂ = −M dI₁/dt. The constant M is the mutual inductance of the pair, also measured in henries.\n\nM depends only on geometry: the sizes and turn counts of the two coils, their separation, their relative orientation, and any core between them. Bringing the coils closer, aligning their axes, or inserting an iron core all raise M. For two coils with self-inductances L₁ and L₂, M = k√(L₁L₂) with a coupling factor 0 ≤ k ≤ 1; k = 1 means all the flux of one links the other.\n\nThis is the principle of the transformer: an alternating current in the primary drives an alternating EMF in the secondary, with no electrical connection between them.",
+      "say": "Two coils side by side: change the current in one and the other feels a push.",
+      "title": "Mutual inductance: two coils talking",
+      "body": "Put two coils close together. When the current in coil 1 changes, its magnetic field changes, so the flux through coil 2 changes. Faraday's law then gives an EMF in coil 2, even though the two coils are not connected by wires. This is mutual induction, and the pair is said to have mutual inductance M, measured in henries.\n\nM depends on the shape and placing of the coils: their sizes, their number of turns, how far apart they are, how they are turned, and whether there is an iron core between them. Bring them closer, line up their axes, or add an iron core, and M grows. The number k between 0 and 1 describes how much of one coil's field links the other: k = 1 means perfect linking, and small k means most of the field misses.\n\nA transformer uses this idea. An alternating current in the primary coil makes an alternating EMF in the secondary coil, with no wire joining them. That is how mains voltage is stepped up or down.",
+      "animation": {
+        "kind": "magnetCoil",
+        "caption": "A changing current in one coil drives an EMF in a neighbouring coil."
+      },
+      "formula": {
+        "expression": "ε₂ = −M ΔI₁ / Δt",
+        "plain": "The voltage in coil 2 equals minus the mutual inductance times how fast the current in coil 1 changes.",
+        "why": "A faster change of current in coil 1 changes the flux through coil 2 faster, so the push is bigger.",
+        "symbols": [
+          {
+            "symbol": "ε₂",
+            "meaning": "EMF induced in coil 2",
+            "unit": "volt (V)"
+          },
+          {
+            "symbol": "M",
+            "meaning": "mutual inductance of the pair",
+            "unit": "henry (H)"
+          },
+          {
+            "symbol": "ΔI₁",
+            "meaning": "change in current in coil 1",
+            "unit": "ampere (A)"
+          },
+          {
+            "symbol": "Δt",
+            "meaning": "time taken for the change",
+            "unit": "second (s)"
+          }
+        ]
+      },
+      "analogy": "Think of two swings hanging side by side. Push one and, after a moment, the other starts to move too. The first coil pushes the second through its changing magnetic field.",
       "workedExample": {
         "title": "EMF from mutual inductance",
-        "problem": "Two coils have mutual inductance M = 0.20 H. The current in the primary changes at 2.0 A/s. Find the EMF induced in the secondary.",
+        "problem": "Two coils have mutual inductance M = 0.20 H. The current in the primary changes at 2.0 A/s. Find the size of the EMF induced in the secondary.",
         "steps": [
-          "Use ε₂ = −M dI₁/dt.",
-          "Substitute: ε₂ = −(0.20 H)(2.0 A/s).",
+          "Write the formula for size: |ε₂| = M |ΔI₁| / Δt.",
+          "The rate ΔI₁/Δt is given as 2.0 A/s.",
+          "Put in the numbers with units: |ε₂| = 0.20 H × 2.0 A/s.",
           "Multiply: 0.20 × 2.0 = 0.40.",
-          "Unit check: H × A/s = (V s/A)(A/s) = V.",
-          "So |ε₂| = 0.40 V, and the minus sign shows it opposes the change in the primary current."
+          "Unit check: H × A/s = (V s/A)(A/s) = V."
         ],
         "answer": "|ε₂| = 0.40 V"
       },
       "keyPoints": [
-        "ε₂ = −M dI₁/dt; mutual inductance M is measured in henries.",
-        "M depends on geometry, separation, orientation and core, not on the currents.",
-        "M = k√(L₁L₂) with 0 ≤ k ≤ 1; k = 1 is perfect coupling."
-      ],
-      "animation": {
-        "kind": "magnetCoil",
-        "caption": "A changing current in one coil drives an emf in a neighbouring coil."
-      }
+        "Mutual inductance M: a changing current in one coil induces an EMF in a nearby coil.",
+        "M depends on size, turns, spacing, orientation and any core - not on the currents.",
+        "A transformer works by mutual induction."
+      ]
     },
     {
       "id": "energy-scaling",
       "type": "predict",
-      "say": "Use U = ½LI² for a fixed inductor.",
+      "say": "Use U = ½LI². The current is squared.",
       "prompt": "The current through an inductor is doubled while its inductance stays the same. What happens to the magnetic energy stored?",
-      "hint": "Energy depends on the square of the current.",
+      "hint": "Doubling I multiplies I² by 4.",
       "options": [
         {
           "id": "four",
@@ -255,7 +350,7 @@
       "items": [
         {
           "id": "note-motion",
-          "text": "Note which pole faces the coil and whether the magnet approaches or recedes"
+          "text": "Note which pole faces the coil and whether the magnet moves towards or away"
         },
         {
           "id": "flux-change",
@@ -263,11 +358,11 @@
         },
         {
           "id": "oppose",
-          "text": "Choose the near-face polarity that opposes that change: approach gives a like pole, recession gives an unlike pole"
+          "text": "Choose the near-face polarity that opposes the change: approach gives a like pole, moving away gives an unlike pole"
         },
         {
           "id": "current-direction",
-          "text": "Read off the current direction: seen from the near face, an anticlockwise current makes that face north"
+          "text": "Read off the current: seen from the near face, an anticlockwise current makes that face north"
         }
       ],
       "correctOrder": [
@@ -276,8 +371,8 @@
         "oppose",
         "current-direction"
       ],
-      "hint": "Start with what the magnet is doing and end with the current direction.",
-      "explanation": "Lenz's law is applied to the change in flux, not to the magnet directly; the near-face polarity then fixes the current direction."
+      "hint": "Start with what the magnet is doing, and end with the current direction.",
+      "explanation": "Apply Lenz's law to the change in flux, not to the magnet directly. The near-face polarity then fixes the current direction."
     },
     {
       "id": "exam-corner",
@@ -332,6 +427,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: opens with the slow-falling magnet, teaches Lenz's law with a worked polarity derivation, then self and mutual inductance with worked examples and an ordering drill. Targets and answers rechecked."
+    "notes": "Kid-friendly rebuild: opens with the magnet in a copper pipe, teaches Lenz's law with a step-by-step polarity and numerical example, then explains self and mutual inductance with every symbol defined and every calculation shown. Targets and answers rechecked."
   }
 }

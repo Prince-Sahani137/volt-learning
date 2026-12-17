@@ -3,7 +3,7 @@ import { AnimationSchema } from "./animations";
 import { IdSchema } from "./primitives";
 import { TaskSchema, WidgetSchema, WIDGET_METRICS } from "./widgets";
 
-const SaySchema = z.string().trim().min(1).max(220);
+const SaySchema = z.string().trim().min(1).max(260);
 
 export const ToleranceSchema = z.discriminatedUnion("mode", [
   z.strictObject({ mode: z.literal("absolute"), value: z.number().positive() }),
@@ -46,12 +46,27 @@ export const WorkedExampleSchema = z.strictObject({
   answer: z.string().trim().min(1).max(200),
 });
 
+export const FormulaSymbolSchema = z.strictObject({
+  symbol: z.string().trim().min(1).max(16),
+  meaning: z.string().trim().min(1).max(120),
+  unit: z.string().trim().min(1).max(40).optional(),
+});
+
+export const FormulaSchema = z.strictObject({
+  expression: z.string().trim().min(1).max(120),
+  plain: z.string().trim().min(1).max(280),
+  why: z.string().trim().min(1).max(280).optional(),
+  symbols: z.array(FormulaSymbolSchema).min(1).max(6),
+});
+
 export const ExplainScreenSchema = z.strictObject({
   ...screenBase,
   type: z.literal("explain"),
   title: z.string().trim().min(2).max(80).optional(),
-  body: z.string().trim().min(1).max(1800),
+  body: z.string().trim().min(1).max(2400),
   animation: AnimationSchema.optional(),
+  analogy: z.string().trim().min(1).max(320).optional(),
+  formula: FormulaSchema.optional(),
   keyPoints: z.array(z.string().trim().min(1).max(220)).min(1).max(5).optional(),
   workedExample: WorkedExampleSchema.optional(),
   cta: z.string().trim().min(1).max(30).optional(),

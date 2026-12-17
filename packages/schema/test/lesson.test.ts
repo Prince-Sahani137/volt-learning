@@ -119,7 +119,7 @@ describe("explain screens", () => {
   });
 
   it("limits body length and key point count", () => {
-    expect(LessonSchema.safeParse(withScreen({ id: "long-body", type: "explain", body: "x".repeat(1801) })).success).toBe(false);
+    expect(LessonSchema.safeParse(withScreen({ id: "long-body", type: "explain", body: "x".repeat(2401) })).success).toBe(false);
     expect(
       LessonSchema.safeParse(
         withScreen({ id: "too-many-points", type: "explain", body: "Body.", keyPoints: ["a", "b", "c", "d", "e", "f"] }),
@@ -166,6 +166,51 @@ describe("animation schema", () => {
   it("covers every animation kind with a registered component", async () => {
     const { ANIMATION_KINDS } = await import("../src/animations");
     expect(ANIMATION_KINDS.length).toBe(18);
+  });
+});
+
+describe("kid-friendly explanation fields", () => {
+  it("accepts an analogy and a formula with symbols", () => {
+    const screen = {
+      id: "explained",
+      type: "explain",
+      body: "Body.",
+      analogy: "Current is like water flowing through a pipe.",
+      formula: {
+        expression: "I = Q / t",
+        plain: "Current is the amount of charge that flows past a point each second.",
+        why: "More charge in the same time means a bigger current.",
+        symbols: [
+          { symbol: "I", meaning: "current", unit: "ampere (A)" },
+          { symbol: "Q", meaning: "charge passing the point", unit: "coulomb (C)" },
+          { symbol: "t", meaning: "time taken", unit: "second (s)" },
+        ],
+      },
+    };
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+  });
+
+  it("rejects formulas without symbols or with unknown keys", () => {
+    expect(
+      LessonSchema.safeParse(
+        withScreen({
+          id: "no-symbols",
+          type: "explain",
+          body: "Body.",
+          formula: { expression: "I = Q/t", plain: "Current is charge per second.", symbols: [] },
+        }),
+      ).success,
+    ).toBe(false);
+    expect(
+      LessonSchema.safeParse(
+        withScreen({ id: "empty-meaning", type: "explain", body: "Body.", formula: { expression: "V = IR", plain: "Voltage.", symbols: [{ symbol: "V", meaning: "  " }] } }),
+      ).success,
+    ).toBe(false);
+    expect(
+      LessonSchema.safeParse(
+        withScreen({ id: "extra-formula-key", type: "explain", body: "Body.", formula: { expression: "V = IR", plain: "Voltage.", symbols: [{ symbol: "V", meaning: "voltage" }], mnemonic: "x" } }),
+      ).success,
+    ).toBe(false);
   });
 });
 
@@ -466,6 +511,8 @@ describe("sample content", () => {
       for (const screen of explains) {
         expect(Boolean(screen.animation), `${file} explain screen ${screen.id} needs an animation`).toBe(true);
       }
+      expect(explains.some((screen) => Boolean(screen.formula)), `${file} needs at least one explained formula`).toBe(true);
+      expect(explains.filter((screen) => Boolean(screen.analogy)).length, `${file} needs at least two everyday analogies`).toBeGreaterThanOrEqual(2);
     }
   });
 });

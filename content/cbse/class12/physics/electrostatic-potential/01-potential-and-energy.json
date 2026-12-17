@@ -12,9 +12,9 @@
     {
       "id": "what-potential-means",
       "type": "explain",
-      "say": "A ball rolls downhill without anyone pushing it. Electric potential is the 'height' that charges roll down.",
+      "say": "Lift a ball and it stores energy. Electric charge also has a kind of height, called electric potential.",
       "title": "Electric potential: height for charge",
-      "body": "Lift a ball and it stores energy; release it and gravity does work as it falls. Electric charges behave in a similar way. Around any charge distribution there is an electric potential, a kind of electrical height. A positive charge tends to move from high potential to low potential, just as the ball rolls from high ground to low ground.\n\nThe potential V at a point is defined as the work done by an external agent in bringing a unit positive charge from infinity to that point without accelerating it. We take the potential at infinity as zero. In symbols, V = W/q, where W is the work in joules and q the charge in coulombs. The SI unit is the volt (V): 1 V = 1 J/C.\n\nPotential is a scalar, not a vector. It has a sign and a size but no direction, so potentials from several charges add like ordinary numbers. That makes potential much easier to combine than the electric field.",
+      "body": "Lift a ball above the ground and it stores energy. Let it go and gravity pulls it down, turning that stored energy into motion. Electric charges behave in a similar way. Around charges there is a kind of electrical height called electric potential. A positive charge naturally moves from high potential to low potential, just as a ball rolls from high ground to low ground.\n\nWe measure electric potential at a point by the work needed to bring a unit positive charge (a +1 C test charge) from very far away (infinity) to that point, without speeding it up. We treat the potential at infinity as zero. In symbols, V = W / q, where W is the work done in joules and q is the charge in coulombs. The unit of potential is the volt (V), and 1 V = 1 J/C: one joule of work per coulomb of charge.\n\nPotential is a scalar. That is a fancy word meaning it has a size and a plus or minus sign, but no direction. So when several charges are present, we can just add their potentials like ordinary numbers. That makes potential much easier to add than electric field.",
       "keyPoints": [
         "Potential is work per unit charge: V = W/q, measured in volts (1 V = 1 J/C).",
         "Zero potential is taken at infinity.",
@@ -23,14 +23,37 @@
       "animation": {
         "kind": "potentialHill",
         "caption": "Positive charge rolls from high potential to low; lifting it uphill needs work."
-      }
+      },
+      "formula": {
+        "expression": "V = W / q",
+        "plain": "Electric potential at a point is the work done to bring charge there, divided by the amount of charge brought.",
+        "why": "If each coulomb needs twice as much work to reach a point, the potential at that point is twice as high.",
+        "symbols": [
+          {
+            "symbol": "V",
+            "meaning": "electric potential at a point",
+            "unit": "volt (V)"
+          },
+          {
+            "symbol": "W",
+            "meaning": "work done in bringing the charge there",
+            "unit": "joule (J)"
+          },
+          {
+            "symbol": "q",
+            "meaning": "charge brought in",
+            "unit": "coulomb (C)"
+          }
+        ]
+      },
+      "analogy": "Think of a hill. Electric potential is like the height on the hill. A positive charge is like a ball that rolls down to lower height. Lifting a charge up the hill means doing work on it; letting it roll down releases energy."
     },
     {
       "id": "potential-of-a-point-charge",
       "type": "explain",
-      "say": "For a point charge, potential falls as 1/r — not as 1/r² like the field.",
+      "say": "Around a single charge the potential fades with distance. Twice as far away means half the potential.",
       "title": "Potential of a point charge",
-      "body": "Carrying a test charge in from infinity against the field of a point charge Q gives the potential\n\nV = kQ/r,\n\nwhere r is the distance from the charge and k = 1/(4πε₀) ≈ 9 × 10⁹ N m² C⁻². The derivation integrates the field, which is why the power of r changes: the field falls as 1/r², but its integral falls as 1/r.\n\nSigns matter. A positive charge gives positive potential everywhere around it; a negative charge gives negative potential. Potential is zero only at infinity for a single charge. Doubling the distance halves the potential, whereas doubling the distance quarters the field.\n\nThe unit check is useful: kQ/r has units (N m²/C²)(C)/m = N m/C = J/C = V.",
+      "body": "Put a single point charge Q in empty space. Around it there is an electric field, and also an electric potential. To find the potential at a distance r from the charge, imagine bringing a +1 C test charge slowly in from infinity. The work needed per coulomb is the potential, and it comes out to V = kQ/r.\n\nThe letter k is a constant: k = 1/(4πε₀), about 9 × 10⁹ N m²/C². This number is just a fixed part of nature, like the strength of gravity. Here r is the distance from the charge, in metres. When you double the distance, the potential divides by two. Compare that with the field, which divides by four when you double the distance.\n\nSigns are important. A positive charge gives positive potential everywhere around it; a negative charge gives negative potential everywhere around it. For one charge, the potential is zero only at infinity. Check the units: kQ/r has units (N m²/C²)(C)/m = N m/C = J/C = V, which matches.",
       "keyPoints": [
         "V = kQ/r for a point charge, measured in volts.",
         "Potential falls as 1/r, while the field falls as 1/r².",
@@ -51,7 +74,35 @@
       "animation": {
         "kind": "fieldLines",
         "caption": "Potential falls with distance like 1/r; field lines point downhill in potential."
-      }
+      },
+      "formula": {
+        "expression": "V = k Q / r",
+        "plain": "The potential at a distance r from a point charge Q equals the constant k times the charge, divided by the distance.",
+        "why": "Each step closer to the charge fights a slightly stronger push. Adding up those pushes along the path makes the potential fall as 1/r instead of 1/r².",
+        "symbols": [
+          {
+            "symbol": "V",
+            "meaning": "electric potential at distance r from the charge",
+            "unit": "volt (V)"
+          },
+          {
+            "symbol": "k",
+            "meaning": "Coulomb constant, 1/(4πε₀), about 9 × 10⁹ N m²/C²",
+            "unit": "N m²/C²"
+          },
+          {
+            "symbol": "Q",
+            "meaning": "the source charge making the potential",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "r",
+            "meaning": "distance from the charge to the point",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of walking down a long smooth slide. Twice as far along the slide, the height is half as much. Around a point charge the electrical height fades in the same gentle way as you move away."
     },
     {
       "id": "find-9kv",
@@ -113,9 +164,9 @@
     {
       "id": "adding-potentials",
       "type": "explain",
-      "say": "Because potential is a scalar, you simply add the numbers — signs included.",
+      "say": "Potentials are just numbers with signs, so adding them is simple. Equipotential surfaces show all points at the same height.",
       "title": "Adding potentials and equipotentials",
-      "body": "At any point, the total potential is the sum of the potentials from each charge: V = kq₁/r₁ + kq₂/r₂ + … Each term carries the sign of its charge, so a positive and a negative contribution can cancel. This is far simpler than adding fields, where directions must be handled.\n\nA surface on which every point has the same potential is called an equipotential surface. For a single point charge the equipotentials are concentric spheres. No work is done in moving a charge along an equipotential, because there is no change in potential. Equipotential surfaces are always perpendicular to the field lines: if the field had a component along an equipotential, work would be done and the potential would change.\n\nFor two equal and opposite charges, the plane midway between them is at zero potential, yet the field there is not zero. Zero potential and zero field are independent statements.",
+      "body": "If there are several charges, the total potential at any point is simply the sum of the potentials each charge would make on its own: V = kq₁/r₁ + kq₂/r₂ + ... Each term keeps the sign of its charge, so a positive and a negative part can cancel. We do not need to worry about directions, because potential is a scalar.\n\nA surface on which every point has the same potential is called an equipotential surface. For a single point charge it is a sphere around the charge. If a charge moves along an equipotential surface, its potential does not change, so no work is done. That is why equipotential surfaces are always at right angles to electric field lines: if the field had a push along the surface, moving along it would require work.\n\nFor two equal and opposite charges, the flat plane halfway between them is at zero potential. But the electric field there is not zero. Zero potential and zero field are separate ideas: potential is about energy per charge, field is about push per charge.",
       "keyPoints": [
         "Add potentials as signed scalars: V = Σ kqᵢ/rᵢ.",
         "Equipotential surfaces are perpendicular to field lines; no work is done along them.",
@@ -124,7 +175,45 @@
       "animation": {
         "kind": "potentialHill",
         "caption": "Potentials are scalars: just add the numbers with their signs."
-      }
+      },
+      "formula": {
+        "expression": "V = kq₁/r₁ + kq₂/r₂ + ...",
+        "plain": "The total potential is the sum of k times charge divided by distance for every charge present.",
+        "why": "Potential is a scalar with a sign, so each charge simply adds its contribution like ordinary numbers; a negative charge adds a negative amount.",
+        "symbols": [
+          {
+            "symbol": "V",
+            "meaning": "total electric potential at the point",
+            "unit": "volt (V)"
+          },
+          {
+            "symbol": "k",
+            "meaning": "Coulomb constant, about 9 × 10⁹ N m²/C²",
+            "unit": "N m²/C²"
+          },
+          {
+            "symbol": "q₁",
+            "meaning": "first charge",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "r₁",
+            "meaning": "distance from the first charge",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "q₂",
+            "meaning": "second charge",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "r₂",
+            "meaning": "distance from the second charge",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Imagine counting pocket money from two friends. One gives you 50 coins and another takes back 20 coins. You just combine the numbers with their signs: 50 − 20 = 30. Potentials from charges combine the same way."
     },
     {
       "id": "potential-at-30cm",
@@ -181,9 +270,9 @@
     {
       "id": "potential-energy",
       "type": "explain",
-      "say": "Multiply potential by the charge you place there, and you have potential energy.",
+      "say": "If you know the potential at a point, the energy of a charge placed there is easy: just multiply by its charge.",
       "title": "Potential energy and work",
-      "body": "A charge q placed at a point where the potential is V has electric potential energy U = qV. For two point charges, U = kq₁q₂/r. The unit is the joule (J).\n\nPotential energy is what actually drives motion. A positive charge released in a field accelerates towards lower potential, losing U and gaining kinetic energy. A negative charge does the opposite: it accelerates towards higher potential. If only the electric force acts, the decrease in potential energy equals the gain in kinetic energy.\n\nWhen a charge moves between two points with potentials V₁ and V₂, the work done by the field is q(V₁ − V₂), and the work done by an external agent in moving it slowly is q(V₂ − V₁). Moving a charge along an equipotential needs no work at all. These sign conventions are where most exam errors occur, so always ask which agent is doing the work.",
+      "body": "A charge q sitting at a point where the potential is V has electric potential energy U = qV. Potential energy is stored energy that can turn into motion or do work later. Its unit is the joule (J).\n\nPotential energy is what actually makes charges move. A positive charge released in an electric field speeds up towards lower potential, losing potential energy and gaining kinetic energy (energy of motion). A negative charge does the opposite: it speeds up towards higher potential. If only the electric force acts, the loss in potential energy equals the gain in kinetic energy.\n\nWhen a charge q moves between two points with potentials V₁ and V₂, the work done by the electric field is q(V₁ − V₂). The work done by an outside agent moving the charge slowly is q(V₂ − V₁). Moving along an equipotential needs no work at all. Always ask which force is doing the work: the field or the outside agent?",
       "keyPoints": [
         "U = qV for a charge at potential V; U = kq₁q₂/r for two point charges.",
         "Positive charges move to lower V, negative charges to higher V.",
@@ -204,7 +293,30 @@
       "animation": {
         "kind": "potentialHill",
         "caption": "Moving a charge along an equipotential needs no work; moving across one needs work."
-      }
+      },
+      "formula": {
+        "expression": "U = q V",
+        "plain": "The electric potential energy of a charge equals the charge multiplied by the electric potential at that point.",
+        "why": "Doubling the charge or doubling the potential doubles the stored energy, just as doubling the weight or the height doubles the energy of a lifted bag.",
+        "symbols": [
+          {
+            "symbol": "U",
+            "meaning": "electric potential energy",
+            "unit": "joule (J)"
+          },
+          {
+            "symbol": "q",
+            "meaning": "charge placed at the point",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "V",
+            "meaning": "electric potential at that point",
+            "unit": "volt (V)"
+          }
+        ]
+      },
+      "analogy": "Think of a water tank on a roof. The amount of water is like the charge q, the height of the roof is like the potential V, and the stored energy depends on both. Twice the water or twice the height means twice the stored energy."
     },
     {
       "id": "which-way",
@@ -286,6 +398,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: introduces potential as electrical height with the volt defined from work, derives V = kQ/r, adds worked examples on potential and work, then practises with the potential probe."
+    "notes": "Kid-friendly rebuild: starts from everyday examples, explains every term and formula symbol by symbol with analogies, then steps through worked examples before practice."
   }
 }

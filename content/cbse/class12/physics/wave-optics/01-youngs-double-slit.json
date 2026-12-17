@@ -12,9 +12,9 @@
     {
       "id": "two-slits-many-stripes",
       "type": "explain",
-      "say": "Shine one colour through two narrow slits and you get many stripes. Let's see why.",
+      "say": "Shine one colour of light through two thin slits and you get a row of bright and dark stripes. That was Young's big clue that light is a wave.",
       "title": "Two slits, many stripes",
-      "body": "Light is a wave: an oscillation that carries energy from place to place. The wavelength λ is the distance from one crest to the next. For visible light λ is between about 400 nm and 700 nm, where 1 nm = 10⁻⁹ m. A ray is simply a line showing the direction the wave travels.\n\nIn 1801 Thomas Young let a single colour of light fall on two very narrow slits a small distance d apart, then looked at a screen a distance D beyond them. Instead of two bright lines, he saw a row of evenly spaced bright and dark bands called fringes.\n\nThe pattern is not made by light bouncing off the slit edges. It comes from the two waves overlapping on the screen and adding or cancelling. This lesson works out how the spacing of the fringes depends on λ, d and D.",
+      "body": "Light is a wave. A wave is a travelling wobble that carries energy from one place to another. The wavelength, written λ (say lambda), is the distance from one crest to the next. For visible light λ is between about 400 nanometres and 700 nanometres, where 1 nm = 10⁻⁹ m. That is far smaller than a hair.\n\nIn 1801 Thomas Young let a single colour of light fall on two very narrow slits a small distance d apart. He put a screen a distance D beyond them and expected two bright lines, one behind each slit. Instead he saw a whole row of evenly spaced bright and dark bands. We call them fringes.\n\nThe bands are not caused by light scraping the edges of the slits. They appear because the two waves from the two slits overlap on the screen and add or cancel. This adding of waves is called superposition, and it is the strongest proof that light behaves as a wave.\n\nThis lesson works out how far apart the fringes are, and what that tells us about the wavelength, the slit spacing and the screen distance.",
       "keyPoints": [
         "Light is a wave with wavelength λ; visible λ is roughly 400–700 nm.",
         "Two narrow slits produce alternating bright and dark fringes on a screen.",
@@ -23,14 +23,15 @@
       "animation": {
         "kind": "doubleSlit",
         "caption": "Two slits split one wave into two, overlapping to make bright and dark fringes."
-      }
+      },
+      "analogy": "Think of dropping two stones into a still pond. Where the two sets of ripples cross, some places build a tall wave and some stay almost flat. Light does exactly the same on the screen."
     },
     {
       "id": "path-difference",
       "type": "explain",
-      "say": "Waves that arrive in step add to brightness; waves that arrive out of step cancel.",
+      "say": "Waves that arrive in step make a bright spot. Waves that arrive exactly out of step cancel and make a dark spot.",
       "title": "In step, out of step: path difference",
-      "body": "Two waves that meet at a point add. If a crest meets a crest, they reinforce: constructive interference, and the point is bright. If a crest meets a trough, they cancel: destructive interference, and the point is dark. This adding of waves is called superposition.\n\nWhat decides whether they are in step is the path difference Δ: the extra distance one wave travels compared with the other. If Δ = 0, λ, 2λ, … (a whole number of wavelengths, nλ), the waves arrive in step and the point is bright. If Δ = λ/2, 3λ/2, … ((n + ½)λ), they arrive exactly out of step and the point is dark.\n\nFor a steady pattern the two sources must be coherent: same frequency and a constant phase difference. In Young's experiment this is arranged by taking one source and splitting it with the double slit. Monochromatic means a single wavelength, so each colour would make its own pattern.",
+      "body": "When two waves meet at the same point, their heights add. If a crest meets a crest, the result is a bigger crest: the point is bright. This is called constructive interference. If a crest meets a trough, they cancel: the point is dark. This is destructive interference.\n\nWhat decides which happens? The extra distance one wave has to travel compared with the other. That extra distance is called the path difference, written Δ (say delta). If Δ is a whole number of wavelengths, 0, λ, 2λ and so on, the waves arrive in step and you get a bright fringe. If Δ is a half, one and a half, or any odd number of half wavelengths, they arrive exactly out of step and you get a dark fringe.\n\nFor a steady pattern the two sources must be coherent: same frequency, and a fixed phase difference that does not wander. Young arranged this by taking one light source and splitting it with the double slit. Monochromatic means a single wavelength. A lamp with several colours would give several patterns overlapping, each colour with its own spacing.",
       "keyPoints": [
         "Constructive interference: Δ = nλ, giving a bright fringe.",
         "Destructive interference: Δ = (n + ½)λ, giving a dark fringe.",
@@ -39,7 +40,30 @@
       "animation": {
         "kind": "doubleSlit",
         "caption": "Bright fringes appear where the path difference is nλ; dark where it is (n+½)λ."
-      }
+      },
+      "formula": {
+        "expression": "Δ = nλ (bright)      Δ = (n + ½)λ (dark)",
+        "plain": "A bright fringe appears when the path difference is a whole number of wavelengths. A dark fringe appears when it is an odd number of half wavelengths.",
+        "why": "Waves arriving crest to crest add up. Waves arriving crest to trough cancel. The path difference decides which one happens.",
+        "symbols": [
+          {
+            "symbol": "Δ",
+            "meaning": "path difference: the extra distance one wave travels",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "n",
+            "meaning": "any whole number: 0, 1, 2, 3, ...",
+            "unit": "no unit"
+          },
+          {
+            "symbol": "λ",
+            "meaning": "wavelength of the light",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of two friends walking to the same bench. If they take steps of exactly the same length, they arrive in step. If one takes half a step more, they arrive out of step, one foot forward while the other is back."
     },
     {
       "id": "whole-wavelengths",
@@ -77,9 +101,9 @@
     {
       "id": "fringe-formula",
       "type": "explain",
-      "say": "The fringe spacing follows from geometry: β = λD/d, once all three lengths are in the same unit.",
+      "say": "The spacing between the stripes follows a simple rule: β = λD/d. Longer wavelength or farther screen means wider stripes. A wider gap between slits means narrower stripes.",
       "title": "From geometry to the fringe width",
-      "body": "Label the two slits S₁ and S₂, separated by d. A point P on the screen is a distance y from the centre line, and the screen is D from the slits, with D much larger than d. The path difference is Δ = S₂P − S₁P. For small angles, drawing the geometry gives Δ ≈ d sin θ, where θ is the angle of P from the centre.\n\nBright fringes occur where Δ = nλ, so d sin θ = nλ. For small θ, sin θ ≈ tan θ = y/D, so d y/D = nλ and y = nλD/d. The distance between neighbouring bright fringes is therefore β = λD/d. Here λ, D and d must all be in the same unit (metres); then β comes out in metres.\n\nThe result assumes monochromatic coherent light, narrow slits, D ≫ d and small angles. It is the spacing between the centres of adjacent bright fringes, and also between adjacent dark fringes.",
+      "body": "Label the two slits S₁ and S₂, a distance d apart. Pick a point P on the screen, a distance y from the centre line, with the screen D away from the slits. In a real experiment D is much larger than d, often a metre against a fraction of a millimetre.\n\nThe path difference is Δ = S₂P − S₁P. A little geometry shows that for small angles Δ is approximately d sin θ, where θ is the angle from the centre line to P. Bright fringes occur where Δ = nλ, so d sin θ = nλ. For small angles, sin θ is almost the same as y/D. That gives d y/D = nλ, so y = nλD/d.\n\nThe distance between neighbouring bright fringes is therefore β = λD/d, where β is the Greek letter beta. Keep λ, D and d in the same unit, usually metres, and β comes out in metres. The same β also separates neighbouring dark fringes.\n\nThe rule assumes coherent monochromatic light, narrow slits, D much larger than d, and small angles. Inside those limits it is very accurate, and it lets you predict the pattern before you build anything.",
       "workedExample": {
         "title": "Fringe width from λ, d and D",
         "problem": "In a double-slit experiment λ = 600 nm, d = 0.30 mm and D = 1.0 m. Find the fringe width in millimetres.",
@@ -101,7 +125,35 @@
       "animation": {
         "kind": "doubleSlit",
         "caption": "Fringe width β = λD/d: wider slit spacing narrows the fringes."
-      }
+      },
+      "formula": {
+        "expression": "β = λ D / d",
+        "plain": "The fringe width equals the wavelength times the distance to the screen, divided by the spacing between the slits.",
+        "why": "A longer wavelength or a farther screen spreads the pattern out. A wider slit spacing squeezes the fringes together.",
+        "symbols": [
+          {
+            "symbol": "β",
+            "meaning": "fringe width: distance between neighbouring bright fringes",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "λ",
+            "meaning": "wavelength of the light",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "D",
+            "meaning": "distance from the slits to the screen",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "d",
+            "meaning": "spacing between the two slits",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of two people shaking a long rope. If they stand farther apart, the pattern of loops on the rope squeezes tighter. That is why a wider slit gap gives narrower fringes."
     },
     {
       "id": "fringe-2mm",
@@ -193,9 +245,9 @@
     {
       "id": "measuring-wavelength",
       "type": "explain",
-      "say": "The same formula in reverse turns a measured fringe width into a wavelength.",
+      "say": "Turn the formula around and a ruler measurement of the stripes gives you the wavelength of light.",
       "title": "Measuring a wavelength with the same formula",
-      "body": "The formula works in reverse. If you measure the fringe width β with a travelling microscope, and you know d and D, you can find the wavelength: λ = βd/D. This is how Young's experiment first measured the wavelength of light, long before lasers existed.\n\nMeasure β as the distance across several fringes divided by the number of gaps, not the width of one blurred band. That reduces the reading error. Keep every length in metres, then convert the answer to nanometres by multiplying by 10⁹.\n\nThe method is sensitive to d: a small error in the slit separation produces the same fractional error in λ. It also needs the fringes to be wide enough to measure, which is why d is made small and D large.",
+      "body": "The same formula works backwards. Measure the fringe width β with a travelling microscope, and if you know d and D, the wavelength follows: λ = βd/D. This is how Young first measured the wavelength of light, long before lasers existed.\n\nMeasure β across several fringes and divide by the number of gaps between them. For example, measure from the centre of the first bright fringe to the centre of the eleventh: that covers ten gaps, so divide by ten. One blurry stripe is hard to measure, but ten gaps give a much better answer.\n\nKeep every length in metres, then multiply by 10⁹ to report the answer in nanometres. A typical result, around 500 nm, is about one hundredth of the width of a human hair.\n\nThe method is very sensitive to d. A small error in the slit spacing produces the same fractional error in λ. It also needs the fringes to be wide enough to see, which is why d is made small and D large.",
       "workedExample": {
         "title": "Wavelength from fringe width",
         "problem": "A double slit with d = 0.20 mm gives fringes 3.0 mm apart on a screen 1.2 m away. Find the wavelength in nanometres.",
@@ -216,14 +268,42 @@
       "animation": {
         "kind": "doubleSlit",
         "caption": "Measure β, D and d, then rearrange β = λD/d for λ."
-      }
+      },
+      "formula": {
+        "expression": "λ = β d / D",
+        "plain": "The wavelength equals the measured fringe width times the slit spacing, divided by the distance to the screen.",
+        "why": "This is just the fringe-width formula rearranged to make the wavelength the subject.",
+        "symbols": [
+          {
+            "symbol": "λ",
+            "meaning": "wavelength of the light",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "β",
+            "meaning": "measured fringe width",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "d",
+            "meaning": "spacing between the two slits",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "D",
+            "meaning": "distance from the slits to the screen",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of finding the thickness of one page by measuring a whole book and dividing by the number of pages. Measuring many fringes and dividing gives a far better answer than measuring one blurry stripe."
     },
     {
       "id": "equal-spacing",
       "type": "explain",
-      "say": "Once the geometry is fixed, every bright fringe sits the same distance from the last.",
+      "say": "Every bright stripe sits the same distance from the last one, because near the centre the path difference grows steadily with distance across the screen.",
       "title": "Why the fringes are evenly spaced",
-      "body": "The even spacing is a small-angle result. Near the centre of the screen, sin θ ≈ θ ≈ y/D, so the path difference grows in direct proportion to y. Equal steps in y therefore give equal steps in path difference, and bright fringes appear at regular intervals.\n\nA clear pattern needs four things: coherent sources, monochromatic light, slits narrow enough and close enough that the fringes are wide, and overlapping beams where you look. Real slits also produce a single-slit diffraction envelope, so the fringes fade near the edges of the pattern.\n\nWith white light, each wavelength makes its own set of fringes at a different spacing. All colours have zero path difference at the centre, so the central fringe is white; the fringes on either side spread into colours, with red outermost because red has the longest wavelength.",
+      "body": "The even spacing is a small-angle result. Near the centre of the screen, sin θ is almost the same as θ, and θ is almost the same as y/D. So the path difference grows in direct proportion to the distance y along the screen. Equal steps in y therefore give equal steps in path difference, and the bright fringes land at regular intervals.\n\nA clear pattern needs four things: coherent sources, monochromatic light, slits narrow enough and close enough that the fringes are wide, and overlapping beams where you look. Real slits also produce a single-slit diffraction envelope, so the fringes fade towards the edges of the pattern.\n\nWith white light, each wavelength makes its own set of fringes at a different spacing. At the exact centre all colours have zero path difference, so the central fringe is white. On either side the colours separate, with red farthest out because red has the longest wavelength and the widest spacing.\n\nThis is why a double-slit pattern with white light looks like a white stripe with rainbow edges, while a single colour gives clean, evenly spaced stripes.",
       "keyPoints": [
         "Near the centre, path difference is proportional to distance y, so fringes are evenly spaced.",
         "Coherent, monochromatic light and suitable slit geometry are needed for a clear pattern.",
@@ -232,7 +312,8 @@
       "animation": {
         "kind": "doubleSlit",
         "caption": "For small angles the fringes are evenly spaced on the screen."
-      }
+      },
+      "analogy": "Think of evenly spaced street lamps along a straight road. Once the road is built, each lamp sits the same step from the previous one. Bright fringes behave the same way near the centre of the screen."
     },
     {
       "id": "experiment-order",
@@ -349,7 +430,7 @@
     "reviewers": [
       "Volt content team (AI-assisted self-review)"
     ],
-    "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: introduces light as a wave, superposition and path difference before the double-slit geometry, derives β = λD/d through a worked example, then uses the interference lab, a reverse-calculation example and board-pattern practice."
+    "lastReviewed": "2026-12-17",
+    "notes": "Kid-friendly rebuild: starts from everyday examples, explains every term and formula symbol by symbol with analogies, then steps through worked examples before practice."
   }
 }

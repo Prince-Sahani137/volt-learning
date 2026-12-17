@@ -12,9 +12,9 @@
     {
       "id": "choosing-a-surface",
       "type": "explain",
-      "say": "Gauss's law is always true, but it is only useful when symmetry makes the flux easy to write.",
+      "say": "Gauss's law is true for any closed surface, but to solve problems we pick a clever one where the flux is easy to calculate.",
       "title": "Choosing a Gaussian surface",
-      "body": "Gauss's law says the net flux through any closed surface equals the enclosed charge divided by ε₀: ∮E · dA = q_enclosed/ε₀. That is true for every surface, but most surfaces make the integral impossible to evaluate. To find E from the charge, we choose a closed surface — called a Gaussian surface — on which the flux becomes simple.\n\nThe trick works when E has the same magnitude everywhere on the surface and is either parallel or perpendicular to the surface normal. Then the dot product is constant and the integral collapses to E multiplied by an area. Three shapes cover the standard cases: a sphere for a point charge or charged shell, a coaxial cylinder for a line charge, and a small pillbox for a sheet or a conductor's surface.\n\nThe surface is imaginary and carries no charge. It must match the symmetry of the charge distribution: a sphere around a long line charge would not help, because E is not constant over it.",
+      "body": "Gauss's law says the net flux through any closed surface equals the enclosed charge divided by ε₀. That is true for every surface. But for most shapes, calculating the flux is very hard. To find the electric field from the charge, we invent an imaginary closed surface called a Gaussian surface. We choose its shape so that the flux calculation becomes simple.\n\nThe trick works when the electric field has the same size everywhere on our surface and is either parallel or perpendicular to the surface normal. Then the flux is just E multiplied by the area. Three shapes cover the standard cases: a sphere for a point charge or a charged spherical shell, a cylinder around a long line charge, and a small pillbox (a flat box) around a sheet of charge or a conductor's surface.\n\nThe Gaussian surface is imaginary. It carries no charge and does not disturb the field. You can choose any shape or size you like; a good choice simply makes the algebra easy.",
       "keyPoints": [
         "A Gaussian surface is an imaginary closed surface chosen to make the flux easy to calculate.",
         "Choose a surface where E is constant in size and parallel or perpendicular to the normal.",
@@ -23,14 +23,15 @@
       "animation": {
         "kind": "fluxSurface",
         "caption": "Pick a surface where the field is constant and parallel to the area vector."
-      }
+      },
+      "analogy": "Think of measuring how much rain falls on a roof. You could struggle to measure every drop on a complicated roof, or you could place a simple flat tray where rain falls evenly. A Gaussian surface is that simple tray: we choose it to make the measurement easy."
     },
     {
       "id": "field-of-a-point-charge-from-gauss",
       "type": "explain",
-      "say": "A sphere around a point charge turns Gauss's law into Coulomb's law.",
+      "say": "Put an imaginary sphere around a point charge. Gauss's law then gives the familiar 1/r² field in just a few lines.",
       "title": "The field of a point charge",
-      "body": "Surround a point charge q with a spherical Gaussian surface of radius r centred on it. By symmetry, E points radially and has the same magnitude everywhere on the sphere, so E is parallel to the outward normal at every point.\n\nThe flux integral then reduces to E times the sphere's area: ∮E · dA = E(4πr²). Gauss's law sets this equal to q/ε₀:\n\nE(4πr²) = q/ε₀, so E = q/(4πε₀r²) = kq/r².\n\nSo the inverse-square field of a point charge is a consequence of Gauss's law, not an extra assumption. The same argument works outside any uniformly charged sphere: it behaves as if all its charge were at the centre. Inside a uniformly charged thin shell, a Gaussian sphere encloses no charge, so E = 0.",
+      "body": "Surround a point charge q with an imaginary spherical Gaussian surface of radius r, centred on the charge. By symmetry, the electric field points straight outwards (or inwards if the charge is negative) and has the same size E everywhere on the sphere. At every point the field is parallel to the outward normal.\n\nSo the flux through the sphere is just E multiplied by the sphere's area: E × 4πr². Gauss's law says this equals the enclosed charge divided by ε₀: E(4πr²) = q/ε₀. Divide both sides by 4πr²: E = q/(4πε₀r²) = kq/r². We have recovered the inverse-square field of a point charge.\n\nThe same argument works outside any uniformly charged sphere: it behaves as if all its charge sat at the centre. Inside a uniformly charged thin shell, a Gaussian sphere encloses no charge, so E = 0 inside the shell.",
       "keyPoints": [
         "Flux through a sphere of radius r is E(4πr²).",
         "Gauss's law gives E = q/(4πε₀r²) = kq/r².",
@@ -52,7 +53,40 @@
       "animation": {
         "kind": "fluxSurface",
         "caption": "A sphere around a point charge: E × 4πr² = q/ε₀ gives E ∝ 1/r²."
-      }
+      },
+      "formula": {
+        "expression": "E = q / (4π ε₀ r²) = k q / r²",
+        "plain": "The electric field at distance r from a point charge q equals q divided by 4π ε₀ r², which is the same as k times q over r².",
+        "why": "Gauss's law gives E × 4πr² = q/ε₀ for a sphere of radius r. Dividing both sides by the sphere's area 4πr² leaves E = q/(4πε₀r²).",
+        "symbols": [
+          {
+            "symbol": "E",
+            "meaning": "electric field at distance r from the charge",
+            "unit": "newton per coulomb (N/C)"
+          },
+          {
+            "symbol": "q",
+            "meaning": "charge inside the Gaussian sphere",
+            "unit": "coulomb (C)"
+          },
+          {
+            "symbol": "ε₀",
+            "meaning": "permittivity of free space, 8.854 × 10⁻¹² F/m",
+            "unit": "farad per metre (F/m)"
+          },
+          {
+            "symbol": "r",
+            "meaning": "radius of the Gaussian sphere (distance from charge)",
+            "unit": "metre (m)"
+          },
+          {
+            "symbol": "k",
+            "meaning": "Coulomb constant, 1/(4πε₀)",
+            "unit": "N m²/C²"
+          }
+        ]
+      },
+      "analogy": "Think of blowing up a round balloon with a small light inside. A bigger balloon has more surface area, so each patch receives less light per unit area, but the total light passing out stays the same. Gauss's law uses the same idea."
     },
     {
       "id": "field-on-a-gaussian-sphere",
@@ -138,9 +172,9 @@
     {
       "id": "line-charge",
       "type": "explain",
-      "say": "For a long charged wire, a cylinder around it makes the flux easy to write.",
+      "say": "For a long charged wire, wrap an imaginary cylinder around it. Gauss's law gives a field that falls as 1/r.",
       "title": "Field of a line charge",
-      "body": "A long straight wire carrying charge uniformly along its length is described by its linear charge density λ, the charge per metre (unit C/m). Because the wire looks the same all along its length, E must point radially outwards from the wire and have the same size at every point on a cylinder drawn around it.\n\nTake a coaxial cylindrical Gaussian surface of radius r and length ℓ. The field is perpendicular to the curved surface and parallel to the two flat caps, so only the curved surface contributes flux: E(2πrℓ). The charge enclosed is λℓ, since a length ℓ of wire is inside. Gauss's law gives\n\nE(2πrℓ) = λℓ/ε₀, so E = λ/(2πε₀r) = 2kλ/r.\n\nThe ℓ cancels, so the answer does not depend on how long a cylinder you chose. Notice the field falls as 1/r, not 1/r²: the wire is effectively an infinite line of charge, and the exponent changes with the geometry.",
+      "body": "Take a long straight wire carrying charge evenly along its length. We describe this with the linear charge density λ (say lambda), which means charge per metre of wire, measured in coulombs per metre (C/m). Because the wire looks the same all along its length, the electric field must point straight out from the wire and have the same size at every point on an imaginary cylinder around it.\n\nDraw a cylindrical Gaussian surface of radius r and length ℓ around the wire. The field is perpendicular to the curved surface and parallel to the flat end caps. So no flux passes through the caps; flux passes only through the curved surface, whose area is 2πrℓ. The flux is E × 2πrℓ. The charge enclosed is the charge on length ℓ of wire, which is λℓ.\n\nGauss's law gives E(2πrℓ) = λℓ/ε₀. The length ℓ cancels on both sides, leaving E = λ/(2πε₀r). The field falls as 1/r, which is slower than the 1/r² of a point charge. That makes sense: a long wire is like many point charges lined up, so its field reaches farther.",
       "keyPoints": [
         "λ is charge per unit length, measured in C/m.",
         "For an infinite line charge, E = λ/(2πε₀r) = 2kλ/r.",
@@ -149,7 +183,35 @@
       "animation": {
         "kind": "fluxSurface",
         "caption": "A cylindrical Gaussian surface gives E = λ/(2πε₀r) for a line charge."
-      }
+      },
+      "formula": {
+        "expression": "E = λ / (2π ε₀ r)",
+        "plain": "The electric field at distance r from a long line charge equals the charge per metre divided by 2π ε₀ r.",
+        "why": "A cylindrical Gaussian surface gives E × 2πrℓ = λℓ/ε₀. The length ℓ cancels, leaving E proportional to 1/r.",
+        "symbols": [
+          {
+            "symbol": "E",
+            "meaning": "electric field at distance r from the wire",
+            "unit": "newton per coulomb (N/C)"
+          },
+          {
+            "symbol": "λ",
+            "meaning": "linear charge density: charge per metre of wire",
+            "unit": "coulomb per metre (C/m)"
+          },
+          {
+            "symbol": "ε₀",
+            "meaning": "permittivity of free space, 8.854 × 10⁻¹² F/m",
+            "unit": "farad per metre (F/m)"
+          },
+          {
+            "symbol": "r",
+            "meaning": "distance from the wire",
+            "unit": "metre (m)"
+          }
+        ]
+      },
+      "analogy": "Think of a long line of sprinklers all spraying water outward. Farther from the line, the spray is more spread out, but because the line is long, the fall-off is gentler than from a single sprinkler. A line charge behaves like that."
     },
     {
       "id": "field-near-line-charge",
@@ -182,9 +244,9 @@
     {
       "id": "sheet-and-conductor",
       "type": "explain",
-      "say": "A sheet gives σ/2ε₀; the surface of a conductor gives σ/ε₀. The difference is the flux through the second cap.",
+      "say": "Gauss's law handles flat sheets easily. A sheet gives a uniform field; just outside a charged conductor the field is twice as strong.",
       "title": "Sheets and conductors",
-      "body": "An infinite plane sheet carries surface charge density σ, the charge per unit area (unit C/m²). By symmetry E is perpendicular to the sheet and points away from it on both sides. A pillbox Gaussian surface with one cap on each side of the sheet has flux EA through each cap and none through the curved side, so 2EA = σA/ε₀ and E = σ/(2ε₀). This field is uniform: it does not weaken with distance.\n\nA conductor in electrostatic equilibrium is different. The field inside the metal must be zero, and excess charge sits on the outer surface. A pillbox straddling the surface has one cap inside the metal (where E = 0) and one just outside, so only EA contributes: EA = σA/ε₀, giving E = σ/ε₀ just outside. This field is perpendicular to the surface.\n\nThe factor of 2 is the classic trap. A thin sheet has field on both sides; a conductor has field only outside, so its surface field is twice as strong for the same σ.",
+      "body": "An infinite flat sheet with charge spread evenly over it has surface charge density σ (say sigma), which means charge per unit area, measured in coulombs per square metre (C/m²). By symmetry, the electric field points straight away from the sheet on both sides and has the same size everywhere. It does not get weaker with distance.\n\nDraw a pillbox: a small box with one flat cap on each side of the sheet. Flux passes through the two flat caps, each of area A, and none through the sides. Flux = 2EA. The charge enclosed is σA. Gauss's law gives 2EA = σA/ε₀, so E = σ/(2ε₀).\n\nA charged conductor is different. Inside the metal the field must be zero, and all extra charge sits on the outer surface. Put a pillbox across the surface with one cap inside the metal (where E = 0) and one cap just outside. Now only the outside cap contributes: EA = σA/ε₀, so E = σ/ε₀ just outside. The factor of 2 is the classic trap: a thin sheet has two exposed faces, while the surface of a conductor effectively has one face facing the outside field.",
       "keyPoints": [
         "For an infinite sheet, E = σ/(2ε₀), uniform on both sides.",
         "Just outside a conductor, E = σ/ε₀, perpendicular to the surface.",
@@ -205,7 +267,30 @@
       "animation": {
         "kind": "fluxSurface",
         "caption": "A pillbox around a sheet gives E = σ/2ε₀, or σ/ε₀ on a conductor."
-      }
+      },
+      "formula": {
+        "expression": "E = σ / (2ε₀)  (sheet)    E = σ / ε₀  (conductor surface)",
+        "plain": "A thin sheet makes a field σ/(2ε₀) on each side, while just outside a charged conductor the field is σ/ε₀.",
+        "why": "Flux leaves through both caps of a pillbox around a thin sheet, giving 2EA. At a conductor surface, the cap inside the metal has zero field, so only one EA contributes.",
+        "symbols": [
+          {
+            "symbol": "E",
+            "meaning": "electric field near the sheet or conductor surface",
+            "unit": "newton per coulomb (N/C)"
+          },
+          {
+            "symbol": "σ",
+            "meaning": "surface charge density: charge per unit area",
+            "unit": "coulomb per square metre (C/m²)"
+          },
+          {
+            "symbol": "ε₀",
+            "meaning": "permittivity of free space, 8.854 × 10⁻¹² F/m",
+            "unit": "farad per metre (F/m)"
+          }
+        ]
+      },
+      "analogy": "Think of a double-sided poster and a wall. A poster sends light from both sides, but a wall only has one side facing outside. A thin charged sheet exposes two faces to the field; a conductor exposes one, so its outside field is twice as strong."
     },
     {
       "id": "negative-flux",
@@ -299,6 +384,6 @@
       "Volt content team (AI-assisted self-review)"
     ],
     "lastReviewed": "2026-12-16",
-    "notes": "Rebuilt as a from-scratch lesson: explains how to choose a Gaussian surface, derives the point-charge, line-charge and sheet results with worked examples, then applies them in the radius and sign labs."
+    "notes": "Kid-friendly rebuild: starts from everyday examples, explains every term and formula symbol by symbol with analogies, then steps through worked examples before practice."
   }
 }

@@ -239,7 +239,7 @@ Animations are illustrative concept pictures, not interactive labs; widgets rema
 
 - Write in clear Indian English using NCERT symbols and SI units.
 - Numbers in scientific notation with Unicode superscripts are fine for display; numeric answers are plain JSON numbers in SI units.
-- Keep a lesson to one idea per screen, but give that idea enough room to be taught: an `explain` body can hold up to three short paragraphs (max 1800 characters), and may include `keyPoints` and a `workedExample`. These fields render as separate cards; `workedExample.steps` are shown as a numbered walkthrough.
+- Keep a lesson to one idea per screen, but give that idea enough room to be taught: an `explain` body can hold up to four short paragraphs (max 2400 characters), and may include `analogy`, `formula`, `keyPoints` and a `workedExample`. These fields render as separate cards; `formula` shows the expression, a plain-words sentence, an optional reason, and one row per symbol; `workedExample.steps` are shown as a numbered walkthrough.
 - Drafts start with `review.status: "draft"` and `reviewers: []`. The production build ships only `published` lessons; `pnpm dev` still lists drafts so authors can preview them.
 - Sources must link to official/authoritative material (e.g. NCERT). No copied textbook text, diagrams or verbatim exam questions.
 
@@ -247,10 +247,13 @@ Animations are illustrative concept pictures, not interactive labs; widgets rema
 
 Every lesson must teach a student who has not seen the topic before, not revise it. Follow this arc:
 
-1. **Start with an `explain` screen, never a cold task.** Anchor the topic in a concrete everyday phenomenon and state the question the lesson answers. Define every new word in plain language before using its symbol.
-2. **Build vocabulary and the mental model first.** Explain what the quantity means physically, its SI unit and how it is measured, using an analogy where useful. Only then write the formula and state its conditions. Every `explain` screen should also carry an `animation` (`{ kind, caption }`) chosen from the animation kinds below, so the idea is shown as well as told; captions should add a point, not repeat the body.
-3. **Show a worked example.** Derive or apply the formula with every arithmetic step written out in `workedExample`, including units.
-4. **Then practise.** Use `predict` checks after a concept is taught, `explore` labs once the student knows what the controls mean, and `numeric` questions only after a worked example. Every `screens` sequence should alternate teaching and doing.
-5. **Finish the teaching before Exam Corner.** The final `exam` screen is board-pattern practice, not the first place a method appears.
-6. **Define prerequisites in-line.** If a lesson uses a previous idea, add one plain sentence reminding the student what it means; never assume they remember it.
-7. **Use `keyPoints`** (2–4 short takeaways) on explanation screens to capture the rule that should survive after the details fade.
+Write as if the reader is a curious ten-year-old who has never heard of the topic (pace and vocabulary of an explanation to a young child, while keeping the physics board-accurate). No step may assume earlier knowledge.
+
+1. **Start with an `explain` screen, never a cold task.** Open with something the student can see or do at home (a balloon, a torch, a water tap, a bicycle, a mobile charger). Ask the question the lesson answers. Introduce every new word with "this word just means..." and a comparison to things a child knows (marbles, queues, straws, traffic, stairs).
+2. **Use short sentences and everyday words.** One idea per sentence. Prefer "push", "energy", "how much", "each second" over unexplained jargon. Math is fine when it is introduced gently; never drop a formula from the sky. Every `explain` screen carries an `animation` (`{ kind, caption }`) so the idea is shown as well as told, and at least two screens per lesson have an `analogy` card ("Think of it like this").
+3. **Explain every formula symbol by symbol.** Use the `formula` card. `expression` is the formula; `plain` says the whole formula in one simple sentence ("Current is how much charge flows past in one second"); `why` says why the relation makes sense; `symbols` lists each letter with what it means and its unit. Explain the formula's conditions and what each side means physically before asking the student to plug in numbers.
+4. **Show a worked example.** Every formula must be applied once in a `workedExample` with no arithmetic skipped: write the formula, rearrange in a separate step, substitute numbers with units, calculate, and state the answer with its unit. A `numeric` question may only appear after a worked example of that kind.
+5. **Then practise.** Use `predict` checks (2–4 simple options with per-option explanations) after a concept is taught, `explore` labs once the student knows what every slider means, and `order` drills for processes. Alternate teaching and doing.
+6. **Finish the teaching before Exam Corner.** The final `exam` screen is board-pattern practice, not the first place a method appears.
+7. **Define prerequisites in-line.** If a lesson uses a previous idea (charge, field, current, energy), add one plain sentence reminding the student what it means; never assume they remember it.
+8. **Use `keyPoints`** (2–4 short takeaways) on explanation screens to capture the one rule that should survive.
