@@ -13,6 +13,7 @@
       "id": "current-that-reverses",
       "type": "explain",
       "say": "A torch cell pushes charge one way. Wall power pushes it one way, then the other, 50 times a second. That is AC.",
+      "sayHi": "Torch cell charge ko ek hi direction me push karta hai. Wall power pehle ek taraf, phir dusri taraf, har second 50 baar. Yahi AC hai.",
       "title": "Current that keeps reversing",
       "body": "A torch cell pushes charge steadily in one direction. That is called direct current, or DC. The electricity from a wall socket behaves differently: it pushes charge forward, then pulls it back, then forward again. It does this 50 times every second in India. We say its frequency is 50 hertz (Hz). This back-and-forth flow is called alternating current, or AC.",
       "check": {
@@ -58,6 +59,7 @@
       "id": "sine-shape",
       "type": "explain",
       "say": "Draw an AC voltage against time and you get a smooth wave. One full up-and-down is a cycle.",
+      "sayHi": "AC voltage ko time ke saath draw karo toh smooth wave milti hai. Ek pura up-and-down cycle hota hai.",
       "title": "The shape of an AC cycle",
       "body": "Draw the voltage of an AC supply against time and it makes a smooth wave shape called a sine wave. At the start it is zero and rising. It reaches its biggest positive value, comes back through zero, reaches the same biggest value in the negative direction, and returns to zero. That is one complete cycle.",
       "check": {
@@ -136,6 +138,7 @@
       "id": "find-first-peak",
       "type": "explore",
       "say": "The cursor reads v = V0 sin(2πft). Slide it until the red dot sits on the first crest.",
+      "sayHi": "Cursor v = V0 sin(2πft) dikhata hai. Slide karo jab tak red dot pehli crest pe na aa jaye.",
       "prompt": "With V0 = 100 V and f = 50 Hz, move the time cursor until the instantaneous voltage reads 100 V.",
       "widget": {
         "kind": "acScope",
@@ -157,6 +160,7 @@
       "id": "why-rms",
       "type": "explain",
       "say": "An AC voltage averages to zero, yet it still heats a heater. How do we compare it fairly with DC?",
+      "sayHi": "AC voltage ka average zero hota hai, phir bhi heater garam karta hai. DC se fair compare kaise karein?",
       "title": "RMS: the DC equivalent",
       "body": "An AC voltage keeps changing sign, so its plain average over a full cycle is zero. But a heater running on AC still gets hot! An average of zero does not mean the electricity is doing nothing. Heat depends on the square of the current, and squaring makes negatives positive.",
       "check": {
@@ -229,6 +233,7 @@
       "id": "mains-rms",
       "type": "explore",
       "say": "The scope shows the peak; the meter shows the RMS. Make them agree with 220 V mains.",
+      "sayHi": "Scope peak dikhata hai; meter RMS. Inhe 220 V mains pe match karao.",
       "prompt": "Increase the peak voltage until the RMS readout shows 220 V.",
       "widget": {
         "kind": "acScope",
@@ -252,6 +257,7 @@
       "id": "rms-to-peak",
       "type": "predict",
       "say": "Use V0 = √2 V_rms. The peak is always the larger number.",
+      "sayHi": "V0 = √2 V_rms use karo. Peak hamesha bada number hota hai.",
       "prompt": "A sinusoidal supply has an RMS voltage of 100 V. What is its peak voltage?",
       "hint": "Multiply the RMS value by √2 ≈ 1.414.",
       "options": [
@@ -285,6 +291,7 @@
       "id": "reactance",
       "type": "explain",
       "say": "Coils and capacitors fight AC in different ways from resistors, and their fight depends on frequency.",
+      "sayHi": "Coil aur capacitor AC ko resistor se alag tarah se oppose karte hain, aur ye frequency pe depend karta hai.",
       "title": "Reactance: frequency-dependent opposition",
       "body": "A resistor opposes current by making charges bump into atoms, turning electrical energy into heat. A capacitor and an inductor oppose current in a different way: they store energy for a moment and give it back, so they do not usually get hot. A capacitor is two metal plates with a gap between them; it stores charge and energy in the electric field between the plates. An inductor is a coil of wire; it stores energy in the magnetic field around the coil.",
       "check": {
@@ -373,6 +380,7 @@
       "id": "instant-value",
       "type": "numeric",
       "say": "Substitute carefully into v = V0 sin(2πft), with t in seconds.",
+      "sayHi": "v = V0 sin(2πft) me dhyan se values daalo, t seconds me.",
       "prompt": "A mains supply has peak voltage 311 V and frequency 50 Hz. Find the instantaneous voltage at t = 2.5 ms.",
       "unit": "V",
       "answer": 220,
@@ -400,6 +408,7 @@
       "id": "ac-power",
       "type": "explain",
       "say": "In AC, voltage and current may not rise together. The power factor tells us how much push actually does useful work.",
+      "sayHi": "AC me voltage aur current saath nahi badhte. Power factor batata hai kitna push actually useful work karta hai.",
       "title": "Power in an AC circuit",
       "body": "Power is the energy transferred each second, measured in watts (W). In a DC circuit it is simply voltage times current, P = VI. In AC both voltage and current keep changing, so we use their RMS values and multiply by a factor called the power factor.",
       "check": {
@@ -482,6 +491,7 @@
       "id": "frequency-effect",
       "type": "predict",
       "say": "Raise the frequency and watch which reactance grows and which shrinks.",
+      "sayHi": "Frequency badhao aur dekho kaunsi reactance badhti hai aur kaunsi ghatti hai.",
       "prompt": "An inductor and a capacitor are connected to the same AC source. The frequency is increased. What happens to their reactances?",
       "hint": "X_L = 2πfL and X_C = 1/(2πfC).",
       "options": [
@@ -515,6 +525,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A concept question on average power in an AC circuit.",
+      "sayHi": "Exam Corner. AC circuit me average power ka concept question.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on power in AC circuits and the power factor."

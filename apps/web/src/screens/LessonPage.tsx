@@ -23,6 +23,7 @@ import { NumericQuestion } from "@/screens/NumericQuestion";
 import { OrderScreen } from "@/screens/OrderScreen";
 
 const FALLBACK_SAY = "Let's go — one idea at a time.";
+const FALLBACK_SAY_HI = "Chalo shuru karein — ek-ek idea karte hain.";
 
 function screenHeading(screen: Screen): string {
   switch (screen.type) {
@@ -88,6 +89,7 @@ export function LessonPage() {
   const activity = useProgressStore((state) => state.activity);
   const soundEnabled = useSettingsStore((state) => state.soundEnabled);
   const voiceEnabled = useSettingsStore((state) => state.voiceEnabled);
+  const narrationLanguage = useSettingsStore((state) => state.narrationLanguage);
   const teacherMode = useSettingsStore((state) => state.teacherMode);
   const toggleTeacherMode = useSettingsStore((state) => state.toggleTeacherMode);
 
@@ -130,16 +132,19 @@ export function LessonPage() {
     return lesson.screens.filter((screen) => Boolean(lessonProgress.screens[screen.id])).length;
   }, [lesson, lessonProgress]);
 
-  const sayText = current?.say ?? FALLBACK_SAY;
+  const sayText =
+    narrationLanguage === "hinglish"
+      ? (current?.sayHi ?? current?.say ?? FALLBACK_SAY_HI)
+      : (current?.say ?? FALLBACK_SAY);
 
-  // Volt reads each screen's line aloud, when sound + voice are on. Teacher mode is always silent.
+  // Volt reads each screen's line aloud in the chosen language. Teacher mode is always silent.
   useEffect(() => {
     if (!lesson || finished || teacherMode) return;
-    if (soundEnabled && voiceEnabled) speak(sayText);
+    if (soundEnabled && voiceEnabled) speak(sayText, narrationLanguage);
     return () => {
       stopSpeaking();
     };
-  }, [lesson, index, finished, sayText, soundEnabled, voiceEnabled, teacherMode]);
+  }, [lesson, index, finished, sayText, narrationLanguage, soundEnabled, voiceEnabled, teacherMode]);
 
   useEffect(() => {
     if (!finished) return;
@@ -230,7 +235,7 @@ export function LessonPage() {
 
   const replaySay = () => {
     unlockAudio();
-    speak(sayText);
+    speak(sayText, narrationLanguage);
   };
 
   if (error) {

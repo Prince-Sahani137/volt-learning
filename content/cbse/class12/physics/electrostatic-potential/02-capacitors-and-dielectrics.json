@@ -13,6 +13,7 @@
       "id": "what-a-capacitor-is",
       "type": "explain",
       "say": "A capacitor is two metal plates with a gap between them. It stores charge and energy in the electric field across the gap.",
+      "sayHi": "Capacitor do metal plates hain jinme gap hai. Ye gap ke electric field me charge aur energy store karta hai.",
       "title": "What a capacitor is",
       "body": "A capacitor is a simple device made of two conductors separated by an insulator. The usual form is two flat metal plates facing each other, with air or a plastic sheet between them. Connect a battery across the plates: one plate gets charge +Q and the other gets charge −Q. The battery has moved charge from one plate to the other, so the plates hold equal and opposite charges.",
       "check": {
@@ -79,6 +80,7 @@
       "id": "parallel-plate-formula",
       "type": "explain",
       "say": "For flat plates, capacitance depends on how big the plates are and how close together they are.",
+      "sayHi": "Flat plates ke liye capacitance ispe depend karti hai ki plates kitni badi hain aur kitni paas.",
       "title": "Capacitance of parallel plates",
       "body": "For two parallel plates of area A separated by a distance d, with air or vacuum between them, the capacitance is C = ε₀A/d. The Greek letter ε₀ (say epsilon nought) is a fixed number of nature: 8.854 × 10⁻¹² F/m.",
       "check": {
@@ -168,6 +170,7 @@
       "id": "double-capacitance",
       "type": "explore",
       "say": "A capacitor stores charge. Make this one about twice as good at it.",
+      "sayHi": "Capacitor charge store karta hai. Isko charge store karne me lagbhag double accha banao.",
       "prompt": "Make the capacitance about 177 pF. There is more than one way, but start by halving the gap between the plates.",
       "widget": {
         "kind": "capacitorLab",
@@ -193,6 +196,7 @@
       "id": "pull-plates-apart",
       "type": "predict",
       "say": "The battery stays connected, so V is fixed.",
+      "sayHi": "Battery connected hai, toh V fixed hai.",
       "prompt": "With the battery still connected, you pull the plates twice as far apart. What happens to the capacitance and the charge stored?",
       "hint": "With V fixed, use Q = CV.",
       "options": [
@@ -226,6 +230,7 @@
       "id": "q-equals-cv",
       "type": "explain",
       "say": "Whether the battery stays connected or not changes what happens when you change the capacitor.",
+      "sayHi": "Battery connected rahe ya na rahe, ye badalta hai ki capacitor badalne pe kya hota hai.",
       "title": "Charge, voltage and the battery",
       "body": "Once you know a capacitor's capacitance, the charge it stores at a given voltage is Q = CV. For example, a 100 pF capacitor connected to 12 V holds only 1.2 × 10⁻⁹ C of charge. That is tiny, but it can still give a quick burst of current.",
       "check": {
@@ -305,6 +310,7 @@
       "id": "charge-to-1771",
       "type": "explore",
       "say": "Now set the charge instead of the capacitance.",
+      "sayHi": "Ab capacitance ke bajaye charge set karo.",
       "prompt": "Charge the capacitor to 1771 pC. Keep the battery connected and change the plates or the dielectric. Two different settings can get you there.",
       "widget": {
         "kind": "capacitorLab",
@@ -330,6 +336,7 @@
       "id": "plate-area-numeric",
       "type": "numeric",
       "say": "Keep the units straight: metres, then picofarads.",
+      "sayHi": "Units seedhe rakho: pehle metres, phir picofarads.",
       "prompt": "A parallel-plate capacitor has plate area 0.010 m² and plate separation 1.0 mm, with air between the plates. Find its capacitance in picofarads. Use ε₀ = 8.854 × 10⁻¹² F m⁻¹.",
       "unit": "pF",
       "answer": 88.5,
@@ -357,6 +364,7 @@
       "id": "dielectrics",
       "type": "explain",
       "say": "A dielectric is an insulator placed between the plates. It makes the capacitor store more charge at the same voltage.",
+      "sayHi": "Dielectric ek insulator hai jo plates ke beech rakha jata hai. Ye same voltage pe capacitor ko zyada charge store karwata hai.",
       "title": "Dielectrics",
       "body": "A dielectric is an insulating material placed between the capacitor plates, such as plastic, glass or mica. Its molecules are tiny dipoles: they have a positive end and a negative end. When placed in the electric field between the plates, the molecules turn so that their positive ends lean towards the negative plate and their negative ends lean towards the positive plate.",
       "check": {
@@ -423,6 +431,7 @@
       "id": "insert-dielectric",
       "type": "predict",
       "say": "A dielectric is an insulator that polarises inside the gap.",
+      "sayHi": "Dielectric ek insulator hai jo gap ke andar polarise hota hai.",
       "prompt": "A dielectric with K = 3 fills the gap while the battery stays connected. What happens?",
       "hint": "The battery keeps V fixed. A dielectric multiplies C by K.",
       "options": [
@@ -456,6 +465,7 @@
       "id": "stored-energy",
       "type": "explain",
       "say": "Charging a capacitor stores energy. The formula has a half because the voltage grows as the charge builds.",
+      "sayHi": "Capacitor charge karna energy store karta hai. Formula me half isliye hai kyunki charge badhne ke saath voltage bhi badhta hai.",
       "title": "Energy stored in a capacitor",
       "body": "Charging a capacitor is like filling a tank with water. The first bit of charge is easy to push on. As more charge builds on the plates, the voltage rises, so each extra bit of charge must be pushed against a bigger voltage. Adding up all that work gives the energy stored in the capacitor.",
       "check": {
@@ -539,6 +549,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Board-pattern question - no hints unless you need them.",
+      "sayHi": "Exam Corner. Board-pattern question — hints tabhi jab zarurat ho.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on energy stored in a capacitor."

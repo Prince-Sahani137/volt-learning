@@ -13,6 +13,7 @@
       "id": "flux-through-a-closed-surface",
       "type": "explain",
       "say": "Imagine a balloon around a charge. Every field line leaving the charge must cross the balloon. The total flux does not depend on the balloon size.",
+      "sayHi": "Charge ke aas-paas balloon imagine karo. Charge se nikalne wali har field line balloon ko cross karegi. Total flux balloon ke size pe depend nahi karta.",
       "title": "Net flux through a closed surface",
       "body": "In the last lesson we learned that electric flux counts the field lines passing through a surface. Now close the surface up into a bag, like an imaginary balloon. Put a positive charge inside it. Every field line that leaves the charge must cross the balloon once on its way out.",
       "check": {
@@ -57,6 +58,7 @@
       "id": "gauss-law-statement",
       "type": "explain",
       "say": "Gauss's law says the net flux out of any closed surface equals the charge inside divided by ε₀.",
+      "sayHi": "Gauss's law kehta hai kisi bhi closed surface se net flux bahar = andar ka charge / ε₀.",
       "title": "Gauss's law",
       "body": "Gauss's law states that the total electric flux through any closed surface equals the net charge trapped inside, divided by ε₀. In symbols, flux_net = q_enclosed / ε₀. The constant ε₀ (say epsilon nought) is called the permittivity of free space and has the value 8.854 × 10⁻¹² F/m. It is tied to the Coulomb constant by k = 1/(4πε₀), about 9 × 10⁹ N m²/C².",
       "check": {
@@ -135,6 +137,7 @@
       "id": "bigger-surface",
       "type": "predict",
       "say": "Double the enclosed charge and make the surface bigger. Predict the new flux first.",
+      "sayHi": "Enclosed charge double karo aur surface bada karo. Pehle naya flux predict karo.",
       "prompt": "A closed surface encloses a charge q and the flux through it is Φ. If the enclosed charge is doubled and the surface is replaced by a larger one of twice the area, the new flux is:",
       "hint": "Does Gauss's law mention the area of the surface anywhere?",
       "options": [
@@ -168,6 +171,7 @@
       "id": "enclose-the-charge",
       "type": "explore",
       "say": "Drag the charge inside the closed surface. Watch the flux jump.",
+      "sayHi": "Charge ko closed surface ke andar drag karo. Flux ko jump karte dekho.",
       "prompt": "A +2 nC charge sits outside a spherical Gaussian surface. Move it inside and see what the flux becomes.",
       "widget": {
         "kind": "gaussSheet",
@@ -189,6 +193,7 @@
       "id": "flux-enclosed-charge",
       "type": "numeric",
       "say": "Try Gauss's law with numbers. Convert nanocoulombs to coulombs first.",
+      "sayHi": "Gauss's law numbers ke saath try karo. Pehle nanocoulombs ko coulombs me badlo.",
       "prompt": "A closed surface encloses a net charge of +5 nC. Find the net electric flux through the surface. Take ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻².",
       "unit": "N m²/C",
       "answer": 565,
@@ -217,6 +222,7 @@
       "id": "why-outside-charges-dont-count",
       "type": "explain",
       "say": "A charge outside a box sends field lines in through one side and out through another. The two effects cancel.",
+      "sayHi": "Box ke bahar wala charge field lines ek side se andar aur dusri se bahar bhejta hai. Dono effects cancel ho jate hain.",
       "title": "Why outside charges do not count",
       "body": "Put a charged object just outside a closed box. Its electric field lines pass through the box. Some lines enter through one face and leave through another face. Each entering line contributes negative flux, and each leaving line contributes positive flux of the same size. The two cancel exactly. So a charge outside the box adds zero net flux.",
       "check": {
@@ -261,6 +267,7 @@
       "id": "remove-the-charge",
       "type": "explore",
       "say": "The charge is inside. Drag it out without touching the surface.",
+      "sayHi": "Charge andar hai. Surface ko touch kiye bina use bahar drag karo.",
       "prompt": "A +3 nC charge is enclosed by the Gaussian surface. Move the charge outside and watch the net flux.",
       "widget": {
         "kind": "gaussSheet",
@@ -282,6 +289,7 @@
       "id": "charge-outside-box",
       "type": "predict",
       "say": "A charge sits just outside a closed box. What net flux does the box feel?",
+      "sayHi": "Ek charge closed box ke just bahar hai. Box net kitna flux feel karta hai?",
       "prompt": "A point charge q is kept just outside a closed box. What is the net electric flux through the box?",
       "hint": "Do any field lines start or end inside the box?",
       "options": [
@@ -315,6 +323,7 @@
       "id": "zero-flux-not-zero-field",
       "type": "explain",
       "say": "Zero net flux does not mean zero electric field. A surface holding +3 nC and −3 nC has zero net flux, but a field still exists around it.",
+      "sayHi": "Zero net flux ka matlab zero electric field nahi. +3 nC aur −3 nC wali surface ka net flux zero hai, par aas-paas field phir bhi hai.",
       "title": "Zero flux is not zero field",
       "body": "Add up the charges inside a closed surface with their signs. If a surface encloses +3 nC and −3 nC, the net enclosed charge is zero, so Gauss's law says the net flux is zero. But that does not mean the electric field is zero everywhere. Field lines still leave the +3 nC charge and end on the −3 nC charge. Positive and negative fluxes cancel out in the total.",
       "check": {
@@ -359,6 +368,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Use the net enclosed charge, signs included.",
+      "sayHi": "Exam Corner. Net enclosed charge use karo, signs ke saath.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Gauss's law and net enclosed charge."

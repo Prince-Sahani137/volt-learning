@@ -34,7 +34,7 @@ XP, streaks and badges are computed by the player — they are **not** fields in
 
 ## Common screen fields
 
-Every screen has `id` (kebab-case, unique in the lesson) and an optional `say` — Volt's speech bubble line (max 220 chars). If `say` is omitted the player may read the prompt instead.
+Every screen has `id` (kebab-case, unique in the lesson), an optional `say` — Volt's speech bubble line in English (max 260 chars) — and an optional `sayHi`, the same line in **Hinglish** (Roman-script Hindi mixed with English physics terms, max 320 chars, never Devanagari). The player has an EN/HI narration toggle: both the speech bubble text and the spoken voice follow it, and the preference is saved locally. Every screen in the corpus ships both `say` and `sayHi`.
 
 ## Screen types
 
@@ -249,6 +249,7 @@ Animations are narrated concept pictures, not interactive labs; widgets remain t
 Each chapter has a short introduction that sits before Lesson 1 and assumes the reader knows nothing yet. It is a separate JSON file under `content/introductions/<board>-<class>-<subject>-<chapter>.json` and is validated by `ChapterIntroSchema`:
 
 - `narration`: 2–5 long teacher-style paragraphs (read aloud in full on the intro page) that explain the topic from everyday life, name the basic quantities and give their units.
+- `narrationHi`: the same paragraphs in Roman-script Hinglish (same paragraph count, each ≤900 chars, no Devanagari). The intro page shows and reads whichever language is selected with the EN/HI toggle.
 - `animation`: one of the same animation kinds listed above (`chargeBasics` for electrostatics: protons, electrons, coulomb, attraction/repulsion, transfer and `Q = ne`).
 - `check`: a 2–4 option quick check shown right after the animated demonstration, so the introduction starts with a tap-to-answer interaction before the narration.
 - `concepts`: 4–6 basic ideas, each with a short explanation and optional `unit` and `formula`.
@@ -256,6 +257,10 @@ Each chapter has a short introduction that sits before Lesson 1 and assumes the 
 - `sources` and `review` follow the same rules as lessons.
 
 Chapter pages show a "Start here" card linking to `/intro/:introId`, which renders the animated demonstration, narration, concept cards, glossary and a button to start Lesson 1. The manifest exposes these as `intros` alongside `lessons`.
+
+## Correct-answer solution animation
+
+Whenever a student answers correctly (explain `check`, intro `check`, `predict`, `exam` MCQ or numeric, `numeric`, and `order`), the player reveals **How it's solved**: a dark stage card that pops in the answer and then animates the worked explanation one step at a time (sentence-split by `apps/web/src/lib/solution.ts`; `order` also prepends the correct sequence). It plays a soft tick per step, shows a progress bar, offers replay, honours `prefers-reduced-motion`, and reads the solution aloud in the selected EN/HI narration language. In teacher mode the solution stays hidden behind a collapsed "Reveal solution" control and is never auto-played or spoken.
 
 ## Authoring conventions
 

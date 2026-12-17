@@ -4,6 +4,7 @@ import { IdSchema } from "./primitives";
 import { TaskSchema, WidgetSchema, WIDGET_METRICS } from "./widgets";
 
 const SaySchema = z.string().trim().min(1).max(260);
+const SayHiSchema = z.string().trim().min(1).max(320);
 
 export const ToleranceSchema = z.discriminatedUnion("mode", [
   z.strictObject({ mode: z.literal("absolute"), value: z.number().positive() }),
@@ -37,6 +38,8 @@ export type CommonSlip = z.infer<typeof CommonSlipSchema>;
 const screenBase = {
   id: IdSchema,
   say: SaySchema.optional(),
+  /** Hinglish (Roman-script Hindi + English terms) narration for the same screen. */
+  sayHi: SayHiSchema.optional(),
 };
 
 export const WorkedExampleSchema = z.strictObject({

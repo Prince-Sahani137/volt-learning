@@ -13,6 +13,7 @@
       "id": "slow-fall",
       "type": "explain",
       "say": "Drop a strong magnet down a copper pipe and it drifts down like a leaf. No battery, no touching - just induction.",
+      "sayHi": "Strong magnet ko copper pipe me drop karo aur wo patte ki tarah dheere girta hai. Na battery, na touch — sirf induction.",
       "title": "The pipe that puts on the brakes",
       "body": "Drop a strong magnet through a vertical copper pipe and it falls much more slowly than a stone. Copper is not magnetic, so it does not simply attract the magnet. Something else is going on.",
       "check": {
@@ -58,6 +59,7 @@
       "id": "lenzs-law",
       "type": "explain",
       "say": "Lenz's law in one line: the coil always pushes back against the change. Approach gives repulsion; retreat gives attraction.",
+      "sayHi": "Lenz's law ek line me: coil hamesha change ke against push karti hai. Paas aao toh repulsion; door jao toh attraction.",
       "title": "Lenz's law: the coil pushes back",
       "body": "Lenz's law says: the induced current flows in the direction that opposes the change in magnetic flux. Think of a coil as a stubborn door. Push the magnet towards the coil and the coil pushes back. Pull the magnet away and the coil tries to hold on.",
       "check": {
@@ -145,6 +147,7 @@
       "id": "north-face",
       "type": "explore",
       "say": "Use the pole and motion controls. Which combination makes the near face north?",
+      "sayHi": "Pole aur motion controls use karo. Kaunsa combination near face ko north banata hai?",
       "prompt": "Choose the magnet's pole and motion so the coil's near face becomes a north pole while a current flows.",
       "widget": {
         "kind": "lenzLab",
@@ -167,6 +170,7 @@
       "id": "receding-pole",
       "type": "predict",
       "say": "The coil wants to stop the N pole from leaving.",
+      "sayHi": "Coil N pole ko door jaane se rokna chahti hai.",
       "prompt": "A magnet with its N pole facing a coil is pulled away from the coil. What polarity appears on the near face of the coil?",
       "hint": "The near face should attract the departing N pole.",
       "options": [
@@ -200,6 +204,7 @@
       "id": "south-face",
       "type": "explore",
       "say": "Now flip it. Make the near face south instead.",
+      "sayHi": "Ab flip karo. Near face ko south banao.",
       "prompt": "Change the pole, motion and speed so the coil's near face becomes a south pole while a current flows.",
       "widget": {
         "kind": "lenzLab",
@@ -222,6 +227,7 @@
       "id": "self-inductance",
       "type": "explain",
       "say": "A coil's own current makes a magnetic field through itself. Change the current and the coil pushes back on itself.",
+      "sayHi": "Coil ka apna current khud ke through magnetic field banata hai. Current badlo toh coil khud ko push back karti hai.",
       "title": "Self-inductance: a coil fights its own current",
       "body": "Every coil makes a magnetic field when current flows through it, and that field passes through the coil's own turns. If the current changes, the coil's own flux changes. By Faraday's law, the coil then induces an EMF in itself. This is called self-induction, and the EMF is a back-push that opposes the change in current.",
       "check": {
@@ -312,6 +318,7 @@
       "id": "solenoid-inductance",
       "type": "numeric",
       "say": "Use the long-solenoid formula. Convert everything to SI units first.",
+      "sayHi": "Long-solenoid formula use karo. Pehle sab kuch SI units me convert karo.",
       "prompt": "A long solenoid has 500 turns, length 0.50 m and cross-sectional area 4.0 × 10⁻⁴ m². Find its self-inductance. Use μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
       "unit": "H",
       "answer": 0.000251,
@@ -339,6 +346,7 @@
       "id": "mutual-inductance",
       "type": "explain",
       "say": "Two coils side by side: change the current in one and the other feels a push.",
+      "sayHi": "Do coils side by side: ek ka current badlo aur dusri push mehsoos karti hai.",
       "title": "Mutual inductance: two coils talking",
       "body": "Put two coils close together. When the current in coil 1 changes, its magnetic field changes, so the flux through coil 2 changes. Faraday's law then gives an EMF in coil 2, even though the two coils are not connected by wires. This is mutual induction, and the pair is said to have mutual inductance M, measured in henries.",
       "check": {
@@ -422,6 +430,7 @@
       "id": "energy-scaling",
       "type": "predict",
       "say": "Use U = ½LI². The current is squared.",
+      "sayHi": "U = ½LI² use karo. Current squared hota hai.",
       "prompt": "The current through an inductor is doubled while its inductance stays the same. What happens to the magnetic energy stored?",
       "hint": "Doubling I multiplies I² by 4.",
       "options": [
@@ -455,6 +464,7 @@
       "id": "lenz-reasoning",
       "type": "order",
       "say": "Put the reasoning steps for an induced polarity in order.",
+      "sayHi": "Induced polarity ke reasoning steps ko sahi order me lagao.",
       "prompt": "Arrange the steps for finding the polarity induced in a coil by a moving magnet.",
       "items": [
         {
@@ -487,6 +497,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A concept question on Lenz's law - think about where the energy comes from.",
+      "sayHi": "Exam Corner. Lenz's law ka concept question — socho energy kahan se aa rahi hai.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Lenz's law and conservation of energy."

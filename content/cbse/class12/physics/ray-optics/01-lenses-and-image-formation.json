@@ -13,6 +13,7 @@
       "id": "how-a-lens-makes-an-image",
       "type": "explain",
       "say": "Light bends when it enters glass or water. A lens is shaped to bend a whole bundle of rays so they meet and form an image.",
+      "sayHi": "Light glass ya water me enter karte hi bend hoti hai. Lens ko aise shape kiya jata hai ki wo poore bundle of rays ko bend karke milata hai aur image banata hai.",
       "title": "How a lens makes an image",
       "body": "Light normally travels in straight lines. A ray is just an arrow showing the direction light is moving. When light crosses from air into glass or water, it changes speed and bends at the surface. This bending is called refraction. A lens is a piece of clear material with curved surfaces, shaped so that a whole bundle of rays bends in a controlled way.",
       "check": {
@@ -57,6 +58,7 @@
       "id": "focus-and-two-kinds-of-image",
       "type": "explain",
       "say": "A lens has a focal point and focal length. Images can be real (caught on a screen) or virtual (only seen by your eye).",
+      "sayHi": "Lens ka ek focus point aur focal length hoti hai. Images real (screen pe catch ho sakti) ya virtual (sirf aankh se dikhti) ho sakti hain.",
       "title": "Focus, focal length and two kinds of image",
       "body": "The principal axis is the straight line through the centre of the lens, perpendicular to it. The point where the lens surface meets this line is the optical centre O. For a converging lens, rays parallel to the axis meet at the principal focus F on the far side. The distance from O to F is the focal length f, measured in centimetres or metres.",
       "check": {
@@ -101,6 +103,7 @@
       "id": "real-or-virtual-first-check",
       "type": "predict",
       "say": "Look through a magnifying glass at the page. Which kind of image do you see?",
+      "sayHi": "Magnifying glass se page dekho. Kaunsi image dikhti hai?",
       "prompt": "You hold a converging lens close to a page and see the letters upright and enlarged. What kind of image is the lens making?",
       "hint": "The letters are on the same side of the lens as your eye, and no screen is involved.",
       "options": [
@@ -134,6 +137,7 @@
       "id": "lens-formula",
       "type": "explain",
       "say": "The thin-lens formula links the object distance, image distance and focal length. A sign convention keeps everything consistent.",
+      "sayHi": "Thin-lens formula object distance, image distance aur focal length ko jodta hai. Sign convention sab consistent rakhta hai.",
       "title": "The thin-lens formula and sign convention",
       "body": "Measure every distance from the optical centre, along the principal axis. Use the Cartesian sign convention: distances measured in the direction the incident light travels (left to right in our diagrams) are positive. The object is on the left, so the object distance u is negative. A real image on the right has v positive; a virtual image on the left has v negative. For a converging lens f is positive; for a diverging lens f is negative.",
       "check": {
@@ -213,6 +217,7 @@
       "id": "image-15cm",
       "type": "explore",
       "say": "Use the lens lab to place the object so the image lands 15 cm past the lens.",
+      "sayHi": "Lens lab use karo aur object ko aise rakho ki image lens se 15 cm door bane.",
       "prompt": "A converging lens has f = 10 cm. Move the object until the image forms 15 cm past the lens. Watch the sign and size readouts.",
       "widget": {
         "kind": "lensLab",
@@ -236,6 +241,7 @@
       "id": "ray-rules",
       "type": "explain",
       "say": "You can find an image by drawing two or three standard rays. Where they meet is the image.",
+      "sayHi": "Do-teen standard rays draw karke image nikal sakte ho. Jahan wo milte hain wahi image hoti hai.",
       "title": "Drawing the rays",
       "body": "A ray diagram uses three standard rays drawn from the top of the object. Ray 1 travels parallel to the principal axis and, after the lens, passes through the far focus F′. Ray 2 passes through the optical centre and continues straight, undeviated. Ray 3 passes through the near focus F and leaves the lens parallel to the axis.",
       "check": {
@@ -280,6 +286,7 @@
       "id": "beyond-2f",
       "type": "predict",
       "say": "Place the object beyond 2F. Use the ray rules to predict the image.",
+      "sayHi": "Object ko 2F se bahar rakho. Ray rules se image predict karo.",
       "prompt": "An object is placed beyond 2F of a converging lens. Where does the image form?",
       "hint": "The image moves closer to the lens as the object moves farther out.",
       "options": [
@@ -313,6 +320,7 @@
       "id": "same-size",
       "type": "explore",
       "say": "Find the one placement where the image is exactly as tall as the object but upside down.",
+      "sayHi": "Wo ek placement dhoondo jahan image object ke exactly barabar ho par upside down.",
       "prompt": "Keep f = 10 cm. Move the object until the magnification is −1.00: the image is the same size as the object and inverted.",
       "widget": {
         "kind": "lensLab",
@@ -336,6 +344,7 @@
       "id": "image-18cm",
       "type": "numeric",
       "say": "Convert the words into signed distances before substituting.",
+      "sayHi": "Words ko signed distances me badlo, phir substitute karo.",
       "prompt": "A converging lens of focal length 12 cm forms a real image of an object placed 36 cm in front of it. Find the image distance in cm.",
       "unit": "cm",
       "answer": 18,
@@ -367,6 +376,7 @@
       "id": "inside-focus",
       "type": "predict",
       "say": "Move the object inside F. What do the backward extensions show?",
+      "sayHi": "Object ko F ke andar le jao. Backward extensions kya dikhati hain?",
       "prompt": "An object is placed between a converging lens and its focal point. What kind of image is formed?",
       "hint": "The refracted rays diverge; extend them backwards.",
       "options": [
@@ -400,6 +410,7 @@
       "id": "power",
       "type": "explain",
       "say": "Lens power tells us how strongly a lens bends light. It is simply 1 divided by the focal length in metres.",
+      "sayHi": "Lens power batati hai lens light ko kitna strongly bend karti hai. Ye bas 1 / focal length in metres hai.",
       "title": "Power of a lens",
       "body": "The power P of a lens measures how strongly it bends light. It is defined as P = 1/f, where f is the focal length in metres, not centimetres. The unit is the dioptre (D), and 1 D = 1 m⁻¹. A lens with f = +0.50 m has P = +2.0 D.",
       "check": {
@@ -474,6 +485,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "sayHi": "Exam Corner. Board-pattern question — pehle hints ke bina try karo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on the thin-lens formula."

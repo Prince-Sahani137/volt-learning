@@ -3,6 +3,7 @@ import { withinTolerance } from "@volt/schema";
 import { useState } from "react";
 import { ActionBar, FeedbackPanel, HintButton } from "@/components/ActionBar";
 import { Button } from "@/components/Button";
+import { SolutionReveal } from "@/components/SolutionReveal";
 import { isCloseToSlip, parseNumericInput } from "@/lib/numeric";
 import { playCorrect, playTap, playWrong } from "@/lib/sound";
 import { cn } from "@/lib/cn";
@@ -149,6 +150,10 @@ export function NumericQuestion({
         )}
       </form>
 
+      {status === "correct" && !teacherMode ? (
+        <SolutionReveal answer={`${answer}${unit ? ` ${unit}` : ""}`} explanation={explanation} />
+      ) : null}
+
       <ActionBar>
         {status === "answering" ? (
           <div className="flex items-center gap-3">
@@ -180,7 +185,7 @@ export function NumericQuestion({
           <FeedbackPanel
             tone="correct"
             title="Correct!"
-            message={explanation ?? "Well solved."}
+            message={teacherMode ? (explanation ?? "Well solved.") : undefined}
             actionLabel="Continue"
             onAction={onNext}
             xp={reward?.xpGained}

@@ -13,6 +13,7 @@
       "id": "tuning-a-radio",
       "type": "explain",
       "say": "Turn the tuning knob of an old radio and stations slide past. Inside, a simple circuit is picking one frequency.",
+      "sayHi": "Purane radio ka tuning knob ghumao toh stations slide hote hain. Andar ek simple circuit ek frequency pick karta hai.",
       "title": "Why a circuit can pick one frequency",
       "body": "Old radios have a tuning knob. As you turn it, different stations come in and out. Inside the radio there is a simple circuit called a series LCR circuit: a coil, a capacitor and a resistor joined one after another in a single loop. The aerial picks up tiny AC voltages from many stations at once, all with different frequencies.",
       "check": {
@@ -57,6 +58,7 @@
       "id": "adding-out-of-step",
       "type": "explain",
       "say": "In a series LCR circuit the voltages do not all point the same way. You have to add them like arrows at right angles.",
+      "sayHi": "Series LCR circuit me voltages ek hi direction me nahi hote. Inhe right angles wale arrows ki tarah add karna padta hai.",
       "title": "Impedance: adding the voltages correctly",
       "body": "In a series circuit the current is the same everywhere, so we use the current as our starting arrow. The resistor's voltage points along the current. The coil's voltage points 90 degrees ahead of the current, and the capacitor's voltage points 90 degrees behind. So the coil voltage and capacitor voltage pull in opposite directions along the same line, and they partly cancel.",
       "check": {
@@ -140,6 +142,7 @@
       "id": "off-resonance-current",
       "type": "explore",
       "say": "Keep the parts fixed and slide only the frequency. Watch the current fall away from its peak.",
+      "sayHi": "Parts fixed rakho aur sirf frequency slide karo. Current ko peak se girte dekho.",
       "prompt": "With R = 30 Ω, L = 0.05 H, C = 10 µF and a 120 V RMS source, adjust only the frequency until the current is 2.00 A.",
       "widget": {
         "kind": "lcrLab",
@@ -165,6 +168,7 @@
       "id": "resonance",
       "type": "explain",
       "say": "At one special frequency the coil and capacitor cancel each other out and the current becomes as big as possible.",
+      "sayHi": "Ek special frequency pe coil aur capacitor ek dusre ko cancel kar dete hain aur current max ho jata hai.",
       "title": "Resonance: when the reactances cancel",
       "body": "As you raise the frequency of the AC supply, the coil's reactance X_L grows and the capacitor's reactance X_C shrinks. Somewhere in between there is one frequency where they are exactly equal. At that frequency X_L − X_C = 0.",
       "check": {
@@ -244,6 +248,7 @@
       "id": "resonant-frequency",
       "type": "numeric",
       "say": "Use f0 = 1/(2π√(LC)) and convert microfarads to farads first.",
+      "sayHi": "f0 = 1/(2π√(LC)) use karo aur pehle microfarad ko farad me badlo.",
       "prompt": "A series LCR circuit has L = 0.10 H and C = 25 µF. Find its resonant frequency in hertz.",
       "unit": "Hz",
       "answer": 100.7,
@@ -272,6 +277,7 @@
       "id": "resonance-peak",
       "type": "explore",
       "say": "Now tune the circuit yourself until the current curve peaks at 4.00 A.",
+      "sayHi": "Ab circuit khud tune karo jab tak current curve 4.00 A pe peak na kare.",
       "prompt": "The source is 120 V RMS and R = 30 Ω. Adjust the frequency, L and C until the RMS current reaches its maximum possible value, 4.00 A.",
       "widget": {
         "kind": "lcrLab",
@@ -297,6 +303,7 @@
       "id": "resonance-phase",
       "type": "predict",
       "say": "Use the resonance condition X_L = X_C.",
+      "sayHi": "Resonance condition X_L = X_C use karo.",
       "prompt": "At resonance in a series LCR circuit, which statement is true?",
       "hint": "What happens to the net reactance when X_L = X_C?",
       "options": [
@@ -330,6 +337,7 @@
       "id": "power-factor-and-q",
       "type": "explain",
       "say": "Only the resistor uses up energy. Q tells us how sharp the resonance peak is, which is how a radio picks one station.",
+      "sayHi": "Sirf resistor energy use karta hai. Q batata hai resonance peak kitna sharp hai, radio isi se ek station pakadta hai.",
       "title": "Power factor and sharpness",
       "body": "Real power is the energy actually changed into heat or work each second. In a series LCR circuit, P = V_rms I_rms cos φ. Since V_rms cos φ = I_rms R, we can also write P = I_rms² R. Only the resistor turns energy into heat. The coil and capacitor store energy and hand it back, so they do not use it up. The power factor is cos φ = R/Z. At resonance Z = R, so cos φ = 1 and the circuit uses the largest possible power for its current.",
       "check": {
@@ -418,6 +426,7 @@
       "id": "lcr-current",
       "type": "numeric",
       "say": "Subtract the reactances; never add them.",
+      "sayHi": "Reactances ko subtract karo; kabhi add mat karo.",
       "prompt": "A series LCR circuit has R = 30 Ω, X_L = 60 Ω and X_C = 20 Ω. It is connected to a 200 V RMS source. Find the RMS current.",
       "unit": "A",
       "answer": 4,
@@ -445,6 +454,7 @@
       "id": "above-resonance",
       "type": "predict",
       "say": "Start at resonance, then raise the frequency slightly.",
+      "sayHi": "Resonance se start karo, phir frequency thodi badhao.",
       "prompt": "In a series LCR circuit the frequency is increased slightly above the resonant frequency. How does the circuit behave?",
       "hint": "X_L = 2πfL rises with f while X_C = 1/(2πfC) falls with f.",
       "options": [
@@ -478,6 +488,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A direct resonance calculation - no hints unless you need them.",
+      "sayHi": "Exam Corner. Direct resonance calculation — hints tabhi jab zarurat ho.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on current at resonance in a series LCR circuit."

@@ -13,6 +13,7 @@
       "id": "diffraction-intro",
       "type": "explain",
       "say": "Peek at a street lamp through nearly closed fingers and the light smears out sideways. That spreading is called diffraction.",
+      "sayHi": "Street lamp ko lagbhag band fingers se dekho toh light sideways smear hoti hai. Is spreading ko diffraction kehte hain.",
       "title": "Light spreads when it passes a narrow gap",
       "body": "Light travels as a wave, and the wavelength λ is the distance from one crest to the next. Visible light has a wavelength between about 400 nm and 700 nm, where 1 nm = 10⁻⁹ m. That is thousands of times smaller than a door or a window, which is why light usually seems to travel in straight rays.",
       "check": {
@@ -58,6 +59,7 @@
       "id": "single-slit-minima",
       "type": "explain",
       "say": "For a single slit, the dark bands sit where a sin θ = nλ. A narrower slit pushes the pattern wider.",
+      "sayHi": "Single slit ke liye dark bands wahan hoti hain jahan a sin θ = nλ. Patli slit pattern ko wider push karti hai.",
       "title": "Where the single-slit pattern goes dark",
       "body": "Take a slit of width a and shine one colour through it. The first dark point on either side of the centre occurs at an angle θ given by a sin θ = λ. The bright central band sits between these two first dark points, so its angular width is twice θ. Further dark points occur at a sin θ = nλ for n = 1, 2, 3 and so on. The bright bands between them are much weaker than the central one.",
       "check": {
@@ -141,6 +143,7 @@
       "id": "diffraction-vs-interference",
       "type": "predict",
       "say": "The first minimum sits at sin θ = λ/a. Use that relation to compare slit widths.",
+      "sayHi": "Pehla minimum sin θ = λ/a pe hota hai. Isi relation se slit widths compare karo.",
       "prompt": "In a single-slit diffraction pattern, what happens to the width of the central maximum when the slit is made narrower?",
       "hint": "a sin θ = λ: a smaller a means a larger θ.",
       "options": [
@@ -174,6 +177,7 @@
       "id": "diffraction-in-real-life",
       "type": "explain",
       "say": "Red light spreads more than blue. That is why white light through a slit shows coloured edges, and why every camera lens has a sharpness limit.",
+      "sayHi": "Red light blue se zyada spread hoti hai. Isliye slit se white light me coloured edges dikhte hain, aur har camera lens ki sharpness limit hoti hai.",
       "title": "Diffraction in real life",
       "body": "Because the angle of diffraction depends on wavelength, red light spreads through a larger angle than blue. White light through a single slit therefore gives a central white band with coloured edges, red on the outside. The same effect makes the rainbow colours on a CD and the coloured rings you see around a bright street lamp through a fine curtain.",
       "check": {
@@ -218,6 +222,7 @@
       "id": "slit-width-numeric",
       "type": "numeric",
       "say": "Rearrange a sin θ = λ for the slit width.",
+      "sayHi": "Slit width ke liye a sin θ = λ rearrange karo.",
       "prompt": "In a single-slit diffraction pattern with light of wavelength 600 nm, the first minimum is at an angle with sin θ = 4.0 × 10⁻³. Find the slit width in millimetres.",
       "unit": "mm",
       "answer": 0.15,
@@ -249,6 +254,7 @@
       "id": "diffraction-order",
       "type": "order",
       "say": "Put the steps for measuring wavelength with a single slit in order.",
+      "sayHi": "Single slit se wavelength measure karne ke steps ko order karo.",
       "prompt": "Arrange the steps for measuring the wavelength of light with a single slit.",
       "items": [
         {
@@ -285,6 +291,7 @@
       "id": "polarisation-intro",
       "type": "explain",
       "say": "Polarising sunglasses cut glare because light is a transverse wave: it wiggles sideways. A polariser lets only one wiggle direction through.",
+      "sayHi": "Polarising sunglasses glare kaat dete hain kyunki light transverse wave hai: wo sideways wiggle karti hai. Polariser sirf ek wiggle direction through jaane deta hai.",
       "title": "Polarisation: the wave has a direction",
       "body": "A transverse wave vibrates at right angles to the direction it travels. Shake a rope up and down and the wave runs along the rope while the rope itself moves up and down. Light is a transverse wave too, but in an ordinary beam the electric vibration points in every direction around the beam. Such light is called unpolarised.",
       "check": {
@@ -330,6 +337,7 @@
       "id": "malus-law",
       "type": "explain",
       "say": "Turn the second polariser to an angle θ and the brightness falls as cos²θ. At 90° no light gets through at all.",
+      "sayHi": "Dusre polariser ko angle θ pe ghumao toh brightness cos²θ ki tarah girti hai. 90° pe koi light through nahi hoti.",
       "title": "Malus's law: an analyser at an angle",
       "body": "An analyser is a second polariser placed after the first. Suppose light of intensity I₀, already plane-polarised by the first polariser, meets an analyser whose pass axis is at an angle θ to the vibration direction. Only the component along the analyser axis gets through, and that component is E₀ cos θ.",
       "check": {
@@ -408,6 +416,7 @@
       "id": "malus-25",
       "type": "explore",
       "say": "Rotate the analyser until one quarter of the light gets through.",
+      "sayHi": "Analyser ko rotate karo jab tak light ka ek-chauthai through ho.",
       "prompt": "Unpolarised light passes a fixed polariser and then an analyser. Rotate the analyser until the transmitted intensity is 25% of the light leaving the first polariser.",
       "widget": {
         "kind": "polariserLab",
@@ -429,6 +438,7 @@
       "id": "crossed",
       "type": "predict",
       "say": "Cross the axes at 90°. What survives the second sheet?",
+      "sayHi": "Axes ko 90° pe cross karo. Dusri sheet se kya bachta hai?",
       "prompt": "Two polarisers are placed one behind the other with their axes at 90°. Unpolarised light shines on the first. What comes out of the second?",
       "hint": "cos 90° = 0.",
       "options": [
@@ -462,6 +472,7 @@
       "id": "malus-30",
       "type": "numeric",
       "say": "Square the cosine; the angle itself is not squared.",
+      "sayHi": "Cosine ko square karo; angle ko square nahi.",
       "prompt": "Polarised light of intensity I₀ passes through an analyser whose axis is at 30° to the polarisation direction. What fraction of I₀ is transmitted? Give the answer as a percentage.",
       "unit": "%",
       "answer": 75,
@@ -493,6 +504,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "sayHi": "Exam Corner. Board-pattern question — pehle hints ke bina try karo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on polarisation and Malus's law."

@@ -13,6 +13,7 @@
       "id": "choosing-a-surface",
       "type": "explain",
       "say": "Gauss's law is true for any closed surface, but to solve problems we pick a clever one where the flux is easy to calculate.",
+      "sayHi": "Gauss's law har closed surface ke liye sach hai, par solve karne ke liye hum ek clever surface choose karte hain jahan flux aasan ho.",
       "title": "Choosing a Gaussian surface",
       "body": "Gauss's law says the net flux through any closed surface equals the enclosed charge divided by ε₀. That is true for every surface. But for most shapes, calculating the flux is very hard. To find the electric field from the charge, we invent an imaginary closed surface called a Gaussian surface. We choose its shape so that the flux calculation becomes simple.",
       "check": {
@@ -57,6 +58,7 @@
       "id": "field-of-a-point-charge-from-gauss",
       "type": "explain",
       "say": "Put an imaginary sphere around a point charge. Gauss's law then gives the familiar 1/r² field in just a few lines.",
+      "sayHi": "Point charge ke aas-paas imaginary sphere lagao. Gauss's law se familiar 1/r² field kuch lines me mil jata hai.",
       "title": "The field of a point charge",
       "body": "Surround a point charge q with an imaginary spherical Gaussian surface of radius r, centred on the charge. By symmetry, the electric field points straight outwards (or inwards if the charge is negative) and has the same size E everywhere on the sphere. At every point the field is parallel to the outward normal.",
       "check": {
@@ -146,6 +148,7 @@
       "id": "field-on-a-gaussian-sphere",
       "type": "numeric",
       "say": "Use Gauss's law: the flux is q/ε₀, spread over the surface of the sphere.",
+      "sayHi": "Gauss's law use karo: flux q/ε₀ hai, jo sphere ki surface pe faila hai.",
       "prompt": "A point charge of +8 nC is at the centre of an imaginary spherical surface of radius 20 cm. Find the electric field at a point on this surface.",
       "unit": "N/C",
       "answer": 1800,
@@ -174,6 +177,7 @@
       "id": "shrink-the-surface",
       "type": "explore",
       "say": "The charge stays inside. Shrink the surface and watch the flux.",
+      "sayHi": "Charge andar hi hai. Surface chhota karo aur flux dekho.",
       "prompt": "A +5 nC charge is enclosed. Shrink the Gaussian surface to a radius of 0.6 m or less. What happens to the flux?",
       "widget": {
         "kind": "gaussSheet",
@@ -195,6 +199,7 @@
       "id": "inside-a-shell",
       "type": "predict",
       "say": "A charge q is spread evenly on a thin spherical shell. Use a Gaussian sphere inside it — what is E?",
+      "sayHi": "Charge q thin spherical shell pe evenly faila hai. Shell ke andar Gaussian sphere use karo — E kya hai?",
       "prompt": "A thin spherical shell of radius R carries a charge q spread uniformly over its surface. What is the electric field at a point inside the shell, at distance r from the centre (r < R)?",
       "options": [
         {
@@ -227,6 +232,7 @@
       "id": "line-charge",
       "type": "explain",
       "say": "For a long charged wire, wrap an imaginary cylinder around it. Gauss's law gives a field that falls as 1/r.",
+      "sayHi": "Lambi charged wire ke aas-paas imaginary cylinder wrap karo. Gauss's law se 1/r wala field milta hai.",
       "title": "Field of a line charge",
       "body": "Take a long straight wire carrying charge evenly along its length. We describe this with the linear charge density λ (say lambda), which means charge per metre of wire, measured in coulombs per metre (C/m). Because the wire looks the same all along its length, the electric field must point straight out from the wire and have the same size at every point on an imaginary cylinder around it.",
       "check": {
@@ -298,6 +304,7 @@
       "id": "field-near-line-charge",
       "type": "numeric",
       "say": "Now a line charge. The factor 2 in the formula is easy to forget.",
+      "sayHi": "Ab line charge. Formula ka factor 2 bhoolna aasan hai.",
       "prompt": "An infinite line charge has a linear charge density of 2 × 10⁻⁶ C m⁻¹. Find the magnitude of the electric field at a distance of 10 cm from it.",
       "unit": "N/C",
       "answer": 360000,
@@ -326,6 +333,7 @@
       "id": "sheet-and-conductor",
       "type": "explain",
       "say": "Gauss's law handles flat sheets easily. A sheet gives a uniform field; just outside a charged conductor the field is twice as strong.",
+      "sayHi": "Gauss's law flat sheets ko aasani se handle karta hai. Sheet uniform field deta hai; charged conductor ke just bahar field double hota hai.",
       "title": "Sheets and conductors",
       "body": "An infinite flat sheet with charge spread evenly over it has surface charge density σ (say sigma), which means charge per unit area, measured in coulombs per square metre (C/m²). By symmetry, the electric field points straight away from the sheet on both sides and has the same size everywhere. It does not get weaker with distance.",
       "check": {
@@ -404,6 +412,7 @@
       "id": "negative-flux",
       "type": "explore",
       "say": "Same surface, opposite sign. What does the flux do?",
+      "sayHi": "Wahi surface, opposite sign. Flux kya karta hai?",
       "prompt": "A −3 nC charge sits outside the surface. Move it inside and make the net flux negative.",
       "widget": {
         "kind": "gaussSheet",
@@ -425,6 +434,7 @@
       "id": "gauss-recipe",
       "type": "order",
       "say": "Which field fades fastest with distance? Rank the three charge distributions.",
+      "sayHi": "Kaunsa field distance ke saath sabse tezi se girta hai? Teen charge distributions ko rank karo.",
       "prompt": "Arrange these charge distributions from the fastest-falling field to the slowest-falling field.",
       "items": [
         {
@@ -452,6 +462,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A conductor is not the same as a thin sheet — pick the right formula.",
+      "sayHi": "Exam Corner. Conductor thin sheet jaisa nahi hota — sahi formula pick karo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Gauss's law applications and charged conductors."

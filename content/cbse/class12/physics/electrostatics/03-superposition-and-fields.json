@@ -13,6 +13,7 @@
       "id": "what-is-a-field",
       "type": "explain",
       "say": "A charge pushes another charge without touching it. We say the first charge fills the space around it with an electric field.",
+      "sayHi": "Ek charge dusre charge ko bina touch kiye push karta hai. Hum kehte hain pehla charge apne aas-paas space ko electric field se bhar deta hai.",
       "title": "The electric field",
       "body": "Two charges push or pull each other without touching. To explain how, we imagine that every charge creates an electric field in the space all around it. A second charge feels a force because it sits in that field. The field is like a middleman that carries the push.",
       "check": {
@@ -92,6 +93,7 @@
       "id": "field-at-twice-distance",
       "type": "predict",
       "say": "The field falls off with distance. By how much when you double r?",
+      "sayHi": "Field distance ke saath girta hai. r double karne pe kitna girta hai?",
       "prompt": "The electric field due to a point charge at distance r is E. What is the field at distance 2r?",
       "options": [
         {
@@ -124,6 +126,7 @@
       "id": "superposition",
       "type": "explain",
       "say": "Each charge makes its own field. At any point, add the arrows tip to tail to get the total field.",
+      "sayHi": "Har charge apna field banata hai. Kisi bhi point pe arrows ko tip-to-tail add karo aur total field pao.",
       "title": "Superposition: fields add as vectors",
       "body": "When several charges are present, each charge creates its own electric field as if the others were not there. The total field at a point is the vector sum of all these individual fields: E = E₁ + E₂ + E₃ + ... This rule is called the principle of superposition.",
       "check": {
@@ -196,6 +199,7 @@
       "id": "field-of-three-microcoulomb",
       "type": "numeric",
       "say": "Find the field at a point 10 cm from a 3 µC charge.",
+      "sayHi": "3 µC charge se 10 cm door point pe field nikalo.",
       "prompt": "A point charge of +3 µC is placed in air. Find the magnitude of the electric field at a point 10 cm from it.",
       "unit": "N/C",
       "answer": 2700000,
@@ -224,6 +228,7 @@
       "id": "null-point-four-one",
       "type": "explore",
       "say": "Two positive charges. Slide the probe until the net force on it is zero.",
+      "sayHi": "Do positive charges. Probe slide karo jab tak uspe net force zero na ho.",
       "prompt": "A +4 µC charge sits at x = 0 and a +1 µC charge at x = 3 m. Find the point between them where a test charge feels no net force.",
       "widget": {
         "kind": "nullPoint",
@@ -246,6 +251,7 @@
       "id": "null-point-method",
       "type": "explain",
       "say": "Between two like charges, their fields point opposite ways. Somewhere between them they cancel to zero.",
+      "sayHi": "Do like charges ke beech unke fields opposite point karte hain. Kahin beech me wo zero pe cancel ho jate hain.",
       "title": "Finding a null point",
       "body": "Between two like charges, each charge pushes a positive test charge away from itself. So in the space between them the two pushes point in opposite directions. Somewhere between them there is a special point where the two pushes are exactly equal in size and opposite in direction. There the total field is zero. We call it a null point.",
       "check": {
@@ -330,6 +336,7 @@
       "id": "null-point-nine-four",
       "type": "explore",
       "say": "Stronger charges, wider spacing. Find the new null point.",
+      "sayHi": "Stronger charges, wider spacing. Naya null point nikalo.",
       "prompt": "+9 µC sits at x = 0 and +4 µC at x = 5 m. Where is the point where a test charge feels no net force?",
       "widget": {
         "kind": "nullPoint",
@@ -352,6 +359,7 @@
       "id": "two-equal-charges",
       "type": "predict",
       "say": "Two equal positive charges sit on either side of the origin. What is the field at the centre?",
+      "sayHi": "Do equal positive charges origin ke dono taraf hain. Centre pe field kya hai?",
       "prompt": "Two equal positive charges are placed at x = −a and x = +a on the x-axis. What is the electric field at the origin?",
       "options": [
         {
@@ -384,6 +392,7 @@
       "id": "steps-for-net-field",
       "type": "order",
       "say": "Put the steps for finding a net electric field in the right order.",
+      "sayHi": "Net electric field nikalne ke steps ko sahi order me lagao.",
       "prompt": "Arrange the steps for finding the net electric field at a point due to several point charges.",
       "items": [
         {
@@ -426,6 +435,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Find the field at 20 cm from a +5 µC charge.",
+      "sayHi": "Exam Corner. +5 µC charge se 20 cm door field nikalo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on electric field due to point charges."

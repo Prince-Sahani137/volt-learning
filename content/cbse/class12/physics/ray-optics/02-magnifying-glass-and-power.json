@@ -13,6 +13,7 @@
       "id": "why-a-magnifying-glass-works",
       "type": "explain",
       "say": "A magnifying glass is a curved piece of glass that bends light. Hold it close to a page and the letters look big. Hold it far away and everything blurs.",
+      "sayHi": "Magnifying glass glass ka curved piece hai jo light bend karta hai. Page ke paas rakho toh letters bade dikhte hain. Door rakho toh sab blur.",
       "title": "Why a magnifying glass works",
       "body": "A jeweller holds a small round lens over a ring and the tiny marks suddenly become readable. That lens is a magnifying glass. It is simply a piece of clear glass with curved surfaces, and its one job is to bend light in a controlled way.",
       "check": {
@@ -58,6 +59,7 @@
       "id": "virtual-image",
       "type": "explain",
       "say": "The picture you see through a magnifying glass is not really there. No screen can catch it. Your eye only thinks the light is coming from behind the lens.",
+      "sayHi": "Magnifying glass se dikhne wali picture sach me wahan nahi hoti. Koi screen use catch nahi kar sakti. Aankh ko lagta hai light lens ke peeche se aa rahi hai.",
       "title": "The virtual image inside the focus",
       "body": "When the object sits between the lens and its focus, the rays leave the lens still spreading apart. They never meet on the far side. So how do you see a picture at all?",
       "check": {
@@ -103,6 +105,7 @@
       "id": "at-focus",
       "type": "predict",
       "say": "The object sits exactly at F. Where do the refracted rays go?",
+      "sayHi": "Object exactly F pe hai. Refracted rays kahan jati hain?",
       "prompt": "An object is placed exactly at the focal point of a converging lens. Where does the image form?",
       "hint": "Rays from the focal point leave the lens parallel to the axis.",
       "options": [
@@ -136,6 +139,7 @@
       "id": "lens-formula-virtual",
       "type": "explain",
       "say": "Use the same lens formula as before. Put in a negative u and a negative v, and the arithmetic itself tells you the image is virtual.",
+      "sayHi": "Pehle wala hi lens formula use karo. Negative u aur negative v daalo, arithmetic khud batayega image virtual hai.",
       "title": "Finding the virtual image with the lens formula",
       "body": "The thin-lens formula 1/v − 1/u = 1/f works for magnifying glasses too. You do not need a special formula. You only need to keep the signs honest.",
       "check": {
@@ -215,6 +219,7 @@
       "id": "magnify-2x",
       "type": "explore",
       "say": "Now set the lab so the virtual image is twice as tall as the object.",
+      "sayHi": "Ab lab aise set karo ki virtual image object se double tall ho.",
       "prompt": "Keep f = 10 cm. Move the object inside the focus until the magnification is +2.00: upright and twice as tall.",
       "widget": {
         "kind": "lensLab",
@@ -238,6 +243,7 @@
       "id": "why-image-grows",
       "type": "explain",
       "say": "Slide the object closer to the focus and the image grows very fast. A short formula shows exactly how fast.",
+      "sayHi": "Object ko focus ke aur paas slide karo toh image bahut tezi se badhti hai. Chhota formula exact batata hai kitna.",
       "title": "Why the image grows near the focus",
       "body": "Combining the magnification rule m = v/u with the lens formula gives a handy shortcut. For a converging lens, with the object a distance x in front of the lens, the magnification is m = f/(f − x). Here x is a plain positive distance, so you can forget the minus signs for a moment.",
       "check": {
@@ -305,6 +311,7 @@
       "id": "power",
       "type": "explain",
       "say": "The number on a spectacle prescription, like −2.0, is the power. It is simply 1 divided by the focal length in metres.",
+      "sayHi": "Spectacle prescription pe number, jaise −2.0, power hota hai. Ye bas 1 / focal length in metres hai.",
       "title": "Power: the optician's number",
       "body": "Opticians do not write focal lengths on prescriptions. They write a single number called the power, written P. It is defined as P = 1/f, where f must be in metres, not centimetres.",
       "check": {
@@ -378,6 +385,7 @@
       "id": "power-4d",
       "type": "numeric",
       "say": "Convert 25 cm to metres before dividing.",
+      "sayHi": "Divide karne se pehle 25 cm ko metres me badlo.",
       "prompt": "Find the power of a converging lens of focal length 25 cm.",
       "unit": "D",
       "answer": 4,
@@ -409,6 +417,7 @@
       "id": "contact-lenses",
       "type": "explain",
       "say": "Two thin lenses pressed together act like one lens. Just add their powers, the way you add two scores in a game.",
+      "sayHi": "Do thin lenses saath dabaye hue ek lens ki tarah kaam karte hain. Bas unki powers add karo, jaise game me do scores add karte ho.",
       "title": "Lenses in contact",
       "body": "When two thin lenses touch, light passes through the first and then straight into the second. The pair behaves like a single lens, and the combined power is the simple sum P = P₁ + P₂. In terms of focal lengths, 1/f = 1/f₁ + 1/f₂.",
       "check": {
@@ -476,6 +485,7 @@
       "id": "combined-power",
       "type": "numeric",
       "say": "Convert each focal length to metres, then add the powers with their signs.",
+      "sayHi": "Har focal length ko metres me badlo, phir signs ke saath powers add karo.",
       "prompt": "A converging lens of focal length 10 cm is placed in contact with a diverging lens of focal length −20 cm. Find the power of the combination.",
       "unit": "D",
       "answer": 5,
@@ -507,6 +517,7 @@
       "id": "focus-order",
       "type": "order",
       "say": "Put the steps for viewing a small object with a magnifying glass in a sensible order.",
+      "sayHi": "Magnifying glass se chhoti object dekhne ke steps ko sensible order me lagao.",
       "prompt": "Arrange the steps for viewing a small object with a magnifying glass.",
       "items": [
         {
@@ -538,6 +549,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "sayHi": "Exam Corner. Board-pattern question — pehle hints ke bina try karo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on virtual images and lens power."

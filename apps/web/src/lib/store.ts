@@ -159,15 +159,20 @@ export const useProgressStore = create<ProgressStore>()(
 );
 
 export type Theme = "light" | "dark";
+export type NarrationLanguage = "en" | "hinglish";
 
 interface SettingsStore {
   soundEnabled: boolean;
   voiceEnabled: boolean;
+  /** Spoken and on-screen narration language: English or Roman-script Hinglish. */
+  narrationLanguage: NarrationLanguage;
   theme: Theme;
   /** Teacher mode is session-only (never persisted) so a shared device is not left muted. */
   teacherMode: boolean;
   setSoundEnabled: (enabled: boolean) => void;
   setVoiceEnabled: (enabled: boolean) => void;
+  setNarrationLanguage: (language: NarrationLanguage) => void;
+  toggleNarrationLanguage: () => void;
   toggleTheme: () => void;
   setTeacherMode: (enabled: boolean) => void;
   toggleTeacherMode: () => void;
@@ -178,10 +183,14 @@ export const useSettingsStore = create<SettingsStore>()(
     (set) => ({
       soundEnabled: true,
       voiceEnabled: true,
+      narrationLanguage: "en",
       theme: "light",
       teacherMode: false,
       setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
       setVoiceEnabled: (voiceEnabled) => set({ voiceEnabled }),
+      setNarrationLanguage: (narrationLanguage) => set({ narrationLanguage }),
+      toggleNarrationLanguage: () =>
+        set((state) => ({ narrationLanguage: state.narrationLanguage === "en" ? "hinglish" : "en" })),
       toggleTheme: () => set((state) => ({ theme: state.theme === "dark" ? "light" : "dark" })),
       setTeacherMode: (teacherMode) => set({ teacherMode }),
       toggleTeacherMode: () => set((state) => ({ teacherMode: !state.teacherMode })),
@@ -192,6 +201,7 @@ export const useSettingsStore = create<SettingsStore>()(
       partialize: (state) => ({
         soundEnabled: state.soundEnabled,
         voiceEnabled: state.voiceEnabled,
+        narrationLanguage: state.narrationLanguage,
         theme: state.theme,
       }),
     },

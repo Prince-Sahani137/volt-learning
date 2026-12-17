@@ -13,6 +13,7 @@
       "id": "what-field-lines-show",
       "type": "explain",
       "say": "Field lines are a picture of the electric field. Their arrows show the push direction, and how close they are shows the strength.",
+      "sayHi": "Field lines electric field ki picture hain. Arrows push direction dikhate hain, aur lines kitni paas hain wo strength dikhata hai.",
       "title": "Reading electric field lines",
       "body": "An electric field fills all of space, but we cannot draw an arrow at every single point. Instead we draw field lines. A field line is a curve that shows the direction of the field: a tiny arrow on the line shows which way a positive charge would be pushed at that point.",
       "check": {
@@ -57,6 +58,7 @@
       "id": "what-flux-means",
       "type": "explain",
       "say": "Electric flux counts how many field lines pass through a surface. Tilt the surface and fewer lines pass through.",
+      "sayHi": "Electric flux count karta hai kitni field lines ek surface se guzarti hain. Surface tilt karo toh kam lines guzarti hain.",
       "title": "Electric flux",
       "body": "Electric flux answers a simple question: how much electric field passes through a given surface? Imagine the field lines as arrows and the surface as a frame. The flux, written Φ (say phi), counts how many arrows pass through the frame. Its unit is newton metre squared per coulomb (N m²/C).",
       "check": {
@@ -140,6 +142,7 @@
       "id": "flux-half",
       "type": "explore",
       "say": "Tilt the surface until the flux meter reads half its maximum.",
+      "sayHi": "Surface ko tilt karo jab tak flux meter maximum ka aadha padhe.",
       "prompt": "A uniform field of 100 N/C crosses a surface of area 2 m². Rotate the surface until the flux is 100 N m²/C.",
       "widget": {
         "kind": "fluxTilt",
@@ -162,6 +165,7 @@
       "id": "flux-tilted-sheet",
       "type": "predict",
       "say": "One quick dot-product check. The angle is given with the normal, not the surface.",
+      "sayHi": "Ek quick dot-product check. Angle normal ke saath diya hai, surface ke saath nahi.",
       "prompt": "A uniform electric field E passes through a flat sheet of area A. The angle between E and the normal to the sheet is 60°. What is the electric flux through the sheet?",
       "hint": "Flux uses the angle between E and the area vector (the normal).",
       "options": [
@@ -195,6 +199,7 @@
       "id": "flux-through-square",
       "type": "numeric",
       "say": "Now plug in numbers. Convert centimetres to metres before squaring.",
+      "sayHi": "Ab numbers daalo. Square karne se pehle centimetres ko metres me badlo.",
       "prompt": "A uniform electric field of 500 N/C passes perpendicularly through a flat square surface of side 20 cm. Find the electric flux through the surface.",
       "unit": "N m²/C",
       "answer": 20,
@@ -223,6 +228,7 @@
       "id": "angle-from-normal",
       "type": "explain",
       "say": "Use the angle between the field and the normal, not the surface. They add up to 90 degrees.",
+      "sayHi": "Field aur normal ke beech ka angle use karo, surface ka nahi. Dono milke 90 degrees banate hain.",
       "title": "Which angle goes in the formula?",
       "body": "The most common mistake in flux questions is using the wrong angle. The formula Φ = EA cos θ uses θ, the angle between the electric field and the normal (the line sticking straight out of the surface). It does not use the angle between the field and the surface itself. Those two angles always add up to 90°.",
       "check": {
@@ -275,6 +281,7 @@
       "id": "flux-zero",
       "type": "explore",
       "say": "Now make the flux zero without changing E or A.",
+      "sayHi": "Ab E ya A badle bina flux zero karo.",
       "prompt": "The field is 200 N/C and the area is 1 m². Rotate the surface until no field lines pass through it.",
       "widget": {
         "kind": "fluxTilt",
@@ -297,6 +304,7 @@
       "id": "closed-bag-in-uniform-field",
       "type": "predict",
       "say": "A closed bag sits in a uniform field. Lines enter it — but what happens next?",
+      "sayHi": "Ek closed bag uniform field me hai. Lines andar aati hain — par uske baad kya hota hai?",
       "prompt": "An empty closed bag is placed in a uniform electric field. What is the net electric flux through the bag?",
       "hint": "Trace each field line that enters the bag.",
       "options": [
@@ -330,6 +338,7 @@
       "id": "signs-and-closed-surfaces",
       "type": "explain",
       "say": "For a closed surface, count lines leaving as positive and lines entering as negative. Outward is our positive direction.",
+      "sayHi": "Closed surface ke liye bahar jaane wali lines positive aur andar aane wali negative gino. Outward hamari positive direction hai.",
       "title": "Signs and closed surfaces",
       "body": "For an open surface like a sheet of paper, either side can be chosen as positive. Flipping the normal changes the sign of the flux, but nothing physical changed. So for an open surface, flux only makes sense once we say which way the normal points.",
       "check": {
@@ -374,6 +383,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Check the angle: it is measured from the normal.",
+      "sayHi": "Exam Corner. Angle check karo: ye normal se measure hota hai.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on electric flux through a plane surface."

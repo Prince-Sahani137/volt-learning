@@ -13,6 +13,7 @@
       "id": "one-path-or-many",
       "type": "explain",
       "say": "Pull one bulb out of an old fairy-light string and the whole string goes dark. Take one bulb out of a room lamp and the other lights stay on. Why?",
+      "sayHi": "Purani fairy-light se ek bulb nikaalo toh poori string bujh jati hai. Room lamp se ek bulb nikaalo toh baaki jale rehte hain. Kyun?",
       "title": "One path or many paths?",
       "body": "Pull one bulb out of an old fairy-light string and the whole string goes dark. Take one bulb out of a room lamp and the other lights stay on. The wire is almost the same. What is different is the way the bulbs are joined.",
       "check": {
@@ -91,6 +92,7 @@
       "id": "series-adding",
       "type": "explain",
       "say": "In series the resistances add up, and the push from the cell is shared out between them.",
+      "sayHi": "Series me resistances add hote hain, aur cell ka push un sab me share hota hai.",
       "title": "Series: add the resistances",
       "body": "Picture water pushed through two narrow sections of pipe, one after the other. The same water must pass through both. Each narrow part slows the water, so the two fights add together.",
       "check": {
@@ -172,6 +174,7 @@
       "id": "series-split",
       "type": "predict",
       "say": "Use the series rules: find the current first, then the voltage across one resistor.",
+      "sayHi": "Series rules use karo: pehle current nikalo, phir ek resistor ke across voltage.",
       "prompt": "Two resistors, 2.0 Ω and 4.0 Ω, are joined in series across a 12 V cell. What is the voltage across the 4.0 Ω resistor?",
       "hint": "Add the resistances to get 6.0 Ω, find the current, then use voltage = current × resistance.",
       "options": [
@@ -205,6 +208,7 @@
       "id": "series-two-amp",
       "type": "explore",
       "say": "Two resistors in a row across 12 V. Change them until the ammeter reads 2.0 A.",
+      "sayHi": "12 V ke across do resistors row me. Inhe badlo jab tak ammeter 2.0 A na dikhaye.",
       "prompt": "Two resistors sit in series across a 12 V cell. Change them until the ammeter reads 2.0 A.",
       "widget": {
         "kind": "circuitLab",
@@ -230,6 +234,7 @@
       "id": "parallel-rules",
       "type": "explain",
       "say": "In parallel every branch gets the full cell voltage, so each branch picks its own current.",
+      "sayHi": "Parallel me har branch ko full cell voltage milta hai, toh har branch apna current choose karti hai.",
       "title": "Parallel: add the currents",
       "body": "Picture a wide river that splits into two channels and then joins again. Water can go through either channel. Each channel feels the same drop from start to end, and the two flows join back together.",
       "check": {
@@ -311,6 +316,7 @@
       "id": "parallel-six",
       "type": "predict",
       "say": "Two equal resistors in parallel. Do the fractions in your head.",
+      "sayHi": "Do equal resistors parallel me. Fractions dimaag me hi solve karo.",
       "prompt": "Two 6 Ω resistors are connected in parallel. What is their equivalent resistance?",
       "hint": "1/R = 1/6 + 1/6. Remember to flip the answer at the end.",
       "options": [
@@ -344,6 +350,7 @@
       "id": "parallel-two-paths",
       "type": "explore",
       "say": "Now give the current two paths. Raise the voltage until the ammeter reads 6.0 A.",
+      "sayHi": "Ab current ko do paths do. Voltage badhao jab tak ammeter 6.0 A na dikhaye.",
       "prompt": "R₁ = 6 Ω and R₂ = 3 Ω are in parallel. Raise the cell voltage until the ammeter reads 6.0 A, then switch to series and compare.",
       "widget": {
         "kind": "circuitLab",
@@ -370,6 +377,7 @@
       "id": "parallel-numeric",
       "type": "numeric",
       "say": "Find the equivalent resistance first, then the current.",
+      "sayHi": "Pehle equivalent resistance nikalo, phir current.",
       "prompt": "A 6 Ω and a 3 Ω resistor are connected in parallel across a 12 V cell of negligible internal resistance. Find the current drawn from the cell.",
       "unit": "A",
       "answer": 6,
@@ -397,6 +405,7 @@
       "id": "emf-internal",
       "type": "explain",
       "say": "A real cell is not a perfect pump. Some of its push is used up getting current through the cell itself.",
+      "sayHi": "Real cell perfect pump nahi hota. Iska kuch push cell ke andar se current bhejne me hi use ho jata hai.",
       "title": "EMF and internal resistance",
       "body": "A cell is a pump for charge. The energy it promises to give each coulomb is called its emf, written ε (a Greek letter, said 'epsilon'), measured in volts. A 6 V cell promises 6 joules of energy for every coulomb it pushes round.",
       "check": {
@@ -482,6 +491,7 @@
       "id": "terminal-4v",
       "type": "explore",
       "say": "Watch the terminal voltage sag as current flows through the cell's own resistance.",
+      "sayHi": "Dekho kaise terminal voltage girta hai jab current cell ki khud ki resistance se guzarta hai.",
       "prompt": "A cell of emf 6.0 V has an internal resistance you can set. Adjust r and the outside resistor until the terminal voltage reads 4.0 V.",
       "widget": {
         "kind": "circuitLab",
@@ -509,6 +519,7 @@
       "id": "internal-resistance-numeric",
       "type": "numeric",
       "say": "The lost volts are the gap between emf and terminal voltage. Divide that gap by the current.",
+      "sayHi": "Lost volts = emf aur terminal voltage ka gap. Us gap ko current se divide karo.",
       "prompt": "A cell of emf 1.5 V delivers 0.20 A and its terminal voltage is 1.3 V. Find its internal resistance.",
       "unit": "Ω",
       "answer": 1,
@@ -536,6 +547,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Board-pattern question - no hints unless you need them.",
+      "sayHi": "Exam Corner. Board-pattern question — hints tabhi jab zarurat ho.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on cells with internal resistance."

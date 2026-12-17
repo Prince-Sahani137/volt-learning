@@ -13,6 +13,7 @@
       "id": "light-without-a-medium",
       "type": "explain",
       "say": "Sunlight crosses empty space and warms your skin. What is waving? Start with a rope.",
+      "sayHi": "Sunlight khaali space cross karke skin ko garam karti hai. Waving kya hai? Rope se shuru karo.",
       "title": "A wave with nothing to wave",
       "body": "Hold one end of a rope and flick it. A bump runs along the rope. That travelling bump is a wave: a word that just means a pattern carrying energy from one place to another. Water ripples and sound are waves too.",
       "check": {
@@ -94,6 +95,7 @@
       "id": "missing-current",
       "type": "explain",
       "say": "Charge a capacitor and a compass in the gap still turns. Nothing crosses the gap, so what current is there?",
+      "sayHi": "Capacitor charge karo aur gap me compass phir bhi ghumta hai. Gap ke across kuch cross nahi karta, toh kaunsa current hai?",
       "title": "Maxwell's missing current",
       "body": "A capacitor is two metal plates facing each other with a gap between them. Push charge onto one plate and take it from the other, and an electric field grows in the gap. Current flows in the wires, but nothing at all crosses the gap.",
       "check": {
@@ -179,6 +181,7 @@
       "id": "steady-flux",
       "type": "predict",
       "say": "Once the capacitor is fully charged, the current stops. Does the displacement current survive?",
+      "sayHi": "Capacitor fully charge ho gaya toh current ruk gaya. Displacement current zinda rahega?",
       "prompt": "A capacitor is fully charged and the charging current has fallen to zero. What is the displacement current between its plates at that moment?",
       "hint": "I_d depends on how fast the electric flux is changing.",
       "options": [
@@ -212,6 +215,7 @@
       "id": "fields-leapfrog",
       "type": "explain",
       "say": "A changing E makes B, and a changing B makes E. Together they walk through empty space as light.",
+      "sayHi": "Badalta E B banata hai, aur badalta B E banata hai. Saath milke khaali space se light ki tarah chalte hain.",
       "title": "How the two fields make a wave",
       "body": "A changing electric field makes a magnetic field. A changing magnetic field makes an electric field. So imagine a place where the electric field starts to change. It creates a magnetic field beside it. That magnetic field is changing too, so it creates a new electric field a little farther along. The new field changes, makes another magnetic field, and the pattern walks forward on its own.",
       "check": {
@@ -290,6 +294,7 @@
       "id": "field-ratio",
       "type": "explain",
       "say": "Fix the electric size and the magnetic size is fixed too. Their ratio is always the speed of light.",
+      "sayHi": "Electric size fix karo toh magnetic size bhi fix hai. Inka ratio hamesha speed of light hota hai.",
       "title": "How big the two fields are",
       "body": "Here is a surprising fact. For a plane wave in vacuum you cannot choose the electric size and the magnetic size separately. Once one is fixed, the other is fixed: their ratio is always c.",
       "check": {
@@ -369,6 +374,7 @@
       "id": "set-b0",
       "type": "explore",
       "say": "The readout shows B0. Slide E0 until the magnetic amplitude is 2.00 µT.",
+      "sayHi": "Readout B0 dikhata hai. E0 slide karo jab tak magnetic amplitude 2.00 µT na ho.",
       "prompt": "A plane wave travels in vacuum. Change the electric field amplitude E0 until the magnetic field amplitude reads 2.00 µT.",
       "widget": {
         "kind": "emWaveLab",
@@ -392,6 +398,7 @@
       "id": "set-wavelength",
       "type": "explore",
       "say": "Frequency and wavelength are tied by c = fλ. Tune this wave until it is 3.00 m long.",
+      "sayHi": "Frequency aur wavelength c = fλ se jude hain. Wave ko tune karo jab tak 3.00 m lambi na ho.",
       "prompt": "Tune the frequency until this vacuum wave has a wavelength of 3.00 m.",
       "widget": {
         "kind": "emWaveLab",
@@ -415,6 +422,7 @@
       "id": "b-from-e",
       "type": "numeric",
       "say": "Divide by c, then change tesla into microtesla.",
+      "sayHi": "c se divide karo, phir tesla ko microtesla me badlo.",
       "prompt": "A plane electromagnetic wave in vacuum has electric field amplitude E0 = 900 V/m. Find the magnetic field amplitude B0 in microtesla (µT).",
       "unit": "µT",
       "answer": 3,
@@ -442,6 +450,7 @@
       "id": "radiation-pressure",
       "type": "explain",
       "say": "Light carries a push as well as energy. The push is tiny, but it is real.",
+      "sayHi": "Light energy ke saath ek push bhi carry karti hai. Push chhota hai, par real hai.",
       "title": "Energy, momentum and radiation pressure",
       "body": "Light carries energy. It also carries momentum, the same oomph that a moving ball has. Because light moves so fast, the momentum packed into ordinary amounts of energy is tiny, but it is there.",
       "check": {
@@ -521,6 +530,7 @@
       "id": "propagation-axis",
       "type": "predict",
       "say": "The wave travels along +x and E is along y. Which way does B point?",
+      "sayHi": "Wave +x me jaati hai aur E y me hai. B kis direction me point karega?",
       "prompt": "A plane electromagnetic wave travels along the +x axis. Its electric field oscillates along the y axis. Along which axis does the magnetic field oscillate?",
       "hint": "E, B and the direction of travel are all at right angles to one another.",
       "options": [
@@ -554,6 +564,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A question on where displacement current comes from.",
+      "sayHi": "Exam Corner. Displacement current kahan se aata hai — iska question.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on displacement current and Maxwell's correction to Ampere's law."

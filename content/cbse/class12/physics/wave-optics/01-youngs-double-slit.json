@@ -13,6 +13,7 @@
       "id": "two-slits-many-stripes",
       "type": "explain",
       "say": "Shine one colour of light through two thin slits and you get a row of bright and dark stripes. That was Young's big clue that light is a wave.",
+      "sayHi": "Ek colour ki light do patli slits se guzaro toh bright aur dark stripes ki row milti hai. Yahi Young ka bada clue tha ki light wave hai.",
       "title": "Two slits, many stripes",
       "body": "Light is a wave. A wave is a travelling wobble that carries energy from one place to another. The wavelength, written λ (say lambda), is the distance from one crest to the next. For visible light λ is between about 400 nanometres and 700 nanometres, where 1 nm = 10⁻⁹ m. That is far smaller than a hair.",
       "check": {
@@ -58,6 +59,7 @@
       "id": "path-difference",
       "type": "explain",
       "say": "Waves that arrive in step make a bright spot. Waves that arrive exactly out of step cancel and make a dark spot.",
+      "sayHi": "Jo waves step me aati hain wo bright spot banati hain. Jo exactly out of step aati hain wo cancel hokar dark spot banati hain.",
       "title": "In step, out of step: path difference",
       "body": "When two waves meet at the same point, their heights add. If a crest meets a crest, the result is a bigger crest: the point is bright. This is called constructive interference. If a crest meets a trough, they cancel: the point is dark. This is destructive interference.",
       "check": {
@@ -124,6 +126,7 @@
       "id": "whole-wavelengths",
       "type": "predict",
       "say": "A whole number of wavelengths means the waves arrive in step.",
+      "sayHi": "Whole number of wavelengths matlab waves step me aati hain.",
       "prompt": "At a point on the screen the path difference between the two slits is exactly 2λ. What do you see there?",
       "hint": "Whole-number path differences give constructive interference.",
       "options": [
@@ -157,6 +160,7 @@
       "id": "fringe-formula",
       "type": "explain",
       "say": "The spacing between the stripes follows a simple rule: β = λD/d. Longer wavelength or farther screen means wider stripes. A wider gap between slits means narrower stripes.",
+      "sayHi": "Stripes ke beech spacing simple rule follow karti hai: β = λD/d. Lamba wavelength ya door screen matlab wider stripes. Slits ke beech zyada gap matlab narrower stripes.",
       "title": "From geometry to the fringe width",
       "body": "Label the two slits S₁ and S₂, a distance d apart. Pick a point P on the screen, a distance y from the centre line, with the screen D away from the slits. In a real experiment D is much larger than d, often a metre against a fraction of a millimetre.",
       "check": {
@@ -242,6 +246,7 @@
       "id": "fringe-2mm",
       "type": "explore",
       "say": "Adjust the lab until the fringe spacing is 2.00 mm.",
+      "sayHi": "Lab adjust karo jab tak fringe spacing 2.00 mm na ho.",
       "prompt": "Adjust the wavelength, slit separation and screen distance until the fringe width is 2.00 mm.",
       "widget": {
         "kind": "interferenceLab",
@@ -265,6 +270,7 @@
       "id": "longer-wavelength",
       "type": "predict",
       "say": "Read β = λD/d as a proportion: what happens when λ grows?",
+      "sayHi": "β = λD/d ko proportion ki tarah padho: λ badhe toh kya hoga?",
       "prompt": "In a double-slit experiment, the wavelength of the light is increased while everything else stays the same. What happens to the fringe width?",
       "hint": "β is directly proportional to λ.",
       "options": [
@@ -298,6 +304,7 @@
       "id": "beta-numeric",
       "type": "numeric",
       "say": "Convert nanometres and millimetres to metres before substituting.",
+      "sayHi": "Substitute karne se pehle nanometres aur millimetres ko metres me badlo.",
       "prompt": "In a double-slit experiment, λ = 500 nm, d = 0.25 mm and D = 2.0 m. Find the fringe width in millimetres.",
       "unit": "mm",
       "answer": 4,
@@ -329,6 +336,7 @@
       "id": "measuring-wavelength",
       "type": "explain",
       "say": "Turn the formula around and a ruler measurement of the stripes gives you the wavelength of light.",
+      "sayHi": "Formula ko palto aur stripes ki ruler measurement se light ka wavelength mil jata hai.",
       "title": "Measuring a wavelength with the same formula",
       "body": "The same formula works backwards. Measure the fringe width β with a travelling microscope, and if you know d and D, the wavelength follows: λ = βd/D. This is how Young first measured the wavelength of light, long before lasers existed.",
       "check": {
@@ -413,6 +421,7 @@
       "id": "equal-spacing",
       "type": "explain",
       "say": "Every bright stripe sits the same distance from the last one, because near the centre the path difference grows steadily with distance across the screen.",
+      "sayHi": "Har bright stripe pichhle se barabar distance pe hoti hai, kyunki centre ke paas path difference screen ke across distance ke saath steadily badhta hai.",
       "title": "Why the fringes are evenly spaced",
       "body": "The even spacing is a small-angle result. Near the centre of the screen, sin θ is almost the same as θ, and θ is almost the same as y/D. So the path difference grows in direct proportion to the distance y along the screen. Equal steps in y therefore give equal steps in path difference, and the bright fringes land at regular intervals.",
       "check": {
@@ -458,6 +467,7 @@
       "id": "experiment-order",
       "type": "order",
       "say": "Put the steps of Young's experiment in the order you would actually carry them out.",
+      "sayHi": "Young's experiment ke steps ko usi order me lagao jaise tum actually karte.",
       "prompt": "Arrange the steps for measuring the wavelength of light with a double slit.",
       "items": [
         {
@@ -494,6 +504,7 @@
       "id": "half-the-separation",
       "type": "predict",
       "say": "Use β = λD/d. Halve d and see what happens to the spacing.",
+      "sayHi": "β = λD/d use karo. d aadha karo aur spacing pe kya asar hota hai dekho.",
       "prompt": "In a double-slit experiment the slit separation d is halved while λ and D stay fixed. What happens to the fringe width β?",
       "hint": "β is inversely proportional to d.",
       "options": [
@@ -527,6 +538,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "sayHi": "Exam Corner. Board-pattern question — pehle hints ke bina try karo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Young's double-slit experiment."

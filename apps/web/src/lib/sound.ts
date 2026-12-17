@@ -1,4 +1,4 @@
-import { useSettingsStore } from "./store";
+import { useSettingsStore, type NarrationLanguage } from "./store";
 
 let audioContext: AudioContext | null = null;
 
@@ -70,6 +70,12 @@ export function playWrong(): void {
   tone(164.81, 0.13, 0.24, "triangle", 0.055);
 }
 
+/** Soft tick as each step of an animated solution appears. */
+export function playStep(): void {
+  if (!soundOn()) return;
+  tone(740, 0, 0.045, "sine", 0.022);
+}
+
 export function playComplete(): void {
   if (!soundOn()) return;
   const notes = [523.25, 659.25, 783.99, 1046.5];
@@ -77,10 +83,19 @@ export function playComplete(): void {
   tone(1318.51, 0.48, 0.5, "sine", 0.065);
 }
 
-function pickVoice(): SpeechSynthesisVoice | null {
+function pickVoice(language: NarrationLanguage): SpeechSynthesisVoice | null {
   if (!("speechSynthesis" in window)) return null;
   const voices = window.speechSynthesis.getVoices();
   if (voices.length === 0) return null;
+  if (language === "hinglish") {
+    return (
+      voices.find((voice) => voice.lang === "hi-IN") ??
+      voices.find((voice) => voice.lang.startsWith("hi")) ??
+      voices.find((voice) => voice.lang === "en-IN") ??
+      voices.find((voice) => voice.lang.startsWith("en")) ??
+      null
+    );
+  }
   return (
     voices.find((voice) => voice.lang === "en-IN") ??
     voices.find((voice) => voice.lang.startsWith("en-IN")) ??
@@ -90,19 +105,24 @@ function pickVoice(): SpeechSynthesisVoice | null {
   );
 }
 
-export function speak(text: string): void {
+function currentLanguage(override?: NarrationLanguage): NarrationLanguage {
+  return override ?? useSettingsStore.getState().narrationLanguage;
+}
+
+export function speak(text: string, languageOverride?: NarrationLanguage): void {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   if (!voiceOn()) return;
   const trimmed = text.trim();
   if (!trimmed) return;
+  const language = currentLanguage(languageOverride);
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(trimmed);
-    utterance.lang = "en-IN";
-    utterance.rate = 1;
+    utterance.lang = language === "hinglish" ? "hi-IN" : "en-IN";
+    utterance.rate = language === "hinglish" ? 0.95 : 1;
     utterance.pitch = 1.05;
     utterance.volume = 0.9;
-    const voice = pickVoice();
+    const voice = pickVoice(language);
     if (voice) utterance.voice = voice;
     window.speechSynthesis.speak(utterance);
   } catch {
@@ -134,18 +154,19 @@ function splitForSpeech(text: string): string[] {
  * Reads several long paragraphs aloud without cutting them off, splitting long
  * text into sentence-sized utterances so mobile browsers keep speaking.
  */
-export function speakLong(paragraphs: string[]): void {
+export function speakLong(paragraphs: string[], languageOverride?: NarrationLanguage): void {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   if (!voiceOn()) return;
   const chunks = paragraphs.flatMap(splitForSpeech);
   if (chunks.length === 0) return;
+  const language = currentLanguage(languageOverride);
   try {
     window.speechSynthesis.cancel();
-    const voice = pickVoice();
+    const voice = pickVoice(language);
     chunks.forEach((chunk) => {
       const utterance = new SpeechSynthesisUtterance(chunk);
-      utterance.lang = "en-IN";
-      utterance.rate = 0.98;
+      utterance.lang = language === "hinglish" ? "hi-IN" : "en-IN";
+      utterance.rate = language === "hinglish" ? 0.93 : 0.98;
       utterance.pitch = 1.05;
       utterance.volume = 0.9;
       if (voice) utterance.voice = voice;

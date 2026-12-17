@@ -36,6 +36,8 @@ export const ChapterIntroSchema = z
     estimatedMinutes: z.number().int().min(3).max(20),
     /** Long, teacher-style introduction, shown as paragraphs and read aloud. */
     narration: z.array(z.string().trim().min(1).max(900)).min(2).max(5),
+    /** Hinglish (Roman-script Hindi + English terms) version of the narration. */
+    narrationHi: z.array(z.string().trim().min(1).max(900)).min(2).max(5).optional(),
     animation: AnimationSchema,
     /** One-tap check shown right after the animated demonstration. */
     check: QuickCheckSchema.optional(),

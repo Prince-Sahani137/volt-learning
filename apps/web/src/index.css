@@ -137,6 +137,20 @@ input[type="range"].volt-range:focus-visible {
   animation: volt-fade-in 0.25s ease both;
 }
 
+@keyframes volt-draw-check {
+  from {
+    stroke-dashoffset: 26;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.solution-check-path {
+  stroke-dasharray: 26;
+  animation: volt-draw-check 0.55s ease-out both;
+}
+
 /* Teacher / projector mode: bigger canvas and type for the back of the room. */
 [data-teacher="true"] .teacher-canvas h1 {
   font-size: clamp(1.9rem, 3.2vw, 2.75rem);

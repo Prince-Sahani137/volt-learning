@@ -13,6 +13,7 @@
       "id": "magnet-and-coil",
       "type": "explain",
       "say": "Push a magnet into a coil and the needle jumps. No battery is connected. What invisible push is making the current flow?",
+      "sayHi": "Magnet ko coil me push karo aur needle jump karti hai. Koi battery connected nahi hai. Kaunsa invisible push current bana raha hai?",
       "title": "A current with no battery",
       "body": "Take a coil of wire - just a wire wound round and round like a spring - and join its two ends to a galvanometer. A galvanometer is a very sensitive current detector: a small needle that flicks when even a tiny current flows. Now push a bar magnet into the coil. The needle jumps. Hold the magnet still and the needle falls back to zero. Pull the magnet out and it jumps the other way. There is no battery anywhere, so what is pushing the charges?",
       "check": {
@@ -57,6 +58,7 @@
       "id": "magnetic-flux",
       "type": "explain",
       "say": "Magnetic flux just counts how many field lines poke through a loop. Tilt the loop and fewer get through.",
+      "sayHi": "Magnetic flux bas ye count karta hai ki kitni field lines loop ke through nikalti hain. Loop tilt karo toh kam lines guzarti hain.",
       "title": "Magnetic flux: counting field lines",
       "body": "A magnet has an invisible magnetic field around it - a region where it can push or pull other magnets. We draw field lines to show it. Magnetic flux is a count of how many of those field lines pass through a loop of wire. The word flux just means flow or passing through.",
       "check": {
@@ -147,6 +149,7 @@
       "id": "tilted-loop",
       "type": "predict",
       "say": "Use the tilt factor cos θ. At 60° it is 0.50.",
+      "sayHi": "Tilt factor cos θ use karo. 60° pe ye 0.50 hota hai.",
       "prompt": "A loop starts square-on to a field, then turns until its normal makes 60° with the field. What happens to the flux?",
       "hint": "cos 60° = 0.50, so the flux is multiplied by 0.50.",
       "options": [
@@ -180,6 +183,7 @@
       "id": "faradays-law",
       "type": "explain",
       "say": "Faraday's law turns 'the flux is changing' into a number of volts.",
+      "sayHi": "Faraday's law 'flux change ho raha hai' ko volts ke number me badal deta hai.",
       "title": "Faraday's law: change makes voltage",
       "body": "Faraday's law tells us how big the induced EMF is. It says the EMF equals the number of turns in the coil multiplied by how fast the flux through one turn changes. In symbols, ε = −N ΔΦ/Δt. The Greek letter Δ (delta) just means 'change in', so ΔΦ is the change in flux and Δt is the time it takes. ΔΦ/Δt is a rate, like how much money you save each week.",
       "check": {
@@ -266,6 +270,7 @@
       "id": "reach-emf",
       "type": "explore",
       "say": "Now make the needle swing to 3.00 mV. The EMF grows with turns × speed.",
+      "sayHi": "Ab needle ko 3.00 mV pe swing karao. EMF turns × speed ke saath badhta hai.",
       "prompt": "A magnet moves towards a coil. Change the number of turns and the magnet's speed until the induced EMF reads 3.00 mV.",
       "widget": {
         "kind": "inductionLab",
@@ -289,6 +294,7 @@
       "id": "stationary-magnet",
       "type": "predict",
       "say": "Hold the magnet perfectly still just outside the coil.",
+      "sayHi": "Magnet ko coil ke just bahar bilkul still pakdo.",
       "prompt": "A magnet is held stationary with its N pole just outside a coil. What is the induced EMF?",
       "hint": "Faraday's law needs a change of flux.",
       "options": [
@@ -322,6 +328,7 @@
       "id": "reverse-emf",
       "type": "explore",
       "say": "Moving the magnet away flips the sign. Watch the needle swing the other way.",
+      "sayHi": "Magnet ko door le jao toh sign flip ho jata hai. Needle ko dusri taraf swing karte dekho.",
       "prompt": "Make the induced EMF read −2.00 mV by changing the magnet's direction, the turns and the speed.",
       "widget": {
         "kind": "inductionLab",
@@ -345,6 +352,7 @@
       "id": "motional-emf",
       "type": "explain",
       "say": "Slide a metal rod across a magnetic field and the rod itself acts like a battery.",
+      "sayHi": "Metal rod ko magnetic field ke across slide karo aur rod khud battery ki tarah kaam karta hai.",
       "title": "Motional EMF: a rod as a battery",
       "body": "Imagine two metal rails with a metal rod lying across them, and a resistor joining the far ends. Slide the rod along the rails through a magnetic field. The rod, rails and resistor make a closed loop, and the area of that loop is changing. So the flux through the loop is changing, and Faraday's law says an EMF appears.",
       "check": {
@@ -431,6 +439,7 @@
       "id": "double-speed",
       "type": "predict",
       "say": "Use the rate idea: twice the speed means half the time for the same flux change.",
+      "sayHi": "Rate wala idea use karo: double speed matlab same flux change ke liye aadha time.",
       "prompt": "A magnet is moved into a coil at speed v and produces an EMF ε. If the same magnet is moved into the same coil at speed 2v, what is the new EMF magnitude?",
       "hint": "Doubling the speed halves Δt, so ΔΦ/Δt doubles.",
       "options": [
@@ -464,6 +473,7 @@
       "id": "flux-change",
       "type": "numeric",
       "say": "Find the flux change first, then divide by the time and multiply by the turns.",
+      "sayHi": "Pehle flux change nikalo, phir time se divide karo aur turns se multiply karo.",
       "prompt": "A 100-turn coil has its magnetic flux change uniformly from 5.0 × 10⁻³ Wb to 1.0 × 10⁻³ Wb in 0.20 s. Find the magnitude of the induced EMF.",
       "unit": "V",
       "answer": 2,
@@ -491,6 +501,7 @@
       "id": "eddy-currents",
       "type": "explain",
       "say": "The same law makes currents swirl inside solid metal - useful in a cooker, wasteful in a transformer.",
+      "sayHi": "Yahi law solid metal ke andar currents ghumata hai — cooker me useful, transformer me waste.",
       "title": "Eddy currents: whirlpools in metal",
       "body": "A changing magnetic field can also push currents around inside a solid piece of metal. These currents swirl in closed loops, like little whirlpools, so we call them eddy currents. They follow Faraday's law just as a coil does, but their paths are wide and have little resistance, so they can be large.",
       "check": {
@@ -568,6 +579,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A coil in a field that dies away. Find the flux per turn first.",
+      "sayHi": "Exam Corner. Coil field me hai jo khatam ho jati hai. Pehle flux per turn nikalo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Faraday's law and changing magnetic flux."

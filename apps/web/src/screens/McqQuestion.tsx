@@ -2,6 +2,7 @@ import type { PredictOption } from "@volt/schema";
 import { useState } from "react";
 import { ActionBar, FeedbackPanel, HintButton } from "@/components/ActionBar";
 import { Button } from "@/components/Button";
+import { SolutionReveal } from "@/components/SolutionReveal";
 import { playCorrect, playTap, playWrong } from "@/lib/sound";
 import { cn } from "@/lib/cn";
 import type { Reward } from "@/lib/store";
@@ -121,6 +122,10 @@ export function McqQuestion({
         })}
       </div>
 
+      {status === "correct" && !teacherMode ? (
+        <SolutionReveal answer={selectedOption?.text} explanation={selectedOption?.explanation} />
+      ) : null}
+
       <ActionBar>
         {status === "answering" ? (
           <div className="flex items-center gap-3">
@@ -149,7 +154,7 @@ export function McqQuestion({
           <FeedbackPanel
             tone="correct"
             title="Correct!"
-            message={selectedOption?.explanation}
+            message={teacherMode ? selectedOption?.explanation : undefined}
             actionLabel="Continue"
             onAction={onNext}
             xp={reward?.xpGained}

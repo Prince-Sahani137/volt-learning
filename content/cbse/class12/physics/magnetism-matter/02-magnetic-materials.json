@@ -13,6 +13,7 @@
       "id": "every-material-responds",
       "type": "explain",
       "say": "Hold a magnet against a steel spoon and it sticks. Try copper or plastic and nothing happens. Every material responds, just by different amounts.",
+      "sayHi": "Magnet ko steel spoon ke paas lao toh chipak jata hai. Copper ya plastic se try karo toh kuch nahi hota. Har material respond karta hai, bas alag amount me.",
       "title": "Every material responds to a magnet",
       "body": "Hold a magnet against a steel spoon and it sticks. Try a copper coin or a plastic ruler and nothing seems to happen. Hang a bismuth crystal from a thread and a strong magnet actually pushes it away. Every material responds to a magnetic field; the response just differs in size and direction.",
       "check": {
@@ -79,6 +80,7 @@
       "id": "reading-susceptibility",
       "type": "explain",
       "say": "If you know the field H and the material's χ, you can find its magnetisation M. Most materials respond only a little; iron responds enormously.",
+      "sayHi": "Agar field H aur material ka χ pata hai toh magnetisation M nikal sakte ho. Zyadatar materials thoda respond karte hain; iron bahut zyada.",
       "title": "Using χ to find the magnetisation",
       "body": "Put a material in a known magnetising field H, measure the magnetisation M it develops, and the susceptibility follows from χ = M/H. For most materials χ is tiny, around 10⁻⁵, so M is only a small fraction of H. Ferromagnets are the big exception: their χ can reach thousands, which is why an iron core makes the field of a coil so much stronger.",
       "check": {
@@ -157,6 +159,7 @@
       "id": "which-repelled",
       "type": "predict",
       "say": "Think about the sign of susceptibility.",
+      "sayHi": "Susceptibility ke sign ke baare me socho.",
       "prompt": "Which of these materials is weakly repelled by a strong magnet?",
       "hint": "A repelled material has χ < 0 and lowers the flux passing through it.",
       "options": [
@@ -190,6 +193,7 @@
       "id": "three-classes",
       "type": "explain",
       "say": "Materials fall into three magnetic families: diamagnetic, paramagnetic and ferromagnetic. They differ by the sign and size of χ.",
+      "sayHi": "Materials teen magnetic families me aate hain: diamagnetic, paramagnetic aur ferromagnetic. Ye χ ke sign aur size se alag hote hain.",
       "title": "The three magnetic classes",
       "body": "Diamagnetic materials, such as copper, bismuth, water and gold, have a small negative χ, around −10⁻⁵. Their atoms develop a tiny magnetic moment that opposes the applied field, so they are weakly pushed away and μ_r is slightly less than 1. This effect exists in every material, but it is swamped whenever the other effects are stronger.",
       "check": {
@@ -234,6 +238,7 @@
       "id": "dip-at-equator",
       "type": "explore",
       "say": "A dip needle is a tiny ferromagnet on a pivot. It swings until it lines up with the local field.",
+      "sayHi": "Dip needle pivot pe ek chhota ferromagnet hai. Ye tab tak swing karta hai jab tak local field ke saath line up na ho jaye.",
       "prompt": "At Earth's magnetic equator the field is horizontal. Keep BH at 20 µT and reduce BV until the needle lies flat (δ = 0°).",
       "widget": {
         "kind": "dipNeedle",
@@ -257,6 +262,7 @@
       "id": "dip-at-pole",
       "type": "explore",
       "say": "Now the other extreme. Make the field vertical and watch the needle hang.",
+      "sayHi": "Ab dusra extreme. Field vertical banao aur needle ko latakte dekho.",
       "prompt": "At Earth's magnetic pole the field is vertical. Keep BV at 24 µT and reduce BH until the needle hangs straight down (δ = 90°).",
       "widget": {
         "kind": "dipNeedle",
@@ -280,6 +286,7 @@
       "id": "domains-and-curie",
       "type": "explain",
       "say": "In iron, tiny regions called domains act like little magnets. A field lines them up; heating shakes them apart.",
+      "sayHi": "Iron me chhote regions jinhe domains kehte hain, chhote magnets ki tarah kaam karte hain. Field unhe line up karta hai; heating unhe alag kar deti hai.",
       "title": "Domains and the Curie temperature",
       "body": "In a ferromagnet, the atomic magnets in a region about a micrometre across lock together and point the same way. Such a region is called a domain. In unmagnetised iron, the domains point in random directions, so their effects cancel out. When you apply a magnetic field, domains that already point the field's way grow, and the others shrink. The sample becomes strongly magnetised. That is why iron multiplies a field while aluminium barely changes it.",
       "check": {
@@ -358,6 +365,7 @@
       "id": "heated-iron",
       "type": "predict",
       "say": "Use the Curie temperature idea.",
+      "sayHi": "Curie temperature wala idea use karo.",
       "prompt": "A piece of iron is heated well above its Curie temperature. What does it become?",
       "hint": "Above the Curie point, thermal motion destroys the domain alignment.",
       "options": [
@@ -391,6 +399,7 @@
       "id": "hysteresis",
       "type": "explain",
       "say": "A ferromagnet remembers some of the field after you remove it. The loop it traces is called hysteresis.",
+      "sayHi": "Ferromagnet field hatane ke baad bhi kuch field yaad rakhta hai. Jo loop banta hai use hysteresis kehte hain.",
       "title": "Hysteresis: soft and hard magnets",
       "body": "Plot the magnetisation of a ferromagnet as you raise the applied field H, then bring it back through zero and reverse it. The curve does not retrace its path. Instead it traces a closed loop called a hysteresis loop. The word hysteresis means lagging behind: the material's magnetism lags behind the field you apply.",
       "check": {
@@ -435,6 +444,7 @@
       "id": "magnetisation",
       "type": "numeric",
       "say": "Magnetisation is magnetic moment per unit volume. Apply M = χH.",
+      "sayHi": "Magnetisation matlab per unit volume magnetic moment. M = χH lagao.",
       "prompt": "A paramagnetic material has susceptibility χ = 3.0 × 10⁻⁵. In a magnetic field of intensity H = 2.0 × 10⁵ A/m, find its magnetisation M.",
       "unit": "A/m",
       "answer": 6,
@@ -462,6 +472,7 @@
       "id": "transformer-core",
       "type": "predict",
       "say": "Match the shape of the hysteresis loop to the job.",
+      "sayHi": "Hysteresis loop ka shape uske kaam se match karo.",
       "prompt": "A transformer core is magnetised and demagnetised 50 times a second. Which material should it be made from?",
       "hint": "You want easy magnetisation and the smallest possible energy loss per cycle.",
       "options": [
@@ -501,6 +512,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A concept question on diamagnetism - read every option carefully.",
+      "sayHi": "Exam Corner. Diamagnetism ka concept question — har option dhyan se padho.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions comparing magnetic materials."

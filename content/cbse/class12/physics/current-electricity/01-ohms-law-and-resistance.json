@@ -13,6 +13,7 @@
       "id": "what-is-current",
       "type": "explain",
       "say": "Rub a balloon on your hair and it sticks to a wall. Something invisible is pushing and pulling. Let's find out what moves inside a wire.",
+      "sayHi": "Balloon ko baalon pe rub karo aur wo wall pe chipak jata hai. Koi invisible cheez push-pull kar rahi hai. Chalo dekhein wire ke andar kya move karta hai.",
       "title": "What is electric current?",
       "body": "Rub a balloon on your hair and it sticks to the wall. Something inside the balloon and the wall is pulling on the other. We call this electric charge, but you do not need that big word yet to understand this lesson.",
       "check": {
@@ -90,6 +91,7 @@
       "id": "what-is-voltage",
       "type": "explain",
       "say": "Water will not flow uphill on its own. A pump pushes it up. A cell is the pump for charge.",
+      "sayHi": "Paani khud upar nahi chadhta. Pump use upar push karta hai. Cell charge ke liye pump hai.",
       "title": "Voltage: the push that moves charge",
       "body": "Water does not flow up a hill by itself. A pump lifts it up to a high place so it can run back down and do work. In a circuit, a cell or battery is that pump. It takes charge from the low-energy side and lifts it to the high-energy side.",
       "check": {
@@ -157,6 +159,7 @@
       "id": "charge-in-five-seconds",
       "type": "predict",
       "say": "Use what current means: charge that passes each second.",
+      "sayHi": "Current ka matlab use karo: har second kitna charge pass hota hai.",
       "prompt": "A steady current of 2.0 A flows through a wire for 5.0 s. How much charge passes a point in the wire?",
       "hint": "Start from I = Q / t and multiply both sides by t to get Q = I × t.",
       "options": [
@@ -190,6 +193,7 @@
       "id": "ohms-law",
       "type": "explain",
       "say": "A thin straw fights your sip more than a wide one. Wires fight charge too. That fight is resistance.",
+      "sayHi": "Patli straw se sip karna mushkil hota hai. Wires bhi charge ko fight karte hain. Isi fight ko resistance kehte hain.",
       "title": "Resistance and Ohm's law",
       "body": "Some materials let charge drift easily; others fight it. That opposition is called resistance, measured in ohms (Ω). A long thin wire fights more than a short thick one.",
       "check": {
@@ -267,6 +271,7 @@
       "id": "half-amp",
       "type": "explore",
       "say": "Now try it yourself. Change only the resistance and watch the ammeter.",
+      "sayHi": "Ab khud try karo. Sirf resistance badlo aur ammeter dekho.",
       "prompt": "Keep the cell at 6 V and change only the resistance until the ammeter reads 0.50 A.",
       "widget": {
         "kind": "circuitLab",
@@ -292,6 +297,7 @@
       "id": "double-voltage",
       "type": "predict",
       "say": "Resistance stays fixed. Reason with V = IR.",
+      "sayHi": "Resistance fixed hai. V = IR se reason karo.",
       "prompt": "You double the cell voltage while the resistance stays fixed. What happens to the current?",
       "hint": "In I = V / R, R has not changed. What happens when V doubles?",
       "options": [
@@ -325,6 +331,7 @@
       "id": "what-sets-resistance",
       "type": "explain",
       "say": "Why do we use thick copper wires for electricity and thin wires for a bulb? The shape and material of a wire set its resistance.",
+      "sayHi": "Electricity ke liye thick copper wire aur bulb ke liye patli wire kyun? Wire ka shape aur material resistance set karte hain.",
       "title": "What sets the resistance of a wire?",
       "body": "As charge drifts through a wire it bumps into atoms along the way. A longer wire gives it more bumps, so resistance grows with length L. A thicker wire gives charge more room to pass through, so resistance gets smaller as the cross-sectional area A grows.",
       "check": {
@@ -408,6 +415,7 @@
       "id": "resistivity-numeric",
       "type": "numeric",
       "say": "Use the same formula you just saw in the worked example. Watch the powers of ten.",
+      "sayHi": "Worked example wala hi formula use karo. Powers of ten pe dhyan do.",
       "prompt": "A wire is 2.0 m long and has cross-sectional area 1.0 × 10⁻⁶ m². Its material has resistivity 1.6 × 10⁻⁸ Ω m. Find its resistance.",
       "unit": "Ω",
       "answer": 0.032,
@@ -435,6 +443,7 @@
       "id": "power",
       "type": "explain",
       "say": "When charge moves through a resistor it loses energy as heat. Power tells us how fast that energy is changed.",
+      "sayHi": "Charge resistor se guzarta hai toh heat me energy lose karta hai. Power batati hai energy kitni jaldi badalti hai.",
       "title": "Electrical power and heating",
       "body": "When charge moves from a high voltage to a low voltage, it gives up energy. In a resistor that energy turns into heat; in a bulb some of it becomes light. Power tells us how much energy is changed every second. It is measured in watts (W), and one watt means one joule each second.",
       "check": {
@@ -515,6 +524,7 @@
       "id": "two-wires",
       "type": "predict",
       "say": "Two changes at once. Use R = ρL/A one change at a time.",
+      "sayHi": "Ek saath do changes. R = ρL/A use karo, ek-ek change karke.",
       "prompt": "Wire A is twice as long as wire B and has twice the cross-sectional area. Both are made of the same material. Which wire has the greater resistance?",
       "hint": "In R = ρL/A, doubling L doubles R, but doubling A halves R. Do the two changes cancel?",
       "options": [
@@ -548,6 +558,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A board-pattern question. Try it without hints first.",
+      "sayHi": "Exam Corner. Board-pattern question. Pehle hints ke bina try karo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on Ohm's law and resistance."

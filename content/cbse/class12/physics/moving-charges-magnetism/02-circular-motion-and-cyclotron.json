@@ -13,6 +13,7 @@
       "id": "why-a-circle",
       "type": "explain",
       "say": "A charged particle moving across a magnetic field curves into a circle. The magnetic force always pushes sideways, exactly what circular motion needs.",
+      "sayHi": "Charged particle magnetic field ke across move kare toh circle me mud jata hai. Magnetic force hamesha sideways push karta hai, jo circular motion ke liye exactly chahiye.",
       "title": "Why the path curls into a circle",
       "body": "A charged particle enters a bubble chamber and leaves a smooth spiral of tiny bubbles. No visible string pulls it. A uniform magnetic field supplies a force that always points at right angles to the velocity, and that is exactly the kind of force needed to make something go in a circle.",
       "check": {
@@ -57,6 +58,7 @@
       "id": "radius-formula",
       "type": "explain",
       "say": "Set the magnetic force equal to the force needed for circular motion. Out comes r = mv/qB.",
+      "sayHi": "Magnetic force ko circular motion ki required force ke barabar rakho. Phir r = mv/qB milta hai.",
       "title": "Radius: r = mv / qB",
       "body": "For motion perpendicular to a uniform magnetic field, the magnetic force is the only sideways force. It must supply the centripetal force needed to keep the particle on its circle. Set the two equal: qvB = mv²/r. Cancel one v from each side and rearrange to get r = mv/(qB).",
       "check": {
@@ -145,6 +147,7 @@
       "id": "parallel-path",
       "type": "predict",
       "say": "What if there is no perpendicular component of velocity to bend the path?",
+      "sayHi": "Agar velocity ka koi perpendicular component na ho toh path ko mudhne ke liye kya hoga?",
       "prompt": "A proton moves exactly along a uniform magnetic field. What is its path?",
       "hint": "The perpendicular component of the velocity is zero.",
       "options": [
@@ -178,6 +181,7 @@
       "id": "radius-4cm",
       "type": "explore",
       "say": "A perpendicular field bends the path into a circle. Set the radius to about 4.2 cm.",
+      "sayHi": "Perpendicular field path ko circle me mudhta hai. Radius lagbhag 4.2 cm set karo.",
       "prompt": "A proton moves perpendicular to a magnetic field. Adjust the speed and the field until its circular path has a radius of 4.2 cm.",
       "widget": {
         "kind": "magneticForce",
@@ -201,6 +205,7 @@
       "id": "radius-10cm",
       "type": "numeric",
       "say": "Substitute in SI units; the answer will be about 10 cm.",
+      "sayHi": "SI units me substitute karo; answer lagbhag 10 cm aayega.",
       "prompt": "A proton moves at 4.0 × 10⁶ m/s perpendicular to a 0.40 T magnetic field. Find the radius of its circular path. Use m = 1.67 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C.",
       "unit": "m",
       "answer": 0.104,
@@ -228,6 +233,7 @@
       "id": "period-formula",
       "type": "explain",
       "say": "The time for one full circle does not depend on speed. Every proton in the same field takes the same time per lap.",
+      "sayHi": "Ek pura circle ghumne ka time speed pe depend nahi karta. Same field me har proton ek lap me same time leta hai.",
       "title": "The period does not depend on speed",
       "body": "How long does one circle take? The distance around the circle is 2πr, and the particle moves at speed v, so the period is T = 2πr/v. Now substitute r = mv/(qB) from the last screen. The speed v cancels, leaving T = 2πm/(qB).",
       "check": {
@@ -310,6 +316,7 @@
       "id": "double-speed",
       "type": "predict",
       "say": "Look at the formulas: speed appears in the radius but cancels out of the period.",
+      "sayHi": "Formulas dekho: speed radius me aati hai par period se cancel ho jati hai.",
       "prompt": "You double the speed of a proton moving perpendicular to a fixed magnetic field. What happens to the radius and the period of its circular path?",
       "hint": "r ∝ v, but T does not contain v.",
       "options": [
@@ -343,6 +350,7 @@
       "id": "cyclotron",
       "type": "explain",
       "say": "A cyclotron uses the fixed lap time to speed particles up again and again with a small alternating voltage.",
+      "sayHi": "Cyclotron fixed lap time use karke particles ko chhote alternating voltage se baar-baar speed up karta hai.",
       "title": "The cyclotron",
       "body": "A cyclotron uses the fixed period on purpose. Two hollow D-shaped metal boxes, called dees, sit inside a uniform magnetic field with a narrow gap between them. A charged particle circles inside a dee at constant speed. Each time it crosses the gap, an alternating voltage gives it extra energy qV. It crosses the gap twice per revolution, so it gains 2qV each turn.",
       "check": {
@@ -419,6 +427,7 @@
       "id": "period-numeric",
       "type": "numeric",
       "say": "The period does not depend on speed.",
+      "sayHi": "Period speed pe depend nahi karta.",
       "prompt": "Find the period of a proton moving in a 0.50 T magnetic field. Use m = 1.67 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C.",
       "unit": "s",
       "answer": 1.31e-07,
@@ -446,6 +455,7 @@
       "id": "cyclotron-energy",
       "type": "predict",
       "say": "The exit energy formula has no voltage in it. Think about what the voltage changes.",
+      "sayHi": "Exit energy formula me voltage nahi hai. Socho voltage kya badalta hai.",
       "prompt": "In a cyclotron the dee radius and magnetic field stay fixed, but the alternating voltage is doubled. What happens to the particle's final kinetic energy?",
       "hint": "Compare 2qV per turn with the number of turns needed to reach radius R.",
       "options": [
@@ -479,6 +489,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Board-pattern question - try it without hints first.",
+      "sayHi": "Exam Corner. Board-pattern question — pehle hints ke bina try karo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on circular motion of a charged particle in a magnetic field."

@@ -13,6 +13,7 @@
       "id": "what-is-charge",
       "type": "explain",
       "say": "Rub a balloon on your hair and it sticks to a wall. That invisible pull is electric charge.",
+      "sayHi": "Balloon ko baalon pe rub karo aur wo wall pe chipak jata hai. Wo invisible pull electric charge hai.",
       "title": "What is electric charge?",
       "body": "Rub a balloon on your hair, then hold it against a wall and let go. The balloon stays stuck! Rub a plastic scale on your hair and it picks up tiny bits of paper. Nothing looks different, yet something invisible is pulling or pushing. We call that something electric charge.",
       "check": {
@@ -57,6 +58,7 @@
       "id": "how-things-get-charged",
       "type": "explain",
       "say": "Rubbing does not create charge. It moves tiny electrons from one object to another.",
+      "sayHi": "Rubbing se charge banta nahi. Ye chhote electrons ko ek object se dusre me move karta hai.",
       "title": "Charging by rubbing: electrons move",
       "body": "Everything is made of atoms. Each atom has a tight centre holding positive protons and tiny negative electrons moving around it. In some materials the electrons are held loosely, so rubbing two different materials together can pull some electrons off one surface and leave them on the other.",
       "check": {
@@ -102,6 +104,7 @@
       "id": "rod-and-silk",
       "type": "predict",
       "say": "A glass rod becomes positive when rubbed with silk. What happened to the silk?",
+      "sayHi": "Glass rod silk se rub karne pe positive ho jata hai. Silk ke saath kya hua?",
       "prompt": "A glass rod rubbed with silk becomes positively charged. What happened to the silk?",
       "options": [
         {
@@ -134,6 +137,7 @@
       "id": "flip-the-signs",
       "type": "explore",
       "say": "In the sandbox, flip one charge so both have the same sign and watch the force reverse.",
+      "sayHi": "Sandbox me ek charge flip karo taaki dono ka sign same ho, aur force ka reverse hote dekho.",
       "prompt": "The sandbox shows two charges and the force between them. Flip a sign until the two charges push each other apart.",
       "widget": {
         "kind": "chargeSandbox",
@@ -155,6 +159,7 @@
       "id": "quantised-charge",
       "type": "explain",
       "say": "Charge comes in tiny whole packets, like money comes in coins. The smallest packet is e.",
+      "sayHi": "Charge chhote whole packets me aata hai, jaise paise coins me. Sabse chhota packet e hai.",
       "title": "Charge is quantised: Q = ne",
       "body": "Careful experiments show that charge can never be divided into any smaller amount than a single electron or proton. The size of one such packet is called the elementary charge, written e. It is e = 1.6 × 10⁻¹⁹ C. An electron carries −e and a proton carries +e.",
       "check": {
@@ -234,6 +239,7 @@
       "id": "count-electrons",
       "type": "numeric",
       "say": "Try it with a real number. Use Q = ne.",
+      "sayHi": "Ab real number se try karo. Q = ne use karo.",
       "prompt": "A body carries a charge of −3.2 × 10⁻¹⁷ C. How many excess electrons does it carry?",
       "unit": "electrons",
       "answer": 200,
@@ -257,6 +263,7 @@
       "id": "conservation-and-sharing",
       "type": "explain",
       "say": "Charge is never created or destroyed, only moved around. When identical metal spheres touch, they share charge equally.",
+      "sayHi": "Charge na banta hai na khatam hota hai, sirf move karta hai. Identical metal spheres touch karein toh charge barabar share hota hai.",
       "title": "Conservation and sharing",
       "body": "If you take a closed box of charged objects and add up all the charges with their signs, the total never changes. Charges can move from one body to another or rearrange inside a conductor, but the total stays the same. This is the law of conservation of charge.",
       "check": {
@@ -324,6 +331,7 @@
       "id": "share-to-two",
       "type": "explore",
       "say": "Two identical metal spheres. Move the charge until B reads +2 µC.",
+      "sayHi": "Do identical metal spheres. Charge move karo jab tak B +2 µC na padhe.",
       "prompt": "A starts with +8 µC and B is neutral. Touching shares the charge equally; earthing drains a sphere. Make B equal +2 µC.",
       "widget": {
         "kind": "chargeShare",
@@ -345,6 +353,7 @@
       "id": "share-negatives",
       "type": "explore",
       "say": "No earthing this time. One touch has to finish the job.",
+      "sayHi": "Is baar earthing nahi. Ek touch me hi kaam khatam karna hai.",
       "prompt": "A carries +6 µC and B carries −2 µC. After one touch, what charge does each identical sphere hold? Make B equal +2 µC.",
       "widget": {
         "kind": "chargeShare",
@@ -367,6 +376,7 @@
       "id": "two-spheres",
       "type": "predict",
       "say": "Two identical metal spheres touch and share their charge. What does each one get?",
+      "sayHi": "Do identical metal spheres touch hote hain aur charge share karte hain. Har ek ko kitna milega?",
       "prompt": "Two identical metal spheres carry charges +5 µC and −1 µC. They are touched together and then separated. What is the final charge on each sphere?",
       "hint": "Charge is conserved: find the total charge first.",
       "options": [
@@ -400,6 +410,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner time. This one is board-pattern — try it without hints first.",
+      "sayHi": "Exam Corner time. Ye board-pattern hai — pehle hints ke bina try karo.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on quantisation of charge."

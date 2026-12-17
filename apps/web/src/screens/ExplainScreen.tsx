@@ -4,6 +4,7 @@ import { ActionBar, FeedbackPanel, HintButton } from "@/components/ActionBar";
 import { Button } from "@/components/Button";
 import { ArrowRightIcon, CheckIcon, CloseIcon } from "@/components/icons";
 import { AnimationFigure } from "@/components/animations/AnimationFigure";
+import { SolutionReveal } from "@/components/SolutionReveal";
 import { WidgetRenderer } from "@/components/widgets/WidgetRenderer";
 import { cn } from "@/lib/cn";
 import { playCorrect, playTap, playWrong } from "@/lib/sound";
@@ -244,6 +245,10 @@ export function ExplainScreen({
         </section>
       ) : null}
 
+      {!teacherMode && check && status === "correct" && selectedOption ? (
+        <SolutionReveal answer={selectedOption.text} explanation={selectedOption.explanation} />
+      ) : null}
+
       {showExtras ? (
         <div className="anim-fade mt-6 space-y-4">
           {screen.keyPoints ? (
@@ -407,7 +412,6 @@ export function ExplainScreen({
           <FeedbackPanel
             tone="correct"
             title="Correct!"
-            message={selectedOption?.explanation}
             actionLabel="Continue"
             onAction={handleContinue}
             xp={reward?.xpGained}

@@ -2,6 +2,7 @@ import type { OrderScreen as OrderScreenType } from "@volt/schema";
 import { useState } from "react";
 import { ActionBar, FeedbackPanel, HintButton } from "@/components/ActionBar";
 import { Button } from "@/components/Button";
+import { SolutionReveal } from "@/components/SolutionReveal";
 import { cn } from "@/lib/cn";
 import { playCorrect, playTap, playWrong } from "@/lib/sound";
 import type { Reward } from "@/lib/store";
@@ -163,6 +164,13 @@ export function OrderScreen({
         </section>
       ) : null}
 
+      {status === "correct" && !teacherMode ? (
+        <SolutionReveal
+          explanation={screen.explanation}
+          steps={screen.correctOrder.map((id) => itemById.get(id)?.text ?? id)}
+        />
+      ) : null}
+
       <ActionBar>
         {status === "answering" ? (
           <div className="flex items-center gap-3">
@@ -191,7 +199,7 @@ export function OrderScreen({
           <FeedbackPanel
             tone="correct"
             title="Correct!"
-            message={screen.explanation ?? "That's the right order."}
+            message={teacherMode ? (screen.explanation ?? "That's the right order.") : undefined}
             actionLabel="Continue"
             onAction={onNext}
             xp={reward?.xpGained}

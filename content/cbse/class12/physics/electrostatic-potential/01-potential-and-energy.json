@@ -13,6 +13,7 @@
       "id": "what-potential-means",
       "type": "explain",
       "say": "Lift a ball and it stores energy. Electric charge also has a kind of height, called electric potential.",
+      "sayHi": "Ball ko upar uthao toh energy store hoti hai. Electric charge ki bhi ek height hoti hai, jise electric potential kehte hain.",
       "title": "Electric potential: height for charge",
       "body": "Lift a ball above the ground and it stores energy. Let it go and gravity pulls it down, turning that stored energy into motion. Electric charges behave in a similar way. Around charges there is a kind of electrical height called electric potential. A positive charge naturally moves from high potential to low potential, just as a ball rolls from high ground to low ground.",
       "check": {
@@ -79,6 +80,7 @@
       "id": "potential-of-a-point-charge",
       "type": "explain",
       "say": "Around a single charge the potential fades with distance. Twice as far away means half the potential.",
+      "sayHi": "Ek charge ke aas-paas potential distance ke saath fade hota hai. Do guna door matlab aadha potential.",
       "title": "Potential of a point charge",
       "body": "Put a single point charge Q in empty space. Around it there is an electric field, and also an electric potential. To find the potential at a distance r from the charge, imagine bringing a +1 C test charge slowly in from infinity. The work needed per coulomb is the potential, and it comes out to V = kQ/r.",
       "check": {
@@ -163,6 +165,7 @@
       "id": "find-9kv",
       "type": "explore",
       "say": "Potential is just a number at every point. Drag the probe until it reads 9 kV.",
+      "sayHi": "Potential har point pe bas ek number hai. Probe ko drag karo jab tak 9 kV na padhe.",
       "prompt": "A +2 µC charge sits at the origin. Move the probe (or use the arrow keys) until the potential is 9 kV. Watch the distance reading while you move.",
       "widget": {
         "kind": "potentialMap",
@@ -187,6 +190,7 @@
       "id": "double-distance",
       "type": "predict",
       "say": "No calculator yet. Reason with the formula.",
+      "sayHi": "Abhi calculator nahi. Formula se reason karo.",
       "prompt": "You double your distance from an isolated point charge. What happens to the electric potential at your new position?",
       "hint": "V is proportional to 1/r. The field falls faster, as 1/r².",
       "options": [
@@ -220,6 +224,7 @@
       "id": "adding-potentials",
       "type": "explain",
       "say": "Potentials are just numbers with signs, so adding them is simple. Equipotential surfaces show all points at the same height.",
+      "sayHi": "Potentials signs ke saath bas numbers hain, isliye add karna simple hai. Equipotential surfaces same height wale sab points dikhate hain.",
       "title": "Adding potentials and equipotentials",
       "body": "If there are several charges, the total potential at any point is simply the sum of the potentials each charge would make on its own: V = kq₁/r₁ + kq₂/r₂ + ... Each term keeps the sign of its charge, so a positive and a negative part can cancel. We do not need to worry about directions, because potential is a scalar.",
       "check": {
@@ -301,6 +306,7 @@
       "id": "potential-at-30cm",
       "type": "numeric",
       "say": "One calculation. Convert units before you substitute.",
+      "sayHi": "Ek calculation. Substitute karne se pehle units convert karo.",
       "prompt": "Find the electric potential at a point 0.30 m from a +3 µC point charge. Use k = 9 × 10⁹ N m² C⁻².",
       "unit": "V",
       "answer": 90000,
@@ -328,6 +334,7 @@
       "id": "zero-potential",
       "type": "explore",
       "say": "Two equal and opposite charges. Somewhere the potential is exactly zero.",
+      "sayHi": "Do equal aur opposite charges. Kahin toh potential bilkul zero hoga.",
       "prompt": "A +2 µC and a −2 µC charge are 2 m apart. Drag the probe until the potential reads 0 V. Find more than one such point.",
       "widget": {
         "kind": "potentialMap",
@@ -353,6 +360,7 @@
       "id": "potential-energy",
       "type": "explain",
       "say": "If you know the potential at a point, the energy of a charge placed there is easy: just multiply by its charge.",
+      "sayHi": "Agar point pe potential pata hai toh wahan charge ki energy aasan hai: bas charge se multiply karo.",
       "title": "Potential energy and work",
       "body": "A charge q sitting at a point where the potential is V has electric potential energy U = qV. Potential energy is stored energy that can turn into motion or do work later. Its unit is the joule (J).",
       "check": {
@@ -432,6 +440,7 @@
       "id": "which-way",
       "type": "predict",
       "say": "Link potential to energy and motion.",
+      "sayHi": "Potential ko energy aur motion se jodo.",
       "prompt": "A positive charge is released from rest in a uniform electric field. Which statement about its motion is correct?",
       "hint": "The field does positive work on a positive charge, so its potential energy falls.",
       "options": [
@@ -465,6 +474,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. Board-pattern question - no hints unless you need them.",
+      "sayHi": "Exam Corner. Board-pattern question — hints tabhi jab zarurat ho.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on work done in moving a charge through a potential difference."

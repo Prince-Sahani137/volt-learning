@@ -2,6 +2,7 @@ import type { QuickCheck } from "@volt/schema";
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { CheckIcon, CloseIcon } from "@/components/icons";
+import { SolutionReveal } from "@/components/SolutionReveal";
 import { cn } from "@/lib/cn";
 import { playCorrect, playTap, playWrong } from "@/lib/sound";
 
@@ -137,35 +138,34 @@ export function IntroQuickCheck({ check, teacherMode = false }: { check: QuickCh
             })}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            {status === "answering" ? (
-              <>
-                {check.hint ? (
-                  <Button variant="secondary" onClick={() => setHintVisible(true)} disabled={hintVisible}>
-                    <span aria-hidden="true">💡</span> {hintVisible ? "Hint shown" : "Hint"}
-                  </Button>
-                ) : null}
-                <Button onClick={answer} disabled={!selected}>
-                  Check
+          {status === "answering" ? (
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              {check.hint ? (
+                <Button variant="secondary" onClick={() => setHintVisible(true)} disabled={hintVisible}>
+                  <span aria-hidden="true">💡</span> {hintVisible ? "Hint shown" : "Hint"}
                 </Button>
-              </>
-            ) : status === "wrong" ? (
-              <>
-                <p className="min-w-0 flex-1 rounded-2xl border-2 border-coral/45 bg-coral/10 px-3.5 py-2.5 text-sm font-semibold">
-                  <span className="font-black">Not quite. </span>
-                  {wrongOption?.explanation}
-                </p>
-                <Button variant="secondary" onClick={tryAgain}>
-                  Try again
-                </Button>
-              </>
-            ) : (
-              <p className="min-w-0 flex-1 rounded-2xl border-2 border-mint/50 bg-mint/15 px-3.5 py-2.5 text-sm font-semibold">
-                <span className="font-black">Correct! </span>
-                {selectedOption?.explanation}
+              ) : null}
+              <Button onClick={answer} disabled={!selected}>
+                Check
+              </Button>
+            </div>
+          ) : status === "wrong" ? (
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <p className="min-w-0 flex-1 rounded-2xl border-2 border-coral/45 bg-coral/10 px-3.5 py-2.5 text-sm font-semibold">
+                <span className="font-black">Not quite. </span>
+                {wrongOption?.explanation}
               </p>
-            )}
-          </div>
+              <Button variant="secondary" onClick={tryAgain}>
+                Try again
+              </Button>
+            </div>
+          ) : (
+            <SolutionReveal
+              heading="Correct! How it's solved"
+              answer={selectedOption?.text}
+              explanation={selectedOption?.explanation}
+            />
+          )}
         </>
       )}
     </section>

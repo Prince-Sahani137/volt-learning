@@ -176,6 +176,41 @@ describe("explain screens", () => {
       ).success,
     ).toBe(false);
   });
+
+  it("accepts Hinglish narration alongside English on screens and intros", () => {
+    const screen = { ...predictScreen(), say: "Tap the right answer.", sayHi: "Sahi answer pe tap karo." };
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+
+    const intro = {
+      schemaVersion: 1,
+      id: "test-intro",
+      board: "cbse",
+      class: 12,
+      subject: "physics",
+      chapter: "electrostatics",
+      title: "Test intro",
+      tagline: "A short tagline.",
+      estimatedMinutes: 5,
+      narration: ["First paragraph.", "Second paragraph."],
+      narrationHi: ["Pehla paragraph.", "Dusra paragraph."],
+      animation: { kind: "chargeBasics" },
+      concepts: [
+        { id: "c1", title: "Concept 1", body: "Body 1" },
+        { id: "c2", title: "Concept 2", body: "Body 2" },
+        { id: "c3", title: "Concept 3", body: "Body 3" },
+        { id: "c4", title: "Concept 4", body: "Body 4" },
+      ],
+      terms: [
+        { term: "Term 1", meaning: "Meaning 1" },
+        { term: "Term 2", meaning: "Meaning 2" },
+        { term: "Term 3", meaning: "Meaning 3" },
+        { term: "Term 4", meaning: "Meaning 4" },
+      ],
+      sources: [{ label: "NCERT", url: "https://ncert.nic.in/textbook/pdf/leph101.pdf" }],
+      review: { status: "draft", reviewers: [] },
+    };
+    expect(ChapterIntroSchema.safeParse(intro).success).toBe(true);
+  });
 });
 
 describe("animation schema", () => {
@@ -591,6 +626,29 @@ describe("sample content", () => {
       }
       const first = result.data.screens[0];
       expect(first?.type === "explain" && Boolean(first.check), `${file} should start with an interactive quick check`).toBe(true);
+    }
+  });
+
+  it("gives every screen a switchable English and Hinglish narration", () => {
+    const devanagari = /[\u0900-\u097f]/;
+    for (const { file, result } of parsed) {
+      if (!result.success) continue;
+      for (const screen of result.data.screens) {
+        expect(screen.say, `${file} screen ${screen.id} needs English narration`).toBeTruthy();
+        expect(screen.sayHi, `${file} screen ${screen.id} needs Hinglish narration`).toBeTruthy();
+        expect(screen.sayHi, `${file} screen ${screen.id} Hinglish should be Roman-script, not Devanagari`).not.toMatch(devanagari);
+        expect(screen.sayHi, `${file} screen ${screen.id} Hinglish should differ from English`).not.toBe(screen.say);
+      }
+    }
+    for (const file of introFiles) {
+      const result = ChapterIntroSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+      if (!result.success) continue;
+      const intro = result.data;
+      expect(intro.narrationHi, `${intro.id} needs Hinglish narration`).toBeTruthy();
+      expect(intro.narrationHi?.length, `${intro.id} Hinglish narration should match paragraph count`).toBe(intro.narration.length);
+      for (const paragraph of intro.narrationHi ?? []) {
+        expect(paragraph, `${intro.id} Hinglish should be Roman-script, not Devanagari`).not.toMatch(devanagari);
+      }
     }
   });
 });

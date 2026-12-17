@@ -23,6 +23,7 @@ export function IntroPage() {
 
   const soundEnabled = useSettingsStore((state) => state.soundEnabled);
   const voiceEnabled = useSettingsStore((state) => state.voiceEnabled);
+  const narrationLanguage = useSettingsStore((state) => state.narrationLanguage);
   const teacherMode = useSettingsStore((state) => state.teacherMode);
 
   useEffect(() => {
@@ -58,11 +59,12 @@ export function IntroPage() {
     };
   }, [introId]);
 
-  // Read the full teacher-style introduction aloud once it loads, like a narrator.
+  // Read the full teacher-style introduction aloud in the chosen language.
   useEffect(() => {
     if (!intro || teacherMode) return;
     if (soundEnabled && voiceEnabled) {
-      speakLong(intro.narration);
+      const paragraphs = narrationLanguage === "hinglish" ? (intro.narrationHi ?? intro.narration) : intro.narration;
+      speakLong(paragraphs, narrationLanguage);
       setReading(true);
       readingRef.current = true;
     }
@@ -70,7 +72,7 @@ export function IntroPage() {
       readingRef.current = false;
       stopSpeaking();
     };
-  }, [intro, soundEnabled, voiceEnabled, teacherMode]);
+  }, [intro, narrationLanguage, soundEnabled, voiceEnabled, teacherMode]);
 
   const toggleRead = () => {
     if (!intro) return;
@@ -81,7 +83,8 @@ export function IntroPage() {
       setReading(false);
       return;
     }
-    speakLong(intro.narration);
+    const paragraphs = narrationLanguage === "hinglish" ? (intro.narrationHi ?? intro.narration) : intro.narration;
+    speakLong(paragraphs, narrationLanguage);
     readingRef.current = true;
     setReading(true);
   };
@@ -181,20 +184,27 @@ export function IntroPage() {
         ) : null}
 
         <section className="mt-7" aria-labelledby="narration-heading">
-          <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <h2 id="narration-heading" className="text-2xl font-black">
               Let&apos;s understand it like a teacher
             </h2>
-            {reading ? (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-volt/30 px-2.5 py-1 text-xs font-extrabold text-ink dark:bg-volt/20 dark:text-volt">
-                <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-volt-deep" /> Reading aloud
+            <div className="flex shrink-0 items-center gap-2">
+              <span className="rounded-full border-2 border-ink/10 bg-white px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide text-ink/60 dark:border-white/10 dark:bg-ink-soft dark:text-cream/60">
+                {narrationLanguage === "hinglish" ? "Hinglish" : "English"}
               </span>
-            ) : null}
+              {reading ? (
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-volt/30 px-2.5 py-1 text-xs font-extrabold text-ink dark:bg-volt/20 dark:text-volt">
+                  <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-volt-deep" /> Reading aloud
+                </span>
+              ) : null}
+            </div>
           </div>
           <div className="space-y-4 rounded-3xl border-2 border-ink/10 bg-white p-5 text-base font-semibold leading-relaxed dark:border-white/10 dark:bg-ink-soft sm:p-6 sm:text-lg">
-            {intro.narration.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+            {(narrationLanguage === "hinglish" ? (intro.narrationHi ?? intro.narration) : intro.narration).map(
+              (paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ),
+            )}
           </div>
         </section>
 

@@ -13,6 +13,7 @@
       "id": "one-family",
       "type": "explain",
       "say": "An X-ray, a heater's warmth and the light on this screen are the same kind of wave. Only the length changes.",
+      "sayHi": "X-ray, heater ki warmth aur screen ki light sab same kind ki wave hain. Sirf length badalti hai.",
       "title": "One family of waves",
       "body": "An X-ray at the dentist, the warmth of a heater, the signal reaching your phone and the light from this screen feel completely different. Yet they are all electromagnetic waves: a travelling electric field and magnetic field, moving at the same speed in empty space. The only difference is the length of the wave.",
       "check": {
@@ -92,6 +93,7 @@
       "id": "seven-bands",
       "type": "explain",
       "say": "From long radio waves to tiny gamma rays, the seven bands form one ladder.",
+      "sayHi": "Lambi radio waves se chhoti gamma rays tak, saat bands ek hi ladder banate hain.",
       "title": "The seven bands in order",
       "body": "Line the bands up from longest wavelength to shortest. First radio waves, longer than about 0.3 m. Then microwaves, from 0.3 m down to 1 mm. Next infrared, from 1 mm down to 700 nm, then visible light from 700 nm to 400 nm. Then ultraviolet, 400 nm down to 10 nm; X-rays, 10 nm down to 0.01 nm; and finally gamma rays, shorter than 0.01 nm. Here 1 nm = 10⁻⁹ m and 1 pm = 10⁻¹² m.",
       "check": {
@@ -137,6 +139,7 @@
       "id": "find-visible",
       "type": "explore",
       "say": "Drag the marker along the log scale until it lands in the narrow visible window.",
+      "sayHi": "Marker ko log scale pe drag karo jab tak narrow visible window me na aaye.",
       "prompt": "Slide the wavelength marker into the visible band.",
       "widget": {
         "kind": "spectrumLab",
@@ -157,6 +160,7 @@
       "id": "one-centimetre",
       "type": "predict",
       "say": "Use the band boundaries: 1 cm sits between 1 mm and 0.3 m.",
+      "sayHi": "Band boundaries use karo: 1 cm, 1 mm aur 0.3 m ke beech me aata hai.",
       "prompt": "A wave has a wavelength of 1.0 cm. Which band does it belong to?",
       "hint": "Microwaves run from about 1 mm to 0.3 m.",
       "options": [
@@ -190,6 +194,7 @@
       "id": "photon-energy",
       "type": "explain",
       "say": "Light arrives in little packets called photons. A faster-vibrating packet carries more energy.",
+      "sayHi": "Light chhote packets me aati hai jinhe photon kehte hain. Zyada vibrate karne wala packet zyada energy rakhta hai.",
       "title": "Photon energy: E = hf = hc/λ",
       "body": "Light does not arrive as a smooth trickle. It arrives in tiny packets called photons: one lump of light energy. A dim beam has fewer photons each second; a bright beam has more. But every photon of the same colour carries exactly the same energy.",
       "check": {
@@ -270,6 +275,7 @@
       "id": "energy-calc",
       "type": "numeric",
       "say": "Use E = hc/λ with hc ≈ 1240 eV nm to keep the arithmetic tidy.",
+      "sayHi": "E = hc/λ use karo, arithmetic aasan rakhne ke liye hc ≈ 1240 eV nm.",
       "prompt": "Find the energy of a photon of wavelength 620 nm in electron-volts (eV). Use hc = 1240 eV nm.",
       "unit": "eV",
       "answer": 2,
@@ -297,6 +303,7 @@
       "id": "sources-and-uses",
       "type": "explain",
       "say": "Each band is made by a different process, so each finds a different job.",
+      "sayHi": "Har band alag process se banta hai, isliye har ek ka apna kaam hota hai.",
       "title": "Where each band comes from, and what it does",
       "body": "Radio waves come from electric currents sloshing back and forth in antennas and circuits. They carry radio stations, mobile calls and Wi-Fi. Microwaves come from very fast oscillating currents in devices like magnetrons. They serve radar, satellite links and microwave ovens, where they make water molecules twist and heat food.",
       "check": {
@@ -342,6 +349,7 @@
       "id": "order-bands",
       "type": "order",
       "say": "Put the seven bands in order from longest wavelength to shortest.",
+      "sayHi": "Saat bands ko longest wavelength se shortest tak order karo.",
       "prompt": "Arrange the electromagnetic bands from longest wavelength to shortest wavelength.",
       "hint": "Long wavelength means low frequency. Start with radio and finish with gamma.",
       "items": [
@@ -389,6 +397,7 @@
       "id": "find-xray",
       "type": "explore",
       "say": "Jump to the high-energy side of the spectrum.",
+      "sayHi": "Spectrum ke high-energy side pe jump karo.",
       "prompt": "Move the wavelength marker until it lies in the X-ray band, between about 0.01 nm and 10 nm.",
       "widget": {
         "kind": "spectrumLab",
@@ -409,6 +418,7 @@
       "id": "vacuum-speed",
       "type": "predict",
       "say": "All EM waves share the same vacuum speed.",
+      "sayHi": "Saari EM waves ki vacuum speed same hoti hai.",
       "prompt": "Red light and violet light travel through vacuum. How do their speeds compare?",
       "hint": "In vacuum, c is the same for every frequency of electromagnetic radiation.",
       "options": [
@@ -442,6 +452,7 @@
       "id": "exam-corner",
       "type": "exam",
       "say": "Exam Corner. A spectrum-application question.",
+      "sayHi": "Exam Corner. Spectrum application ka question.",
       "meta": {
         "source": "pyq-inspired",
         "note": "Adapted from CBSE board-pattern questions on uses of electromagnetic radiation."
