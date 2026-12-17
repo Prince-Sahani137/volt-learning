@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "Rub two balloons on the same cloth and they push each other apart without touching. That push is the electric force.",
       "title": "The force between charges",
-      "body": "Rub two balloons with the same cloth and hang them side by side. They swing apart without touching! Each charged balloon pushes the other. This push or pull is called the electrostatic force, and it acts along the straight line joining the two charges.\n\nThe size of the force depends on three things: how much charge is on the first body (q₁), how much charge is on the second body (q₂), and how far apart they are (r). Force is measured in newtons (N); one newton is about the weight of a small apple. In 1785 the scientist Charles Coulomb measured these tiny forces using a twisting fibre balance.\n\nForce is a vector: it has a size and a direction. For two point charges the direction is along the line joining them, away from each other for like charges and towards each other for unlike charges. More charge means a bigger push or pull, and moving them farther apart makes the force much weaker.",
+      "body": "Rub two balloons with the same cloth and hang them side by side. They swing apart without touching! Each charged balloon pushes the other. This push or pull is called the electrostatic force, and it acts along the straight line joining the two charges.",
+      "check": {
+        "prompt": "Two charged balloons hang side by side and swing apart. What does that show?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Like charges repel each other.",
+            "correct": true,
+            "explanation": "Each balloon pushes the other away along the line joining them: electrostatic repulsion."
+          },
+          {
+            "id": "opt-b",
+            "text": "Like charges attract each other.",
+            "correct": false,
+            "explanation": "Attraction would pull the balloons together, not apart."
+          },
+          {
+            "id": "opt-c",
+            "text": "Charge has no force between objects.",
+            "correct": false,
+            "explanation": "The balloons swing apart without touching, so there is a force."
+          }
+        ]
+      },
+      "deepDive": [
+        "The size of the force depends on three things: how much charge is on the first body (q₁), how much charge is on the second body (q₂), and how far apart they are (r). Force is measured in newtons (N); one newton is about the weight of a small apple. In 1785 the scientist Charles Coulomb measured these tiny forces using a twisting fibre balance.",
+        "Force is a vector: it has a size and a direction. For two point charges the direction is along the line joining them, away from each other for like charges and towards each other for unlike charges. More charge means a bigger push or pull, and moving them farther apart makes the force much weaker."
+      ],
       "keyPoints": [
         "The electrostatic force acts along the line joining two charges and is measured in newtons (N).",
         "Its size depends on both charges and on the distance between them.",
@@ -57,7 +84,34 @@
       "type": "explain",
       "say": "Coulomb's law tells us how strong the electric force is. More charge means more force; more distance means much less force.",
       "title": "Coulomb's law",
-      "body": "Experiments show that the electric force between two point charges is directly proportional to the product of their charges and inversely proportional to the square of the distance between them. That means if you double one charge, the force doubles. If you double the distance, the force becomes one quarter as big.\n\nWriting the constant of proportionality as k gives Coulomb's law: F = k q₁q₂ / r². Here k = 1/(4πε₀), about 9 × 10⁹ N m²/C². The law works for point charges, or for uniformly charged spheres with r measured from centre to centre, at rest in air or vacuum. Put the sizes of the charges into the formula to find the size of the force, then use the signs to say whether it is attraction or repulsion.\n\nIf the charges sit in a material instead of air, the material's molecules line up and weaken the force. Then k is replaced by k/ε_r, where ε_r is the dielectric constant of the material: 1 for air, about 80 for water.",
+      "body": "Experiments show that the electric force between two point charges is directly proportional to the product of their charges and inversely proportional to the square of the distance between them. That means if you double one charge, the force doubles. If you double the distance, the force becomes one quarter as big.",
+      "check": {
+        "prompt": "If you double the distance between two point charges, what happens to the force?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It becomes one quarter as big.",
+            "correct": true,
+            "explanation": "F ∝ 1/r², so doubling r divides the force by 2² = 4."
+          },
+          {
+            "id": "opt-b",
+            "text": "It becomes half as big.",
+            "correct": false,
+            "explanation": "Halving would be 1/r; Coulomb's law has 1/r²."
+          },
+          {
+            "id": "opt-c",
+            "text": "It doubles.",
+            "correct": false,
+            "explanation": "Force decreases as distance increases, not increases."
+          }
+        ]
+      },
+      "deepDive": [
+        "Writing the constant of proportionality as k gives Coulomb's law: F = k q₁q₂ / r². Here k = 1/(4πε₀), about 9 × 10⁹ N m²/C². The law works for point charges, or for uniformly charged spheres with r measured from centre to centre, at rest in air or vacuum. Put the sizes of the charges into the formula to find the size of the force, then use the signs to say whether it is attraction or repulsion.",
+        "If the charges sit in a material instead of air, the material's molecules line up and weaken the force. Then k is replaced by k/ε_r, where ε_r is the dielectric constant of the material: 1 for air, about 80 for water."
+      ],
       "keyPoints": [
         "F = k q₁q₂/r² with k ≈ 9 × 10⁹ N m² C⁻².",
         "Use magnitudes for the size; the signs decide attraction or repulsion.",
@@ -189,7 +243,34 @@
       "type": "explain",
       "say": "The formula gives the size of the force. The signs of the charges tell you which way it points.",
       "title": "Direction, signs and media",
-      "body": "Coulomb's law with charge sizes gives only how big the force is. To finish the answer, you also need the direction. Like charges push each other away along the joining line; unlike charges pull each other together. A good habit is to calculate the size using positive magnitudes and then state the direction in words, such as repulsive or attractive.\n\nFor spheres, r is measured between their centres. If charge spreads evenly over a sphere, then from outside the sphere acts as if all its charge were sitting at its centre. That makes the calculation easy.\n\nWhen charges are placed in a material other than air, the material's molecules polarise and partly cancel the field. The force becomes F = k q₁q₂/(ε_r r²), where ε_r is the dielectric constant of the material. For air ε_r = 1; for water it is about 80, so the force becomes 80 times weaker.",
+      "body": "Coulomb's law with charge sizes gives only how big the force is. To finish the answer, you also need the direction. Like charges push each other away along the joining line; unlike charges pull each other together. A good habit is to calculate the size using positive magnitudes and then state the direction in words, such as repulsive or attractive.",
+      "check": {
+        "prompt": "Two point charges have opposite signs. What is the force between them?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Attractive, and smaller in a medium with ε_r > 1",
+            "correct": true,
+            "explanation": "Opposite signs attract, and a medium divides the force by ε_r."
+          },
+          {
+            "id": "opt-b",
+            "text": "Repulsive, and smaller in a medium",
+            "correct": false,
+            "explanation": "Opposite signs attract, not repel."
+          },
+          {
+            "id": "opt-c",
+            "text": "Attractive, and larger in a medium",
+            "correct": false,
+            "explanation": "A medium reduces the force by the factor ε_r."
+          }
+        ]
+      },
+      "deepDive": [
+        "For spheres, r is measured between their centres. If charge spreads evenly over a sphere, then from outside the sphere acts as if all its charge were sitting at its centre. That makes the calculation easy.",
+        "When charges are placed in a material other than air, the material's molecules polarise and partly cancel the field. The force becomes F = k q₁q₂/(ε_r r²), where ε_r is the dielectric constant of the material. For air ε_r = 1; for water it is about 80, so the force becomes 80 times weaker."
+      ],
       "keyPoints": [
         "Compute the size with magnitudes, then state attraction or repulsion from the signs.",
         "Measure r between centres for uniformly charged spheres.",
@@ -315,7 +396,34 @@
       "type": "explain",
       "say": "Most Coulomb-law mistakes come from units. Convert to metres and coulombs first, then separate size from direction.",
       "title": "Solving Coulomb problems cleanly",
-      "body": "Here is a simple recipe for Coulomb's law problems. First, change everything into SI units before you put numbers into the formula. Microcoulombs become 10⁻⁶ C, and centimetres become metres. If you leave r in centimetres, your answer will be wrong by a huge factor of 10,000.\n\nSecond, keep size and direction separate. Put the sizes of the charges into F = k q₁q₂/r² to find the size of the force. Then look at the signs: same signs mean repulsion, opposite signs mean attraction. Third, remember to square the whole distance after converting it. For example, (0.30 m)² = 0.090 m², not 0.09 cm².\n\nKeep the powers of ten separate from the ordinary numbers so you can check them easily. Always write the unit, newtons, with the answer. If there are more than two charges, work out the force for each pair one at a time and then add the forces as vectors.",
+      "body": "Here is a simple recipe for Coulomb's law problems. First, change everything into SI units before you put numbers into the formula. Microcoulombs become 10⁻⁶ C, and centimetres become metres. If you leave r in centimetres, your answer will be wrong by a huge factor of 10,000.",
+      "check": {
+        "prompt": "Before using F = kq₁q₂/r², what should you do with 4 µC and 5 cm?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Convert to 4 × 10⁻⁶ C and 0.05 m.",
+            "correct": true,
+            "explanation": "Convert µC to C and cm to m before substituting, or the answer will be off by powers of ten."
+          },
+          {
+            "id": "opt-b",
+            "text": "Use 4 and 5 directly.",
+            "correct": false,
+            "explanation": "The formula expects SI units: coulombs and metres."
+          },
+          {
+            "id": "opt-c",
+            "text": "Convert only the charge and leave 5 cm.",
+            "correct": false,
+            "explanation": "Both quantities must be in SI units; leaving r in cm makes the force wrong by 10⁴."
+          }
+        ]
+      },
+      "deepDive": [
+        "Second, keep size and direction separate. Put the sizes of the charges into F = k q₁q₂/r² to find the size of the force. Then look at the signs: same signs mean repulsion, opposite signs mean attraction. Third, remember to square the whole distance after converting it. For example, (0.30 m)² = 0.090 m², not 0.09 cm².",
+        "Keep the powers of ten separate from the ordinary numbers so you can check them easily. Always write the unit, newtons, with the answer. If there are more than two charges, work out the force for each pair one at a time and then add the forces as vectors."
+      ],
       "keyPoints": [
         "Convert µC to C and cm to m before substituting.",
         "Substitute magnitudes, then decide the direction from the signs.",

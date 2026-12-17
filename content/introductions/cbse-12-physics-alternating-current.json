@@ -18,6 +18,30 @@
     "kind": "acWave",
     "caption": "A rotating phasor traces a sine wave: AC voltage rises to +V₀, falls to −V₀ and repeats with frequency f."
   },
+  "check": {
+    "prompt": "Mains AC in India has a frequency of 50 Hz. What is one complete cycle's time?",
+    "hint": "Period T = 1/f.",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "0.02 s",
+        "correct": true,
+        "explanation": "T = 1/f = 1/50 = 0.02 s."
+      },
+      {
+        "id": "opt-b",
+        "text": "50 s",
+        "correct": false,
+        "explanation": "50 is the number of cycles each second, not the time for one cycle."
+      },
+      {
+        "id": "opt-c",
+        "text": "0.5 s",
+        "correct": false,
+        "explanation": "That would be a frequency of 2 Hz, not 50 Hz."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "ac-and-dc",

@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "A fridge magnet sticks to a steel door but slides off copper and glass. We describe how magnets push and pull using a magnetic field.",
       "title": "What makes something magnetic?",
-      "body": "Stick a fridge magnet on a steel door and it stays. Try a copper coin or a glass tumbler and it slides off. Something inside the steel responds strongly to the magnet. Magnets also affect other magnets, and even the Earth. We describe all this with a magnetic field.\n\nEvery magnet has two ends called poles: a north pole (N) and a south pole (S). Like poles push each other away; unlike poles pull each other together. If you hang a bar magnet by a thread, its north pole swings to point roughly north on Earth. That is exactly how a compass works.\n\nThe space around a magnet where it can push or pull is called its magnetic field, written B. It is a vector: at every point it has a size and a direction. Field strength is measured in tesla (T). A fridge magnet's surface field is only a few thousandths of a tesla, while an MRI machine's field can be 1.5 T or more.",
+      "body": "Stick a fridge magnet on a steel door and it stays. Try a copper coin or a glass tumbler and it slides off. Something inside the steel responds strongly to the magnet. Magnets also affect other magnets, and even the Earth. We describe all this with a magnetic field.",
+      "check": {
+        "prompt": "A magnet has two poles. How do like poles behave?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "They repel.",
+            "correct": true,
+            "explanation": "Like poles (N–N or S–S) push each other away."
+          },
+          {
+            "id": "opt-b",
+            "text": "They attract.",
+            "correct": false,
+            "explanation": "Unlike poles attract; like poles repel."
+          },
+          {
+            "id": "opt-c",
+            "text": "They cancel completely.",
+            "correct": false,
+            "explanation": "Like poles repel with a magnetic force."
+          }
+        ]
+      },
+      "deepDive": [
+        "Every magnet has two ends called poles: a north pole (N) and a south pole (S). Like poles push each other away; unlike poles pull each other together. If you hang a bar magnet by a thread, its north pole swings to point roughly north on Earth. That is exactly how a compass works.",
+        "The space around a magnet where it can push or pull is called its magnetic field, written B. It is a vector: at every point it has a size and a direction. Field strength is measured in tesla (T). A fridge magnet's surface field is only a few thousandths of a tesla, while an MRI machine's field can be 1.5 T or more."
+      ],
       "keyPoints": [
         "A magnet has two poles, N and S; like poles repel and unlike poles attract.",
         "Magnetic field B is a vector; its SI unit is the tesla (T), with 1 µT = 10⁻⁶ T.",
@@ -31,7 +58,34 @@
       "type": "explain",
       "say": "A bar magnet's strength and length combine into one number called its magnetic moment. It tells us how strongly the magnet acts from far away.",
       "title": "The magnetic moment of a bar magnet",
-      "body": "Every bar magnet has a north pole and a south pole of equal strength. To compare one magnet with another, we use a single number called the magnetic moment, written M (some books use m). It equals the pole strength m multiplied by the distance between the poles 2l: M = m × 2l.\n\nPole strength is measured in ampere-metres (A m), and the distance 2l in metres, so magnetic moment is measured in ampere square metres (A m²). A stronger or longer magnet has a bigger magnetic moment. Magnetic moment is a vector: inside the magnet it points from the south pole to the north pole.\n\nA current loop also has a magnetic moment. For a coil of N turns, each of area A, carrying current I, its moment is M = NIA. That is why a coil of wire behaves like a magnet. The same idea is used later for inductors and motors.",
+      "body": "Every bar magnet has a north pole and a south pole of equal strength. To compare one magnet with another, we use a single number called the magnetic moment, written M (some books use m). It equals the pole strength m multiplied by the distance between the poles 2l: M = m × 2l.",
+      "check": {
+        "prompt": "A bar magnet has pole strength m and pole separation 2l. What is its magnetic moment?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "m × 2l",
+            "correct": true,
+            "explanation": "Magnetic moment M = m × 2l, measured in A m²."
+          },
+          {
+            "id": "opt-b",
+            "text": "m / 2l",
+            "correct": false,
+            "explanation": "Pole strength is multiplied by the pole separation, not divided."
+          },
+          {
+            "id": "opt-c",
+            "text": "2m × l²",
+            "correct": false,
+            "explanation": "The formula is simply m times 2l."
+          }
+        ]
+      },
+      "deepDive": [
+        "Pole strength is measured in ampere-metres (A m), and the distance 2l in metres, so magnetic moment is measured in ampere square metres (A m²). A stronger or longer magnet has a bigger magnetic moment. Magnetic moment is a vector: inside the magnet it points from the south pole to the north pole.",
+        "A current loop also has a magnetic moment. For a coil of N turns, each of area A, carrying current I, its moment is M = NIA. That is why a coil of wire behaves like a magnet. The same idea is used later for inductors and motors."
+      ],
       "keyPoints": [
         "Magnetic moment M = m × 2l, measured in A m²; inside the magnet it points from S to N.",
         "A current loop of N turns, area A and current I has M = NIA.",
@@ -103,7 +157,34 @@
       "type": "explain",
       "say": "Far from a short bar magnet, the field falls off very quickly with distance, as 1/r³. On the axis it is twice as strong as on the equator.",
       "title": "Field of a short bar magnet",
-      "body": "Put a probe at a distance r from the centre of a short bar magnet, much farther than the magnet's own length. On the axis of the magnet (the line through its poles), the field points along the axis and has size B = (μ₀/4π)(2M/r³). On the equatorial line (the line perpendicular to the magnet through its centre), the field points opposite to M and has size B = (μ₀/4π)(M/r³).\n\nHere μ₀ is a constant called the permeability of free space. Its value is 4π × 10⁻⁷ T m/A, so μ₀/4π = 10⁻⁷ T m/A. M is the magnetic moment in A m² and r is the distance in metres. Because B has a 1/r³ on the bottom, doubling r makes the field eight times smaller. At the same distance, the field on the axis is exactly twice the field on the equator.\n\nThese formulas only work when r is much larger than the magnet's length, so the magnet looks tiny and can be treated as a point dipole. A short bar magnet behaves like a magnetic dipole, just as an electric dipole is made of two equal opposite charges.",
+      "body": "Put a probe at a distance r from the centre of a short bar magnet, much farther than the magnet's own length. On the axis of the magnet (the line through its poles), the field points along the axis and has size B = (μ₀/4π)(2M/r³). On the equatorial line (the line perpendicular to the magnet through its centre), the field points opposite to M and has size B = (μ₀/4π)(M/r³).",
+      "check": {
+        "prompt": "At the same distance r from a short bar magnet, how do the axial and equatorial fields compare?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "The axial field is twice the equatorial field.",
+            "correct": true,
+            "explanation": "B_axis = (μ₀/4π)(2M/r³) and B_equatorial = (μ₀/4π)(M/r³), so axial is twice as strong."
+          },
+          {
+            "id": "opt-b",
+            "text": "The equatorial field is twice the axial field.",
+            "correct": false,
+            "explanation": "The factor 2 belongs to the axial field."
+          },
+          {
+            "id": "opt-c",
+            "text": "They are equal.",
+            "correct": false,
+            "explanation": "The axial formula has an extra factor of 2."
+          }
+        ]
+      },
+      "deepDive": [
+        "Here μ₀ is a constant called the permeability of free space. Its value is 4π × 10⁻⁷ T m/A, so μ₀/4π = 10⁻⁷ T m/A. M is the magnetic moment in A m² and r is the distance in metres. Because B has a 1/r³ on the bottom, doubling r makes the field eight times smaller. At the same distance, the field on the axis is exactly twice the field on the equator.",
+        "These formulas only work when r is much larger than the magnet's length, so the magnet looks tiny and can be treated as a point dipole. A short bar magnet behaves like a magnetic dipole, just as an electric dipole is made of two equal opposite charges."
+      ],
       "workedExample": {
         "title": "Axial and equatorial field of a magnet",
         "problem": "A short bar magnet has M = 2.0 A m². Find the field on its axis and on its equatorial line at r = 0.50 m.",
@@ -238,7 +319,34 @@
       "type": "explain",
       "say": "Earth itself behaves like a huge magnet tilted a little from its rotation axis. That is why a compass points north.",
       "title": "Earth's magnetic field and its elements",
-      "body": "Earth acts like a giant bar magnet inside the planet, with its magnetic axis tilted about 11° from the axis it spins around. Near the geographic north pole of Earth there is actually a magnetic south pole. That is why the north pole of a compass needle is attracted towards the north!\n\nAt any place on Earth, the local magnetic field B can be split into a horizontal part B_H and a vertical part B_V. Three numbers describe the field at a place. Declination D is the angle in the horizontal plane between geographic north and magnetic north; that is why a compass does not point exactly to true north. The angle of dip, or inclination, written δ, is the angle the total field makes with the horizontal. A dip circle needle tips down by δ.\n\nThe parts are related by B_H = B cos δ and B_V = B sin δ. So tan δ = B_V/B_H and B = √(B_H² + B_V²). At the magnetic equator the field is horizontal (δ = 0°), so a dip needle stays level. At the magnetic poles the field is vertical (δ = 90°), so the needle points straight down.",
+      "body": "Earth acts like a giant bar magnet inside the planet, with its magnetic axis tilted about 11° from the axis it spins around. Near the geographic north pole of Earth there is actually a magnetic south pole. That is why the north pole of a compass needle is attracted towards the north!",
+      "check": {
+        "prompt": "Why does a compass north pole point toward Earth's geographic north?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Because Earth's magnetic south pole is near geographic north.",
+            "correct": true,
+            "explanation": "The north pole of a compass is attracted to a magnetic south pole, which sits near Earth's geographic north."
+          },
+          {
+            "id": "opt-b",
+            "text": "Because Earth's magnetic north pole is at geographic north.",
+            "correct": false,
+            "explanation": "If it were, a compass north pole would be pushed away from geographic north."
+          },
+          {
+            "id": "opt-c",
+            "text": "Because compasses are attracted to cold places.",
+            "correct": false,
+            "explanation": "Compasses respond to Earth's magnetic field, not temperature."
+          }
+        ]
+      },
+      "deepDive": [
+        "At any place on Earth, the local magnetic field B can be split into a horizontal part B_H and a vertical part B_V. Three numbers describe the field at a place. Declination D is the angle in the horizontal plane between geographic north and magnetic north; that is why a compass does not point exactly to true north. The angle of dip, or inclination, written δ, is the angle the total field makes with the horizontal. A dip circle needle tips down by δ.",
+        "The parts are related by B_H = B cos δ and B_V = B sin δ. So tan δ = B_V/B_H and B = √(B_H² + B_V²). At the magnetic equator the field is horizontal (δ = 0°), so a dip needle stays level. At the magnetic poles the field is vertical (δ = 90°), so the needle points straight down."
+      ],
       "workedExample": {
         "title": "Total field and dip from components",
         "problem": "At a place BH = 24 µT and BV = 32 µT. Find the total field B and the angle of dip δ.",

@@ -18,6 +18,29 @@
     "kind": "chargeDeflect",
     "caption": "A moving positive charge in a magnetic field is pushed sideways into a circle of radius r = mv/qB."
   },
+  "check": {
+    "prompt": "A charge moves parallel to a magnetic field. What force does it feel?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Zero",
+        "correct": true,
+        "explanation": "F = qvB sin θ, and θ = 0° when v is along B, so sin 0° = 0."
+      },
+      {
+        "id": "opt-b",
+        "text": "Maximum qvB",
+        "correct": false,
+        "explanation": "Maximum force needs v perpendicular to B."
+      },
+      {
+        "id": "opt-c",
+        "text": "A force along the field",
+        "correct": false,
+        "explanation": "The magnetic force is always perpendicular to both v and B."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "magnetic-force",

@@ -137,6 +137,45 @@ describe("explain screens", () => {
     };
     expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(false);
   });
+
+  it("accepts a quick check and deep-dive notes on an explain screen", () => {
+    const screen = {
+      id: "interactive",
+      type: "explain",
+      body: "Short idea.",
+      check: {
+        prompt: "What happens?",
+        hint: "Think about energy.",
+        options: [
+          { id: "opt-a", text: "Right.", correct: true, explanation: "Because it is right." },
+          { id: "opt-b", text: "Wrong.", correct: false, explanation: "Because it is wrong." },
+        ],
+      },
+      deepDive: ["A longer note.", "Another note."],
+    };
+    expect(LessonSchema.safeParse(withScreen(screen)).success).toBe(true);
+  });
+
+  it("rejects invalid quick checks and too many deep-dive notes", () => {
+    const baseCheck = {
+      prompt: "Pick one.",
+      options: [
+        { id: "opt-a", text: "Right.", correct: true, explanation: "Yes." },
+        { id: "opt-b", text: "Wrong.", correct: false, explanation: "No." },
+      ],
+    };
+    const twoCorrect = { ...baseCheck, options: baseCheck.options.map((option) => ({ ...option, correct: true })) };
+    expect(LessonSchema.safeParse(withScreen({ id: "check-1", type: "explain", body: "Body.", check: twoCorrect })).success).toBe(false);
+    const duplicateIds = { ...baseCheck, options: [baseCheck.options[0], { ...baseCheck.options[1], id: "opt-a" }] };
+    expect(LessonSchema.safeParse(withScreen({ id: "check-2", type: "explain", body: "Body.", check: duplicateIds })).success).toBe(false);
+    const extraKey = { ...baseCheck, answer: "a" };
+    expect(LessonSchema.safeParse(withScreen({ id: "check-3", type: "explain", body: "Body.", check: extraKey })).success).toBe(false);
+    expect(
+      LessonSchema.safeParse(
+        withScreen({ id: "deep-1", type: "explain", body: "Body.", deepDive: ["1", "2", "3", "4", "5"] }),
+      ).success,
+    ).toBe(false);
+  });
 });
 
 describe("animation schema", () => {
@@ -519,6 +558,7 @@ describe("sample content", () => {
       expect(intro.concepts.length).toBeGreaterThanOrEqual(4);
       expect(intro.terms.length).toBeGreaterThanOrEqual(4);
       expect(intro.animation.kind).toBeTruthy();
+      expect(intro.check, `${intro.id} needs a quick check`).toBeTruthy();
     }
     expect(parsedIntros.some((intro) => intro?.concepts.some((concept) => /coulomb/i.test(concept.body) && /coulomb|\bC\b/i.test(concept.unit ?? "")))).toBe(true);
   });
@@ -537,6 +577,20 @@ describe("sample content", () => {
       }
       expect(explains.some((screen) => Boolean(screen.formula)), `${file} needs at least one explained formula`).toBe(true);
       expect(explains.filter((screen) => Boolean(screen.analogy)).length, `${file} needs at least two everyday analogies`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("keeps every explanation short, interactive and expandable", () => {
+    for (const { file, result } of parsed) {
+      if (!result.success) continue;
+      for (const screen of result.data.screens) {
+        if (screen.type !== "explain") continue;
+        expect(screen.check, `${file} explain screen ${screen.id} needs a quick check`).toBeTruthy();
+        expect(screen.body.length, `${file} explain screen ${screen.id} body should stay short`).toBeLessThanOrEqual(500);
+        expect(screen.deepDive?.length ?? 0, `${file} explain screen ${screen.id} should keep the deeper notes`).toBeGreaterThanOrEqual(1);
+      }
+      const first = result.data.screens[0];
+      expect(first?.type === "explain" && Boolean(first.check), `${file} should start with an interactive quick check`).toBe(true);
     }
   });
 });

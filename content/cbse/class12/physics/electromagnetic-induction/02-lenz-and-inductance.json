@@ -14,7 +14,35 @@
       "type": "explain",
       "say": "Drop a strong magnet down a copper pipe and it drifts down like a leaf. No battery, no touching - just induction.",
       "title": "The pipe that puts on the brakes",
-      "body": "Drop a strong magnet through a vertical copper pipe and it falls much more slowly than a stone. Copper is not magnetic, so it does not simply attract the magnet. Something else is going on.\n\nAs the magnet falls, the magnetic field around the pipe changes. That changing field pushes currents around inside the copper. Those currents make their own magnetic field, and that field pushes back on the falling magnet. The faster the magnet tries to fall, the harder the push back, so it settles at a slow, steady speed. This is the same induction you saw with a coil and a magnet, but here the currents flow in the body of the metal.\n\nFaraday's law tells us the size of the push. It does not tell us its direction. The direction is given by Lenz's law: the induced current always flows so as to oppose the change that made it. That is why the pipe brakes the magnet instead of flinging it faster.\n\nPrerequisite in one line: a changing magnetic flux through a circuit induces an EMF, and the size is set by the number of turns and the rate of change of flux.",
+      "body": "Drop a strong magnet through a vertical copper pipe and it falls much more slowly than a stone. Copper is not magnetic, so it does not simply attract the magnet. Something else is going on.",
+      "check": {
+        "prompt": "Why does a magnet fall slowly through a copper pipe?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Changing field induces currents in the copper whose field pushes back on the magnet.",
+            "correct": true,
+            "explanation": "The induced eddy currents oppose the magnet's motion, so it settles at a slow steady speed."
+          },
+          {
+            "id": "opt-b",
+            "text": "Copper is strongly magnetic and attracts the magnet.",
+            "correct": false,
+            "explanation": "Copper is not ferromagnetic; the effect comes from induced currents, not attraction."
+          },
+          {
+            "id": "opt-c",
+            "text": "The magnet becomes lighter inside copper.",
+            "correct": false,
+            "explanation": "Its weight is unchanged; the pipe exerts an upward magnetic push."
+          }
+        ]
+      },
+      "deepDive": [
+        "As the magnet falls, the magnetic field around the pipe changes. That changing field pushes currents around inside the copper. Those currents make their own magnetic field, and that field pushes back on the falling magnet. The faster the magnet tries to fall, the harder the push back, so it settles at a slow, steady speed. This is the same induction you saw with a coil and a magnet, but here the currents flow in the body of the metal.",
+        "Faraday's law tells us the size of the push. It does not tell us its direction. The direction is given by Lenz's law: the induced current always flows so as to oppose the change that made it. That is why the pipe brakes the magnet instead of flinging it faster.",
+        "Prerequisite in one line: a changing magnetic flux through a circuit induces an EMF, and the size is set by the number of turns and the rate of change of flux."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "A falling magnet makes currents in the pipe, and those currents push back."
@@ -31,7 +59,34 @@
       "type": "explain",
       "say": "Lenz's law in one line: the coil always pushes back against the change. Approach gives repulsion; retreat gives attraction.",
       "title": "Lenz's law: the coil pushes back",
-      "body": "Lenz's law says: the induced current flows in the direction that opposes the change in magnetic flux. Think of a coil as a stubborn door. Push the magnet towards the coil and the coil pushes back. Pull the magnet away and the coil tries to hold on.\n\nA bar magnet has two ends, called poles: a north pole and a south pole. Like poles repel, and unlike poles attract. When a north pole comes towards a coil, the near face of the coil becomes a north pole, so it repels the magnet and opposes the increase of flux. When a north pole moves away, the near face becomes a south pole, so it attracts the magnet and opposes the decrease. A south pole approaching makes the near face south; a south pole moving away makes it north.\n\nIn short: approaching gives a like face and repulsion; moving away gives an unlike face and attraction. The current direction follows from the face: seen from that face, a current flowing anticlockwise makes the face a north pole. Lenz's law is really energy conservation. If the coil helped the magnet, the magnet would speed up for free and we would get energy from nothing. The work you do pushing the magnet in is the electrical energy that appears.",
+      "body": "Lenz's law says: the induced current flows in the direction that opposes the change in magnetic flux. Think of a coil as a stubborn door. Push the magnet towards the coil and the coil pushes back. Pull the magnet away and the coil tries to hold on.",
+      "check": {
+        "prompt": "A north pole moves towards a coil. What does the near face of the coil become?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A north pole, repelling the magnet",
+            "correct": true,
+            "explanation": "The induced current opposes the increase in flux, so the near face becomes north and pushes the approaching north pole back."
+          },
+          {
+            "id": "opt-b",
+            "text": "A south pole, attracting the magnet",
+            "correct": false,
+            "explanation": "Attracting the magnet would increase the flux even more, which Lenz's law forbids."
+          },
+          {
+            "id": "opt-c",
+            "text": "Neutral, with no effect on the magnet",
+            "correct": false,
+            "explanation": "A changing flux always induces a current that opposes the change."
+          }
+        ]
+      },
+      "deepDive": [
+        "A bar magnet has two ends, called poles: a north pole and a south pole. Like poles repel, and unlike poles attract. When a north pole comes towards a coil, the near face of the coil becomes a north pole, so it repels the magnet and opposes the increase of flux. When a north pole moves away, the near face becomes a south pole, so it attracts the magnet and opposes the decrease. A south pole approaching makes the near face south; a south pole moving away makes it north.",
+        "In short: approaching gives a like face and repulsion; moving away gives an unlike face and attraction. The current direction follows from the face: seen from that face, a current flowing anticlockwise makes the face a north pole. Lenz's law is really energy conservation. If the coil helped the magnet, the magnet would speed up for free and we would get energy from nothing. The work you do pushing the magnet in is the electrical energy that appears."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "The induced current always opposes the change in flux that created it."
@@ -168,7 +223,34 @@
       "type": "explain",
       "say": "A coil's own current makes a magnetic field through itself. Change the current and the coil pushes back on itself.",
       "title": "Self-inductance: a coil fights its own current",
-      "body": "Every coil makes a magnetic field when current flows through it, and that field passes through the coil's own turns. If the current changes, the coil's own flux changes. By Faraday's law, the coil then induces an EMF in itself. This is called self-induction, and the EMF is a back-push that opposes the change in current.\n\nThe size of the back-push is set by the coil's self-inductance, written L and measured in henries (H). A 1 H coil makes 1 V of back-push when its current changes by 1 A each second. A long coil has more self-inductance if it has more turns, a bigger area, or a shorter length. The number of turns matters very strongly: doubling the turns makes L four times bigger. Putting an iron core inside makes L much bigger still.\n\nThe formula for a long coil is L = μ₀N²A/l. Here μ₀ (called mu-nought) is a fixed number, 4π × 10⁻⁷ T m A⁻¹, that tells us how strongly a vacuum responds to magnetism. The magnetic field also stores energy. The energy grows with L and with the square of the current, so a big electromagnet can hold a lot of energy. That is why switching off a large electromagnet can make a spark: the collapsing field must give its energy back, and it can drive a large EMF.",
+      "body": "Every coil makes a magnetic field when current flows through it, and that field passes through the coil's own turns. If the current changes, the coil's own flux changes. By Faraday's law, the coil then induces an EMF in itself. This is called self-induction, and the EMF is a back-push that opposes the change in current.",
+      "check": {
+        "prompt": "What does the self-inductance of a coil measure?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "How strongly the coil opposes a change in its own current",
+            "correct": true,
+            "explanation": "A changing current changes the coil's own flux, inducing a back-EMF that opposes the change."
+          },
+          {
+            "id": "opt-b",
+            "text": "How much steady current the coil can carry forever",
+            "correct": false,
+            "explanation": "A steady current causes no back-EMF; self-inductance matters only when current changes."
+          },
+          {
+            "id": "opt-c",
+            "text": "The resistance of the coil's wire",
+            "correct": false,
+            "explanation": "Resistance is measured in ohms; inductance is measured in henries."
+          }
+        ]
+      },
+      "deepDive": [
+        "The size of the back-push is set by the coil's self-inductance, written L and measured in henries (H). A 1 H coil makes 1 V of back-push when its current changes by 1 A each second. A long coil has more self-inductance if it has more turns, a bigger area, or a shorter length. The number of turns matters very strongly: doubling the turns makes L four times bigger. Putting an iron core inside makes L much bigger still.",
+        "The formula for a long coil is L = μ₀N²A/l. Here μ₀ (called mu-nought) is a fixed number, 4π × 10⁻⁷ T m A⁻¹, that tells us how strongly a vacuum responds to magnetism. The magnetic field also stores energy. The energy grows with L and with the square of the current, so a big electromagnet can hold a lot of energy. That is why switching off a large electromagnet can make a spark: the collapsing field must give its energy back, and it can drive a large EMF."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "A changing current in a coil induces a back-EMF in the same coil."
@@ -243,7 +325,7 @@
       ],
       "commonSlips": [
         {
-          "value": 0.000000503,
+          "value": 5.03e-07,
           "explanation": "That uses N instead of N². Inductance grows with the square of the turn count."
         },
         {
@@ -258,7 +340,34 @@
       "type": "explain",
       "say": "Two coils side by side: change the current in one and the other feels a push.",
       "title": "Mutual inductance: two coils talking",
-      "body": "Put two coils close together. When the current in coil 1 changes, its magnetic field changes, so the flux through coil 2 changes. Faraday's law then gives an EMF in coil 2, even though the two coils are not connected by wires. This is mutual induction, and the pair is said to have mutual inductance M, measured in henries.\n\nM depends on the shape and placing of the coils: their sizes, their number of turns, how far apart they are, how they are turned, and whether there is an iron core between them. Bring them closer, line up their axes, or add an iron core, and M grows. The number k between 0 and 1 describes how much of one coil's field links the other: k = 1 means perfect linking, and small k means most of the field misses.\n\nA transformer uses this idea. An alternating current in the primary coil makes an alternating EMF in the secondary coil, with no wire joining them. That is how mains voltage is stepped up or down.",
+      "body": "Put two coils close together. When the current in coil 1 changes, its magnetic field changes, so the flux through coil 2 changes. Faraday's law then gives an EMF in coil 2, even though the two coils are not connected by wires. This is mutual induction, and the pair is said to have mutual inductance M, measured in henries.",
+      "check": {
+        "prompt": "Two coils sit near each other but are not connected. What makes an EMF appear in coil 2?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A changing current in coil 1",
+            "correct": true,
+            "explanation": "The changing current in coil 1 changes the flux through coil 2, inducing an EMF there."
+          },
+          {
+            "id": "opt-b",
+            "text": "A steady, unchanging current in coil 1",
+            "correct": false,
+            "explanation": "A steady current gives constant flux, so no EMF is induced in coil 2."
+          },
+          {
+            "id": "opt-c",
+            "text": "Keeping coil 1 switched off",
+            "correct": false,
+            "explanation": "No current means no changing flux and no induced EMF."
+          }
+        ]
+      },
+      "deepDive": [
+        "M depends on the shape and placing of the coils: their sizes, their number of turns, how far apart they are, how they are turned, and whether there is an iron core between them. Bring them closer, line up their axes, or add an iron core, and M grows. The number k between 0 and 1 describes how much of one coil's field links the other: k = 1 means perfect linking, and small k means most of the field misses.",
+        "A transformer uses this idea. An alternating current in the primary coil makes an alternating EMF in the secondary coil, with no wire joining them. That is how mains voltage is stepped up or down."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "A changing current in one coil drives an EMF in a neighbouring coil."

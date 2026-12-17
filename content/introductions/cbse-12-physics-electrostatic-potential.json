@@ -18,6 +18,29 @@
     "kind": "potentialHill",
     "caption": "Electric potential is like height: a positive charge rolls from high potential to low potential."
   },
+  "check": {
+    "prompt": "What does 1 volt mean?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "1 joule of energy per coulomb of charge",
+        "correct": true,
+        "explanation": "1 V = 1 J/C: potential is energy per unit charge."
+      },
+      {
+        "id": "opt-b",
+        "text": "1 coulomb of charge per second",
+        "correct": false,
+        "explanation": "That is 1 ampere, the unit of current."
+      },
+      {
+        "id": "opt-c",
+        "text": "1 newton of force per coulomb",
+        "correct": false,
+        "explanation": "That is the unit of electric field (N/C), not potential."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "electric-potential",

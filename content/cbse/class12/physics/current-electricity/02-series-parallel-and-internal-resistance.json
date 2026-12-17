@@ -14,7 +14,35 @@
       "type": "explain",
       "say": "Pull one bulb out of an old fairy-light string and the whole string goes dark. Take one bulb out of a room lamp and the other lights stay on. Why?",
       "title": "One path or many paths?",
-      "body": "Pull one bulb out of an old fairy-light string and the whole string goes dark. Take one bulb out of a room lamp and the other lights stay on. The wire is almost the same. What is different is the way the bulbs are joined.\n\nIn a series connection the bulbs sit on one single path, like children walking in a line. The same current must pass through every bulb. In a parallel connection the path splits into branches, like a road that divides into two lanes. Each branch gets its own current.\n\nThree words we need. Current just means how much charge flows past a point each second, measured in amperes (A). Voltage just means the push that gives energy to that charge, measured in volts (V). Resistance just means how much a part fights the flow, measured in ohms (Ω). A thin wire fights more than a thick one.\n\nThis lesson answers three questions. What one resistance could replace a whole network? How do the current and the voltage share out? And why does a real cell's voltage drop when it works hard?",
+      "body": "Pull one bulb out of an old fairy-light string and the whole string goes dark. Take one bulb out of a room lamp and the other lights stay on. The wire is almost the same. What is different is the way the bulbs are joined.",
+      "check": {
+        "prompt": "In which connection does the same current pass through every bulb?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Series",
+            "correct": true,
+            "explanation": "In series there is only one path, so the same current passes through every component."
+          },
+          {
+            "id": "opt-b",
+            "text": "Parallel",
+            "correct": false,
+            "explanation": "In parallel the path splits, so each branch gets its own current."
+          },
+          {
+            "id": "opt-c",
+            "text": "Both always",
+            "correct": false,
+            "explanation": "Parallel branches can have different currents; only series forces the same current everywhere."
+          }
+        ]
+      },
+      "deepDive": [
+        "In a series connection the bulbs sit on one single path, like children walking in a line. The same current must pass through every bulb. In a parallel connection the path splits into branches, like a road that divides into two lanes. Each branch gets its own current.",
+        "Three words we need. Current just means how much charge flows past a point each second, measured in amperes (A). Voltage just means the push that gives energy to that charge, measured in volts (V). Resistance just means how much a part fights the flow, measured in ohms (Ω). A thin wire fights more than a thick one.",
+        "This lesson answers three questions. What one resistance could replace a whole network? How do the current and the voltage share out? And why does a real cell's voltage drop when it works hard?"
+      ],
       "animation": {
         "kind": "parallelFlow",
         "caption": "One wire gives current a single path; a junction splits it into branches."
@@ -64,7 +92,35 @@
       "type": "explain",
       "say": "In series the resistances add up, and the push from the cell is shared out between them.",
       "title": "Series: add the resistances",
-      "body": "Picture water pushed through two narrow sections of pipe, one after the other. The same water must pass through both. Each narrow part slows the water, so the two fights add together.\n\nSeries resistors work the same way. There is only one path, so the same current I passes through each resistor. Each resistor needs its own push to keep that current going, and those pushes add up to the push from the cell. So the two fights simply add.\n\nThe single resistor that would draw the same current from the same cell is called the equivalent resistance. It is always bigger than the biggest resistor in the chain, because every part adds more fighting.\n\nThe bigger resistor takes the bigger share of the push. And because there is only one path, a break anywhere stops the current everywhere. That is why one dead bulb killed the whole fairy-light string.",
+      "body": "Picture water pushed through two narrow sections of pipe, one after the other. The same water must pass through both. Each narrow part slows the water, so the two fights add together.",
+      "check": {
+        "prompt": "Two resistors are connected in series. The total resistance is…",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Bigger than the biggest resistor",
+            "correct": true,
+            "explanation": "R_eq = R₁ + R₂ + …, so every extra resistor adds more opposition."
+          },
+          {
+            "id": "opt-b",
+            "text": "Smaller than the smallest resistor",
+            "correct": false,
+            "explanation": "That is the parallel rule. In series the resistances simply add."
+          },
+          {
+            "id": "opt-c",
+            "text": "The average of the two",
+            "correct": false,
+            "explanation": "Averages apply to equal sharing, not to adding resistances in series."
+          }
+        ]
+      },
+      "deepDive": [
+        "Series resistors work the same way. There is only one path, so the same current I passes through each resistor. Each resistor needs its own push to keep that current going, and those pushes add up to the push from the cell. So the two fights simply add.",
+        "The single resistor that would draw the same current from the same cell is called the equivalent resistance. It is always bigger than the biggest resistor in the chain, because every part adds more fighting.",
+        "The bigger resistor takes the bigger share of the push. And because there is only one path, a break anywhere stops the current everywhere. That is why one dead bulb killed the whole fairy-light string."
+      ],
       "animation": {
         "kind": "circuitFlow",
         "caption": "In series the same current passes through each resistor and the voltages add."
@@ -175,7 +231,35 @@
       "type": "explain",
       "say": "In parallel every branch gets the full cell voltage, so each branch picks its own current.",
       "title": "Parallel: add the currents",
-      "body": "Picture a wide river that splits into two channels and then joins again. Water can go through either channel. Each channel feels the same drop from start to end, and the two flows join back together.\n\nParallel branches are joined across the same two points, so each branch feels the full cell voltage. Each branch then follows Ohm's law on its own: a small resistance lets a big current through, a big resistance lets a small current through. The cell supplies the total current, which is the sum of the branch currents.\n\nTo find the single resistance that would draw that same total current, we add the branch currents while every branch keeps the same voltage. That gives the parallel rule with the little fractions. Two equal resistors in parallel give half of one. The answer is always smaller than the smallest branch, because extra branches give charge more ways through.\n\nA parallel branch can fail without stopping the others. That is why the lights in your house are wired in parallel: one blown lamp does not switch off the house.",
+      "body": "Picture a wide river that splits into two channels and then joins again. Water can go through either channel. Each channel feels the same drop from start to end, and the two flows join back together.",
+      "check": {
+        "prompt": "Two bulbs are connected in parallel across a cell. What is the same for both bulbs?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "The voltage across them",
+            "correct": true,
+            "explanation": "Parallel branches are joined across the same two points, so each gets the full cell voltage."
+          },
+          {
+            "id": "opt-b",
+            "text": "The current through them",
+            "correct": false,
+            "explanation": "The branch currents add to the cell current and can differ if the bulbs differ."
+          },
+          {
+            "id": "opt-c",
+            "text": "Their resistance",
+            "correct": false,
+            "explanation": "Bulbs can have different resistances; that is why their currents differ in parallel."
+          }
+        ]
+      },
+      "deepDive": [
+        "Parallel branches are joined across the same two points, so each branch feels the full cell voltage. Each branch then follows Ohm's law on its own: a small resistance lets a big current through, a big resistance lets a small current through. The cell supplies the total current, which is the sum of the branch currents.",
+        "To find the single resistance that would draw that same total current, we add the branch currents while every branch keeps the same voltage. That gives the parallel rule with the little fractions. Two equal resistors in parallel give half of one. The answer is always smaller than the smallest branch, because extra branches give charge more ways through.",
+        "A parallel branch can fail without stopping the others. That is why the lights in your house are wired in parallel: one blown lamp does not switch off the house."
+      ],
       "animation": {
         "kind": "parallelFlow",
         "caption": "Each parallel branch shares the full voltage; the currents add at the junction."
@@ -314,7 +398,36 @@
       "type": "explain",
       "say": "A real cell is not a perfect pump. Some of its push is used up getting current through the cell itself.",
       "title": "EMF and internal resistance",
-      "body": "A cell is a pump for charge. The energy it promises to give each coulomb is called its emf, written ε (a Greek letter, said 'epsilon'), measured in volts. A 6 V cell promises 6 joules of energy for every coulomb it pushes round.\n\nBut the stuff inside the cell - the paste and the metal plates - also fights the current. That fight is called the internal resistance, written r, measured in ohms. It sits in the same single path as the outside circuit, so it is part of the total resistance.\n\nWhen current flows, some of the promised energy is spent inside the cell itself. These lost volts are I × r. What is left at the two terminals is the terminal voltage: the promise minus the loss. With a tiny current almost nothing is lost, so the terminal voltage is close to the emf. With a big current the terminal voltage sags. That is why car headlights dim when the starter motor gulps a huge current.\n\nBecause r sits in the same path, the current is found by dividing the emf by the total resistance: the outside resistance plus r.",
+      "body": "A cell is a pump for charge. The energy it promises to give each coulomb is called its emf, written ε (a Greek letter, said 'epsilon'), measured in volts. A 6 V cell promises 6 joules of energy for every coulomb it pushes round.",
+      "check": {
+        "prompt": "A cell has emf 6 V and internal resistance 1 Ω. When it delivers 2 A, what is its terminal voltage?",
+        "hint": "Terminal voltage = emf − current × internal resistance.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "4 V",
+            "correct": true,
+            "explanation": "Lost volts = Ir = 2 × 1 = 2 V, so V = ε − Ir = 6 − 2 = 4 V."
+          },
+          {
+            "id": "opt-b",
+            "text": "6 V",
+            "correct": false,
+            "explanation": "That ignores the volts lost inside the cell while current flows."
+          },
+          {
+            "id": "opt-c",
+            "text": "8 V",
+            "correct": false,
+            "explanation": "The lost volts are subtracted from the emf, not added."
+          }
+        ]
+      },
+      "deepDive": [
+        "But the stuff inside the cell - the paste and the metal plates - also fights the current. That fight is called the internal resistance, written r, measured in ohms. It sits in the same single path as the outside circuit, so it is part of the total resistance.",
+        "When current flows, some of the promised energy is spent inside the cell itself. These lost volts are I × r. What is left at the two terminals is the terminal voltage: the promise minus the loss. With a tiny current almost nothing is lost, so the terminal voltage is close to the emf. With a big current the terminal voltage sags. That is why car headlights dim when the starter motor gulps a huge current.",
+        "Because r sits in the same path, the current is found by dividing the emf by the total resistance: the outside resistance plus r."
+      ],
       "animation": {
         "kind": "circuitFlow",
         "caption": "Internal resistance eats some emf, so the terminal voltage is lower than ε."

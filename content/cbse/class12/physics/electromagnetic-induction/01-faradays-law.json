@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "Push a magnet into a coil and the needle jumps. No battery is connected. What invisible push is making the current flow?",
       "title": "A current with no battery",
-      "body": "Take a coil of wire - just a wire wound round and round like a spring - and join its two ends to a galvanometer. A galvanometer is a very sensitive current detector: a small needle that flicks when even a tiny current flows. Now push a bar magnet into the coil. The needle jumps. Hold the magnet still and the needle falls back to zero. Pull the magnet out and it jumps the other way. There is no battery anywhere, so what is pushing the charges?\n\nCurrent is simply charge on the move. Charge is the tiny electrical stuff inside every piece of metal; you do not need to know more about it yet. In a wire, charge is already there, and a push makes it drift along. The push that appears in the coil is called an induced electromotive force, or EMF for short. The name is clumsy: an EMF is not a force. It is a push measured in volts, and one volt means one joule of energy given to each coulomb of charge.\n\nOnly a change creates this push. A magnet lying still next to the coil, however close, gives nothing. Move it, and the push appears; move it faster, and the push grows. To explain how much magnetism passes through the coil, we need a way to count it. That count is called magnetic flux, and it is the next idea.",
+      "body": "Take a coil of wire - just a wire wound round and round like a spring - and join its two ends to a galvanometer. A galvanometer is a very sensitive current detector: a small needle that flicks when even a tiny current flows. Now push a bar magnet into the coil. The needle jumps. Hold the magnet still and the needle falls back to zero. Pull the magnet out and it jumps the other way. There is no battery anywhere, so what is pushing the charges?",
+      "check": {
+        "prompt": "When does the galvanometer needle jump?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "When the magnet is moving into or out of the coil",
+            "correct": true,
+            "explanation": "Only a changing magnetic flux through the coil induces an EMF and drives current."
+          },
+          {
+            "id": "opt-b",
+            "text": "Only while the magnet is held still inside the coil",
+            "correct": false,
+            "explanation": "A still magnet gives constant flux, so no EMF appears and the needle falls back to zero."
+          },
+          {
+            "id": "opt-c",
+            "text": "Only when a battery is connected",
+            "correct": false,
+            "explanation": "There is no battery in this experiment; the changing flux itself pushes the charges."
+          }
+        ]
+      },
+      "deepDive": [
+        "Current is simply charge on the move. Charge is the tiny electrical stuff inside every piece of metal; you do not need to know more about it yet. In a wire, charge is already there, and a push makes it drift along. The push that appears in the coil is called an induced electromotive force, or EMF for short. The name is clumsy: an EMF is not a force. It is a push measured in volts, and one volt means one joule of energy given to each coulomb of charge.",
+        "Only a change creates this push. A magnet lying still next to the coil, however close, gives nothing. Move it, and the push appears; move it faster, and the push grows. To explain how much magnetism passes through the coil, we need a way to count it. That count is called magnetic flux, and it is the next idea."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "Move a magnet near a coil and the needle flicks, even with no battery."
@@ -31,7 +58,34 @@
       "type": "explain",
       "say": "Magnetic flux just counts how many field lines poke through a loop. Tilt the loop and fewer get through.",
       "title": "Magnetic flux: counting field lines",
-      "body": "A magnet has an invisible magnetic field around it - a region where it can push or pull other magnets. We draw field lines to show it. Magnetic flux is a count of how many of those field lines pass through a loop of wire. The word flux just means flow or passing through.\n\nFor a flat loop of area A in a field B, the flux is Φ = BA cos θ. Here θ is the angle between the field and the normal, which is the arrow sticking straight out of the loop's face. When the loop faces the field head-on, θ = 0°, cos θ = 1, and you catch the most lines. When the loop is edge-on, θ = 90°, cos θ = 0, and no lines pass through. At 60°, cos 60° = 0.50, so you catch half as many.\n\nFlux is measured in webers (Wb). One weber is the flux through one square metre held square-on to a one tesla field. You can change the flux in three ways: make the field stronger or weaker, make the loop bigger or smaller, or turn the loop.",
+      "body": "A magnet has an invisible magnetic field around it - a region where it can push or pull other magnets. We draw field lines to show it. Magnetic flux is a count of how many of those field lines pass through a loop of wire. The word flux just means flow or passing through.",
+      "check": {
+        "prompt": "A flat loop sits in a magnetic field. When is the flux through it largest?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "When the loop faces the field head-on",
+            "correct": true,
+            "explanation": "Then θ = 0°, cos θ = 1, and Φ = BA is maximum."
+          },
+          {
+            "id": "opt-b",
+            "text": "When the loop is edge-on to the field",
+            "correct": false,
+            "explanation": "Edge-on means θ = 90°, cos θ = 0, so no field lines pass through the loop."
+          },
+          {
+            "id": "opt-c",
+            "text": "When the field is switched off",
+            "correct": false,
+            "explanation": "With B = 0 there is no flux at all."
+          }
+        ]
+      },
+      "deepDive": [
+        "For a flat loop of area A in a field B, the flux is Φ = BA cos θ. Here θ is the angle between the field and the normal, which is the arrow sticking straight out of the loop's face. When the loop faces the field head-on, θ = 0°, cos θ = 1, and you catch the most lines. When the loop is edge-on, θ = 90°, cos θ = 0, and no lines pass through. At 60°, cos 60° = 0.50, so you catch half as many.",
+        "Flux is measured in webers (Wb). One weber is the flux through one square metre held square-on to a one tesla field. You can change the flux in three ways: make the field stronger or weaker, make the loop bigger or smaller, or turn the loop."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "Flux counts the field lines passing through the loop; moving the magnet changes the count."
@@ -127,7 +181,34 @@
       "type": "explain",
       "say": "Faraday's law turns 'the flux is changing' into a number of volts.",
       "title": "Faraday's law: change makes voltage",
-      "body": "Faraday's law tells us how big the induced EMF is. It says the EMF equals the number of turns in the coil multiplied by how fast the flux through one turn changes. In symbols, ε = −N ΔΦ/Δt. The Greek letter Δ (delta) just means 'change in', so ΔΦ is the change in flux and Δt is the time it takes. ΔΦ/Δt is a rate, like how much money you save each week.\n\nN is the number of turns. Each turn is a separate loop, and the pushes add up like extra cells in a torch, so more turns means more EMF. A bigger change of flux, or the same change in a shorter time, also means more EMF. That is why a magnet jerked quickly through a coil lights a bulb that a slowly moving magnet cannot.\n\nThe minus sign is a direction clue. It reminds us that the induced EMF opposes the change that made it. For now we use the size: |ε| = N |ΔΦ|/Δt. The vertical bars mean 'size only, ignore the sign'.",
+      "body": "Faraday's law tells us how big the induced EMF is. It says the EMF equals the number of turns in the coil multiplied by how fast the flux through one turn changes. In symbols, ε = −N ΔΦ/Δt. The Greek letter Δ (delta) just means 'change in', so ΔΦ is the change in flux and Δt is the time it takes. ΔΦ/Δt is a rate, like how much money you save each week.",
+      "check": {
+        "prompt": "How can you make a bigger induced EMF in a coil?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Push the magnet in faster",
+            "correct": true,
+            "explanation": "Faster motion changes the flux in less time, so ΔΦ/Δt is larger and ε = −N ΔΦ/Δt is bigger."
+          },
+          {
+            "id": "opt-b",
+            "text": "Hold the magnet still inside the coil",
+            "correct": false,
+            "explanation": "Still means ΔΦ/Δt = 0, so there is no induced EMF."
+          },
+          {
+            "id": "opt-c",
+            "text": "Use fewer turns in the coil",
+            "correct": false,
+            "explanation": "EMF is proportional to N, so fewer turns give a smaller EMF."
+          }
+        ]
+      },
+      "deepDive": [
+        "N is the number of turns. Each turn is a separate loop, and the pushes add up like extra cells in a torch, so more turns means more EMF. A bigger change of flux, or the same change in a shorter time, also means more EMF. That is why a magnet jerked quickly through a coil lights a bulb that a slowly moving magnet cannot.",
+        "The minus sign is a direction clue. It reminds us that the induced EMF opposes the change that made it. For now we use the size: |ε| = N |ΔΦ|/Δt. The vertical bars mean 'size only, ignore the sign'."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "The induced voltage equals the rate at which flux through the coil changes."
@@ -265,7 +346,34 @@
       "type": "explain",
       "say": "Slide a metal rod across a magnetic field and the rod itself acts like a battery.",
       "title": "Motional EMF: a rod as a battery",
-      "body": "Imagine two metal rails with a metal rod lying across them, and a resistor joining the far ends. Slide the rod along the rails through a magnetic field. The rod, rails and resistor make a closed loop, and the area of that loop is changing. So the flux through the loop is changing, and Faraday's law says an EMF appears.\n\nFor a rod of length l moving at speed v at right angles to a field B, the EMF is ε = Blv. A longer rod sweeps more field lines each second, a stronger field gives more lines to sweep, and a faster rod sweeps them faster, so each of B, l and v makes the EMF bigger. If the circuit has resistance R, the EMF drives a current. That current sits in the same magnetic field, so the field pushes back on the rod. You have to pull the rod to keep it moving, and the work you do turns into heat in the resistor.\n\nThis is the simplest generator, and it shows the energy bookkeeping: you put in mechanical work and get out electrical energy. Induction changes energy from one form to another; it never creates energy.",
+      "body": "Imagine two metal rails with a metal rod lying across them, and a resistor joining the far ends. Slide the rod along the rails through a magnetic field. The rod, rails and resistor make a closed loop, and the area of that loop is changing. So the flux through the loop is changing, and Faraday's law says an EMF appears.",
+      "check": {
+        "prompt": "A metal rod slides faster along rails through a magnetic field. The EMF across it…",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "increases",
+            "correct": true,
+            "explanation": "ε = Blv, so a larger speed v gives a larger EMF."
+          },
+          {
+            "id": "opt-b",
+            "text": "decreases",
+            "correct": false,
+            "explanation": "Speed is in the numerator of ε = Blv, so faster means more EMF."
+          },
+          {
+            "id": "opt-c",
+            "text": "stays exactly the same",
+            "correct": false,
+            "explanation": "A faster rod sweeps the field lines more quickly, increasing the EMF."
+          }
+        ]
+      },
+      "deepDive": [
+        "For a rod of length l moving at speed v at right angles to a field B, the EMF is ε = Blv. A longer rod sweeps more field lines each second, a stronger field gives more lines to sweep, and a faster rod sweeps them faster, so each of B, l and v makes the EMF bigger. If the circuit has resistance R, the EMF drives a current. That current sits in the same magnetic field, so the field pushes back on the rod. You have to pull the rod to keep it moving, and the work you do turns into heat in the resistor.",
+        "This is the simplest generator, and it shows the energy bookkeeping: you put in mechanical work and get out electrical energy. Induction changes energy from one form to another; it never creates energy."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "A rod sweeping through a field changes the flux and drives a current."
@@ -384,7 +492,34 @@
       "type": "explain",
       "say": "The same law makes currents swirl inside solid metal - useful in a cooker, wasteful in a transformer.",
       "title": "Eddy currents: whirlpools in metal",
-      "body": "A changing magnetic field can also push currents around inside a solid piece of metal. These currents swirl in closed loops, like little whirlpools, so we call them eddy currents. They follow Faraday's law just as a coil does, but their paths are wide and have little resistance, so they can be large.\n\nA current flowing through resistance makes heat. The heat per second is P = I²R, so doubling the current makes four times as much heat. Induction cookers use this: the changing field makes eddy currents in the base of the pan, and the pan gets hot directly. Electromagnetic brakes use it too: eddy currents in a metal wheel or rail oppose the motion and slow the train.\n\nIn a transformer, the core is in a changing magnetic field all the time. Eddy currents there would heat the core and waste energy. The cure is to build the core from thin sheets of metal glued together with insulation between them. The insulation breaks up the big loops, so the eddy currents are small and the waste is cut.",
+      "body": "A changing magnetic field can also push currents around inside a solid piece of metal. These currents swirl in closed loops, like little whirlpools, so we call them eddy currents. They follow Faraday's law just as a coil does, but their paths are wide and have little resistance, so they can be large.",
+      "check": {
+        "prompt": "What are eddy currents?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Swirling induced currents inside a solid metal",
+            "correct": true,
+            "explanation": "A changing magnetic field drives closed loops of current inside solid metal, like little whirlpools."
+          },
+          {
+            "id": "opt-b",
+            "text": "Steady currents from a battery in a wire",
+            "correct": false,
+            "explanation": "Eddy currents are induced by changing flux, not supplied by a battery."
+          },
+          {
+            "id": "opt-c",
+            "text": "Magnetic field lines crossing a coil",
+            "correct": false,
+            "explanation": "Field lines are not currents; eddy currents are moving charges in the metal."
+          }
+        ]
+      },
+      "deepDive": [
+        "A current flowing through resistance makes heat. The heat per second is P = I²R, so doubling the current makes four times as much heat. Induction cookers use this: the changing field makes eddy currents in the base of the pan, and the pan gets hot directly. Electromagnetic brakes use it too: eddy currents in a metal wheel or rail oppose the motion and slow the train.",
+        "In a transformer, the core is in a changing magnetic field all the time. Eddy currents there would heat the core and waste energy. The cure is to build the core from thin sheets of metal glued together with insulation between them. The insulation breaks up the big loops, so the eddy currents are small and the waste is cut."
+      ],
       "animation": {
         "kind": "magnetCoil",
         "caption": "Changing flux in solid metal makes currents swirl and heat it."

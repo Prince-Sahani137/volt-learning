@@ -18,6 +18,29 @@
     "kind": "circuitFlow",
     "caption": "A battery pumps charge around a closed loop; the same current flows through every part."
   },
+  "check": {
+    "prompt": "If 2 coulombs of charge pass a point every second, what is the current?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "2 A",
+        "correct": true,
+        "explanation": "I = Q/t = 2 C / 1 s = 2 A."
+      },
+      {
+        "id": "opt-b",
+        "text": "0.5 A",
+        "correct": false,
+        "explanation": "That divides time by charge; current is charge divided by time."
+      },
+      {
+        "id": "opt-c",
+        "text": "2 V",
+        "correct": false,
+        "explanation": "Volts measure energy per coulomb, not charge per second."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "electric-current",

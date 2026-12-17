@@ -18,6 +18,29 @@
     "kind": "chargeBasics",
     "caption": "From atoms to coulombs: positive and negative charge, attraction, repulsion, transfer and Q = ne."
   },
+  "check": {
+    "prompt": "What happens when a glass rod loses electrons?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "It becomes positively charged.",
+        "correct": true,
+        "explanation": "Losing negative electrons leaves a net positive charge behind."
+      },
+      {
+        "id": "opt-b",
+        "text": "It becomes negatively charged.",
+        "correct": false,
+        "explanation": "A body becomes negative by gaining electrons, not losing them."
+      },
+      {
+        "id": "opt-c",
+        "text": "It stays neutral.",
+        "correct": false,
+        "explanation": "Removing electrons unbalances the positive and negative charges."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "what-is-charge",

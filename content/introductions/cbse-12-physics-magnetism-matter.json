@@ -18,6 +18,29 @@
     "kind": "dipoleField",
     "caption": "A bar magnet is a dipole: its field lines loop from north to south outside, crowding near the poles."
   },
+  "check": {
+    "prompt": "You cut a bar magnet in half. What do the pieces look like?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Each piece has both a north and a south pole.",
+        "correct": true,
+        "explanation": "You can never isolate a single magnetic pole; every piece is a dipole."
+      },
+      {
+        "id": "opt-b",
+        "text": "One piece is only north and the other only south.",
+        "correct": false,
+        "explanation": "Magnetic poles always come in pairs."
+      },
+      {
+        "id": "opt-c",
+        "text": "Both pieces lose their magnetism.",
+        "correct": false,
+        "explanation": "Cutting a magnet leaves each piece magnetised with both poles."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "bar-magnet-dipole",

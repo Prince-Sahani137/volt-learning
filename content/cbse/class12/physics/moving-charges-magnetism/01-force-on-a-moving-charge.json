@@ -14,7 +14,35 @@
       "type": "explain",
       "say": "An old television picture bends when you bring a magnet near it. Nothing touches the screen, so something invisible must be pushing the moving electrons.",
       "title": "A magnet can push a moving charge",
-      "body": "Old televisions fired a beam of tiny particles called electrons at the screen. Bring a magnet close and the picture bends and the colours smear. Nothing touches the glass, yet the electrons are pushed sideways.\n\nElectrons are tiny bits of electric charge. Charge just means the stuff that pushes and pulls other charge - the same thing that makes a rubbed balloon stick to a wall. Charge is measured in coulombs (C). An electron carries a very small negative charge. A proton, a particle inside every atom, carries the same size of charge but positive.\n\nA magnet makes an invisible region of push around itself. This word, magnetic field, just means the space around a magnet where a moving charge or another magnet feels a push. We write it B and measure its strength in tesla (T). Arrows called field lines show which way it points.\n\nOne strange rule: a magnetic field does nothing at all to a charge that is standing still. The charge must be moving. Speed with a direction is called velocity, written v, measured in metres per second (m/s). This lesson finds how big the push is, which way it points, and what it does to the path.",
+      "body": "Old televisions fired a beam of tiny particles called electrons at the screen. Bring a magnet close and the picture bends and the colours smear. Nothing touches the glass, yet the electrons are pushed sideways.",
+      "check": {
+        "prompt": "A magnetic field can push which of these?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A moving charge",
+            "correct": true,
+            "explanation": "A magnetic field pushes moving charges (and currents and magnets), but not stationary charges."
+          },
+          {
+            "id": "opt-b",
+            "text": "A charge at rest",
+            "correct": false,
+            "explanation": "If v = 0, then F = qvB sin θ = 0."
+          },
+          {
+            "id": "opt-c",
+            "text": "A neutral dust speck at rest",
+            "correct": false,
+            "explanation": "A magnetic field needs moving charge to exert a force."
+          }
+        ]
+      },
+      "deepDive": [
+        "Electrons are tiny bits of electric charge. Charge just means the stuff that pushes and pulls other charge - the same thing that makes a rubbed balloon stick to a wall. Charge is measured in coulombs (C). An electron carries a very small negative charge. A proton, a particle inside every atom, carries the same size of charge but positive.",
+        "A magnet makes an invisible region of push around itself. This word, magnetic field, just means the space around a magnet where a moving charge or another magnet feels a push. We write it B and measure its strength in tesla (T). Arrows called field lines show which way it points.",
+        "One strange rule: a magnetic field does nothing at all to a charge that is standing still. The charge must be moving. Speed with a direction is called velocity, written v, measured in metres per second (m/s). This lesson finds how big the push is, which way it points, and what it does to the path."
+      ],
       "animation": {
         "kind": "chargeDeflect",
         "caption": "A still charge ignores a magnet; a moving charge gets pushed sideways."
@@ -31,7 +59,35 @@
       "type": "explain",
       "say": "Field lines show direction. Crosses mean the field goes into the page; dots mean it comes out towards you.",
       "title": "Reading a magnetic field",
-      "body": "Magnetic field lines are drawn with arrows. The arrow points the way the north end of a compass needle would point. Where the lines crowd close together the field is strong. Where they are evenly spaced and parallel, the field is the same everywhere, and we call it uniform.\n\nOn a flat page we need a way to show a field pointing into or out of the paper. A cross (×) means the field goes into the page, like the tail feathers of an arrow flying away from you. A dot (•) means it comes out of the page, like the tip of an arrow flying towards you.\n\nThe tesla is a fairly big unit. Earth's field is about 5 × 10⁻⁵ T, a fridge magnet about 5 × 10⁻³ T, and a hospital MRI scanner about 1.5 T. One tesla is the field that gives a force of one newton on a charge of one coulomb moving at one metre per second straight across it. A newton (N) is the unit of force - about the weight of a small apple.\n\nWe measure a field by watching the push on a moving charge. So the force rule on the next screen is both the meaning of the tesla and the recipe for using it.",
+      "body": "Magnetic field lines are drawn with arrows. The arrow points the way the north end of a compass needle would point. Where the lines crowd close together the field is strong. Where they are evenly spaced and parallel, the field is the same everywhere, and we call it uniform.",
+      "check": {
+        "prompt": "Magnetic field lines are evenly spaced and parallel. What does that mean?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "The field is uniform — the same everywhere.",
+            "correct": true,
+            "explanation": "Evenly spaced parallel lines mean the field has the same size and direction at every point in that region."
+          },
+          {
+            "id": "opt-b",
+            "text": "The field is zero everywhere.",
+            "correct": false,
+            "explanation": "Field lines are drawn where there is a field."
+          },
+          {
+            "id": "opt-c",
+            "text": "The field is strongest at the edges.",
+            "correct": false,
+            "explanation": "Crowded lines would mean a stronger field; even spacing means uniform."
+          }
+        ]
+      },
+      "deepDive": [
+        "On a flat page we need a way to show a field pointing into or out of the paper. A cross (×) means the field goes into the page, like the tail feathers of an arrow flying away from you. A dot (•) means it comes out of the page, like the tip of an arrow flying towards you.",
+        "The tesla is a fairly big unit. Earth's field is about 5 × 10⁻⁵ T, a fridge magnet about 5 × 10⁻³ T, and a hospital MRI scanner about 1.5 T. One tesla is the field that gives a force of one newton on a charge of one coulomb moving at one metre per second straight across it. A newton (N) is the unit of force - about the weight of a small apple.",
+        "We measure a field by watching the push on a moving charge. So the force rule on the next screen is both the meaning of the tesla and the recipe for using it."
+      ],
       "animation": {
         "kind": "magneticField",
         "caption": "Field lines show B's direction; a compass needle's north end points along B."
@@ -48,7 +104,36 @@
       "type": "explain",
       "say": "The push grows with the charge, the speed and the field. It is biggest when the charge cuts straight across the field.",
       "title": "The force rule: F = q v B sin θ",
-      "body": "Four things decide how big the magnetic push is. The amount of charge q. The speed v. The strength of the field B. And the angle between the velocity and the field, written θ (a Greek letter, said 'theta').\n\nThe push grows in step with q, with v and with B: double any one of them and the push doubles. The angle comes in through a number called sine, written sin θ. Sine simply says how much of the motion is across the field: sin 0° = 0, sin 30° = 0.50, sin 90° = 1.\n\nSo a charge sliding along the field (θ = 0° or 180°) feels nothing at all, because sin 0° = 0. A charge cutting straight across the field (θ = 90°) feels the biggest push, q v B, because sin 90° = 1. Tilted motion gets a fraction of that: at 30° it gets half.\n\nPut the four together and the size of the force is q × v × B × sin θ. This holds for a point charge in a field that is the same everywhere, moving far slower than light.",
+      "body": "Four things decide how big the magnetic push is. The amount of charge q. The speed v. The strength of the field B. And the angle between the velocity and the field, written θ (a Greek letter, said 'theta').",
+      "check": {
+        "prompt": "A charge moves along the direction of a magnetic field. What magnetic force does it feel?",
+        "hint": "F = qvB sin θ; when v is along B, θ = 0°.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Zero",
+            "correct": true,
+            "explanation": "sin 0° = 0, so F = qvB sin θ = 0 when the charge moves along the field."
+          },
+          {
+            "id": "opt-b",
+            "text": "Maximum qvB",
+            "correct": false,
+            "explanation": "Maximum force happens when the charge moves across the field (θ = 90°)."
+          },
+          {
+            "id": "opt-c",
+            "text": "Half the maximum",
+            "correct": false,
+            "explanation": "Half the maximum needs sin θ = 0.5, i.e. 30°; along the field gives zero."
+          }
+        ]
+      },
+      "deepDive": [
+        "The push grows in step with q, with v and with B: double any one of them and the push doubles. The angle comes in through a number called sine, written sin θ. Sine simply says how much of the motion is across the field: sin 0° = 0, sin 30° = 0.50, sin 90° = 1.",
+        "So a charge sliding along the field (θ = 0° or 180°) feels nothing at all, because sin 0° = 0. A charge cutting straight across the field (θ = 90°) feels the biggest push, q v B, because sin 90° = 1. Tilted motion gets a fraction of that: at 30° it gets half.",
+        "Put the four together and the size of the force is q × v × B × sin θ. This holds for a point charge in a field that is the same everywhere, moving far slower than light."
+      ],
       "animation": {
         "kind": "chargeDeflect",
         "caption": "F = qvB sin θ is largest when velocity is perpendicular to the field."
@@ -142,7 +227,35 @@
       "type": "explain",
       "say": "The push is not along the motion and not along the field. It is at right angles to both, and your right hand can find it.",
       "title": "Which way does the force point?",
-      "body": "The magnetic force is a strange arrow: it is at right angles to the velocity and also at right angles to the field. Mathematicians call this a cross product, written v × B. This word just means: the answer is a new arrow that is square to both of the arrows you started with.\n\nTo find which way it points, use your right hand. Step one: point your straight fingers along the velocity v. Step two: curl your fingers towards the field B. Step three: your thumb now points along the force. This is called the right-hand rule.\n\nHere is a case. The proton moves east and the field goes into the page. Point your fingers east, then curl them into the page. Your thumb points up, so the proton is pushed upward.\n\nAn electron carries negative charge, so the same motion gives the opposite push, downward. The size stays the same; only the direction flips. And because the push is always square to the motion, it can only turn the path, never speed the charge up.",
+      "body": "The magnetic force is a strange arrow: it is at right angles to the velocity and also at right angles to the field. Mathematicians call this a cross product, written v × B. This word just means: the answer is a new arrow that is square to both of the arrows you started with.",
+      "check": {
+        "prompt": "Which direction is the magnetic force on a moving positive charge?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "At right angles to both velocity and field",
+            "correct": true,
+            "explanation": "The force is q(v × B), which is square to both v and B."
+          },
+          {
+            "id": "opt-b",
+            "text": "Along the velocity",
+            "correct": false,
+            "explanation": "A force along the velocity would change the speed, not turn the path."
+          },
+          {
+            "id": "opt-c",
+            "text": "Along the magnetic field",
+            "correct": false,
+            "explanation": "The force is perpendicular to the field, not along it."
+          }
+        ]
+      },
+      "deepDive": [
+        "To find which way it points, use your right hand. Step one: point your straight fingers along the velocity v. Step two: curl your fingers towards the field B. Step three: your thumb now points along the force. This is called the right-hand rule.",
+        "Here is a case. The proton moves east and the field goes into the page. Point your fingers east, then curl them into the page. Your thumb points up, so the proton is pushed upward.",
+        "An electron carries negative charge, so the same motion gives the opposite push, downward. The size stays the same; only the direction flips. And because the push is always square to the motion, it can only turn the path, never speed the charge up."
+      ],
       "animation": {
         "kind": "chargeDeflect",
         "caption": "Use the right-hand rule: F is perpendicular to both v and B."
@@ -234,7 +347,34 @@
       "type": "explain",
       "say": "A push that is always square to the motion can turn a charge but can never speed it up.",
       "title": "A force that does no work",
-      "body": "Work, in physics, just means force used to move something along the direction of the force. Push a trolley forward and you do work on it. Push sideways on a trolley that is already rolling forward and you only steer it: it keeps the same speed.\n\nThe magnetic force is always square to the velocity, so it always pushes sideways. The distance moved along the force is zero, so the work it does is zero. That means a magnetic field cannot change the charge's speed or its kinetic energy - the energy it has because it is moving. It can only bend the path.\n\nSo a charge moving straight across a uniform field goes round and round in a circle at steady speed. If the velocity also has a part along the field, that part is untouched while the sideways part keeps turning, and the path becomes a stretched spiral called a helix. The next lesson works out the size of these circles.",
+      "body": "Work, in physics, just means force used to move something along the direction of the force. Push a trolley forward and you do work on it. Push sideways on a trolley that is already rolling forward and you only steer it: it keeps the same speed.",
+      "check": {
+        "prompt": "Why does the magnetic force do no work on a moving charge?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It is always perpendicular to the velocity.",
+            "correct": true,
+            "explanation": "Work = force × distance along the force. A sideways force has zero component along the motion."
+          },
+          {
+            "id": "opt-b",
+            "text": "It is too weak to do work.",
+            "correct": false,
+            "explanation": "It can be strong enough to bend a path into a circle, but still does no work."
+          },
+          {
+            "id": "opt-c",
+            "text": "It only acts when the charge is at rest.",
+            "correct": false,
+            "explanation": "The magnetic force acts only on moving charges."
+          }
+        ]
+      },
+      "deepDive": [
+        "The magnetic force is always square to the velocity, so it always pushes sideways. The distance moved along the force is zero, so the work it does is zero. That means a magnetic field cannot change the charge's speed or its kinetic energy - the energy it has because it is moving. It can only bend the path.",
+        "So a charge moving straight across a uniform field goes round and round in a circle at steady speed. If the velocity also has a part along the field, that part is untouched while the sideways part keeps turning, and the path becomes a stretched spiral called a helix. The next lesson works out the size of these circles."
+      ],
       "animation": {
         "kind": "chargeDeflect",
         "caption": "The magnetic force is always perpendicular to motion, so it turns the path but not the speed."

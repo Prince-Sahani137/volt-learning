@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "Rub a balloon on your hair and it sticks to a wall. Something invisible is pushing and pulling. Let's find out what moves inside a wire.",
       "title": "What is electric current?",
-      "body": "Rub a balloon on your hair and it sticks to the wall. Something inside the balloon and the wall is pulling on the other. We call this electric charge, but you do not need that big word yet to understand this lesson.\n\nInside a metal wire there are tiny particles called electrons. They are already there all the time, jiggling about in every direction. A battery does not create them. It gives them a gentle push in one direction. That slow, orderly drift of charge is what we call electric current.\n\nCurrent tells us how much charge flows past a point every second. More charge per second means a bigger current. We measure current in amperes, written A. An ammeter is the meter that measures current, and it is placed in the wire so the same current passes through it.",
+      "body": "Rub a balloon on your hair and it sticks to the wall. Something inside the balloon and the wall is pulling on the other. We call this electric charge, but you do not need that big word yet to understand this lesson.",
+      "check": {
+        "prompt": "What is electric current in a metal wire?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "The steady drift of free electrons pushed in one direction.",
+            "correct": true,
+            "explanation": "The battery does not create electrons; it pushes the free electrons already in the wire into an orderly drift."
+          },
+          {
+            "id": "opt-b",
+            "text": "New electrons created by the battery.",
+            "correct": false,
+            "explanation": "Electrons are already in the wire. A cell only gives them energy to drift."
+          },
+          {
+            "id": "opt-c",
+            "text": "The random jiggling of electrons with no push.",
+            "correct": false,
+            "explanation": "Random jiggling happens all the time and cancels out. Current needs a net drift in one direction."
+          }
+        ]
+      },
+      "deepDive": [
+        "Inside a metal wire there are tiny particles called electrons. They are already there all the time, jiggling about in every direction. A battery does not create them. It gives them a gentle push in one direction. That slow, orderly drift of charge is what we call electric current.",
+        "Current tells us how much charge flows past a point every second. More charge per second means a bigger current. We measure current in amperes, written A. An ammeter is the meter that measures current, and it is placed in the wire so the same current passes through it."
+      ],
       "animation": {
         "kind": "driftVelocity",
         "caption": "Charges already in the wire drift around the loop when a cell pushes them."
@@ -64,7 +91,34 @@
       "type": "explain",
       "say": "Water will not flow uphill on its own. A pump pushes it up. A cell is the pump for charge.",
       "title": "Voltage: the push that moves charge",
-      "body": "Water does not flow up a hill by itself. A pump lifts it up to a high place so it can run back down and do work. In a circuit, a cell or battery is that pump. It takes charge from the low-energy side and lifts it to the high-energy side.\n\nThe extra energy the cell gives to each bit of charge is called the potential difference, or simply voltage. A 6 V battery gives 6 joules of energy to every coulomb of charge it pushes around the circuit. That is why voltage is measured in volts (V) and one volt means one joule per coulomb.\n\nVoltage is always measured between two points, because it compares how much energy charge has at one point with how much it has at the other. A voltmeter measures this difference, so we connect it across the component (in parallel), not in the wire.",
+      "body": "Water does not flow up a hill by itself. A pump lifts it up to a high place so it can run back down and do work. In a circuit, a cell or battery is that pump. It takes charge from the low-energy side and lifts it to the high-energy side.",
+      "check": {
+        "prompt": "What does a 6 V battery give to each coulomb of charge?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "6 joules of energy",
+            "correct": true,
+            "explanation": "One volt is one joule per coulomb, so 6 V gives 6 J of energy to every coulomb."
+          },
+          {
+            "id": "opt-b",
+            "text": "6 coulombs of charge",
+            "correct": false,
+            "explanation": "A battery does not supply charge; it supplies energy to charge that is already in the circuit."
+          },
+          {
+            "id": "opt-c",
+            "text": "6 amperes of current",
+            "correct": false,
+            "explanation": "Current depends on the circuit's resistance too. Voltage is energy per coulomb."
+          }
+        ]
+      },
+      "deepDive": [
+        "The extra energy the cell gives to each bit of charge is called the potential difference, or simply voltage. A 6 V battery gives 6 joules of energy to every coulomb of charge it pushes around the circuit. That is why voltage is measured in volts (V) and one volt means one joule per coulomb.",
+        "Voltage is always measured between two points, because it compares how much energy charge has at one point with how much it has at the other. A voltmeter measures this difference, so we connect it across the component (in parallel), not in the wire."
+      ],
       "animation": {
         "kind": "batteryPump",
         "caption": "The cell gives energy per coulomb, maintaining a potential difference around the loop."
@@ -137,7 +191,34 @@
       "type": "explain",
       "say": "A thin straw fights your sip more than a wide one. Wires fight charge too. That fight is resistance.",
       "title": "Resistance and Ohm's law",
-      "body": "Some materials let charge drift easily; others fight it. That opposition is called resistance, measured in ohms (Ω). A long thin wire fights more than a short thick one.\n\nFor many conductors, if you double the voltage across a wire, you double the current through it. The voltage and current grow together in step, as long as the temperature stays the same. This pattern is called Ohm's law.\n\nWe write Ohm's law as V = IR. It is a balance: to push a current I through a resistance R, you need a voltage V. Materials that follow this straight-line rule are called ohmic. A filament bulb gets hot and stops following the rule exactly, and a diode lets current pass mainly one way, so neither is ohmic.",
+      "body": "Some materials let charge drift easily; others fight it. That opposition is called resistance, measured in ohms (Ω). A long thin wire fights more than a short thick one.",
+      "check": {
+        "prompt": "If you double the voltage across an ohmic wire at constant temperature, what happens to the current?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It doubles.",
+            "correct": true,
+            "explanation": "V = IR with R constant means I is directly proportional to V."
+          },
+          {
+            "id": "opt-b",
+            "text": "It halves.",
+            "correct": false,
+            "explanation": "That would happen if resistance doubled, not if voltage doubled."
+          },
+          {
+            "id": "opt-c",
+            "text": "It stays the same.",
+            "correct": false,
+            "explanation": "For an ohmic conductor at constant temperature, more voltage pushes more current."
+          }
+        ]
+      },
+      "deepDive": [
+        "For many conductors, if you double the voltage across a wire, you double the current through it. The voltage and current grow together in step, as long as the temperature stays the same. This pattern is called Ohm's law.",
+        "We write Ohm's law as V = IR. It is a balance: to push a current I through a resistance R, you need a voltage V. Materials that follow this straight-line rule are called ohmic. A filament bulb gets hot and stops following the rule exactly, and a diode lets current pass mainly one way, so neither is ohmic."
+      ],
       "animation": {
         "kind": "circuitFlow",
         "caption": "For an ohmic conductor, doubling V doubles I: the ratio V/I is the resistance R."
@@ -245,7 +326,34 @@
       "type": "explain",
       "say": "Why do we use thick copper wires for electricity and thin wires for a bulb? The shape and material of a wire set its resistance.",
       "title": "What sets the resistance of a wire?",
-      "body": "As charge drifts through a wire it bumps into atoms along the way. A longer wire gives it more bumps, so resistance grows with length L. A thicker wire gives charge more room to pass through, so resistance gets smaller as the cross-sectional area A grows.\n\nCombining these two effects gives R = ρL/A. The Greek letter ρ (called rho) is the resistivity. It is a property of the material itself, not of the wire's shape. Copper has a tiny resistivity, which is why copper is used for wires. Rubber has a huge resistivity, so it is wrapped around wires to stop current escaping. Resistivity is measured in ohm-metres (Ω m).\n\nTemperature also changes resistance. In metals, heating makes the atoms jiggle more so they get in the way, and resistance rises. In semiconductors such as silicon, heating frees more charge carriers, so resistance falls.",
+      "body": "As charge drifts through a wire it bumps into atoms along the way. A longer wire gives it more bumps, so resistance grows with length L. A thicker wire gives charge more room to pass through, so resistance gets smaller as the cross-sectional area A grows.",
+      "check": {
+        "prompt": "Which wire has the greater resistance?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A long thin wire",
+            "correct": true,
+            "explanation": "Longer wires give more collisions (R ∝ L) and thin wires leave less room (R ∝ 1/A), so both make R larger."
+          },
+          {
+            "id": "opt-b",
+            "text": "A short thick wire",
+            "correct": false,
+            "explanation": "Short length and larger area both make resistance smaller."
+          },
+          {
+            "id": "opt-c",
+            "text": "They have the same resistance.",
+            "correct": false,
+            "explanation": "Only if their lengths and areas are the same; shape changes R = ρL/A."
+          }
+        ]
+      },
+      "deepDive": [
+        "Combining these two effects gives R = ρL/A. The Greek letter ρ (called rho) is the resistivity. It is a property of the material itself, not of the wire's shape. Copper has a tiny resistivity, which is why copper is used for wires. Rubber has a huge resistivity, so it is wrapped around wires to stop current escaping. Resistivity is measured in ohm-metres (Ω m).",
+        "Temperature also changes resistance. In metals, heating makes the atoms jiggle more so they get in the way, and resistance rises. In semiconductors such as silicon, heating frees more charge carriers, so resistance falls."
+      ],
       "animation": {
         "kind": "resistanceWire",
         "caption": "A longer or thinner wire has more resistance, so less current flows at the same voltage."
@@ -328,7 +436,35 @@
       "type": "explain",
       "say": "When charge moves through a resistor it loses energy as heat. Power tells us how fast that energy is changed.",
       "title": "Electrical power and heating",
-      "body": "When charge moves from a high voltage to a low voltage, it gives up energy. In a resistor that energy turns into heat; in a bulb some of it becomes light. Power tells us how much energy is changed every second. It is measured in watts (W), and one watt means one joule each second.\n\nIf a component has voltage V across it and current I through it, its power is P = VI. Using Ohm's law V = IR, we can also write P = I²R when we know current and resistance. Or using I = V/R, we get P = V²/R when we know voltage and resistance. All three come from the same two facts: P = VI and V = IR.\n\nIn a series circuit the same current flows through every part, so the largest resistance gets hottest because P = I²R. In a parallel circuit the same voltage is across every branch, so the smallest resistance gets the most power because P = V²/R. Electric bills use kilowatt-hours (kWh): 1 kWh = 3.6 × 10⁶ J.",
+      "body": "When charge moves from a high voltage to a low voltage, it gives up energy. In a resistor that energy turns into heat; in a bulb some of it becomes light. Power tells us how much energy is changed every second. It is measured in watts (W), and one watt means one joule each second.",
+      "check": {
+        "prompt": "A component has 12 V across it and 2 A through it. What power does it use?",
+        "hint": "Power = voltage × current.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "24 W",
+            "correct": true,
+            "explanation": "P = VI = 12 × 2 = 24 W."
+          },
+          {
+            "id": "opt-b",
+            "text": "6 W",
+            "correct": false,
+            "explanation": "That is 12 ÷ 2. Power is voltage multiplied by current."
+          },
+          {
+            "id": "opt-c",
+            "text": "14 W",
+            "correct": false,
+            "explanation": "That is 12 + 2. Power is voltage multiplied by current."
+          }
+        ]
+      },
+      "deepDive": [
+        "If a component has voltage V across it and current I through it, its power is P = VI. Using Ohm's law V = IR, we can also write P = I²R when we know current and resistance. Or using I = V/R, we get P = V²/R when we know voltage and resistance. All three come from the same two facts: P = VI and V = IR.",
+        "In a series circuit the same current flows through every part, so the largest resistance gets hottest because P = I²R. In a parallel circuit the same voltage is across every branch, so the smallest resistance gets the most power because P = V²/R. Electric bills use kilowatt-hours (kWh): 1 kWh = 3.6 × 10⁶ J."
+      ],
       "animation": {
         "kind": "powerBulb",
         "caption": "Moving charges lose energy in a resistor; that energy appears as heat and light."

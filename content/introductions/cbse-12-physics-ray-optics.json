@@ -18,6 +18,29 @@
     "kind": "lensRays",
     "caption": "A convex lens bends parallel rays so they meet at the focus F, a distance f from the lens."
   },
+  "check": {
+    "prompt": "Why does light bend when it enters glass from air?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Its speed changes in the new material.",
+        "correct": true,
+        "explanation": "Refraction happens because light travels at a different speed in glass."
+      },
+      {
+        "id": "opt-b",
+        "text": "Glass attracts light.",
+        "correct": false,
+        "explanation": "Bending comes from a change in speed, not attraction."
+      },
+      {
+        "id": "opt-c",
+        "text": "The light reflects off the surface.",
+        "correct": false,
+        "explanation": "Reflection bounces light back; refraction bends the transmitted ray."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "rays-and-reflection",

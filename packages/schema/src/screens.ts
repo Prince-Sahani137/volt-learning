@@ -59,12 +59,25 @@ export const FormulaSchema = z.strictObject({
   symbols: z.array(FormulaSymbolSchema).min(1).max(6),
 });
 
+/** A one-tap check that turns an explanation into an interactive step. */
+export const QuickCheckSchema = z.strictObject({
+  prompt: z.string().trim().min(1).max(300),
+  options: z.array(OptionSchema).min(2).max(4),
+  hint: z.string().trim().min(1).max(240).optional(),
+});
+
+export type QuickCheck = z.infer<typeof QuickCheckSchema>;
+
 export const ExplainScreenSchema = z.strictObject({
   ...screenBase,
   type: z.literal("explain"),
   title: z.string().trim().min(2).max(80).optional(),
   body: z.string().trim().min(1).max(2400),
   animation: AnimationSchema.optional(),
+  /** Brilliant-style quick check shown right after the short explanation. */
+  check: QuickCheckSchema.optional(),
+  /** Optional longer explanation, collapsed under "Go deeper" after the check. */
+  deepDive: z.array(z.string().trim().min(1).max(900)).min(1).max(4).optional(),
   analogy: z.string().trim().min(1).max(320).optional(),
   formula: FormulaSchema.optional(),
   keyPoints: z.array(z.string().trim().min(1).max(220)).min(1).max(5).optional(),
@@ -262,6 +275,7 @@ function checkOrder(
 function checkScreen(screen: Screen, ctx: z.RefinementCtx): void {
   switch (screen.type) {
     case "explain":
+      if (screen.check) checkOptions(screen.check.options, ctx, ["check", "options"]);
       break;
     case "predict":
       checkOptions(screen.options, ctx, ["options"]);

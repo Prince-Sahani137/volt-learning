@@ -18,6 +18,29 @@
     "kind": "rippleTank",
     "caption": "Two sources send out ripples that overlap: in-step crests make bright lines, out-of-step ones cancel."
   },
+  "check": {
+    "prompt": "In Young's double slit, where do bright fringes appear?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Where the path difference is a whole number of wavelengths, Δ = nλ.",
+        "correct": true,
+        "explanation": "Waves arrive in step (crest meets crest) and add: constructive interference."
+      },
+      {
+        "id": "opt-b",
+        "text": "Where the path difference is a half wavelength, Δ = (n + ½)λ.",
+        "correct": false,
+        "explanation": "That is destructive interference, which gives a dark fringe."
+      },
+      {
+        "id": "opt-c",
+        "text": "Only at the centre of the screen.",
+        "correct": false,
+        "explanation": "Several equally spaced bright fringes appear across the screen."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "interference",

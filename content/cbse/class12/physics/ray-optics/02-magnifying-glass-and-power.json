@@ -14,7 +14,35 @@
       "type": "explain",
       "say": "A magnifying glass is a curved piece of glass that bends light. Hold it close to a page and the letters look big. Hold it far away and everything blurs.",
       "title": "Why a magnifying glass works",
-      "body": "A jeweller holds a small round lens over a ring and the tiny marks suddenly become readable. That lens is a magnifying glass. It is simply a piece of clear glass with curved surfaces, and its one job is to bend light in a controlled way.\n\nA lens that is thicker in the middle is called a converging lens, because it brings rays together. Rays that arrive parallel to the lens axis all meet at one point after passing through. The distance from the centre of the lens to that meeting point is called the focal length, written f. A strong magnifying glass has a short f, maybe 5 cm or 10 cm.\n\nDistances are measured from the centre of the lens. By the usual sign convention, an object placed on the side the light comes from has a negative object distance, written u. That minus sign is just bookkeeping, not a statement that the object is \"negative\".\n\nThis lesson answers two questions. Why must the object sit closer than the focal length for the letters to look big and upright? And how do opticians turn a focal length into the power number printed on a spectacle prescription?",
+      "body": "A jeweller holds a small round lens over a ring and the tiny marks suddenly become readable. That lens is a magnifying glass. It is simply a piece of clear glass with curved surfaces, and its one job is to bend light in a controlled way.",
+      "check": {
+        "prompt": "A magnifying glass is which kind of lens?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A converging lens",
+            "correct": true,
+            "explanation": "A magnifying glass is a converging lens that bends rays to form a magnified virtual image."
+          },
+          {
+            "id": "opt-b",
+            "text": "A diverging lens",
+            "correct": false,
+            "explanation": "A diverging lens makes things look smaller, not bigger."
+          },
+          {
+            "id": "opt-c",
+            "text": "A flat glass plate",
+            "correct": false,
+            "explanation": "A flat plate does not bend rays to magnify."
+          }
+        ]
+      },
+      "deepDive": [
+        "A lens that is thicker in the middle is called a converging lens, because it brings rays together. Rays that arrive parallel to the lens axis all meet at one point after passing through. The distance from the centre of the lens to that meeting point is called the focal length, written f. A strong magnifying glass has a short f, maybe 5 cm or 10 cm.",
+        "Distances are measured from the centre of the lens. By the usual sign convention, an object placed on the side the light comes from has a negative object distance, written u. That minus sign is just bookkeeping, not a statement that the object is \"negative\".",
+        "This lesson answers two questions. Why must the object sit closer than the focal length for the letters to look big and upright? And how do opticians turn a focal length into the power number printed on a spectacle prescription?"
+      ],
       "keyPoints": [
         "A magnifying glass is a converging lens of focal length f.",
         "Object distance u is measured from the optical centre and is negative on the incoming side.",
@@ -31,7 +59,35 @@
       "type": "explain",
       "say": "The picture you see through a magnifying glass is not really there. No screen can catch it. Your eye only thinks the light is coming from behind the lens.",
       "title": "The virtual image inside the focus",
-      "body": "When the object sits between the lens and its focus, the rays leave the lens still spreading apart. They never meet on the far side. So how do you see a picture at all?\n\nYour eye is the trick. It follows the spreading rays backwards, as if they had come from a point behind the lens. That apparent meeting point is called a virtual image. \"Virtual\" means it is not made of real light arriving there. If you put a screen at that spot, you would see nothing, because no light actually passes through it.\n\nThe virtual image made by a magnifying glass is upright and bigger than the object. Slide the object closer to the focus and the image grows larger and moves farther away. Exactly at the focus the rays leave parallel, so the image runs off to infinity and you see a blur. Move the object beyond the focus and the image flips over and becomes real, which is why a lens held far from a page shows an upside-down patch.\n\nThe size is still given by the magnification m = v/u. For a virtual image, v is negative and u is negative, so m comes out positive: the image is the right way up.",
+      "body": "When the object sits between the lens and its focus, the rays leave the lens still spreading apart. They never meet on the far side. So how do you see a picture at all?",
+      "check": {
+        "prompt": "Where must the object be for a magnifying glass to form a magnified virtual image?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Between the lens and its focus (inside F)",
+            "correct": true,
+            "explanation": "Inside F the refracted rays diverge, and their backward extensions form an upright virtual image."
+          },
+          {
+            "id": "opt-b",
+            "text": "Farther than twice the focal length",
+            "correct": false,
+            "explanation": "There a converging lens makes a real, inverted image."
+          },
+          {
+            "id": "opt-c",
+            "text": "Exactly at the focus",
+            "correct": false,
+            "explanation": "At F the rays leave parallel, so the image forms at infinity."
+          }
+        ]
+      },
+      "deepDive": [
+        "Your eye is the trick. It follows the spreading rays backwards, as if they had come from a point behind the lens. That apparent meeting point is called a virtual image. \"Virtual\" means it is not made of real light arriving there. If you put a screen at that spot, you would see nothing, because no light actually passes through it.",
+        "The virtual image made by a magnifying glass is upright and bigger than the object. Slide the object closer to the focus and the image grows larger and moves farther away. Exactly at the focus the rays leave parallel, so the image runs off to infinity and you see a blur. Move the object beyond the focus and the image flips over and becomes real, which is why a lens held far from a page shows an upside-down patch.",
+        "The size is still given by the magnification m = v/u. For a virtual image, v is negative and u is negative, so m comes out positive: the image is the right way up."
+      ],
       "keyPoints": [
         "Inside F the refracted rays diverge; their backward extensions form a virtual image on the object side.",
         "A virtual image is upright and cannot be caught on a screen.",
@@ -81,7 +137,35 @@
       "type": "explain",
       "say": "Use the same lens formula as before. Put in a negative u and a negative v, and the arithmetic itself tells you the image is virtual.",
       "title": "Finding the virtual image with the lens formula",
-      "body": "The thin-lens formula 1/v − 1/u = 1/f works for magnifying glasses too. You do not need a special formula. You only need to keep the signs honest.\n\nFor a converging lens f is positive. The object is on the incoming side, so u is negative. A virtual image sits on the same side as the object, so v also comes out negative. Magnification is m = v/u.\n\nBecause u is negative, adding 1/u to 1/f makes the total smaller. That means 1/v is smaller than 1/f, so v is larger in size and negative. The maths predicts a virtual image on its own, without any extra rule to remember.\n\nThe formula assumes a thin lens, rays close to the axis, and air on both sides. It tells you where the image is and how big it is, but not how bright. A real image can be dim or dazzling depending on how much light the lens gathers.",
+      "body": "The thin-lens formula 1/v − 1/u = 1/f works for magnifying glasses too. You do not need a special formula. You only need to keep the signs honest.",
+      "check": {
+        "prompt": "For a virtual image formed by a converging lens, what is the sign of v?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Negative",
+            "correct": true,
+            "explanation": "The virtual image is on the same side as the object, opposite to the incident light direction, so v is negative."
+          },
+          {
+            "id": "opt-b",
+            "text": "Positive",
+            "correct": false,
+            "explanation": "Positive v means a real image on the far side."
+          },
+          {
+            "id": "opt-c",
+            "text": "Always zero",
+            "correct": false,
+            "explanation": "Zero would put the image at the lens."
+          }
+        ]
+      },
+      "deepDive": [
+        "For a converging lens f is positive. The object is on the incoming side, so u is negative. A virtual image sits on the same side as the object, so v also comes out negative. Magnification is m = v/u.",
+        "Because u is negative, adding 1/u to 1/f makes the total smaller. That means 1/v is smaller than 1/f, so v is larger in size and negative. The maths predicts a virtual image on its own, without any extra rule to remember.",
+        "The formula assumes a thin lens, rays close to the axis, and air on both sides. It tells you where the image is and how big it is, but not how bright. A real image can be dim or dazzling depending on how much light the lens gathers."
+      ],
       "workedExample": {
         "title": "Magnification of a magnifying glass",
         "problem": "A converging lens of focal length 10 cm has an object 5.0 cm in front of it. Find the image distance and magnification.",
@@ -155,7 +239,35 @@
       "type": "explain",
       "say": "Slide the object closer to the focus and the image grows very fast. A short formula shows exactly how fast.",
       "title": "Why the image grows near the focus",
-      "body": "Combining the magnification rule m = v/u with the lens formula gives a handy shortcut. For a converging lens, with the object a distance x in front of the lens, the magnification is m = f/(f − x). Here x is a plain positive distance, so you can forget the minus signs for a moment.\n\nTry f = 10 cm. At x = 5 cm, m = 10/(10 − 5) = +2, so the image is twice as tall. At x = 8 cm, m = 10/(10 − 8) = +5. At x = 9 cm, m = +10. As the object creeps towards the focus, the bottom of the fraction shrinks, so the magnification shoots up. Exactly at x = f the bottom is zero, and the image is at infinity.\n\nThat is why a real magnifying glass is used with the object just inside the focus. A tiny movement then changes the size a lot. For comfortable viewing the image is usually placed about 25 cm from the eye, the closest distance at which most people can focus easily.\n\nNotice that m stays positive for every x smaller than f. A positive magnification means an upright image, which matches what you see through the glass.",
+      "body": "Combining the magnification rule m = v/u with the lens formula gives a handy shortcut. For a converging lens, with the object a distance x in front of the lens, the magnification is m = f/(f − x). Here x is a plain positive distance, so you can forget the minus signs for a moment.",
+      "check": {
+        "prompt": "For an object x in front of a converging lens, what happens to magnification as x gets close to f?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It grows very large.",
+            "correct": true,
+            "explanation": "m = f/(f − x); as x approaches f from below, the denominator approaches zero and m becomes huge."
+          },
+          {
+            "id": "opt-b",
+            "text": "It falls to zero.",
+            "correct": false,
+            "explanation": "The denominator shrinks, so magnification grows rather than falls."
+          },
+          {
+            "id": "opt-c",
+            "text": "It stays exactly 1.",
+            "correct": false,
+            "explanation": "m = 1 only when x = 0, the object right at the lens."
+          }
+        ]
+      },
+      "deepDive": [
+        "Try f = 10 cm. At x = 5 cm, m = 10/(10 − 5) = +2, so the image is twice as tall. At x = 8 cm, m = 10/(10 − 8) = +5. At x = 9 cm, m = +10. As the object creeps towards the focus, the bottom of the fraction shrinks, so the magnification shoots up. Exactly at x = f the bottom is zero, and the image is at infinity.",
+        "That is why a real magnifying glass is used with the object just inside the focus. A tiny movement then changes the size a lot. For comfortable viewing the image is usually placed about 25 cm from the eye, the closest distance at which most people can focus easily.",
+        "Notice that m stays positive for every x smaller than f. A positive magnification means an upright image, which matches what you see through the glass."
+      ],
       "keyPoints": [
         "For an object x cm in front of a converging lens, m = f/(f − x).",
         "As x approaches f, the magnification and image distance grow without limit.",
@@ -194,7 +306,35 @@
       "type": "explain",
       "say": "The number on a spectacle prescription, like −2.0, is the power. It is simply 1 divided by the focal length in metres.",
       "title": "Power: the optician's number",
-      "body": "Opticians do not write focal lengths on prescriptions. They write a single number called the power, written P. It is defined as P = 1/f, where f must be in metres, not centimetres.\n\nThe unit of power is the dioptre, written D. One dioptre is one per metre, 1 D = 1 m⁻¹. A lens with f = +0.50 m has P = 1/0.50 = +2.0 D. A lens with f = −0.25 m has P = 1/(−0.25) = −4.0 D.\n\nThe sign follows the lens. A converging lens has positive focal length, so positive power. A diverging lens has negative focal length, so negative power. A short focal length gives a big power, because the lens turns the rays sharply in a short distance. So +2.0 D glasses have f = 50 cm, while weak +0.5 D glasses have f = 2 m.\n\nPower is not the same as magnification. A high-power lens is a strong bender, but how much bigger something looks also depends on where you hold it. Power also adds up only for thin lenses touching each other, which is the next screen.",
+      "body": "Opticians do not write focal lengths on prescriptions. They write a single number called the power, written P. It is defined as P = 1/f, where f must be in metres, not centimetres.",
+      "check": {
+        "prompt": "An optician writes −2.0 D on a prescription. What kind of lens is it?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A diverging lens with f = −0.50 m",
+            "correct": true,
+            "explanation": "f = 1/P = 1/(−2.0) = −0.50 m. Negative power means a diverging lens."
+          },
+          {
+            "id": "opt-b",
+            "text": "A converging lens with f = +0.50 m",
+            "correct": false,
+            "explanation": "A negative power means a negative focal length: diverging."
+          },
+          {
+            "id": "opt-c",
+            "text": "A converging lens with f = −2.0 m",
+            "correct": false,
+            "explanation": "Negative power never means converging, and f is the reciprocal of P."
+          }
+        ]
+      },
+      "deepDive": [
+        "The unit of power is the dioptre, written D. One dioptre is one per metre, 1 D = 1 m⁻¹. A lens with f = +0.50 m has P = 1/0.50 = +2.0 D. A lens with f = −0.25 m has P = 1/(−0.25) = −4.0 D.",
+        "The sign follows the lens. A converging lens has positive focal length, so positive power. A diverging lens has negative focal length, so negative power. A short focal length gives a big power, because the lens turns the rays sharply in a short distance. So +2.0 D glasses have f = 50 cm, while weak +0.5 D glasses have f = 2 m.",
+        "Power is not the same as magnification. A high-power lens is a strong bender, but how much bigger something looks also depends on where you hold it. Power also adds up only for thin lenses touching each other, which is the next screen."
+      ],
       "workedExample": {
         "title": "Power from focal length",
         "problem": "A diverging spectacle lens has focal length −50 cm. Find its power in dioptres.",
@@ -270,7 +410,35 @@
       "type": "explain",
       "say": "Two thin lenses pressed together act like one lens. Just add their powers, the way you add two scores in a game.",
       "title": "Lenses in contact",
-      "body": "When two thin lenses touch, light passes through the first and then straight into the second. The pair behaves like a single lens, and the combined power is the simple sum P = P₁ + P₂. In terms of focal lengths, 1/f = 1/f₁ + 1/f₂.\n\nAdd the signed powers, never the focal lengths. A +10 D converging lens stacked with a −4 D diverging lens gives +6 D. The pair still converges, with f = 1/6 m, about 17 cm. If the powers are +5 D and −5 D they cancel completely: P = 0 and f is infinite, so the pair behaves like a flat sheet of glass.\n\nThe rule only holds when the lenses are thin, touching, and in air. If you leave a gap between them, the rays are still bending as they cross the gap, and the simple sum fails. Then you need the full formula with the separation included.\n\nThis is why a camera lens is built from several elements in contact: each element adds or subtracts power, and the designer chooses the combination to correct colour and shape errors.",
+      "body": "When two thin lenses touch, light passes through the first and then straight into the second. The pair behaves like a single lens, and the combined power is the simple sum P = P₁ + P₂. In terms of focal lengths, 1/f = 1/f₁ + 1/f₂.",
+      "check": {
+        "prompt": "A +5 D lens and a −5 D lens are placed in contact. What is the combined power?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "0 D",
+            "correct": true,
+            "explanation": "P = P₁ + P₂ = +5 + (−5) = 0 D; the pair behaves like a plain glass plate."
+          },
+          {
+            "id": "opt-b",
+            "text": "+10 D",
+            "correct": false,
+            "explanation": "Powers add with signs, so −5 reduces the total."
+          },
+          {
+            "id": "opt-c",
+            "text": "−25 D",
+            "correct": false,
+            "explanation": "Powers in contact add; they are not multiplied."
+          }
+        ]
+      },
+      "deepDive": [
+        "Add the signed powers, never the focal lengths. A +10 D converging lens stacked with a −4 D diverging lens gives +6 D. The pair still converges, with f = 1/6 m, about 17 cm. If the powers are +5 D and −5 D they cancel completely: P = 0 and f is infinite, so the pair behaves like a flat sheet of glass.",
+        "The rule only holds when the lenses are thin, touching, and in air. If you leave a gap between them, the rays are still bending as they cross the gap, and the simple sum fails. Then you need the full formula with the separation included.",
+        "This is why a camera lens is built from several elements in contact: each element adds or subtracts power, and the designer chooses the combination to correct colour and shape errors."
+      ],
       "keyPoints": [
         "In contact: P = P₁ + P₂, equivalently 1/f = 1/f₁ + 1/f₂.",
         "Add signed powers; a diverging lens reduces the total power.",

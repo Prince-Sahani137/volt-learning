@@ -18,6 +18,29 @@
     "kind": "magnetCoil",
     "caption": "Only a changing magnetic flux induces a voltage in the coil; stop moving the magnet and the current stops."
   },
+  "check": {
+    "prompt": "A magnet is held still inside a coil. What current flows?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "Zero, because the flux is not changing.",
+        "correct": true,
+        "explanation": "Only a changing magnetic flux induces an EMF; a still magnet gives none."
+      },
+      {
+        "id": "opt-b",
+        "text": "A steady large current.",
+        "correct": false,
+        "explanation": "A steady flux produces no induced voltage."
+      },
+      {
+        "id": "opt-c",
+        "text": "A current that keeps growing.",
+        "correct": false,
+        "explanation": "Nothing is changing, so no EMF is induced."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "magnetic-flux",

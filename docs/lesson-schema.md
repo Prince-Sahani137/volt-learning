@@ -40,7 +40,7 @@ Every screen has `id` (kebab-case, unique in the lesson) and an optional `say` �
 
 ### `explain`
 
-Teaches one idea in 1–2 short paragraphs.
+Teaches one idea in a short, interactive screen: a short `body` + animation, a one-tap `check`, then compact takeaways. Longer teaching paragraphs live in `deepDive`, collapsed under "Go deeper" so the screen never feels like a lecture.
 
 ```json
 {
@@ -49,12 +49,21 @@ Teaches one idea in 1–2 short paragraphs.
   "say": "Rub a plastic scale on your hair — it pulls bits of paper.",
   "title": "Two kinds of charge",
   "body": "There are two kinds of charge, positive and negative...",
+  "check": {
+    "prompt": "What happens when two like charges meet?",
+    "hint": "Like charges behave like matching magnet poles.",
+    "options": [
+      { "id": "opt-repel", "text": "They repel.", "correct": true, "explanation": "Like charges push each other away." },
+      { "id": "opt-attract", "text": "They attract.", "correct": false, "explanation": "Opposite charges attract." }
+    ]
+  },
+  "deepDive": ["The full teacher-style explanation continues here..."],
   "cta": "Continue",
   "widget": { "kind": "chargeSandbox" }
 }
 ```
 
-`title`, `cta` and `widget` are optional. `body` max 900 chars.
+`title`, `cta` and `widget` are optional. `body` should stay short (corpus max 500 chars); `deepDive` holds up to 4 longer paragraphs. `check` is a 2–4 option quick check with exactly one correct option and an explanation for every option, same rules as `predict`. `analogy`, `formula`, `keyPoints` and `workedExample` are revealed after the check as compact cards or inside "Go deeper".
 
 ### `predict`
 
@@ -241,6 +250,7 @@ Each chapter has a short introduction that sits before Lesson 1 and assumes the 
 
 - `narration`: 2–5 long teacher-style paragraphs (read aloud in full on the intro page) that explain the topic from everyday life, name the basic quantities and give their units.
 - `animation`: one of the same animation kinds listed above (`chargeBasics` for electrostatics: protons, electrons, coulomb, attraction/repulsion, transfer and `Q = ne`).
+- `check`: a 2–4 option quick check shown right after the animated demonstration, so the introduction starts with a tap-to-answer interaction before the narration.
 - `concepts`: 4–6 basic ideas, each with a short explanation and optional `unit` and `formula`.
 - `terms`: 4–8 vocabulary entries with plain meanings and optional units.
 - `sources` and `review` follow the same rules as lessons.
@@ -251,7 +261,7 @@ Chapter pages show a "Start here" card linking to `/intro/:introId`, which rende
 
 - Write in clear Indian English using NCERT symbols and SI units.
 - Numbers in scientific notation with Unicode superscripts are fine for display; numeric answers are plain JSON numbers in SI units.
-- Keep a lesson to one idea per screen, but give that idea enough room to be taught: an `explain` body can hold up to four short paragraphs (max 2400 characters), and may include `analogy`, `formula`, `keyPoints` and a `workedExample`. These fields render as separate cards; `formula` shows the expression, a plain-words sentence, an optional reason, and one row per symbol; `workedExample.steps` are shown as a numbered walkthrough.
+- Keep a lesson to one idea per screen, and keep explanations interactive: an `explain` body is one short paragraph (corpus max 500 chars) followed immediately by its `check`. Put the remaining teaching paragraphs in `deepDive` (up to 4 paragraphs, collapsed under "Go deeper"). `analogy`, `formula`, `keyPoints` and `workedExample` are optional cards revealed after the check; `formula` shows the expression, a plain-words sentence, an optional reason, and one row per symbol; `workedExample.steps` are shown as a numbered walkthrough.
 - Drafts start with `review.status: "draft"` and `reviewers: []`. The production build ships only `published` lessons; `pnpm dev` still lists drafts so authors can preview them.
 - Sources must link to official/authoritative material (e.g. NCERT). No copied textbook text, diagrams or verbatim exam questions.
 
@@ -261,8 +271,8 @@ Every lesson must teach a student who has not seen the topic before, not revise 
 
 Write as if the reader is a curious ten-year-old who has never heard of the topic (pace and vocabulary of an explanation to a young child, while keeping the physics board-accurate). No step may assume earlier knowledge.
 
-1. **Start with an `explain` screen, never a cold task.** Open with something the student can see or do at home (a balloon, a torch, a water tap, a bicycle, a mobile charger). Ask the question the lesson answers. Introduce every new word with "this word just means..." and a comparison to things a child knows (marbles, queues, straws, traffic, stairs).
-2. **Use short sentences and everyday words.** One idea per sentence. Prefer "push", "energy", "how much", "each second" over unexplained jargon. Math is fine when it is introduced gently; never drop a formula from the sky. Every `explain` screen carries an `animation` (`{ kind, caption }`) so the idea is shown as well as told, and at least two screens per lesson have an `analogy` card ("Think of it like this").
+1. **Start with an `explain` screen, never a cold task — and make it interactive.** Open with something the student can see or do at home (a balloon, a torch, a water tap, a bicycle, a mobile charger). Ask the question the lesson answers, then give a one-tap `check` right after the short body so the student does something before reading on. Introduce every new word with "this word just means..." and a comparison to things a child knows (marbles, queues, straws, traffic, stairs).
+2. **Use short sentences and everyday words.** One idea per sentence. Prefer "push", "energy", "how much", "each second" over unexplained jargon. Math is fine when it is introduced gently; never drop a formula from the sky. Every `explain` screen carries an `animation` (`{ kind, caption }`) so the idea is shown as well as told, a `check`, and `deepDive` notes for the fuller explanation. At least two screens per lesson have an `analogy` card ("Think of it like this").
 3. **Explain every formula symbol by symbol.** Use the `formula` card. `expression` is the formula; `plain` says the whole formula in one simple sentence ("Current is how much charge flows past in one second"); `why` says why the relation makes sense; `symbols` lists each letter with what it means and its unit. Explain the formula's conditions and what each side means physically before asking the student to plug in numbers.
 4. **Show a worked example.** Every formula must be applied once in a `workedExample` with no arithmetic skipped: write the formula, rearrange in a separate step, substitute numbers with units, calculate, and state the answer with its unit. A `numeric` question may only appear after a worked example of that kind.
 5. **Then practise.** Use `predict` checks (2–4 simple options with per-option explanations) after a concept is taught, `explore` labs once the student knows what every slider means, and `order` drills for processes. Alternate teaching and doing.

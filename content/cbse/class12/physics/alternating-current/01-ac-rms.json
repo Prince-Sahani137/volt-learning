@@ -14,7 +14,35 @@
       "type": "explain",
       "say": "A torch cell pushes charge one way. Wall power pushes it one way, then the other, 50 times a second. That is AC.",
       "title": "Current that keeps reversing",
-      "body": "A torch cell pushes charge steadily in one direction. That is called direct current, or DC. The electricity from a wall socket behaves differently: it pushes charge forward, then pulls it back, then forward again. It does this 50 times every second in India. We say its frequency is 50 hertz (Hz). This back-and-forth flow is called alternating current, or AC.\n\nTwo words make the rest easy. Current means how much charge flows past a point each second, measured in amperes (A). One ampere means one coulomb of charge passes each second. Voltage is the push that gives energy to each coulomb of charge, measured in volts (V). A cell keeps its push in one direction; an AC supply keeps reversing its push, so the current reverses too.\n\nThe electrons inside the wire do not travel all the way from the socket to your fan. They just wiggle back and forth a tiny distance around their places. Energy still reaches the fan, carried by the changing electric and magnetic fields.",
+      "body": "A torch cell pushes charge steadily in one direction. That is called direct current, or DC. The electricity from a wall socket behaves differently: it pushes charge forward, then pulls it back, then forward again. It does this 50 times every second in India. We say its frequency is 50 hertz (Hz). This back-and-forth flow is called alternating current, or AC.",
+      "check": {
+        "prompt": "Mains electricity in India has a frequency of 50 Hz. What does that mean?",
+        "hint": "Frequency counts complete cycles each second.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It completes 50 full back-and-forth cycles every second.",
+            "correct": true,
+            "explanation": "Frequency counts complete cycles per second. 50 Hz means 50 cycles each second, so each cycle takes 1/50 s."
+          },
+          {
+            "id": "opt-b",
+            "text": "It reverses direction only once every 50 seconds.",
+            "correct": false,
+            "explanation": "No — 50 Hz is fast: 50 complete cycles happen in one second."
+          },
+          {
+            "id": "opt-c",
+            "text": "It pushes charge in one direction at 50 V.",
+            "correct": false,
+            "explanation": "50 Hz is a frequency, not a voltage. DC pushes one way; AC keeps reversing."
+          }
+        ]
+      },
+      "deepDive": [
+        "Two words make the rest easy. Current means how much charge flows past a point each second, measured in amperes (A). One ampere means one coulomb of charge passes each second. Voltage is the push that gives energy to each coulomb of charge, measured in volts (V). A cell keeps its push in one direction; an AC supply keeps reversing its push, so the current reverses too.",
+        "The electrons inside the wire do not travel all the way from the socket to your fan. They just wiggle back and forth a tiny distance around their places. Energy still reaches the fan, carried by the changing electric and magnetic fields."
+      ],
       "keyPoints": [
         "Alternating current reverses direction periodically; 50 Hz means 50 complete cycles each second.",
         "Current is charge per second (A); voltage is energy per coulomb (V).",
@@ -31,7 +59,35 @@
       "type": "explain",
       "say": "Draw an AC voltage against time and you get a smooth wave. One full up-and-down is a cycle.",
       "title": "The shape of an AC cycle",
-      "body": "Draw the voltage of an AC supply against time and it makes a smooth wave shape called a sine wave. At the start it is zero and rising. It reaches its biggest positive value, comes back through zero, reaches the same biggest value in the negative direction, and returns to zero. That is one complete cycle.\n\nThe biggest value, positive or negative, is called the peak voltage, written V₀, measured in volts. The time for one complete cycle is the period T, measured in seconds. The number of cycles each second is the frequency f, measured in hertz (Hz). More cycles each second means each cycle takes less time.\n\nAs the wave repeats, we can mark the stage of the cycle with an angle called ωt. The word angular frequency, written ω (say omega), means how many radians the cycle turns through each second. It is simply 2π times the frequency.",
+      "body": "Draw the voltage of an AC supply against time and it makes a smooth wave shape called a sine wave. At the start it is zero and rising. It reaches its biggest positive value, comes back through zero, reaches the same biggest value in the negative direction, and returns to zero. That is one complete cycle.",
+      "check": {
+        "prompt": "Which sequence describes one complete cycle of an AC voltage?",
+        "hint": "Picture the smooth wave swinging above and below zero.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "zero → positive peak → zero → negative peak → zero",
+            "correct": true,
+            "explanation": "A sine cycle starts at zero, rises to the positive peak, returns through zero to the negative peak, then comes back to zero."
+          },
+          {
+            "id": "opt-b",
+            "text": "zero → positive peak → zero → positive peak → zero",
+            "correct": false,
+            "explanation": "That never goes negative. An AC wave swings both ways."
+          },
+          {
+            "id": "opt-c",
+            "text": "positive peak → negative peak → positive peak",
+            "correct": false,
+            "explanation": "A cycle starts and ends at the same point and passes through zero twice."
+          }
+        ]
+      },
+      "deepDive": [
+        "The biggest value, positive or negative, is called the peak voltage, written V₀, measured in volts. The time for one complete cycle is the period T, measured in seconds. The number of cycles each second is the frequency f, measured in hertz (Hz). More cycles each second means each cycle takes less time.",
+        "As the wave repeats, we can mark the stage of the cycle with an angle called ωt. The word angular frequency, written ω (say omega), means how many radians the cycle turns through each second. It is simply 2π times the frequency."
+      ],
       "workedExample": {
         "title": "One cycle of 50 Hz mains",
         "problem": "Indian mains has peak voltage 311 V at 50 Hz. Find the period, the angular frequency, and the voltage at t = 5.0 ms.",
@@ -102,7 +158,34 @@
       "type": "explain",
       "say": "An AC voltage averages to zero, yet it still heats a heater. How do we compare it fairly with DC?",
       "title": "RMS: the DC equivalent",
-      "body": "An AC voltage keeps changing sign, so its plain average over a full cycle is zero. But a heater running on AC still gets hot! An average of zero does not mean the electricity is doing nothing. Heat depends on the square of the current, and squaring makes negatives positive.\n\nSo we do three steps: square each value, find the average of the squares, then take the square root. The result is called the root-mean-square value, or RMS value. For a sine wave, the maths gives V_rms = V₀ / √2, which is about 0.707 times the peak voltage. The same rule holds for current: I_rms = I₀ / √2.\n\nRMS value is the fair way to compare AC with DC. A 220 V RMS AC supply makes a heater glow exactly as much as a 220 V DC supply would. That is why the voltage printed on a mains appliance is always an RMS value. The peak value of 220 V RMS mains is about 311 V.",
+      "body": "An AC voltage keeps changing sign, so its plain average over a full cycle is zero. But a heater running on AC still gets hot! An average of zero does not mean the electricity is doing nothing. Heat depends on the square of the current, and squaring makes negatives positive.",
+      "check": {
+        "prompt": "Why does a heater still get hot on AC even though the plain average current is zero?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Heating depends on current squared, so positive and negative currents both heat.",
+            "correct": true,
+            "explanation": "Squaring makes negative values positive. That is why we use the root-mean-square value instead of the plain average."
+          },
+          {
+            "id": "opt-b",
+            "text": "The heater stores charge and releases it later as heat.",
+            "correct": false,
+            "explanation": "A heater does not store charge; it turns electrical energy into heat as current flows."
+          },
+          {
+            "id": "opt-c",
+            "text": "AC has no negative half-cycle inside a heater.",
+            "correct": false,
+            "explanation": "AC reverses every cycle; the heater still heats during both half-cycles."
+          }
+        ]
+      },
+      "deepDive": [
+        "So we do three steps: square each value, find the average of the squares, then take the square root. The result is called the root-mean-square value, or RMS value. For a sine wave, the maths gives V_rms = V₀ / √2, which is about 0.707 times the peak voltage. The same rule holds for current: I_rms = I₀ / √2.",
+        "RMS value is the fair way to compare AC with DC. A 220 V RMS AC supply makes a heater glow exactly as much as a 220 V DC supply would. That is why the voltage printed on a mains appliance is always an RMS value. The peak value of 220 V RMS mains is about 311 V."
+      ],
       "workedExample": {
         "title": "From RMS to peak and back",
         "problem": "Mains in India is quoted as 220 V RMS. Find the peak voltage. Then check that a wave with 100 V peak has an RMS value of about 70.7 V.",
@@ -203,7 +286,34 @@
       "type": "explain",
       "say": "Coils and capacitors fight AC in different ways from resistors, and their fight depends on frequency.",
       "title": "Reactance: frequency-dependent opposition",
-      "body": "A resistor opposes current by making charges bump into atoms, turning electrical energy into heat. A capacitor and an inductor oppose current in a different way: they store energy for a moment and give it back, so they do not usually get hot. A capacitor is two metal plates with a gap between them; it stores charge and energy in the electric field between the plates. An inductor is a coil of wire; it stores energy in the magnetic field around the coil.\n\nOn AC the voltage keeps changing all the time. A capacitor has to keep charging and discharging as the voltage changes, and an inductor fights every change in current. The opposition they offer to AC is called reactance, measured in ohms (Ω). Unlike resistance, reactance depends on the frequency of the AC.\n\nFor an inductor, X_L = 2πfL. At higher frequency the current changes more quickly, so the coil fights harder. For a capacitor, X_C = 1/(2πfC). At higher frequency the capacitor gets less time to fill up, so it offers less opposition. Remember: L means inductance in henries (H) and C means capacitance in farads (F).",
+      "body": "A resistor opposes current by making charges bump into atoms, turning electrical energy into heat. A capacitor and an inductor oppose current in a different way: they store energy for a moment and give it back, so they do not usually get hot. A capacitor is two metal plates with a gap between them; it stores charge and energy in the electric field between the plates. An inductor is a coil of wire; it stores energy in the magnetic field around the coil.",
+      "check": {
+        "prompt": "How does a capacitor oppose AC differently from a resistor?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It stores energy for a moment and gives it back instead of turning it all into heat.",
+            "correct": true,
+            "explanation": "A capacitor stores energy in its electric field and returns it, so its opposition (reactance) does not mainly heat it."
+          },
+          {
+            "id": "opt-b",
+            "text": "It blocks current completely at every frequency.",
+            "correct": false,
+            "explanation": "A capacitor lets AC through; its reactance depends on frequency."
+          },
+          {
+            "id": "opt-c",
+            "text": "It makes current flow in only one direction.",
+            "correct": false,
+            "explanation": "That is a diode's job, not a capacitor's."
+          }
+        ]
+      },
+      "deepDive": [
+        "On AC the voltage keeps changing all the time. A capacitor has to keep charging and discharging as the voltage changes, and an inductor fights every change in current. The opposition they offer to AC is called reactance, measured in ohms (Ω). Unlike resistance, reactance depends on the frequency of the AC.",
+        "For an inductor, X_L = 2πfL. At higher frequency the current changes more quickly, so the coil fights harder. For a capacitor, X_C = 1/(2πfC). At higher frequency the capacitor gets less time to fill up, so it offers less opposition. Remember: L means inductance in henries (H) and C means capacitance in farads (F)."
+      ],
       "workedExample": {
         "title": "Reactance at 50 Hz",
         "problem": "A 0.10 H inductor and a 10 µF capacitor are used on a 50 Hz supply. Find X_L and X_C.",
@@ -291,7 +401,34 @@
       "type": "explain",
       "say": "In AC, voltage and current may not rise together. The power factor tells us how much push actually does useful work.",
       "title": "Power in an AC circuit",
-      "body": "Power is the energy transferred each second, measured in watts (W). In a DC circuit it is simply voltage times current, P = VI. In AC both voltage and current keep changing, so we use their RMS values and multiply by a factor called the power factor.\n\nThe formula is P = V_rms I_rms cos φ. Here φ (say phi) is the angle by which the current lags behind or leads the voltage. The power factor, cos φ, tells us what fraction of the apparent power actually does useful work. If the load is a pure resistor, voltage and current rise and fall together: φ = 0°, cos φ = 1, and P = V_rms I_rms.\n\nIf the load is purely inductive or capacitive, φ is 90° and cos φ = 0: the average real power is zero. Energy flows in and back out 50 times a second without being used up. Such a current is called wattless. Motors and coils have resistance too, so their power factor lies between 0 and 1.",
+      "body": "Power is the energy transferred each second, measured in watts (W). In a DC circuit it is simply voltage times current, P = VI. In AC both voltage and current keep changing, so we use their RMS values and multiply by a factor called the power factor.",
+      "check": {
+        "prompt": "In AC, what extra factor do we multiply V_rms × I_rms by to get real power?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "cos φ, the power factor",
+            "correct": true,
+            "explanation": "P = V_rms I_rms cos φ. The power factor tells us what fraction of the apparent power does useful work."
+          },
+          {
+            "id": "opt-b",
+            "text": "√2, the peak factor",
+            "correct": false,
+            "explanation": "√2 links peak and RMS values; it is not the power factor."
+          },
+          {
+            "id": "opt-c",
+            "text": "2π, the frequency factor",
+            "correct": false,
+            "explanation": "2π appears in angular frequency ω = 2πf, not in the power formula."
+          }
+        ]
+      },
+      "deepDive": [
+        "The formula is P = V_rms I_rms cos φ. Here φ (say phi) is the angle by which the current lags behind or leads the voltage. The power factor, cos φ, tells us what fraction of the apparent power actually does useful work. If the load is a pure resistor, voltage and current rise and fall together: φ = 0°, cos φ = 1, and P = V_rms I_rms.",
+        "If the load is purely inductive or capacitive, φ is 90° and cos φ = 0: the average real power is zero. Energy flows in and back out 50 times a second without being used up. Such a current is called wattless. Motors and coils have resistance too, so their power factor lies between 0 and 1."
+      ],
       "workedExample": {
         "title": "Real power with a power factor",
         "problem": "A motor draws 0.50 A RMS from a 220 V RMS supply, and the current lags the voltage by 60 degrees. Find the real power and the apparent power.",

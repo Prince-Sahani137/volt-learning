@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeftIcon, ArrowRightIcon, PlayIcon, SparkleIcon, VolumeOffIcon, VolumeOnIcon } from "@/components/icons";
 import { AnimationFigure } from "@/components/animations/AnimationFigure";
+import { IntroQuickCheck } from "@/components/IntroQuickCheck";
 import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { SoundThemeToggles } from "@/components/Toggles";
@@ -172,6 +173,12 @@ export function IntroPage() {
         <section className="mt-6" aria-label="Animated demonstration">
           <AnimationFigure animation={intro.animation} />
         </section>
+
+        {intro.check ? (
+          <div className="mt-6">
+            <IntroQuickCheck check={intro.check} teacherMode={teacherMode} />
+          </div>
+        ) : null}
 
         <section className="mt-7" aria-labelledby="narration-heading">
           <div className="mb-3 flex items-center justify-between gap-3">

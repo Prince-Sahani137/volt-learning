@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "Light bends when it enters glass or water. A lens is shaped to bend a whole bundle of rays so they meet and form an image.",
       "title": "How a lens makes an image",
-      "body": "Light normally travels in straight lines. A ray is just an arrow showing the direction light is moving. When light crosses from air into glass or water, it changes speed and bends at the surface. This bending is called refraction. A lens is a piece of clear material with curved surfaces, shaped so that a whole bundle of rays bends in a controlled way.\n\nA converging lens is thicker in the middle. It takes rays that arrive parallel to its axis and bends them to meet at a single point called the focus. A diverging lens is thinner in the middle and spreads parallel rays apart. Spectacles, camera lenses and magnifying glasses all use these two shapes.\n\nThe big question in this lesson is: if an object sits a certain distance in front of a lens, where will its image appear, and how big will it be? We will answer that with ray diagrams and a formula.",
+      "body": "Light normally travels in straight lines. A ray is just an arrow showing the direction light is moving. When light crosses from air into glass or water, it changes speed and bends at the surface. This bending is called refraction. A lens is a piece of clear material with curved surfaces, shaped so that a whole bundle of rays bends in a controlled way.",
+      "check": {
+        "prompt": "What is refraction?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "The bending of light when it crosses into a new medium",
+            "correct": true,
+            "explanation": "Light changes speed when it enters glass or water and bends at the surface."
+          },
+          {
+            "id": "opt-b",
+            "text": "Light bouncing off a mirror",
+            "correct": false,
+            "explanation": "Bouncing off a surface is reflection, not refraction."
+          },
+          {
+            "id": "opt-c",
+            "text": "Light being absorbed by glass",
+            "correct": false,
+            "explanation": "Refraction is bending as light passes through, not absorption."
+          }
+        ]
+      },
+      "deepDive": [
+        "A converging lens is thicker in the middle. It takes rays that arrive parallel to its axis and bends them to meet at a single point called the focus. A diverging lens is thinner in the middle and spreads parallel rays apart. Spectacles, camera lenses and magnifying glasses all use these two shapes.",
+        "The big question in this lesson is: if an object sits a certain distance in front of a lens, where will its image appear, and how big will it be? We will answer that with ray diagrams and a formula."
+      ],
       "keyPoints": [
         "A ray shows the direction light travels; refraction is the bending that happens when light crosses into a new medium.",
         "A converging lens brings parallel rays to a focus; a diverging lens spreads them apart.",
@@ -31,7 +58,34 @@
       "type": "explain",
       "say": "A lens has a focal point and focal length. Images can be real (caught on a screen) or virtual (only seen by your eye).",
       "title": "Focus, focal length and two kinds of image",
-      "body": "The principal axis is the straight line through the centre of the lens, perpendicular to it. The point where the lens surface meets this line is the optical centre O. For a converging lens, rays parallel to the axis meet at the principal focus F on the far side. The distance from O to F is the focal length f, measured in centimetres or metres.\n\nA real image is formed where the refracted rays actually meet. It can be caught on a screen. For a single converging lens it is upside down (inverted). A virtual image is formed where the rays only appear to meet. The rays leave the lens spreading apart, and your eye extends them backwards to find the image. A virtual image cannot be caught on a screen and is upright.\n\nThe size of the image is described by magnification m = height of image / height of object. If |m| > 1 the image is bigger; if |m| < 1 it is smaller. A negative m means the image is inverted.",
+      "body": "The principal axis is the straight line through the centre of the lens, perpendicular to it. The point where the lens surface meets this line is the optical centre O. For a converging lens, rays parallel to the axis meet at the principal focus F on the far side. The distance from O to F is the focal length f, measured in centimetres or metres.",
+      "check": {
+        "prompt": "Which image can be caught on a screen?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A real image",
+            "correct": true,
+            "explanation": "A real image is formed where rays actually meet, so a screen placed there catches it."
+          },
+          {
+            "id": "opt-b",
+            "text": "A virtual image",
+            "correct": false,
+            "explanation": "A virtual image is formed by backward extensions of rays; no real rays meet there."
+          },
+          {
+            "id": "opt-c",
+            "text": "Neither",
+            "correct": false,
+            "explanation": "Real images can be projected onto a screen."
+          }
+        ]
+      },
+      "deepDive": [
+        "A real image is formed where the refracted rays actually meet. It can be caught on a screen. For a single converging lens it is upside down (inverted). A virtual image is formed where the rays only appear to meet. The rays leave the lens spreading apart, and your eye extends them backwards to find the image. A virtual image cannot be caught on a screen and is upright.",
+        "The size of the image is described by magnification m = height of image / height of object. If |m| > 1 the image is bigger; if |m| < 1 it is smaller. A negative m means the image is inverted."
+      ],
       "keyPoints": [
         "Focal length f is the distance from the optical centre to the principal focus, measured in cm or m.",
         "A real image is formed by rays that actually meet and can be caught on a screen; a virtual image cannot.",
@@ -81,7 +135,34 @@
       "type": "explain",
       "say": "The thin-lens formula links the object distance, image distance and focal length. A sign convention keeps everything consistent.",
       "title": "The thin-lens formula and sign convention",
-      "body": "Measure every distance from the optical centre, along the principal axis. Use the Cartesian sign convention: distances measured in the direction the incident light travels (left to right in our diagrams) are positive. The object is on the left, so the object distance u is negative. A real image on the right has v positive; a virtual image on the left has v negative. For a converging lens f is positive; for a diverging lens f is negative.\n\nFor a thin lens in air, with rays close to the axis (paraxial rays), the three distances are related by 1/v − 1/u = 1/f. Magnification is m = v/u = h_i/h_o. The formula is not a definition; it comes from refraction at the two curved surfaces. It fails for thick lenses or rays far from the axis.\n\nBecause u is negative, 1/u is negative, so 1/v = 1/f + 1/u. This is often the easiest form to use when you know f and u. Always substitute the signs first, then solve. A negative answer for v means the image is virtual and on the same side as the object.",
+      "body": "Measure every distance from the optical centre, along the principal axis. Use the Cartesian sign convention: distances measured in the direction the incident light travels (left to right in our diagrams) are positive. The object is on the left, so the object distance u is negative. A real image on the right has v positive; a virtual image on the left has v negative. For a converging lens f is positive; for a diverging lens f is negative.",
+      "check": {
+        "prompt": "Using the Cartesian sign convention, what is the object distance u for an object on the incident side?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Negative",
+            "correct": true,
+            "explanation": "Distances measured opposite to the incident light direction are negative, so u is negative."
+          },
+          {
+            "id": "opt-b",
+            "text": "Positive",
+            "correct": false,
+            "explanation": "The object sits on the left while light travels left to right, so u is negative."
+          },
+          {
+            "id": "opt-c",
+            "text": "Zero",
+            "correct": false,
+            "explanation": "Zero would put the object at the optical centre."
+          }
+        ]
+      },
+      "deepDive": [
+        "For a thin lens in air, with rays close to the axis (paraxial rays), the three distances are related by 1/v − 1/u = 1/f. Magnification is m = v/u = h_i/h_o. The formula is not a definition; it comes from refraction at the two curved surfaces. It fails for thick lenses or rays far from the axis.",
+        "Because u is negative, 1/u is negative, so 1/v = 1/f + 1/u. This is often the easiest form to use when you know f and u. Always substitute the signs first, then solve. A negative answer for v means the image is virtual and on the same side as the object."
+      ],
       "workedExample": {
         "title": "A real image from a converging lens",
         "problem": "A converging lens has f = +10 cm. An object stands 30 cm in front of it. Find the image distance and magnification.",
@@ -156,7 +237,34 @@
       "type": "explain",
       "say": "You can find an image by drawing two or three standard rays. Where they meet is the image.",
       "title": "Drawing the rays",
-      "body": "A ray diagram uses three standard rays drawn from the top of the object. Ray 1 travels parallel to the principal axis and, after the lens, passes through the far focus F′. Ray 2 passes through the optical centre and continues straight, undeviated. Ray 3 passes through the near focus F and leaves the lens parallel to the axis.\n\nAny two of these rays are enough to find the image point. Where they actually cross, the image is real. If they spread apart after the lens, extend them backwards with dashed lines; the point where the extensions meet is the virtual image. A ray diagram is a check on the formula, not a replacement for it.\n\nThe ray rules assume thin lenses and rays close to the axis. They also explain the formula's predictions: an object beyond 2F gives a smaller inverted image between F′ and 2F′; an object between F and 2F gives a larger inverted image beyond 2F′; and an object inside F gives an upright virtual image on the same side.",
+      "body": "A ray diagram uses three standard rays drawn from the top of the object. Ray 1 travels parallel to the principal axis and, after the lens, passes through the far focus F′. Ray 2 passes through the optical centre and continues straight, undeviated. Ray 3 passes through the near focus F and leaves the lens parallel to the axis.",
+      "check": {
+        "prompt": "A ray passes through the optical centre of a thin lens. What happens to it?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It continues straight, undeviated.",
+            "correct": true,
+            "explanation": "Ray 2 passes through the optical centre and goes straight through without bending."
+          },
+          {
+            "id": "opt-b",
+            "text": "It bends through the far focus.",
+            "correct": false,
+            "explanation": "That is the ray that starts parallel to the principal axis."
+          },
+          {
+            "id": "opt-c",
+            "text": "It reflects back.",
+            "correct": false,
+            "explanation": "A lens transmits light; the centre ray passes straight through."
+          }
+        ]
+      },
+      "deepDive": [
+        "Any two of these rays are enough to find the image point. Where they actually cross, the image is real. If they spread apart after the lens, extend them backwards with dashed lines; the point where the extensions meet is the virtual image. A ray diagram is a check on the formula, not a replacement for it.",
+        "The ray rules assume thin lenses and rays close to the axis. They also explain the formula's predictions: an object beyond 2F gives a smaller inverted image between F′ and 2F′; an object between F and 2F gives a larger inverted image beyond 2F′; and an object inside F gives an upright virtual image on the same side."
+      ],
       "keyPoints": [
         "Parallel ray → through the far focus F′; centre ray → straight through; focus ray → parallel to the axis.",
         "Real image: refracted rays actually cross. Virtual image: their backward extensions cross.",
@@ -293,7 +401,35 @@
       "type": "explain",
       "say": "Lens power tells us how strongly a lens bends light. It is simply 1 divided by the focal length in metres.",
       "title": "Power of a lens",
-      "body": "The power P of a lens measures how strongly it bends light. It is defined as P = 1/f, where f is the focal length in metres, not centimetres. The unit is the dioptre (D), and 1 D = 1 m⁻¹. A lens with f = +0.50 m has P = +2.0 D.\n\nA converging lens has positive power because f is positive; a diverging lens has negative power. A short focal length means a large power: the lens bends rays sharply over a short distance. That is why reading glasses of +2 D have a focal length of 50 cm, while a weak +0.5 D lens has f = 2 m.\n\nFor two thin lenses in contact, the powers simply add: P = P₁ + P₂, which is the same as 1/f = 1/f₁ + 1/f₂. If the powers cancel, the combination has infinite focal length and behaves like a flat glass plate.",
+      "body": "The power P of a lens measures how strongly it bends light. It is defined as P = 1/f, where f is the focal length in metres, not centimetres. The unit is the dioptre (D), and 1 D = 1 m⁻¹. A lens with f = +0.50 m has P = +2.0 D.",
+      "check": {
+        "prompt": "A converging lens has focal length +0.50 m. What is its power?",
+        "hint": "P = 1/f with f in metres.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "+2.0 D",
+            "correct": true,
+            "explanation": "P = 1/f = 1/0.50 = +2.0 D."
+          },
+          {
+            "id": "opt-b",
+            "text": "+0.50 D",
+            "correct": false,
+            "explanation": "That is the focal length, not its reciprocal."
+          },
+          {
+            "id": "opt-c",
+            "text": "+50 D",
+            "correct": false,
+            "explanation": "You may have used f in centimetres; power needs f in metres."
+          }
+        ]
+      },
+      "deepDive": [
+        "A converging lens has positive power because f is positive; a diverging lens has negative power. A short focal length means a large power: the lens bends rays sharply over a short distance. That is why reading glasses of +2 D have a focal length of 50 cm, while a weak +0.5 D lens has f = 2 m.",
+        "For two thin lenses in contact, the powers simply add: P = P₁ + P₂, which is the same as 1/f = 1/f₁ + 1/f₂. If the powers cancel, the combination has infinite focal length and behaves like a flat glass plate."
+      ],
       "workedExample": {
         "title": "Power of a combination",
         "problem": "A converging lens of focal length +20 cm is in contact with a diverging lens of focal length −40 cm. Find the power and focal length of the combination.",

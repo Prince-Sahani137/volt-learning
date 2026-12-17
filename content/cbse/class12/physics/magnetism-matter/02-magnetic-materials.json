@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "Hold a magnet against a steel spoon and it sticks. Try copper or plastic and nothing happens. Every material responds, just by different amounts.",
       "title": "Every material responds to a magnet",
-      "body": "Hold a magnet against a steel spoon and it sticks. Try a copper coin or a plastic ruler and nothing seems to happen. Hang a bismuth crystal from a thread and a strong magnet actually pushes it away. Every material responds to a magnetic field; the response just differs in size and direction.\n\nTo describe the response, we use two field-like quantities. The magnetising field H, measured in amperes per metre (A/m), is the field made by a current or a magnet alone. Inside the material, tiny atomic magnets line up and add their own contribution. The result is called the magnetisation M, also in A/m. It is the magnetic moment per unit volume.\n\nThe ratio χ = M/H (say chi) is called the magnetic susceptibility. It is a pure number with no unit. A material with χ > 0 is pulled towards a magnet; a material with χ < 0 is pushed away. The relative permeability μ_r = 1 + χ tells us how much the material multiplies the field.",
+      "body": "Hold a magnet against a steel spoon and it sticks. Try a copper coin or a plastic ruler and nothing seems to happen. Hang a bismuth crystal from a thread and a strong magnet actually pushes it away. Every material responds to a magnetic field; the response just differs in size and direction.",
+      "check": {
+        "prompt": "A strong magnet pushes a bismuth crystal away. What does that tell you?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Bismuth responds in the opposite direction to the field.",
+            "correct": true,
+            "explanation": "Bismuth is diamagnetic: its induced magnetism opposes the applied field, so it is weakly repelled."
+          },
+          {
+            "id": "opt-b",
+            "text": "Bismuth is not affected by magnets at all.",
+            "correct": false,
+            "explanation": "It was pushed away, so it is affected — in the opposite direction."
+          },
+          {
+            "id": "opt-c",
+            "text": "Bismuth is a strong ferromagnet.",
+            "correct": false,
+            "explanation": "Ferromagnets are strongly attracted, not repelled."
+          }
+        ]
+      },
+      "deepDive": [
+        "To describe the response, we use two field-like quantities. The magnetising field H, measured in amperes per metre (A/m), is the field made by a current or a magnet alone. Inside the material, tiny atomic magnets line up and add their own contribution. The result is called the magnetisation M, also in A/m. It is the magnetic moment per unit volume.",
+        "The ratio χ = M/H (say chi) is called the magnetic susceptibility. It is a pure number with no unit. A material with χ > 0 is pulled towards a magnet; a material with χ < 0 is pushed away. The relative permeability μ_r = 1 + χ tells us how much the material multiplies the field."
+      ],
       "keyPoints": [
         "H (A/m) is the applied magnetising field; M (A/m) is the magnetic moment per unit volume the material develops.",
         "χ = M/H is dimensionless, and the relative permeability is μr = 1 + χ.",
@@ -53,7 +80,34 @@
       "type": "explain",
       "say": "If you know the field H and the material's χ, you can find its magnetisation M. Most materials respond only a little; iron responds enormously.",
       "title": "Using χ to find the magnetisation",
-      "body": "Put a material in a known magnetising field H, measure the magnetisation M it develops, and the susceptibility follows from χ = M/H. For most materials χ is tiny, around 10⁻⁵, so M is only a small fraction of H. Ferromagnets are the big exception: their χ can reach thousands, which is why an iron core makes the field of a coil so much stronger.\n\nThe formula also tells you how the material behaves. For one material χ is fixed (for a paramagnet it falls as temperature rises), so doubling H doubles M. The sign of χ, not its size, decides whether the material is attracted or repelled. Positive χ means attraction; negative χ means repulsion.\n\nA simple rearrangement gives M = χH. This is the form you will use in calculations. If χ is small, the material adds only a tiny bit of magnetism of its own. If χ is large, the material's own magnetism can be much bigger than the field that caused it.",
+      "body": "Put a material in a known magnetising field H, measure the magnetisation M it develops, and the susceptibility follows from χ = M/H. For most materials χ is tiny, around 10⁻⁵, so M is only a small fraction of H. Ferromagnets are the big exception: their χ can reach thousands, which is why an iron core makes the field of a coil so much stronger.",
+      "check": {
+        "prompt": "What does magnetic susceptibility χ = M/H measure?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "How strongly a material becomes magnetised in an applied field",
+            "correct": true,
+            "explanation": "χ compares the magnetisation M a material develops to the magnetising field H applied."
+          },
+          {
+            "id": "opt-b",
+            "text": "How fast the material moves in a field",
+            "correct": false,
+            "explanation": "Susceptibility is about induced magnetisation, not speed."
+          },
+          {
+            "id": "opt-c",
+            "text": "The mass of the material",
+            "correct": false,
+            "explanation": "χ is dimensionless and says nothing about mass."
+          }
+        ]
+      },
+      "deepDive": [
+        "The formula also tells you how the material behaves. For one material χ is fixed (for a paramagnet it falls as temperature rises), so doubling H doubles M. The sign of χ, not its size, decides whether the material is attracted or repelled. Positive χ means attraction; negative χ means repulsion.",
+        "A simple rearrangement gives M = χH. This is the form you will use in calculations. If χ is small, the material adds only a tiny bit of magnetism of its own. If χ is large, the material's own magnetism can be much bigger than the field that caused it."
+      ],
       "workedExample": {
         "title": "Magnetisation from susceptibility",
         "problem": "A paramagnetic sample has χ = 3.0 × 10⁻⁵. It sits in a field H = 2.0 × 10⁵ A/m. Find its magnetisation M.",
@@ -137,7 +191,34 @@
       "type": "explain",
       "say": "Materials fall into three magnetic families: diamagnetic, paramagnetic and ferromagnetic. They differ by the sign and size of χ.",
       "title": "The three magnetic classes",
-      "body": "Diamagnetic materials, such as copper, bismuth, water and gold, have a small negative χ, around −10⁻⁵. Their atoms develop a tiny magnetic moment that opposes the applied field, so they are weakly pushed away and μ_r is slightly less than 1. This effect exists in every material, but it is swamped whenever the other effects are stronger.\n\nParamagnetic materials, such as aluminium, sodium and oxygen, have a small positive χ, roughly from +10⁻⁵ to +10⁻³. Their atoms have permanent tiny magnets that the field partly lines up, so they are weakly pulled towards a magnet and μ_r is slightly more than 1.\n\nFerromagnetic materials, such as iron, cobalt, nickel and gadolinium, have χ from hundreds to thousands and are strongly attracted. Their μ_r can be 10³ or more. Their atomic magnets do not act alone: they lock together in regions called domains, which is the subject of the next screen.",
+      "body": "Diamagnetic materials, such as copper, bismuth, water and gold, have a small negative χ, around −10⁻⁵. Their atoms develop a tiny magnetic moment that opposes the applied field, so they are weakly pushed away and μ_r is slightly less than 1. This effect exists in every material, but it is swamped whenever the other effects are stronger.",
+      "check": {
+        "prompt": "Which material is weakly pushed away by a magnet?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Copper, with χ around −10⁻⁵",
+            "correct": true,
+            "explanation": "Copper is diamagnetic: small negative χ, so it is weakly repelled."
+          },
+          {
+            "id": "opt-b",
+            "text": "A ferromagnet with χ in the thousands",
+            "correct": false,
+            "explanation": "Ferromagnets are strongly attracted."
+          },
+          {
+            "id": "opt-c",
+            "text": "A paramagnet with χ around +10⁻⁵",
+            "correct": false,
+            "explanation": "Paramagnets have small positive χ and are weakly attracted."
+          }
+        ]
+      },
+      "deepDive": [
+        "Paramagnetic materials, such as aluminium, sodium and oxygen, have a small positive χ, roughly from +10⁻⁵ to +10⁻³. Their atoms have permanent tiny magnets that the field partly lines up, so they are weakly pulled towards a magnet and μ_r is slightly more than 1.",
+        "Ferromagnetic materials, such as iron, cobalt, nickel and gadolinium, have χ from hundreds to thousands and are strongly attracted. Their μ_r can be 10³ or more. Their atomic magnets do not act alone: they lock together in regions called domains, which is the subject of the next screen."
+      ],
       "keyPoints": [
         "Diamagnetic: χ small and negative (≈ −10⁻⁵), weakly repelled, μr slightly below 1.",
         "Paramagnetic: χ small and positive, weakly attracted, μr slightly above 1.",
@@ -200,7 +281,34 @@
       "type": "explain",
       "say": "In iron, tiny regions called domains act like little magnets. A field lines them up; heating shakes them apart.",
       "title": "Domains and the Curie temperature",
-      "body": "In a ferromagnet, the atomic magnets in a region about a micrometre across lock together and point the same way. Such a region is called a domain. In unmagnetised iron, the domains point in random directions, so their effects cancel out. When you apply a magnetic field, domains that already point the field's way grow, and the others shrink. The sample becomes strongly magnetised. That is why iron multiplies a field while aluminium barely changes it.\n\nHeat fights this lining up. Each ferromagnet has a Curie temperature T_c. Above that temperature, the jiggling atoms break the domains apart and the material becomes paramagnetic. For iron T_c is about 770 °C, for nickel about 358 °C, and for cobalt about 1113 °C. Cool it below T_c and the domains can form again.\n\nFor a paramagnet the competition is simpler: χ = C/T, where C is a constant for the material and T is the absolute temperature in kelvin. This is Curie's law. Higher temperature means more random jiggling, so the material lines up less and χ falls.",
+      "body": "In a ferromagnet, the atomic magnets in a region about a micrometre across lock together and point the same way. Such a region is called a domain. In unmagnetised iron, the domains point in random directions, so their effects cancel out. When you apply a magnetic field, domains that already point the field's way grow, and the others shrink. The sample becomes strongly magnetised. That is why iron multiplies a field while aluminium barely changes it.",
+      "check": {
+        "prompt": "Why is a piece of iron not magnetic when its domains point randomly?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Their effects cancel each other out.",
+            "correct": true,
+            "explanation": "Each domain is magnetic, but random directions make their effects cancel overall."
+          },
+          {
+            "id": "opt-b",
+            "text": "The domains have no magnetism at all.",
+            "correct": false,
+            "explanation": "Each domain is strongly magnetised; it is their random orientation that cancels."
+          },
+          {
+            "id": "opt-c",
+            "text": "Iron cannot be magnetised.",
+            "correct": false,
+            "explanation": "Iron is ferromagnetic; an applied field can align its domains."
+          }
+        ]
+      },
+      "deepDive": [
+        "Heat fights this lining up. Each ferromagnet has a Curie temperature T_c. Above that temperature, the jiggling atoms break the domains apart and the material becomes paramagnetic. For iron T_c is about 770 °C, for nickel about 358 °C, and for cobalt about 1113 °C. Cool it below T_c and the domains can form again.",
+        "For a paramagnet the competition is simpler: χ = C/T, where C is a constant for the material and T is the absolute temperature in kelvin. This is Curie's law. Higher temperature means more random jiggling, so the material lines up less and χ falls."
+      ],
       "workedExample": {
         "title": "Curie's law for a paramagnet",
         "problem": "A paramagnetic salt has Curie constant C = 1.5 K. Find its susceptibility at T = 300 K and at T = 600 K.",
@@ -284,7 +392,34 @@
       "type": "explain",
       "say": "A ferromagnet remembers some of the field after you remove it. The loop it traces is called hysteresis.",
       "title": "Hysteresis: soft and hard magnets",
-      "body": "Plot the magnetisation of a ferromagnet as you raise the applied field H, then bring it back through zero and reverse it. The curve does not retrace its path. Instead it traces a closed loop called a hysteresis loop. The word hysteresis means lagging behind: the material's magnetism lags behind the field you apply.\n\nTwo numbers describe the loop. Retentivity is the magnetisation left when H returns to zero: how much magnetism the material keeps. Coercivity is the reverse field needed to bring the magnetisation back to zero: how hard the material is to demagnetise. The area inside the loop is the energy turned into heat in one complete cycle.\n\nA soft magnet, such as soft iron or silicon steel, has a narrow loop with small retentivity and coercivity. It magnetises and demagnetises easily, so it is good for transformer cores and electromagnets. A hard magnet, such as steel, alnico or neodymium-iron-boron, has a wide loop. It keeps its magnetism strongly and resists demagnetisation, so it is used for permanent magnets.",
+      "body": "Plot the magnetisation of a ferromagnet as you raise the applied field H, then bring it back through zero and reverse it. The curve does not retrace its path. Instead it traces a closed loop called a hysteresis loop. The word hysteresis means lagging behind: the material's magnetism lags behind the field you apply.",
+      "check": {
+        "prompt": "What does a hysteresis loop show about a ferromagnet?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Its magnetism lags behind the applied field, leaving a loop.",
+            "correct": true,
+            "explanation": "When the field is reduced and reversed, the magnetisation does not retrace its path — it lags behind, forming a loop."
+          },
+          {
+            "id": "opt-b",
+            "text": "Its magnetism always follows the applied field exactly.",
+            "correct": false,
+            "explanation": "If it followed exactly, the graph would be a single line, not a loop."
+          },
+          {
+            "id": "opt-c",
+            "text": "It has no magnetic memory.",
+            "correct": false,
+            "explanation": "The loop shows retentivity: magnetism remains after the field is removed."
+          }
+        ]
+      },
+      "deepDive": [
+        "Two numbers describe the loop. Retentivity is the magnetisation left when H returns to zero: how much magnetism the material keeps. Coercivity is the reverse field needed to bring the magnetisation back to zero: how hard the material is to demagnetise. The area inside the loop is the energy turned into heat in one complete cycle.",
+        "A soft magnet, such as soft iron or silicon steel, has a narrow loop with small retentivity and coercivity. It magnetises and demagnetises easily, so it is good for transformer cores and electromagnets. A hard magnet, such as steel, alnico or neodymium-iron-boron, has a wide loop. It keeps its magnetism strongly and resists demagnetisation, so it is used for permanent magnets."
+      ],
       "keyPoints": [
         "Retentivity is the magnetism left at H = 0; coercivity is the reverse field that erases it.",
         "The area of the hysteresis loop is the energy lost as heat per cycle.",

@@ -14,7 +14,36 @@
       "type": "explain",
       "say": "Sunlight crosses empty space and warms your skin. What is waving? Start with a rope.",
       "title": "A wave with nothing to wave",
-      "body": "Hold one end of a rope and flick it. A bump runs along the rope. That travelling bump is a wave: a word that just means a pattern carrying energy from one place to another. Water ripples and sound are waves too.\n\nSunlight is a wave as well, and it is special: it needs nothing to travel through. It crosses the empty space between the Sun and you in about eight minutes and warms your skin. Radio from a satellite does the same. These are electromagnetic waves: a travelling pattern of an electric field and a magnetic field.\n\nAn electric field is the invisible push or pull around a charge, the thing that makes a rubbed balloon grab your hair. A magnetic field is the push a magnet gives to a moving charge or to another magnet. Both are real, and both carry energy.\n\nTwo lengths describe any wave. The wavelength λ (say lambda) is the distance from one crest to the next. The frequency f is how many crests pass a point each second, measured in hertz (Hz). One crest per second is 1 Hz.\n\nA wave's speed is how far it runs each second. In one second, f crests pass and each crest is λ long, so the wave covers f × λ metres. That gives c = fλ for light in vacuum, with c = 3.00 × 10⁸ m/s: about seven times around the Earth in one second.",
+      "body": "Hold one end of a rope and flick it. A bump runs along the rope. That travelling bump is a wave: a word that just means a pattern carrying energy from one place to another. Water ripples and sound are waves too.",
+      "check": {
+        "prompt": "What does a wave do?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Carries energy from one place to another",
+            "correct": true,
+            "explanation": "A wave is a travelling pattern that moves energy along without carrying the medium with it."
+          },
+          {
+            "id": "opt-b",
+            "text": "Carries matter along with it",
+            "correct": false,
+            "explanation": "The rope or water only moves up and down; the wave moves the energy forward."
+          },
+          {
+            "id": "opt-c",
+            "text": "Stops at the end of the rope",
+            "correct": false,
+            "explanation": "The pattern travels along the rope carrying energy from one end to the other."
+          }
+        ]
+      },
+      "deepDive": [
+        "Sunlight is a wave as well, and it is special: it needs nothing to travel through. It crosses the empty space between the Sun and you in about eight minutes and warms your skin. Radio from a satellite does the same. These are electromagnetic waves: a travelling pattern of an electric field and a magnetic field.",
+        "An electric field is the invisible push or pull around a charge, the thing that makes a rubbed balloon grab your hair. A magnetic field is the push a magnet gives to a moving charge or to another magnet. Both are real, and both carry energy.",
+        "Two lengths describe any wave. The wavelength λ (say lambda) is the distance from one crest to the next. The frequency f is how many crests pass a point each second, measured in hertz (Hz). One crest per second is 1 Hz.",
+        "A wave's speed is how far it runs each second. In one second, f crests pass and each crest is λ long, so the wave covers f × λ metres. That gives c = fλ for light in vacuum, with c = 3.00 × 10⁸ m/s: about seven times around the Earth in one second."
+      ],
       "animation": {
         "kind": "emWave",
         "caption": "A changing electric field makes a magnetic field, which makes an electric field, and the pattern travels."
@@ -66,7 +95,36 @@
       "type": "explain",
       "say": "Charge a capacitor and a compass in the gap still turns. Nothing crosses the gap, so what current is there?",
       "title": "Maxwell's missing current",
-      "body": "A capacitor is two metal plates facing each other with a gap between them. Push charge onto one plate and take it from the other, and an electric field grows in the gap. Current flows in the wires, but nothing at all crosses the gap.\n\nAround a wire carrying current there is a magnetic field: a compass needle near the wire turns. The old law of Ampere said magnetic fields come from current. But a compass placed in the gap also turns while the plates charge. No charge crosses the gap, yet there is a magnetic field. Something is missing.\n\nMaxwell's idea was that a changing electric field in the gap acts like a current. He called it the displacement current. It is measured in amperes, just like ordinary current, and it flows only while the field is changing.\n\nTo write it we need electric flux. Flux just means how much electric field passes through a surface. For a flat area A with the field passing straight through, the flux is E × A. If the flux changes in a time Δt, the displacement current is ε0 times the rate of change. The number ε0, about 8.85 × 10⁻¹², is a fixed constant of nature.\n\nWith this extra term the total current is continuous: the current in the wire equals the displacement current in the gap, so the magnetic field is continuous too. For a changing signal, a capacitor is not a break in the circuit.",
+      "body": "A capacitor is two metal plates facing each other with a gap between them. Push charge onto one plate and take it from the other, and an electric field grows in the gap. Current flows in the wires, but nothing at all crosses the gap.",
+      "check": {
+        "prompt": "In a charging capacitor, what acts like the current across the gap between the plates?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "The changing electric field (displacement current)",
+            "correct": true,
+            "explanation": "Nothing crosses the gap, but the growing electric field acts like a current: I_d = ε₀ ΔΦ_E/Δt."
+          },
+          {
+            "id": "opt-b",
+            "text": "Electrons jumping across the gap",
+            "correct": false,
+            "explanation": "The gap is an insulator, so no electrons cross it."
+          },
+          {
+            "id": "opt-c",
+            "text": "A steady magnetic field",
+            "correct": false,
+            "explanation": "The displacement current comes from a changing electric field, not a steady magnetic field."
+          }
+        ]
+      },
+      "deepDive": [
+        "Around a wire carrying current there is a magnetic field: a compass needle near the wire turns. The old law of Ampere said magnetic fields come from current. But a compass placed in the gap also turns while the plates charge. No charge crosses the gap, yet there is a magnetic field. Something is missing.",
+        "Maxwell's idea was that a changing electric field in the gap acts like a current. He called it the displacement current. It is measured in amperes, just like ordinary current, and it flows only while the field is changing.",
+        "To write it we need electric flux. Flux just means how much electric field passes through a surface. For a flat area A with the field passing straight through, the flux is E × A. If the flux changes in a time Δt, the displacement current is ε0 times the rate of change. The number ε0, about 8.85 × 10⁻¹², is a fixed constant of nature.",
+        "With this extra term the total current is continuous: the current in the wire equals the displacement current in the gap, so the magnetic field is continuous too. For a changing signal, a capacitor is not a break in the circuit."
+      ],
       "animation": {
         "kind": "capacitorCharge",
         "caption": "While the plates charge, the electric field in the gap changes and acts like a current."
@@ -155,7 +213,34 @@
       "type": "explain",
       "say": "A changing E makes B, and a changing B makes E. Together they walk through empty space as light.",
       "title": "How the two fields make a wave",
-      "body": "A changing electric field makes a magnetic field. A changing magnetic field makes an electric field. So imagine a place where the electric field starts to change. It creates a magnetic field beside it. That magnetic field is changing too, so it creates a new electric field a little farther along. The new field changes, makes another magnetic field, and the pattern walks forward on its own.\n\nThis self-moving pattern is the electromagnetic wave. The two fields always stand at right angles to each other, and both stand at right angles to the direction the wave travels. They rise and fall together: both biggest at the same moment, both zero at the same moment. A wave whose vibration is sideways to its motion is called transverse.\n\nMaxwell worked out the speed of this pattern from two constants of nature. μ0 (4π × 10⁻⁷) says how strongly currents make magnetic fields. ε0 (8.85 × 10⁻¹²) says how strongly charges make electric fields. His answer was 3.00 × 10⁸ m/s, exactly the measured speed of light. That was the moment light turned out to be an electromagnetic wave.",
+      "body": "A changing electric field makes a magnetic field. A changing magnetic field makes an electric field. So imagine a place where the electric field starts to change. It creates a magnetic field beside it. That magnetic field is changing too, so it creates a new electric field a little farther along. The new field changes, makes another magnetic field, and the pattern walks forward on its own.",
+      "check": {
+        "prompt": "How does an electromagnetic wave keep itself going in empty space?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A changing electric field makes a magnetic field, and a changing magnetic field makes an electric field.",
+            "correct": true,
+            "explanation": "The two changing fields create each other in turn, so the wave walks forward without a medium."
+          },
+          {
+            "id": "opt-b",
+            "text": "Air molecules push each other forward.",
+            "correct": false,
+            "explanation": "Light travels through vacuum where there is no air or medium."
+          },
+          {
+            "id": "opt-c",
+            "text": "Electric charges fly along with the wave.",
+            "correct": false,
+            "explanation": "The wave is made of fields, not flying charges."
+          }
+        ]
+      },
+      "deepDive": [
+        "This self-moving pattern is the electromagnetic wave. The two fields always stand at right angles to each other, and both stand at right angles to the direction the wave travels. They rise and fall together: both biggest at the same moment, both zero at the same moment. A wave whose vibration is sideways to its motion is called transverse.",
+        "Maxwell worked out the speed of this pattern from two constants of nature. μ0 (4π × 10⁻⁷) says how strongly currents make magnetic fields. ε0 (8.85 × 10⁻¹²) says how strongly charges make electric fields. His answer was 3.00 × 10⁸ m/s, exactly the measured speed of light. That was the moment light turned out to be an electromagnetic wave."
+      ],
       "animation": {
         "kind": "emWave",
         "caption": "E and B keep remaking each other and travel together, at right angles to the motion."
@@ -206,7 +291,35 @@
       "type": "explain",
       "say": "Fix the electric size and the magnetic size is fixed too. Their ratio is always the speed of light.",
       "title": "How big the two fields are",
-      "body": "Here is a surprising fact. For a plane wave in vacuum you cannot choose the electric size and the magnetic size separately. Once one is fixed, the other is fixed: their ratio is always c.\n\nE0 is the biggest value the electric field reaches, in volts per metre (V/m). B0 is the biggest value the magnetic field reaches, in tesla (T). Divide E0 by B0 and you always get 3.00 × 10⁸ m/s. Because that number is huge, a big electric field comes with a tiny magnetic field: 300 V/m goes with only 1 µT, and one microtesla is a millionth of a tesla.\n\nWhy must they be locked? In the wave, the changing E is what makes B, and the changing B is what makes E. If one were too big for the other, the two could not keep handing the same energy back and forth, and the wave would not travel steadily. The fixed ratio is what keeps the pattern alive.\n\nThe wave also carries energy. A bigger E0 means a brighter wave: more energy crosses each square metre every second. That flow of energy is called the intensity, measured in watts per square metre (W/m²).",
+      "body": "Here is a surprising fact. For a plane wave in vacuum you cannot choose the electric size and the magnetic size separately. Once one is fixed, the other is fixed: their ratio is always c.",
+      "check": {
+        "prompt": "In a plane electromagnetic wave in vacuum, what is E₀/B₀ equal to?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "The speed of light c",
+            "correct": true,
+            "explanation": "For a plane wave in vacuum, E₀/B₀ = c always."
+          },
+          {
+            "id": "opt-b",
+            "text": "Zero",
+            "correct": false,
+            "explanation": "Both fields are present and their ratio is a fixed number, c."
+          },
+          {
+            "id": "opt-c",
+            "text": "1 tesla",
+            "correct": false,
+            "explanation": "The ratio has units of speed (m/s), not tesla."
+          }
+        ]
+      },
+      "deepDive": [
+        "E0 is the biggest value the electric field reaches, in volts per metre (V/m). B0 is the biggest value the magnetic field reaches, in tesla (T). Divide E0 by B0 and you always get 3.00 × 10⁸ m/s. Because that number is huge, a big electric field comes with a tiny magnetic field: 300 V/m goes with only 1 µT, and one microtesla is a millionth of a tesla.",
+        "Why must they be locked? In the wave, the changing E is what makes B, and the changing B is what makes E. If one were too big for the other, the two could not keep handing the same energy back and forth, and the wave would not travel steadily. The fixed ratio is what keeps the pattern alive.",
+        "The wave also carries energy. A bigger E0 means a brighter wave: more energy crosses each square metre every second. That flow of energy is called the intensity, measured in watts per square metre (W/m²)."
+      ],
       "animation": {
         "kind": "emWave",
         "caption": "E₀ and B₀ are locked in the ratio E₀/B₀ = c for every electromagnetic wave."
@@ -330,7 +443,35 @@
       "type": "explain",
       "say": "Light carries a push as well as energy. The push is tiny, but it is real.",
       "title": "Energy, momentum and radiation pressure",
-      "body": "Light carries energy. It also carries momentum, the same oomph that a moving ball has. Because light moves so fast, the momentum packed into ordinary amounts of energy is tiny, but it is there.\n\nWhen light lands on a surface it gives up that momentum and pushes. The push on each square metre is called radiation pressure, measured in pascals (Pa). One pascal is one newton of force on each square metre.\n\nIf the surface soaks up all the light, the pressure is the intensity divided by c. If the surface is a mirror and sends the light straight back, the light's momentum changes by twice as much, so the pressure doubles.\n\nIn ordinary sunlight the pressure is a few millionths of a pascal, far too small to feel. But over huge areas and long times it matters: it shapes the tails of comets, blows fine dust out of the Solar System, and is the idea behind solar sails.",
+      "body": "Light carries energy. It also carries momentum, the same oomph that a moving ball has. Because light moves so fast, the momentum packed into ordinary amounts of energy is tiny, but it is there.",
+      "check": {
+        "prompt": "What does radiation pressure come from?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Light carrying momentum and pushing on a surface",
+            "correct": true,
+            "explanation": "Light has energy and momentum. When it is absorbed or reflected it pushes on the surface."
+          },
+          {
+            "id": "opt-b",
+            "text": "Light having extra mass when it is bright",
+            "correct": false,
+            "explanation": "Photons have no rest mass; the push comes from their momentum."
+          },
+          {
+            "id": "opt-c",
+            "text": "Sound waves from the light source",
+            "correct": false,
+            "explanation": "Radiation pressure is an electromagnetic effect, not sound."
+          }
+        ]
+      },
+      "deepDive": [
+        "When light lands on a surface it gives up that momentum and pushes. The push on each square metre is called radiation pressure, measured in pascals (Pa). One pascal is one newton of force on each square metre.",
+        "If the surface soaks up all the light, the pressure is the intensity divided by c. If the surface is a mirror and sends the light straight back, the light's momentum changes by twice as much, so the pressure doubles.",
+        "In ordinary sunlight the pressure is a few millionths of a pascal, far too small to feel. But over huge areas and long times it matters: it shapes the tails of comets, blows fine dust out of the Solar System, and is the idea behind solar sails."
+      ],
       "animation": {
         "kind": "emWave",
         "caption": "Carrying energy at speed c means carrying momentum, which pushes on a surface."

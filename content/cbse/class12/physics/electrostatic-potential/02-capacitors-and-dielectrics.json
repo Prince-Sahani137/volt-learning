@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "A capacitor is two metal plates with a gap between them. It stores charge and energy in the electric field across the gap.",
       "title": "What a capacitor is",
-      "body": "A capacitor is a simple device made of two conductors separated by an insulator. The usual form is two flat metal plates facing each other, with air or a plastic sheet between them. Connect a battery across the plates: one plate gets charge +Q and the other gets charge −Q. The battery has moved charge from one plate to the other, so the plates hold equal and opposite charges.\n\nThe amount of charge a capacitor stores is proportional to the voltage across it. The constant of proportionality is called capacitance, written C. In symbols, Q = CV, or C = Q / V. Capacitance measures how much charge the capacitor holds for each volt applied. Its unit is the farad (F), where 1 F = 1 C/V. One farad is huge; most capacitors in a lab are microfarads (10⁻⁶ F) or picofarads (10⁻¹² F).\n\nCapacitance depends only on the size and shape of the plates and the material between them. It does not depend on the voltage you connect. A bigger capacitor can hold more charge at the same voltage.",
+      "body": "A capacitor is a simple device made of two conductors separated by an insulator. The usual form is two flat metal plates facing each other, with air or a plastic sheet between them. Connect a battery across the plates: one plate gets charge +Q and the other gets charge −Q. The battery has moved charge from one plate to the other, so the plates hold equal and opposite charges.",
+      "check": {
+        "prompt": "A capacitor stores…",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "equal and opposite charges on two conductors separated by an insulator",
+            "correct": true,
+            "explanation": "The battery moves charge from one plate to the other, leaving +Q on one and −Q on the other."
+          },
+          {
+            "id": "opt-b",
+            "text": "a single charge on one metal plate only",
+            "correct": false,
+            "explanation": "Charge is conserved, so the two plates always hold equal and opposite charges."
+          },
+          {
+            "id": "opt-c",
+            "text": "current flowing continuously between its plates",
+            "correct": false,
+            "explanation": "The insulator between the plates stops current flowing across the gap."
+          }
+        ]
+      },
+      "deepDive": [
+        "The amount of charge a capacitor stores is proportional to the voltage across it. The constant of proportionality is called capacitance, written C. In symbols, Q = CV, or C = Q / V. Capacitance measures how much charge the capacitor holds for each volt applied. Its unit is the farad (F), where 1 F = 1 C/V. One farad is huge; most capacitors in a lab are microfarads (10⁻⁶ F) or picofarads (10⁻¹² F).",
+        "Capacitance depends only on the size and shape of the plates and the material between them. It does not depend on the voltage you connect. A bigger capacitor can hold more charge at the same voltage."
+      ],
       "keyPoints": [
         "A capacitor stores equal and opposite charge on two conductors separated by an insulator.",
         "C = Q/V, measured in farads (1 F = 1 C/V).",
@@ -53,7 +80,34 @@
       "type": "explain",
       "say": "For flat plates, capacitance depends on how big the plates are and how close together they are.",
       "title": "Capacitance of parallel plates",
-      "body": "For two parallel plates of area A separated by a distance d, with air or vacuum between them, the capacitance is C = ε₀A/d. The Greek letter ε₀ (say epsilon nought) is a fixed number of nature: 8.854 × 10⁻¹² F/m.\n\nThe formula makes everyday sense. Bigger plates have more room to store charge, so C grows with A. Plates that are closer together pull on each other's charges more strongly, so C grows when d gets smaller. Notice that distance is on the bottom of the fraction: halve the gap and capacitance doubles.\n\nIf the gap is filled with an insulating material called a dielectric, the capacitance is multiplied by the dielectric constant K (also written ε_r): C = ε₀KA/d. K is a pure number: K = 1 for air, about 80 for water, and usually 2 to 8 for solids like plastic or glass. Always use SI units: area in m² and gap in metres, not millimetres.",
+      "body": "For two parallel plates of area A separated by a distance d, with air or vacuum between them, the capacitance is C = ε₀A/d. The Greek letter ε₀ (say epsilon nought) is a fixed number of nature: 8.854 × 10⁻¹² F/m.",
+      "check": {
+        "prompt": "How can you increase the capacitance of a parallel-plate capacitor?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Move the plates closer together",
+            "correct": true,
+            "explanation": "C = ε₀A/d, so smaller d gives bigger C."
+          },
+          {
+            "id": "opt-b",
+            "text": "Move the plates farther apart",
+            "correct": false,
+            "explanation": "Bigger d makes C = ε₀A/d smaller."
+          },
+          {
+            "id": "opt-c",
+            "text": "Use smaller plates",
+            "correct": false,
+            "explanation": "Smaller area A makes capacitance smaller."
+          }
+        ]
+      },
+      "deepDive": [
+        "The formula makes everyday sense. Bigger plates have more room to store charge, so C grows with A. Plates that are closer together pull on each other's charges more strongly, so C grows when d gets smaller. Notice that distance is on the bottom of the fraction: halve the gap and capacitance doubles.",
+        "If the gap is filled with an insulating material called a dielectric, the capacitance is multiplied by the dielectric constant K (also written ε_r): C = ε₀KA/d. K is a pure number: K = 1 for air, about 80 for water, and usually 2 to 8 for solids like plastic or glass. Always use SI units: area in m² and gap in metres, not millimetres."
+      ],
       "keyPoints": [
         "C = ε₀A/d for air; C = ε₀KA/d with a dielectric.",
         "Bigger area or smaller gap means more capacitance.",
@@ -173,7 +227,35 @@
       "type": "explain",
       "say": "Whether the battery stays connected or not changes what happens when you change the capacitor.",
       "title": "Charge, voltage and the battery",
-      "body": "Once you know a capacitor's capacitance, the charge it stores at a given voltage is Q = CV. For example, a 100 pF capacitor connected to 12 V holds only 1.2 × 10⁻⁹ C of charge. That is tiny, but it can still give a quick burst of current.\n\nThe important trick in capacitor questions is to ask: is the battery still connected? If the battery stays connected, the voltage V is fixed by the battery. The charge Q then changes whenever the capacitance changes. If the battery is disconnected, the charge Q is trapped on the plates and cannot go anywhere. Then V = Q/C changes whenever C changes.\n\nTry it with pulling the plates apart. With the battery connected, pulling the plates apart lowers C, so Q = CV also falls because V stays fixed. With the battery disconnected, pulling the plates apart lowers C while Q stays fixed, so V = Q/C rises. The voltage can rise enough to make a spark across the gap.",
+      "body": "Once you know a capacitor's capacitance, the charge it stores at a given voltage is Q = CV. For example, a 100 pF capacitor connected to 12 V holds only 1.2 × 10⁻⁹ C of charge. That is tiny, but it can still give a quick burst of current.",
+      "check": {
+        "prompt": "A 100 pF capacitor is connected to 12 V. How much charge does it store?",
+        "hint": "Q = C × V; 100 pF = 100 × 10⁻¹² F.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "1.2 × 10⁻⁹ C",
+            "correct": true,
+            "explanation": "Q = CV = 100 × 10⁻¹² × 12 = 1.2 × 10⁻⁹ C."
+          },
+          {
+            "id": "opt-b",
+            "text": "8.3 × 10⁻¹² C",
+            "correct": false,
+            "explanation": "That divides by 12 instead of multiplying."
+          },
+          {
+            "id": "opt-c",
+            "text": "1.2 × 10⁻⁶ C",
+            "correct": false,
+            "explanation": "Check the prefix: 100 pF = 100 × 10⁻¹² F, not 10⁻⁹ F."
+          }
+        ]
+      },
+      "deepDive": [
+        "The important trick in capacitor questions is to ask: is the battery still connected? If the battery stays connected, the voltage V is fixed by the battery. The charge Q then changes whenever the capacitance changes. If the battery is disconnected, the charge Q is trapped on the plates and cannot go anywhere. Then V = Q/C changes whenever C changes.",
+        "Try it with pulling the plates apart. With the battery connected, pulling the plates apart lowers C, so Q = CV also falls because V stays fixed. With the battery disconnected, pulling the plates apart lowers C while Q stays fixed, so V = Q/C rises. The voltage can rise enough to make a spark across the gap."
+      ],
       "keyPoints": [
         "Q = CV relates stored charge, capacitance and voltage.",
         "Battery connected: V is fixed and Q follows C.",
@@ -276,7 +358,34 @@
       "type": "explain",
       "say": "A dielectric is an insulator placed between the plates. It makes the capacitor store more charge at the same voltage.",
       "title": "Dielectrics",
-      "body": "A dielectric is an insulating material placed between the capacitor plates, such as plastic, glass or mica. Its molecules are tiny dipoles: they have a positive end and a negative end. When placed in the electric field between the plates, the molecules turn so that their positive ends lean towards the negative plate and their negative ends lean towards the positive plate.\n\nThis lining up is called polarisation. It creates a small electric field inside the dielectric that points opposite to the field from the plates. So the net electric field inside the gap becomes weaker. That is why a dielectric increases capacitance: it helps the plates hold more charge for the same voltage.\n\nWhat happens next depends on the battery. With the battery connected, V stays fixed. A weaker field means the plates can hold more charge, so C rises by the factor K and Q = CV rises too. With the battery disconnected, Q stays fixed. Putting in the dielectric raises C, so V = Q/C falls, and stored energy U = Q²/(2C) also falls. The dielectric is actually pulled into the gap by the electric field.",
+      "body": "A dielectric is an insulating material placed between the capacitor plates, such as plastic, glass or mica. Its molecules are tiny dipoles: they have a positive end and a negative end. When placed in the electric field between the plates, the molecules turn so that their positive ends lean towards the negative plate and their negative ends lean towards the positive plate.",
+      "check": {
+        "prompt": "What happens to the capacitance when a dielectric fills the gap?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It becomes K times larger.",
+            "correct": true,
+            "explanation": "C = K C₀ = ε₀KA/d, where K is the dielectric constant."
+          },
+          {
+            "id": "opt-b",
+            "text": "It becomes K times smaller.",
+            "correct": false,
+            "explanation": "The dielectric polarises and reduces the field inside, allowing more charge at the same voltage, so C increases."
+          },
+          {
+            "id": "opt-c",
+            "text": "It stays the same.",
+            "correct": false,
+            "explanation": "The dielectric changes the field inside, so capacitance increases by the factor K."
+          }
+        ]
+      },
+      "deepDive": [
+        "This lining up is called polarisation. It creates a small electric field inside the dielectric that points opposite to the field from the plates. So the net electric field inside the gap becomes weaker. That is why a dielectric increases capacitance: it helps the plates hold more charge for the same voltage.",
+        "What happens next depends on the battery. With the battery connected, V stays fixed. A weaker field means the plates can hold more charge, so C rises by the factor K and Q = CV rises too. With the battery disconnected, Q stays fixed. Putting in the dielectric raises C, so V = Q/C falls, and stored energy U = Q²/(2C) also falls. The dielectric is actually pulled into the gap by the electric field."
+      ],
       "keyPoints": [
         "A dielectric polarises and reduces the field inside the capacitor.",
         "C becomes K times larger: C = ε₀KA/d.",
@@ -348,7 +457,34 @@
       "type": "explain",
       "say": "Charging a capacitor stores energy. The formula has a half because the voltage grows as the charge builds.",
       "title": "Energy stored in a capacitor",
-      "body": "Charging a capacitor is like filling a tank with water. The first bit of charge is easy to push on. As more charge builds on the plates, the voltage rises, so each extra bit of charge must be pushed against a bigger voltage. Adding up all that work gives the energy stored in the capacitor.\n\nThe result is U = ½CV². Using Q = CV, we can also write it as U = ½QV or U = Q²/(2C). All three are the same formula in different clothes; pick the one that matches the quantities you know. The factor ½ appears because the voltage rises steadily from 0 to V while the capacitor charges, so the average voltage during charging is V/2.\n\nWhere is this energy kept? In the electric field between the plates. For a uniform field, the energy stored per unit volume is ½ε₀E² in air, or ½ε₀KE² inside a dielectric. This is why a capacitor can release a large burst of power: a camera flash charges slowly and then dumps its energy in milliseconds.",
+      "body": "Charging a capacitor is like filling a tank with water. The first bit of charge is easy to push on. As more charge builds on the plates, the voltage rises, so each extra bit of charge must be pushed against a bigger voltage. Adding up all that work gives the energy stored in the capacitor.",
+      "check": {
+        "prompt": "Why is there a ½ in U = ½CV²?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "The voltage rises from 0 to V as the capacitor charges.",
+            "correct": true,
+            "explanation": "Each extra bit of charge is pushed against a rising voltage, so the total work averages to half of the final QV."
+          },
+          {
+            "id": "opt-b",
+            "text": "Half the energy is always lost as heat.",
+            "correct": false,
+            "explanation": "The ½ comes from the voltage growing during charging, not from heat loss."
+          },
+          {
+            "id": "opt-c",
+            "text": "Only half the charge is stored.",
+            "correct": false,
+            "explanation": "The full charge Q = CV is stored; the ½ comes from the average voltage during charging."
+          }
+        ]
+      },
+      "deepDive": [
+        "The result is U = ½CV². Using Q = CV, we can also write it as U = ½QV or U = Q²/(2C). All three are the same formula in different clothes; pick the one that matches the quantities you know. The factor ½ appears because the voltage rises steadily from 0 to V while the capacitor charges, so the average voltage during charging is V/2.",
+        "Where is this energy kept? In the electric field between the plates. For a uniform field, the energy stored per unit volume is ½ε₀E² in air, or ½ε₀KE² inside a dielectric. This is why a capacitor can release a large burst of power: a camera flash charges slowly and then dumps its energy in milliseconds."
+      ],
       "keyPoints": [
         "U = ½CV² = ½QV = Q²/(2C), measured in joules.",
         "The ½ comes from the voltage rising from 0 to V during charging.",

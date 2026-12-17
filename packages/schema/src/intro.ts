@@ -2,6 +2,7 @@ import { z } from "zod";
 import { AnimationSchema } from "./animations";
 import { IdSchema } from "./primitives";
 import { ReviewSchema, SourceSchema } from "./lesson";
+import { QuickCheckSchema } from "./screens";
 
 /**
  * A chapter-level introduction that sits before Lesson 1 and assumes the
@@ -36,6 +37,8 @@ export const ChapterIntroSchema = z
     /** Long, teacher-style introduction, shown as paragraphs and read aloud. */
     narration: z.array(z.string().trim().min(1).max(900)).min(2).max(5),
     animation: AnimationSchema,
+    /** One-tap check shown right after the animated demonstration. */
+    check: QuickCheckSchema.optional(),
     concepts: z.array(IntroConceptSchema).min(4).max(6),
     terms: z.array(IntroTermSchema).min(4).max(8),
     sources: z.array(SourceSchema).min(1).max(6),
@@ -53,6 +56,28 @@ export const ChapterIntroSchema = z
       }
       conceptIds.add(concept.id);
     });
+    if (intro.check) {
+      const optionIds = new Set<string>();
+      let correctCount = 0;
+      intro.check.options.forEach((option, index) => {
+        if (optionIds.has(option.id)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `Duplicate option id '${option.id}'.`,
+            path: ["check", "options", index, "id"],
+          });
+        }
+        optionIds.add(option.id);
+        if (option.correct) correctCount += 1;
+      });
+      if (correctCount !== 1) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Exactly one option must be correct (found ${correctCount}).`,
+          path: ["check", "options"],
+        });
+      }
+    }
   });
 
 export type ChapterIntro = z.infer<typeof ChapterIntroSchema>;

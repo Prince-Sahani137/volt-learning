@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "Field lines are a picture of the electric field. Their arrows show the push direction, and how close they are shows the strength.",
       "title": "Reading electric field lines",
-      "body": "An electric field fills all of space, but we cannot draw an arrow at every single point. Instead we draw field lines. A field line is a curve that shows the direction of the field: a tiny arrow on the line shows which way a positive charge would be pushed at that point.\n\nField lines start on positive charges and end on negative charges. They never start or stop in empty space, and they never cross, because at any point the field can only point one way. Where the lines are packed close together, the field is strong; where they spread apart, the field is weak. Around a single point charge the lines go straight out evenly in all directions, so the field is the same at the same distance all around.\n\nThe number of lines passing through an area is therefore a way to measure how strong the field is. We make that idea exact with electric flux.",
+      "body": "An electric field fills all of space, but we cannot draw an arrow at every single point. Instead we draw field lines. A field line is a curve that shows the direction of the field: a tiny arrow on the line shows which way a positive charge would be pushed at that point.",
+      "check": {
+        "prompt": "Where electric field lines are crowded close together, the field is…",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "strong",
+            "correct": true,
+            "explanation": "Crowded lines mean a strong field; spread-out lines mean a weak field."
+          },
+          {
+            "id": "opt-b",
+            "text": "weak",
+            "correct": false,
+            "explanation": "Sparse, spread-out lines show a weak field."
+          },
+          {
+            "id": "opt-c",
+            "text": "zero",
+            "correct": false,
+            "explanation": "A zero field has no field lines passing through that region."
+          }
+        ]
+      },
+      "deepDive": [
+        "Field lines start on positive charges and end on negative charges. They never start or stop in empty space, and they never cross, because at any point the field can only point one way. Where the lines are packed close together, the field is strong; where they spread apart, the field is weak. Around a single point charge the lines go straight out evenly in all directions, so the field is the same at the same distance all around.",
+        "The number of lines passing through an area is therefore a way to measure how strong the field is. We make that idea exact with electric flux."
+      ],
       "keyPoints": [
         "A field line's tangent gives the direction of E; arrows point the way a positive charge is pushed.",
         "Lines start on positive charge, end on negative charge, and never cross.",
@@ -31,7 +58,34 @@
       "type": "explain",
       "say": "Electric flux counts how many field lines pass through a surface. Tilt the surface and fewer lines pass through.",
       "title": "Electric flux",
-      "body": "Electric flux answers a simple question: how much electric field passes through a given surface? Imagine the field lines as arrows and the surface as a frame. The flux, written Φ (say phi), counts how many arrows pass through the frame. Its unit is newton metre squared per coulomb (N m²/C).\n\nFor a flat surface of area A in a uniform field E, only the part of the field perpendicular to the surface carries lines through it. If θ is the angle between the field and the normal (the arrow pointing straight out of the surface), then the flux is Φ = EA cos θ. When θ = 0°, the field points straight through and Φ = EA is the largest. When θ = 90°, the field runs along the surface, no lines cross it, and Φ = 0.\n\nA tilted surface catches fewer lines even if the field and area stay the same. We can treat area as a vector A pointing along the normal, and then write flux as the dot product Φ = E · A.",
+      "body": "Electric flux answers a simple question: how much electric field passes through a given surface? Imagine the field lines as arrows and the surface as a frame. The flux, written Φ (say phi), counts how many arrows pass through the frame. Its unit is newton metre squared per coulomb (N m²/C).",
+      "check": {
+        "prompt": "What does electric flux through a surface measure?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "How much electric field passes through the surface",
+            "correct": true,
+            "explanation": "Flux counts the field lines passing through the surface, measured in N m²/C."
+          },
+          {
+            "id": "opt-b",
+            "text": "How much charge the surface itself carries",
+            "correct": false,
+            "explanation": "Flux is about the field passing through the surface, not the surface's own charge."
+          },
+          {
+            "id": "opt-c",
+            "text": "The length of the surface's edge",
+            "correct": false,
+            "explanation": "Flux depends on field strength, area and tilt, not the perimeter."
+          }
+        ]
+      },
+      "deepDive": [
+        "For a flat surface of area A in a uniform field E, only the part of the field perpendicular to the surface carries lines through it. If θ is the angle between the field and the normal (the arrow pointing straight out of the surface), then the flux is Φ = EA cos θ. When θ = 0°, the field points straight through and Φ = EA is the largest. When θ = 90°, the field runs along the surface, no lines cross it, and Φ = 0.",
+        "A tilted surface catches fewer lines even if the field and area stay the same. We can treat area as a vector A pointing along the normal, and then write flux as the dot product Φ = E · A."
+      ],
       "keyPoints": [
         "Flux is the amount of field passing through a surface, measured in N m²/C.",
         "Φ = EA cos θ, with θ measured between E and the normal.",
@@ -170,7 +224,34 @@
       "type": "explain",
       "say": "Use the angle between the field and the normal, not the surface. They add up to 90 degrees.",
       "title": "Which angle goes in the formula?",
-      "body": "The most common mistake in flux questions is using the wrong angle. The formula Φ = EA cos θ uses θ, the angle between the electric field and the normal (the line sticking straight out of the surface). It does not use the angle between the field and the surface itself. Those two angles always add up to 90°.\n\nFor example, if a field makes 30° with a sheet, it makes 60° with the normal. So you use cos 60° = 0.50 in the formula, not cos 30° = 0.87. A quick check: when the field is parallel to the surface, it should just graze past and give zero flux. The angle with the surface is 0°, the angle with the normal is 90°, and cos 90° = 0. The formula passes this check only when you use the normal.\n\nFor a curved surface, imagine dividing it into many tiny flat patches. Work out EA cos θ for each patch and add them all up. The widget shows one flat patch: change the field, the area or the tilt and watch how many lines pass through the frame.",
+      "body": "The most common mistake in flux questions is using the wrong angle. The formula Φ = EA cos θ uses θ, the angle between the electric field and the normal (the line sticking straight out of the surface). It does not use the angle between the field and the surface itself. Those two angles always add up to 90°.",
+      "check": {
+        "prompt": "In Φ = EA cos θ, θ is the angle between the electric field and…",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "the normal to the surface",
+            "correct": true,
+            "explanation": "θ is measured from the normal, the arrow sticking straight out of the surface."
+          },
+          {
+            "id": "opt-b",
+            "text": "the surface itself",
+            "correct": false,
+            "explanation": "The angle to the surface adds up to 90° with the angle to the normal; using it is the classic mistake."
+          },
+          {
+            "id": "opt-c",
+            "text": "the ground",
+            "correct": false,
+            "explanation": "Only the field and the normal matter."
+          }
+        ]
+      },
+      "deepDive": [
+        "For example, if a field makes 30° with a sheet, it makes 60° with the normal. So you use cos 60° = 0.50 in the formula, not cos 30° = 0.87. A quick check: when the field is parallel to the surface, it should just graze past and give zero flux. The angle with the surface is 0°, the angle with the normal is 90°, and cos 90° = 0. The formula passes this check only when you use the normal.",
+        "For a curved surface, imagine dividing it into many tiny flat patches. Work out EA cos θ for each patch and add them all up. The widget shows one flat patch: change the field, the area or the tilt and watch how many lines pass through the frame."
+      ],
       "keyPoints": [
         "θ is measured between E and the normal to the surface.",
         "Angle to the normal = 90° − angle to the surface.",
@@ -250,7 +331,34 @@
       "type": "explain",
       "say": "For a closed surface, count lines leaving as positive and lines entering as negative. Outward is our positive direction.",
       "title": "Signs and closed surfaces",
-      "body": "For an open surface like a sheet of paper, either side can be chosen as positive. Flipping the normal changes the sign of the flux, but nothing physical changed. So for an open surface, flux only makes sense once we say which way the normal points.\n\nA closed surface, such as a bag, a box or a sphere, has a clear inside and an outside. For a closed surface we always choose the outward normal. That gives a simple sign rule: a field line leaving the surface counts positive, and a line entering counts negative. The net flux tells us whether there are charges inside the surface.\n\nIn a uniform field, every line that enters a closed bag must also leave it. The positive and negative contributions cancel exactly, so the net flux through the closed surface is zero. A non-zero net flux is only possible if field lines start or end inside the surface, which happens only when there is charge inside.",
+      "body": "For an open surface like a sheet of paper, either side can be chosen as positive. Flipping the normal changes the sign of the flux, but nothing physical changed. So for an open surface, flux only makes sense once we say which way the normal points.",
+      "check": {
+        "prompt": "For a closed surface, how is flux counted?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Outward field lines positive, inward lines negative.",
+            "correct": true,
+            "explanation": "The outward normal is taken as positive, so leaving lines count + and entering lines count −."
+          },
+          {
+            "id": "opt-b",
+            "text": "All lines positive, whichever way they cross.",
+            "correct": false,
+            "explanation": "Signs matter: entering lines are negative."
+          },
+          {
+            "id": "opt-c",
+            "text": "Only inward lines count.",
+            "correct": false,
+            "explanation": "Both directions count, with opposite signs."
+          }
+        ]
+      },
+      "deepDive": [
+        "A closed surface, such as a bag, a box or a sphere, has a clear inside and an outside. For a closed surface we always choose the outward normal. That gives a simple sign rule: a field line leaving the surface counts positive, and a line entering counts negative. The net flux tells us whether there are charges inside the surface.",
+        "In a uniform field, every line that enters a closed bag must also leave it. The positive and negative contributions cancel exactly, so the net flux through the closed surface is zero. A non-zero net flux is only possible if field lines start or end inside the surface, which happens only when there is charge inside."
+      ],
       "keyPoints": [
         "For a closed surface the outward normal is positive.",
         "Lines leaving count positive; lines entering count negative.",

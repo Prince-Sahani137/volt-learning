@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "A charged particle moving across a magnetic field curves into a circle. The magnetic force always pushes sideways, exactly what circular motion needs.",
       "title": "Why the path curls into a circle",
-      "body": "A charged particle enters a bubble chamber and leaves a smooth spiral of tiny bubbles. No visible string pulls it. A uniform magnetic field supplies a force that always points at right angles to the velocity, and that is exactly the kind of force needed to make something go in a circle.\n\nTwo ideas from earlier work help. First, the magnetic force on a charge q moving at speed v across a field B has size qvB and is perpendicular to v. Second, turning a moving object needs a force towards the centre of the turn. This is called the centripetal force, and for a circle of radius r it must be mv²/r, where m is the mass.\n\nBecause the magnetic force is always sideways, it changes only the direction of the velocity, not its size. So the particle keeps a constant speed while its path curls. Any part of the velocity along the field is not affected by the magnetic force, which is why a particle moving at an angle follows a helix (a spiral).",
+      "body": "A charged particle enters a bubble chamber and leaves a smooth spiral of tiny bubbles. No visible string pulls it. A uniform magnetic field supplies a force that always points at right angles to the velocity, and that is exactly the kind of force needed to make something go in a circle.",
+      "check": {
+        "prompt": "A charged particle enters a uniform magnetic field perpendicular to its velocity. What path does it take?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A circle",
+            "correct": true,
+            "explanation": "The magnetic force is always perpendicular to the velocity, supplying the centripetal force for circular motion."
+          },
+          {
+            "id": "opt-b",
+            "text": "A straight line",
+            "correct": false,
+            "explanation": "The field pushes the particle sideways, so it cannot keep going straight."
+          },
+          {
+            "id": "opt-c",
+            "text": "A zigzag",
+            "correct": false,
+            "explanation": "A steady sideways force curves the path smoothly into a circle."
+          }
+        ]
+      },
+      "deepDive": [
+        "Two ideas from earlier work help. First, the magnetic force on a charge q moving at speed v across a field B has size qvB and is perpendicular to v. Second, turning a moving object needs a force towards the centre of the turn. This is called the centripetal force, and for a circle of radius r it must be mv²/r, where m is the mass.",
+        "Because the magnetic force is always sideways, it changes only the direction of the velocity, not its size. So the particle keeps a constant speed while its path curls. Any part of the velocity along the field is not affected by the magnetic force, which is why a particle moving at an angle follows a helix (a spiral)."
+      ],
       "keyPoints": [
         "A force perpendicular to v turns the path without changing the speed.",
         "The magnetic force points to the centre of the circle, so it supplies the centripetal force mv²/r.",
@@ -31,7 +58,34 @@
       "type": "explain",
       "say": "Set the magnetic force equal to the force needed for circular motion. Out comes r = mv/qB.",
       "title": "Radius: r = mv / qB",
-      "body": "For motion perpendicular to a uniform magnetic field, the magnetic force is the only sideways force. It must supply the centripetal force needed to keep the particle on its circle. Set the two equal: qvB = mv²/r. Cancel one v from each side and rearrange to get r = mv/(qB).\n\nRead the result as simple rules. A faster particle makes a bigger circle. A heavier particle also makes a bigger circle. A stronger field bends the path more tightly, so r gets smaller. A larger charge also makes r smaller. This is how a mass spectrometer sorts ions: ions with the same charge but different masses bend by different amounts and land at different places.\n\nThe formula assumes the velocity is perpendicular to B, the field is uniform across the path, and the speed is far below the speed of light so the mass stays constant.",
+      "body": "For motion perpendicular to a uniform magnetic field, the magnetic force is the only sideways force. It must supply the centripetal force needed to keep the particle on its circle. Set the two equal: qvB = mv²/r. Cancel one v from each side and rearrange to get r = mv/(qB).",
+      "check": {
+        "prompt": "A faster particle with the same mass, charge and field moves in a circle of…",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "larger radius",
+            "correct": true,
+            "explanation": "r = mv/(qB), so a larger speed v gives a larger radius."
+          },
+          {
+            "id": "opt-b",
+            "text": "smaller radius",
+            "correct": false,
+            "explanation": "Speed is in the numerator of r = mv/(qB), so faster means wider."
+          },
+          {
+            "id": "opt-c",
+            "text": "same radius",
+            "correct": false,
+            "explanation": "Radius depends on speed; only the period is independent of speed."
+          }
+        ]
+      },
+      "deepDive": [
+        "Read the result as simple rules. A faster particle makes a bigger circle. A heavier particle also makes a bigger circle. A stronger field bends the path more tightly, so r gets smaller. A larger charge also makes r smaller. This is how a mass spectrometer sorts ions: ions with the same charge but different masses bend by different amounts and land at different places.",
+        "The formula assumes the velocity is perpendicular to B, the field is uniform across the path, and the speed is far below the speed of light so the mass stays constant."
+      ],
       "workedExample": {
         "title": "Radius of a proton's circle",
         "problem": "A proton moves at 2.0 × 10⁶ m/s perpendicular to a uniform magnetic field of 0.50 T. Find the radius of its circular path. Use m = 1.67 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C.",
@@ -175,7 +229,34 @@
       "type": "explain",
       "say": "The time for one full circle does not depend on speed. Every proton in the same field takes the same time per lap.",
       "title": "The period does not depend on speed",
-      "body": "How long does one circle take? The distance around the circle is 2πr, and the particle moves at speed v, so the period is T = 2πr/v. Now substitute r = mv/(qB) from the last screen. The speed v cancels, leaving T = 2πm/(qB).\n\nThat is a remarkable result. A faster particle travels a larger circle, but the extra distance is exactly matched by its higher speed. So every proton in the same magnetic field takes the same time for one revolution, no matter how fast it is moving. Only the mass m, the charge q and the field B matter.\n\nThe frequency is f = 1/T = qB/(2πm). This is called the cyclotron frequency. It is the same for all particles with the same mass-to-charge ratio in the same field, which is what makes a cyclotron possible.",
+      "body": "How long does one circle take? The distance around the circle is 2πr, and the particle moves at speed v, so the period is T = 2πr/v. Now substitute r = mv/(qB) from the last screen. The speed v cancels, leaving T = 2πm/(qB).",
+      "check": {
+        "prompt": "If you double the speed of a particle in a cyclotron's magnetic field, what happens to the time for one full circle?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "It stays the same.",
+            "correct": true,
+            "explanation": "T = 2πm/(qB) does not contain v, so the period is independent of speed."
+          },
+          {
+            "id": "opt-b",
+            "text": "It doubles.",
+            "correct": false,
+            "explanation": "The larger circle is covered at higher speed, keeping the time the same."
+          },
+          {
+            "id": "opt-c",
+            "text": "It halves.",
+            "correct": false,
+            "explanation": "The speed cancels out when you substitute r = mv/(qB)."
+          }
+        ]
+      },
+      "deepDive": [
+        "That is a remarkable result. A faster particle travels a larger circle, but the extra distance is exactly matched by its higher speed. So every proton in the same magnetic field takes the same time for one revolution, no matter how fast it is moving. Only the mass m, the charge q and the field B matter.",
+        "The frequency is f = 1/T = qB/(2πm). This is called the cyclotron frequency. It is the same for all particles with the same mass-to-charge ratio in the same field, which is what makes a cyclotron possible."
+      ],
       "workedExample": {
         "title": "Period of a proton in a 0.50 T field",
         "problem": "Find the period of a proton moving in a 0.50 T magnetic field. Use m = 1.67 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C.",
@@ -263,7 +344,34 @@
       "type": "explain",
       "say": "A cyclotron uses the fixed lap time to speed particles up again and again with a small alternating voltage.",
       "title": "The cyclotron",
-      "body": "A cyclotron uses the fixed period on purpose. Two hollow D-shaped metal boxes, called dees, sit inside a uniform magnetic field with a narrow gap between them. A charged particle circles inside a dee at constant speed. Each time it crosses the gap, an alternating voltage gives it extra energy qV. It crosses the gap twice per revolution, so it gains 2qV each turn.\n\nBecause the period T = 2πm/(qB) does not depend on speed, the voltage can alternate at the single fixed frequency f = qB/(2πm) and stay in step as the circle grows. The particle spirals outwards, gaining 2qV per turn. When it reaches the outer edge, it leaves with kinetic energy q²B²R²/(2m), where R is the radius of the dee.\n\nThere are limits. At very high speeds the particle's mass increases, the period drifts, and the fixed frequency falls out of step. A neutron, having no charge, cannot be accelerated this way at all. Modern machines use synchrocyclotrons or synchrotrons to handle these effects.",
+      "body": "A cyclotron uses the fixed period on purpose. Two hollow D-shaped metal boxes, called dees, sit inside a uniform magnetic field with a narrow gap between them. A charged particle circles inside a dee at constant speed. Each time it crosses the gap, an alternating voltage gives it extra energy qV. It crosses the gap twice per revolution, so it gains 2qV each turn.",
+      "check": {
+        "prompt": "How does a cyclotron give a particle energy?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "An alternating voltage kicks it across the gap twice each turn.",
+            "correct": true,
+            "explanation": "Each gap crossing adds qV of energy, so the particle gains 2qV every revolution."
+          },
+          {
+            "id": "opt-b",
+            "text": "A battery is connected directly to the particle.",
+            "correct": false,
+            "explanation": "The particle moves inside the dees; the voltage acts only across the gap."
+          },
+          {
+            "id": "opt-c",
+            "text": "The magnetic field speeds it up by itself.",
+            "correct": false,
+            "explanation": "The magnetic field only bends the path; it does no work."
+          }
+        ]
+      },
+      "deepDive": [
+        "Because the period T = 2πm/(qB) does not depend on speed, the voltage can alternate at the single fixed frequency f = qB/(2πm) and stay in step as the circle grows. The particle spirals outwards, gaining 2qV per turn. When it reaches the outer edge, it leaves with kinetic energy q²B²R²/(2m), where R is the radius of the dee.",
+        "There are limits. At very high speeds the particle's mass increases, the period drifts, and the fixed frequency falls out of step. A neutron, having no charge, cannot be accelerated this way at all. Modern machines use synchrocyclotrons or synchrotrons to handle these effects."
+      ],
       "keyPoints": [
         "The dees and the gap give the particle two energy kicks per turn, 2qV in total.",
         "The fixed period lets one fixed frequency keep the kicks in step as the radius grows.",

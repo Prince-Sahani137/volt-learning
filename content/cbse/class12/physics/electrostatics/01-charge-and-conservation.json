@@ -14,7 +14,34 @@
       "type": "explain",
       "say": "Rub a balloon on your hair and it sticks to a wall. That invisible pull is electric charge.",
       "title": "What is electric charge?",
-      "body": "Rub a balloon on your hair, then hold it against a wall and let go. The balloon stays stuck! Rub a plastic scale on your hair and it picks up tiny bits of paper. Nothing looks different, yet something invisible is pulling or pushing. We call that something electric charge.\n\nCharge comes in two kinds: positive and negative. Two charges of the same kind push each other away (they repel). Two charges of opposite kinds pull each other closer (they attract). That one rule explains all the pushes and pulls in this chapter.\n\nEvery atom has tiny positive parts called protons in its centre and tiny negative parts called electrons around it. In an ordinary object the positives and negatives balance out, so we say it is neutral. An object becomes charged when it gains or loses some electrons. Charge is given the symbol Q and is measured in coulombs (C). One coulomb is a huge amount of charge; a rubbed scale holds only about 10⁻⁸ C.",
+      "body": "Rub a balloon on your hair, then hold it against a wall and let go. The balloon stays stuck! Rub a plastic scale on your hair and it picks up tiny bits of paper. Nothing looks different, yet something invisible is pulling or pushing. We call that something electric charge.",
+      "check": {
+        "prompt": "What happens when two like charges come near each other?",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "They repel each other.",
+            "correct": true,
+            "explanation": "Like charges (both positive or both negative) push each other away."
+          },
+          {
+            "id": "opt-b",
+            "text": "They attract each other.",
+            "correct": false,
+            "explanation": "Attraction happens between opposite charges, not like charges."
+          },
+          {
+            "id": "opt-c",
+            "text": "Nothing happens.",
+            "correct": false,
+            "explanation": "Charges exert an electrostatic force on each other."
+          }
+        ]
+      },
+      "deepDive": [
+        "Charge comes in two kinds: positive and negative. Two charges of the same kind push each other away (they repel). Two charges of opposite kinds pull each other closer (they attract). That one rule explains all the pushes and pulls in this chapter.",
+        "Every atom has tiny positive parts called protons in its centre and tiny negative parts called electrons around it. In an ordinary object the positives and negatives balance out, so we say it is neutral. An object becomes charged when it gains or loses some electrons. Charge is given the symbol Q and is measured in coulombs (C). One coulomb is a huge amount of charge; a rubbed scale holds only about 10⁻⁸ C."
+      ],
       "keyPoints": [
         "Charge is a property of matter that makes objects attract or repel.",
         "There are two kinds, positive and negative; like charges repel, unlike attract.",
@@ -31,7 +58,35 @@
       "type": "explain",
       "say": "Rubbing does not create charge. It moves tiny electrons from one object to another.",
       "title": "Charging by rubbing: electrons move",
-      "body": "Everything is made of atoms. Each atom has a tight centre holding positive protons and tiny negative electrons moving around it. In some materials the electrons are held loosely, so rubbing two different materials together can pull some electrons off one surface and leave them on the other.\n\nThe object that loses electrons is left with more protons than electrons, so it becomes positively charged. The object that gains those extra electrons has more negatives, so it becomes negatively charged by exactly the same amount. For example, rubbing a glass rod with silk moves electrons from the rod to the silk. The glass rod becomes positive and the silk becomes negative.\n\nProtons stay locked in the centre of atoms, so only electrons move during rubbing. Charge was not created; it was only moved from one place to another. That means the total charge of the two objects together stays the same: something we call conservation of charge.",
+      "body": "Everything is made of atoms. Each atom has a tight centre holding positive protons and tiny negative electrons moving around it. In some materials the electrons are held loosely, so rubbing two different materials together can pull some electrons off one surface and leave them on the other.",
+      "check": {
+        "prompt": "A glass rod loses electrons when rubbed with silk. What charge does the rod get?",
+        "hint": "Losing negative electrons leaves positive charge behind.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Positive",
+            "correct": true,
+            "explanation": "Electrons carry negative charge. Losing them leaves the rod with a net positive charge."
+          },
+          {
+            "id": "opt-b",
+            "text": "Negative",
+            "correct": false,
+            "explanation": "A body becomes negative by gaining electrons, not losing them."
+          },
+          {
+            "id": "opt-c",
+            "text": "Neutral",
+            "correct": false,
+            "explanation": "Before rubbing it was neutral; losing electrons makes it positive."
+          }
+        ]
+      },
+      "deepDive": [
+        "The object that loses electrons is left with more protons than electrons, so it becomes positively charged. The object that gains those extra electrons has more negatives, so it becomes negatively charged by exactly the same amount. For example, rubbing a glass rod with silk moves electrons from the rod to the silk. The glass rod becomes positive and the silk becomes negative.",
+        "Protons stay locked in the centre of atoms, so only electrons move during rubbing. Charge was not created; it was only moved from one place to another. That means the total charge of the two objects together stays the same: something we call conservation of charge."
+      ],
       "keyPoints": [
         "Rubbing transfers electrons; it never creates or destroys charge.",
         "Losing electrons leaves a body positive; gaining electrons makes it negative.",
@@ -101,7 +156,35 @@
       "type": "explain",
       "say": "Charge comes in tiny whole packets, like money comes in coins. The smallest packet is e.",
       "title": "Charge is quantised: Q = ne",
-      "body": "Careful experiments show that charge can never be divided into any smaller amount than a single electron or proton. The size of one such packet is called the elementary charge, written e. It is e = 1.6 × 10⁻¹⁹ C. An electron carries −e and a proton carries +e.\n\nSo the charge on any object is always a whole-number multiple of e: Q = ne. Here n is a whole number (an integer) and it tells us how many electrons were added or removed. The sign of Q tells which happened: adding electrons makes Q negative, removing them leaves Q positive. A body can have −2e or +3e, but never +1.5e, because you cannot have half an electron transferred.\n\nThe packet e is extremely tiny. An everyday charged object holding 1 µC has about 10¹³ extra electrons, so charge looks continuous to us. To find the number of electrons, divide the size of the charge by e.",
+      "body": "Careful experiments show that charge can never be divided into any smaller amount than a single electron or proton. The size of one such packet is called the elementary charge, written e. It is e = 1.6 × 10⁻¹⁹ C. An electron carries −e and a proton carries +e.",
+      "check": {
+        "prompt": "Which charge is possible on an object?",
+        "hint": "Charge must be a whole-number multiple of e = 1.6 × 10⁻¹⁹ C.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "3.2 × 10⁻¹⁹ C",
+            "correct": true,
+            "explanation": "That is exactly 2e, a whole multiple of the elementary charge."
+          },
+          {
+            "id": "opt-b",
+            "text": "0.5 × 10⁻¹⁹ C",
+            "correct": false,
+            "explanation": "That is less than one e, so it is not a whole multiple."
+          },
+          {
+            "id": "opt-c",
+            "text": "2.4 × 10⁻¹⁹ C",
+            "correct": false,
+            "explanation": "2.4/1.6 = 1.5, not a whole number, so it cannot be a net charge."
+          }
+        ]
+      },
+      "deepDive": [
+        "So the charge on any object is always a whole-number multiple of e: Q = ne. Here n is a whole number (an integer) and it tells us how many electrons were added or removed. The sign of Q tells which happened: adding electrons makes Q negative, removing them leaves Q positive. A body can have −2e or +3e, but never +1.5e, because you cannot have half an electron transferred.",
+        "The packet e is extremely tiny. An everyday charged object holding 1 µC has about 10¹³ extra electrons, so charge looks continuous to us. To find the number of electrons, divide the size of the charge by e."
+      ],
       "keyPoints": [
         "Q = ne, with e = 1.6 × 10⁻¹⁹ C and n a whole number.",
         "Only whole multiples of e are possible — charge is quantised.",
@@ -175,7 +258,35 @@
       "type": "explain",
       "say": "Charge is never created or destroyed, only moved around. When identical metal spheres touch, they share charge equally.",
       "title": "Conservation and sharing",
-      "body": "If you take a closed box of charged objects and add up all the charges with their signs, the total never changes. Charges can move from one body to another or rearrange inside a conductor, but the total stays the same. This is the law of conservation of charge.\n\nWhen two identical metal spheres touch, charge flows from one to the other until both have the same potential. Because the spheres are identical, that means they end up with equal charge: each gets (Q₁ + Q₂)/2. Signs matter. If a +6 µC sphere touches a −2 µC sphere, the total is +4 µC, so each ends with +2 µC.\n\nEarthing a conductor means connecting it by a wire to the ground (the Earth), which is huge and can give or take electrons without changing its own potential noticeably. The conductor then ends up with zero net charge, as the extra charge runs away to the ground.",
+      "body": "If you take a closed box of charged objects and add up all the charges with their signs, the total never changes. Charges can move from one body to another or rearrange inside a conductor, but the total stays the same. This is the law of conservation of charge.",
+      "check": {
+        "prompt": "Two identical metal spheres carry +8 µC and −2 µC. They touch and separate. What charge is on each?",
+        "hint": "Add the charges with signs, then split the total equally.",
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "+3 µC",
+            "correct": true,
+            "explanation": "Total = +8 + (−2) = +6 µC. Identical spheres share it equally, so each gets +3 µC."
+          },
+          {
+            "id": "opt-b",
+            "text": "+5 µC",
+            "correct": false,
+            "explanation": "That subtracts without adding the signs correctly; total is +6 µC, shared equally."
+          },
+          {
+            "id": "opt-c",
+            "text": "+4 µC and −1 µC",
+            "correct": false,
+            "explanation": "Identical spheres end with equal charges, not different ones."
+          }
+        ]
+      },
+      "deepDive": [
+        "When two identical metal spheres touch, charge flows from one to the other until both have the same potential. Because the spheres are identical, that means they end up with equal charge: each gets (Q₁ + Q₂)/2. Signs matter. If a +6 µC sphere touches a −2 µC sphere, the total is +4 µC, so each ends with +2 µC.",
+        "Earthing a conductor means connecting it by a wire to the ground (the Earth), which is huge and can give or take electrons without changing its own potential noticeably. The conductor then ends up with zero net charge, as the extra charge runs away to the ground."
+      ],
       "keyPoints": [
         "Total charge of an isolated system stays constant; add charges with their signs.",
         "Identical conductors in contact share the total equally: each gets (Q₁ + Q₂)/2.",

@@ -18,6 +18,29 @@
     "kind": "emWave",
     "caption": "Electric and magnetic fields oscillate in step at right angles to each other, travelling at the speed of light."
   },
+  "check": {
+    "prompt": "What is the speed of all electromagnetic waves in vacuum?",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "3 × 10⁸ m/s",
+        "correct": true,
+        "explanation": "Every electromagnetic wave travels at c = 3 × 10⁸ m/s in vacuum."
+      },
+      {
+        "id": "opt-b",
+        "text": "340 m/s",
+        "correct": false,
+        "explanation": "That is roughly the speed of sound in air, not light."
+      },
+      {
+        "id": "opt-c",
+        "text": "It depends on the wavelength.",
+        "correct": false,
+        "explanation": "In vacuum all electromagnetic waves have the same speed; wavelength and frequency trade off."
+      }
+    ]
+  },
   "concepts": [
     {
       "id": "em-wave",
