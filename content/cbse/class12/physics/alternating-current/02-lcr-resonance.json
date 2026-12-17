@@ -50,7 +50,7 @@
         "tan φ = (X_L − X_C)/R; positive φ means voltage leads current."
       ],
       "animation": {
-        "kind": "lcrResonance",
+        "kind": "phasor",
         "caption": "XL and XC point opposite ways on the phasor diagram, leaving only R and Z."
       },
       "formula": {
@@ -269,7 +269,7 @@
         "Q = ω0L/R = f0/Δf; higher Q means a sharper, narrower resonance."
       ],
       "animation": {
-        "kind": "lcrResonance",
+        "kind": "phasor",
         "caption": "A sharp resonance peak means high Q and a power factor near 1 only at f₀."
       },
       "formula": {

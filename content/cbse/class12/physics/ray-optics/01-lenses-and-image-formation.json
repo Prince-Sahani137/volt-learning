@@ -101,7 +101,7 @@
         "m = v/u: negative m means inverted, positive m means upright."
       ],
       "animation": {
-        "kind": "lensRays",
+        "kind": "lensImage",
         "caption": "The thin-lens formula 1/v − 1/u = 1/f links object and image distances."
       },
       "formula": {
@@ -163,7 +163,7 @@
         "Two rays are enough to locate the image; use the third as a check."
       ],
       "animation": {
-        "kind": "lensRays",
+        "kind": "lensImage",
         "caption": "Draw two standard rays: parallel through focus, and through the centre undeviated."
       },
       "analogy": "Think of tracing routes on a map. Each standard ray follows a simple rule, and the image is where the routes cross. You only need two routes to find the meeting point."

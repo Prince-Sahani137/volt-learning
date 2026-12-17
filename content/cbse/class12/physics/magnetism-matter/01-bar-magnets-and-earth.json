@@ -122,7 +122,7 @@
         "The formulas hold only for a short magnet with r much larger than its length."
       ],
       "animation": {
-        "kind": "magneticField",
+        "kind": "dipoleField",
         "caption": "A bar magnet's field falls with 1/r³ far away, like an electric dipole."
       },
       "formula": {
@@ -257,7 +257,7 @@
         "δ = 0° at the magnetic equator and δ = 90° at the magnetic poles."
       ],
       "animation": {
-        "kind": "magneticField",
+        "kind": "dipoleField",
         "caption": "Compass needles line up with Earth's field, pointing roughly north."
       },
       "formula": {

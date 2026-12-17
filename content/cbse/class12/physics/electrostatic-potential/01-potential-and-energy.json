@@ -72,7 +72,7 @@
         "answer": "V = 9.0 × 10³ V"
       },
       "animation": {
-        "kind": "fieldLines",
+        "kind": "equipotential",
         "caption": "Potential falls with distance like 1/r; field lines point downhill in potential."
       },
       "formula": {
@@ -173,7 +173,7 @@
         "Zero potential does not imply zero electric field."
       ],
       "animation": {
-        "kind": "potentialHill",
+        "kind": "equipotential",
         "caption": "Potentials are scalars: just add the numbers with their signs."
       },
       "formula": {

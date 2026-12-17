@@ -16,7 +16,7 @@
       "title": "What is electric current?",
       "body": "Rub a balloon on your hair and it sticks to the wall. Something inside the balloon and the wall is pulling on the other. We call this electric charge, but you do not need that big word yet to understand this lesson.\n\nInside a metal wire there are tiny particles called electrons. They are already there all the time, jiggling about in every direction. A battery does not create them. It gives them a gentle push in one direction. That slow, orderly drift of charge is what we call electric current.\n\nCurrent tells us how much charge flows past a point every second. More charge per second means a bigger current. We measure current in amperes, written A. An ammeter is the meter that measures current, and it is placed in the wire so the same current passes through it.",
       "animation": {
-        "kind": "circuitFlow",
+        "kind": "driftVelocity",
         "caption": "Charges already in the wire drift around the loop when a cell pushes them."
       },
       "formula": {
@@ -66,7 +66,7 @@
       "title": "Voltage: the push that moves charge",
       "body": "Water does not flow up a hill by itself. A pump lifts it up to a high place so it can run back down and do work. In a circuit, a cell or battery is that pump. It takes charge from the low-energy side and lifts it to the high-energy side.\n\nThe extra energy the cell gives to each bit of charge is called the potential difference, or simply voltage. A 6 V battery gives 6 joules of energy to every coulomb of charge it pushes around the circuit. That is why voltage is measured in volts (V) and one volt means one joule per coulomb.\n\nVoltage is always measured between two points, because it compares how much energy charge has at one point with how much it has at the other. A voltmeter measures this difference, so we connect it across the component (in parallel), not in the wire.",
       "animation": {
-        "kind": "circuitFlow",
+        "kind": "batteryPump",
         "caption": "The cell gives energy per coulomb, maintaining a potential difference around the loop."
       },
       "formula": {
@@ -247,7 +247,7 @@
       "title": "What sets the resistance of a wire?",
       "body": "As charge drifts through a wire it bumps into atoms along the way. A longer wire gives it more bumps, so resistance grows with length L. A thicker wire gives charge more room to pass through, so resistance gets smaller as the cross-sectional area A grows.\n\nCombining these two effects gives R = ρL/A. The Greek letter ρ (called rho) is the resistivity. It is a property of the material itself, not of the wire's shape. Copper has a tiny resistivity, which is why copper is used for wires. Rubber has a huge resistivity, so it is wrapped around wires to stop current escaping. Resistivity is measured in ohm-metres (Ω m).\n\nTemperature also changes resistance. In metals, heating makes the atoms jiggle more so they get in the way, and resistance rises. In semiconductors such as silicon, heating frees more charge carriers, so resistance falls.",
       "animation": {
-        "kind": "circuitFlow",
+        "kind": "resistanceWire",
         "caption": "A longer or thinner wire has more resistance, so less current flows at the same voltage."
       },
       "formula": {
@@ -330,7 +330,7 @@
       "title": "Electrical power and heating",
       "body": "When charge moves from a high voltage to a low voltage, it gives up energy. In a resistor that energy turns into heat; in a bulb some of it becomes light. Power tells us how much energy is changed every second. It is measured in watts (W), and one watt means one joule each second.\n\nIf a component has voltage V across it and current I through it, its power is P = VI. Using Ohm's law V = IR, we can also write P = I²R when we know current and resistance. Or using I = V/R, we get P = V²/R when we know voltage and resistance. All three come from the same two facts: P = VI and V = IR.\n\nIn a series circuit the same current flows through every part, so the largest resistance gets hottest because P = I²R. In a parallel circuit the same voltage is across every branch, so the smallest resistance gets the most power because P = V²/R. Electric bills use kilowatt-hours (kWh): 1 kWh = 3.6 × 10⁶ J.",
       "animation": {
-        "kind": "circuitFlow",
+        "kind": "powerBulb",
         "caption": "Moving charges lose energy in a resistor; that energy appears as heat and light."
       },
       "formula": {

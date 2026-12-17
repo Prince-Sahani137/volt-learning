@@ -222,7 +222,7 @@
         "Current lags voltage in an inductor and leads it in a capacitor by 90 degrees."
       ],
       "animation": {
-        "kind": "acWave",
+        "kind": "phasor",
         "caption": "Inductors and capacitors oppose AC differently as the frequency changes."
       },
       "formula": {

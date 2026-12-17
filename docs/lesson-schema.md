@@ -226,14 +226,13 @@ Planned widget kinds (`fieldLineExplorer`, `tapDiagram`) will be added to the un
 
 ## Explanatory animations
 
-Each `explain` screen includes an `animation` rendered above the body as an inline SVG loop. Motion is CSS-driven and stops under `prefers-reduced-motion`. The 18 kinds are:
+Each `explain` screen includes an `animation` rendered above the body as a live SVG scene on a dark stage. Motion is driven by `requestAnimationFrame` from the current time, so it stays smooth and can be paused, replayed, scrubbed and slowed (0.5×–2×). Scenes pause offscreen and start paused under `prefers-reduced-motion`. Short narrated beats appear below the scene and change in sync with the motion. The 31 kinds are:
 
-- Electricity and circuits: `circuitFlow`, `parallelFlow`, `acWave`, `lcrResonance`, `capacitorCharge`
-- Electrostatics: `coulombForce`, `fieldLines`, `fluxSurface`, `potentialHill`
-- Magnetism and induction: `magneticField`, `magneticDomains`, `chargeDeflect`, `magnetCoil`
-- Waves and optics: `emWave`, `spectrumBands`, `lensRays`, `doubleSlit`, `polariserFilter`
+- Electricity and circuits: `circuitFlow`, `parallelFlow`, `driftVelocity`, `batteryPump`, `resistanceWire`, `powerBulb`, `acWave`, `phasor`, `lcrResonance`, `capacitorCharge`
+- Electrostatics and magnetism: `coulombForce`, `fieldLines`, `fluxSurface`, `potentialHill`, `equipotential`, `magneticField`, `dipoleField`, `magneticDomains`, `hysteresisLoop`, `chargeDeflect`, `cyclotronSpiral`, `magnetCoil`
+- Waves and optics: `emWave`, `spectrumBands`, `lensRays`, `lensImage`, `doubleSlit`, `rippleTank`, `singleSlit`, `polarisedWave`, `polariserFilter`
 
-Animations are illustrative concept pictures, not interactive labs; widgets remain the place for exploration and practice.
+Animations are narrated concept pictures, not interactive labs; widgets remain the place for exploration and practice. New kinds are additive to schema v1.
 
 ## Authoring conventions
 

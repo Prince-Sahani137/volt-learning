@@ -270,7 +270,7 @@
         "Maximum energy q²B²R²/(2m) is set by the dee radius and field, not by the voltage."
       ],
       "animation": {
-        "kind": "chargeDeflect",
+        "kind": "cyclotronSpiral",
         "caption": "A cyclotron uses a magnetic field to bend the path and a changing voltage to speed it up each turn."
       },
       "formula": {

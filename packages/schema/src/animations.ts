@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Explanatory animations shown on `explain` screens alongside the text.
- * Each kind has a fixed, looped SVG animation and an optional caption.
+ * Each kind is a smooth, live SVG animation with an optional caption.
  */
 function animation<K extends string>(kind: K) {
   return z.strictObject({
@@ -30,6 +30,19 @@ export const ANIMATION_KINDS = [
   "lensRays",
   "doubleSlit",
   "polariserFilter",
+  "driftVelocity",
+  "batteryPump",
+  "resistanceWire",
+  "powerBulb",
+  "phasor",
+  "equipotential",
+  "dipoleField",
+  "hysteresisLoop",
+  "cyclotronSpiral",
+  "lensImage",
+  "rippleTank",
+  "singleSlit",
+  "polarisedWave",
 ] as const;
 
 export const AnimationSchema = z.discriminatedUnion("kind", [
@@ -51,6 +64,19 @@ export const AnimationSchema = z.discriminatedUnion("kind", [
   animation("lensRays"),
   animation("doubleSlit"),
   animation("polariserFilter"),
+  animation("driftVelocity"),
+  animation("batteryPump"),
+  animation("resistanceWire"),
+  animation("powerBulb"),
+  animation("phasor"),
+  animation("equipotential"),
+  animation("dipoleField"),
+  animation("hysteresisLoop"),
+  animation("cyclotronSpiral"),
+  animation("lensImage"),
+  animation("rippleTank"),
+  animation("singleSlit"),
+  animation("polarisedWave"),
 ]);
 
 export type Animation = z.infer<typeof AnimationSchema>;

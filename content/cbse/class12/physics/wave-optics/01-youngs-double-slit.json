@@ -38,7 +38,7 @@
         "Coherent sources have the same frequency and a fixed phase difference; monochromatic means one wavelength."
       ],
       "animation": {
-        "kind": "doubleSlit",
+        "kind": "rippleTank",
         "caption": "Bright fringes appear where the path difference is nλ; dark where it is (n+½)λ."
       },
       "formula": {

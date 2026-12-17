@@ -165,7 +165,8 @@ describe("animation schema", () => {
 
   it("covers every animation kind with a registered component", async () => {
     const { ANIMATION_KINDS } = await import("../src/animations");
-    expect(ANIMATION_KINDS.length).toBe(18);
+    expect(ANIMATION_KINDS.length).toBe(31);
+    expect(new Set(ANIMATION_KINDS).size).toBe(ANIMATION_KINDS.length);
   });
 });
 

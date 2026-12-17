@@ -2,54 +2,89 @@ import type { Animation, AnimationKind } from "@volt/schema";
 import type { ComponentType } from "react";
 import {
   AcWave,
+  BatteryPump,
   CapacitorCharge,
-  ChargeDeflect,
   CircuitFlow,
+  DriftVelocity,
+  LcrResonance,
+  ParallelFlow,
+  Phasor,
+  PowerBulb,
+  ResistanceWire,
+} from "./CircuitAnims";
+import {
+  ChargeDeflect,
   CoulombForce,
+  CyclotronSpiral,
+  DipoleField,
+  Equipotential,
   FieldLines,
   FluxSurface,
-  LcrResonance,
+  HysteresisLoop,
   MagnetCoil,
   MagneticDomains,
   MagneticField,
-  ParallelFlow,
   PotentialHill,
-} from "./ElectricityAnims";
-import { DoubleSlit, EmWave, LensRays, PolariserFilter, SpectrumBands } from "./WaveAnims";
+} from "./FieldAnims";
+import {
+  DoubleSlit,
+  EmWave,
+  LensImage,
+  LensRays,
+  PolarisedWave,
+  PolariserFilter,
+  RippleTank,
+  SingleSlit,
+  SpectrumBands,
+} from "./WaveOpticsAnims";
 
 const ANIMATIONS: Record<AnimationKind, ComponentType> = {
   circuitFlow: CircuitFlow,
   parallelFlow: ParallelFlow,
+  driftVelocity: DriftVelocity,
+  batteryPump: BatteryPump,
+  resistanceWire: ResistanceWire,
+  powerBulb: PowerBulb,
   coulombForce: CoulombForce,
   fieldLines: FieldLines,
   fluxSurface: FluxSurface,
   potentialHill: PotentialHill,
+  equipotential: Equipotential,
   capacitorCharge: CapacitorCharge,
   magneticField: MagneticField,
+  dipoleField: DipoleField,
   magneticDomains: MagneticDomains,
+  hysteresisLoop: HysteresisLoop,
   chargeDeflect: ChargeDeflect,
+  cyclotronSpiral: CyclotronSpiral,
   magnetCoil: MagnetCoil,
   acWave: AcWave,
+  phasor: Phasor,
   lcrResonance: LcrResonance,
   emWave: EmWave,
   spectrumBands: SpectrumBands,
   lensRays: LensRays,
+  lensImage: LensImage,
   doubleSlit: DoubleSlit,
+  rippleTank: RippleTank,
+  singleSlit: SingleSlit,
+  polarisedWave: PolarisedWave,
   polariserFilter: PolariserFilter,
 };
 
 /**
- * Renders an explanatory SVG animation alongside an `explain` screen's text.
- * Motion stops automatically when the user prefers reduced motion.
+ * Renders a smooth, live SVG explanation on a dark cinematic stage.
+ * Motion is driven by requestAnimationFrame; it pauses offscreen and starts
+ * paused for visitors who prefer reduced motion.
  */
 export function AnimationFigure({ animation }: { animation: Animation }) {
   const Component = ANIMATIONS[animation.kind];
   return (
     <figure
       data-animation={animation.kind}
-      className="mb-4 overflow-hidden rounded-2xl border-2 border-ink/10 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-ink-soft sm:p-4"
+      className="mb-4 overflow-hidden rounded-2xl border-2 border-ink/10 bg-white p-2.5 shadow-sm dark:border-white/10 dark:bg-ink-soft sm:p-4"
     >
-      <div className="mx-auto max-w-md">
+      <div className="mx-auto max-w-2xl">
         <Component />
       </div>
       {animation.caption ? (

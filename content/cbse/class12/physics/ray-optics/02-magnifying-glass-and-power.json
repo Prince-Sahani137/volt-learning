@@ -21,7 +21,7 @@
         "A clear magnified view needs the object inside the focal length."
       ],
       "animation": {
-        "kind": "lensRays",
+        "kind": "lensImage",
         "caption": "A convex lens held close to an object produces an enlarged virtual image."
       },
       "analogy": "Think of a water slide that curves and gathers all the children into one splash pool. A converging lens does the same to light rays: it curves them all towards a single meeting point."
@@ -38,7 +38,7 @@
         "At F the rays emerge parallel and the image is at infinity."
       ],
       "animation": {
-        "kind": "lensRays",
+        "kind": "lensImage",
         "caption": "When the object is inside the focus, rays diverge and the image forms behind the object."
       },
       "analogy": "Think of your face in a bathroom mirror. You see a face behind the glass, but there is nobody standing there. A virtual image is the same kind of trick: your eye follows the light backwards to a place where no light really goes."
@@ -100,7 +100,7 @@
         "Inside F the image is virtual and magnified; at F it moves to infinity."
       ],
       "animation": {
-        "kind": "lensRays",
+        "kind": "lensImage",
         "caption": "The same lens formula works; the negative image distance marks a virtual image."
       },
       "formula": {
@@ -162,7 +162,7 @@
         "Practical viewing places the object just inside F, often with the image at the near point."
       ],
       "animation": {
-        "kind": "lensRays",
+        "kind": "lensImage",
         "caption": "Magnification m = v/u grows as the object moves close to the focal point."
       },
       "formula": {

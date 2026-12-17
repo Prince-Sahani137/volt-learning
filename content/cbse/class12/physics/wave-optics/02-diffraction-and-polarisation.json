@@ -21,7 +21,7 @@
         "A single slit gives a wide central maximum with weaker bands on each side."
       ],
       "animation": {
-        "kind": "doubleSlit",
+        "kind": "singleSlit",
         "caption": "Light bends around narrow edges and spreads into the shadow."
       },
       "analogy": "Think of sea waves hitting a gap in a harbour wall. On the far side the waves fan out in a wide arc instead of marching straight on. Light waves spread through a narrow slit in the same way."
@@ -50,7 +50,7 @@
         "Narrower slit a or longer wavelength λ gives a wider pattern."
       ],
       "animation": {
-        "kind": "doubleSlit",
+        "kind": "singleSlit",
         "caption": "Minima occur where a sin θ = mλ, with m a non-zero integer."
       },
       "formula": {
@@ -127,7 +127,7 @@
         "Diffraction comes from one wavefront; interference compares separate sources."
       ],
       "animation": {
-        "kind": "doubleSlit",
+        "kind": "singleSlit",
         "caption": "Diffraction limits detail in cameras and explains coloured rings around lights."
       },
       "analogy": "Think of looking through a tiny keyhole versus a wide open window. Through the keyhole the view is blurry and spread out; through the window it is sharp. A wider lens opening does the same for light: less spreading and finer detail."
@@ -211,7 +211,7 @@
         "Unpolarised light loses half its intensity at the first polariser; the output is plane-polarised."
       ],
       "animation": {
-        "kind": "polariserFilter",
+        "kind": "polarisedWave",
         "caption": "Polarisation means the electric field vibrates in one direction only."
       },
       "analogy": "Think of a rope threaded through a picket fence. Shake it up and down and the wave cannot pass through the horizontal gaps. Shake it sideways and it slides through. A polariser is a fence for the direction light wiggles."

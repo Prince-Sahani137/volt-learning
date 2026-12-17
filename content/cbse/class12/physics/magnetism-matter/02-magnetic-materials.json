@@ -291,7 +291,7 @@
         "Soft magnets (narrow loop) suit transformer cores; hard magnets (wide loop) suit permanent magnets."
       ],
       "animation": {
-        "kind": "magneticDomains",
+        "kind": "hysteresisLoop",
         "caption": "A ferromagnet keeps some alignment after the field is removed: that is hysteresis."
       },
       "analogy": "Think of a rubber band. Stretch it and let go: it returns to its original length, but not along exactly the same path, and some energy is lost as heat. A ferromagnet's magnetisation lags behind the field in a similar way."
