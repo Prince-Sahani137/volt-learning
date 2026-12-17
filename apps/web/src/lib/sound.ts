@@ -110,6 +110,52 @@ export function speak(text: string): void {
   }
 }
 
+function splitForSpeech(text: string): string[] {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return [];
+  const sentences = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [clean];
+  const chunks: string[] = [];
+  let current = "";
+  for (const sentence of sentences) {
+    const piece = sentence.trim();
+    if (!piece) continue;
+    if (current && (current + " " + piece).length > 220) {
+      chunks.push(current);
+      current = piece;
+    } else {
+      current = current ? `${current} ${piece}` : piece;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+/**
+ * Reads several long paragraphs aloud without cutting them off, splitting long
+ * text into sentence-sized utterances so mobile browsers keep speaking.
+ */
+export function speakLong(paragraphs: string[]): void {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  if (!voiceOn()) return;
+  const chunks = paragraphs.flatMap(splitForSpeech);
+  if (chunks.length === 0) return;
+  try {
+    window.speechSynthesis.cancel();
+    const voice = pickVoice();
+    chunks.forEach((chunk) => {
+      const utterance = new SpeechSynthesisUtterance(chunk);
+      utterance.lang = "en-IN";
+      utterance.rate = 0.98;
+      utterance.pitch = 1.05;
+      utterance.volume = 0.9;
+      if (voice) utterance.voice = voice;
+      window.speechSynthesis.speak(utterance);
+    });
+  } catch {
+    // Voice is optional; ignore unsupported browsers.
+  }
+}
+
 export function stopSpeaking(): void {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   try {

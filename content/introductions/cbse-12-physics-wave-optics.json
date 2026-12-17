@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-wave-optics",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "wave-optics",
+  "title": "Introduction to Wave Optics",
+  "tagline": "When light shows it is a wave: interference, diffraction and polarisation.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "Ray optics treats light as straight rays, and that works for lenses and mirrors. But sometimes light behaves clearly like a wave: pass it through two tiny slits and bright and dark stripes appear on the screen. This is interference — two waves arriving in step add to make bright fringes, and waves arriving out of step cancel to make dark fringes.",
+    "For waves, two numbers matter: wavelength λ, the distance between crests, measured in metres (m), and frequency f, the number of waves passing each second, in hertz (Hz). They are linked to wave speed c by c = fλ. In Young's double slit, the fringe spacing is β = λD/d, where D is the distance to the screen and d is the slit separation.",
+    "Waves also bend around edges, called diffraction: a single slit makes a wide central bright band with dark gaps where a sin θ = nλ. Light also has a special transverse property: its electric field can vibrate in one direction only, called polarisation. Crossed polarisers block it, and the transmitted brightness follows Malus's law, I = I₀ cos²θ.",
+    "Have you noticed the rainbow colours on a soap bubble or on a thin oil film floating on a puddle? Light reflecting from the top and bottom surfaces of the film arrives slightly out of step, and some colours cancel while others add up. That's interference happening on your soap bubble. Polarisation shows up too: look at a bright laptop screen through a pair of sunglasses and turn your head — the screen can go dark, because the sunglasses' polariser blocks the light's vibration in that direction. Diffraction is why you can hear sound around a corner but cannot see around it: sound waves have long wavelengths, while light waves are hundreds of times smaller. In this chapter you'll see how light's wave nature explains each of these everyday wonders."
+  ],
+  "animation": {
+    "kind": "rippleTank",
+    "caption": "Two sources send out ripples that overlap: in-step crests make bright lines, out-of-step ones cancel."
+  },
+  "concepts": [
+    {
+      "id": "interference",
+      "title": "Interference of waves",
+      "body": "When two coherent waves meet, they add in step (bright) or cancel out of step (dark). Bright fringes appear where the path difference Δ = nλ.",
+      "unit": "path difference in metres (m)",
+      "formula": "Δ = n λ"
+    },
+    {
+      "id": "double-slit",
+      "title": "Young's double slit",
+      "body": "Two narrow slits produce equally spaced bright and dark fringes. Fringe width β = λD/d, where D is slit-to-screen distance and d is slit spacing.",
+      "unit": "metre (m)",
+      "formula": "β = λ D / d"
+    },
+    {
+      "id": "diffraction",
+      "title": "Diffraction at a single slit",
+      "body": "Diffraction is the bending and spreading of waves around an edge or slit. For a single slit, dark bands occur where a sin θ = nλ.",
+      "formula": "a sin θ = n λ"
+    },
+    {
+      "id": "wavelength-frequency",
+      "title": "Wavelength and frequency",
+      "body": "Wavelength λ is the distance between crests; frequency f is the number of waves per second. Light obeys c = fλ.",
+      "unit": "metres (m) and hertz (Hz)",
+      "formula": "c = f λ"
+    },
+    {
+      "id": "polarisation",
+      "title": "Polarisation of light",
+      "body": "Transverse waves such as light can vibrate in a single plane. A polariser lets only one direction through; crossed polarisers block the light."
+    },
+    {
+      "id": "malus-law",
+      "title": "Malus's law",
+      "body": "When polarised light of intensity I₀ passes through an analyser at angle θ, the transmitted intensity is I = I₀ cos²θ.",
+      "formula": "I = I₀ cos² θ"
+    }
+  ],
+  "terms": [
+    {
+      "term": "interference",
+      "meaning": "addition of two waves to give bright and dark fringes"
+    },
+    {
+      "term": "fringe width",
+      "meaning": "spacing between two consecutive bright fringes",
+      "unit": "metre (m)"
+    },
+    {
+      "term": "diffraction",
+      "meaning": "spreading of waves around the edges of a slit or obstacle"
+    },
+    {
+      "term": "polarisation",
+      "meaning": "restriction of a transverse wave's vibration to one plane"
+    },
+    {
+      "term": "analyser",
+      "meaning": "second polariser that checks or changes the polarisation of light"
+    },
+    {
+      "term": "coherence",
+      "meaning": "waves having a constant phase difference"
+    },
+    {
+      "term": "wavelength",
+      "meaning": "distance between two consecutive crests",
+      "unit": "metre (m)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 10: Wave Optics",
+      "url": "https://ncert.nic.in/textbook/pdf/leph110.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

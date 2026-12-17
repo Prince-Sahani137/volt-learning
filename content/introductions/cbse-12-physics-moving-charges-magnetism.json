@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-moving-charges-magnetism",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "moving-charges-magnetism",
+  "title": "Introduction to Moving Charges and Magnetism",
+  "tagline": "A moving charge feels a sideways magnetic push — and that one fact builds motors and cyclotrons.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "A magnet at rest does not push a still charge. But the moment a charge moves through a magnetic field, it feels a force. That force is special: its size is F = qvB sin θ, where q is charge in coulombs, v is speed in metres per second, B is the magnetic field in tesla (T), and θ is the angle between the velocity and the field.",
+    "Even more special is the direction. The magnetic force is always perpendicular to both the velocity and the field — use the right-hand rule to find which way it points. Because the force is at right angles to the motion, it never changes the speed and does no work. It only bends the path. For a charge moving across a uniform field, the result is a perfect circle with radius r = mv/qB.",
+    "This one idea explains a lot: a current-carrying wire is pushed in a magnetic field, which is how electric motors turn; charges spiral in a cyclotron to reach high energies for medicine; and parallel currents attract or repel. In this chapter you'll also meet the ampere, the unit of current, and the tesla, the unit of magnetic field.",
+    "Wait a second — why does a magnetic force point sideways? Imagine rolling a ball straight across a moving walkway. The walkway doesn't speed the ball up or slow it down; it nudges it sideways. A magnetic field does something similar to a moving charge: it pushes from the side, so the charge bends into a curve without changing its speed. That's why a magnetic force can never make a resting charge start moving, and why it never changes a particle's kinetic energy. In the lab you can see this with an electron beam in a glass tube: bring a magnet near and the beam bends. In real life the same rule spins electric motors, steers beams in old TVs, and bends protons around the giant ring at CERN and inside a cyclotron at a hospital."
+  ],
+  "animation": {
+    "kind": "chargeDeflect",
+    "caption": "A moving positive charge in a magnetic field is pushed sideways into a circle of radius r = mv/qB."
+  },
+  "concepts": [
+    {
+      "id": "magnetic-force",
+      "title": "The magnetic force on a moving charge",
+      "body": "A moving charge in a magnetic field feels a sideways force F = qvB sin θ. It is zero if the charge is still or moves along the field.",
+      "unit": "newton (N)",
+      "formula": "F = q v B sin θ"
+    },
+    {
+      "id": "right-hand-rule",
+      "title": "Finding the direction: the right-hand rule",
+      "body": "Point your fingers along velocity v, curl them towards field B, and your thumb gives the force on a positive charge. For a negative charge, reverse the direction."
+    },
+    {
+      "id": "no-work",
+      "title": "Magnetic force does no work",
+      "body": "The magnetic force is always perpendicular to velocity, so it changes direction but not speed. The kinetic energy of the moving charge stays constant."
+    },
+    {
+      "id": "circular-motion",
+      "title": "Circular motion in a magnetic field",
+      "body": "A charge moving across a uniform field curls into a circle of radius r = mv/qB. The time for one full circle is T = 2πm/qB.",
+      "unit": "radius in metres (m)",
+      "formula": "r = m v / (q B)"
+    },
+    {
+      "id": "the-tesla",
+      "title": "The tesla: unit of magnetic field",
+      "body": "Magnetic field strength B is measured in tesla (T). One tesla is a strong field: it exerts a force of one newton on one metre of wire carrying one ampere.",
+      "unit": "tesla (T)"
+    },
+    {
+      "id": "cyclotron",
+      "title": "The cyclotron",
+      "body": "A cyclotron uses a magnetic field to bend a particle into circles and an oscillating voltage to kick it across a gap, speeding it up every half turn."
+    }
+  ],
+  "terms": [
+    {
+      "term": "magnetic field",
+      "meaning": "region where a moving charge or magnet feels a force",
+      "unit": "tesla (T)"
+    },
+    {
+      "term": "tesla",
+      "meaning": "SI unit of magnetic field",
+      "unit": "1 T = 1 N/(A·m)"
+    },
+    {
+      "term": "magnetic force",
+      "meaning": "sideways push on a moving charge in a magnetic field",
+      "unit": "newton (N)"
+    },
+    {
+      "term": "right-hand rule",
+      "meaning": "rule that gives the direction of the magnetic force"
+    },
+    {
+      "term": "cyclotron",
+      "meaning": "particle accelerator using a magnetic field and oscillating voltage"
+    },
+    {
+      "term": "velocity",
+      "meaning": "speed with direction",
+      "unit": "metre per second (m/s)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 4: Moving Charges and Magnetism",
+      "url": "https://ncert.nic.in/textbook/pdf/leph104.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

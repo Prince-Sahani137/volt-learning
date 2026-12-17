@@ -43,6 +43,7 @@ export const ANIMATION_KINDS = [
   "rippleTank",
   "singleSlit",
   "polarisedWave",
+  "chargeBasics",
 ] as const;
 
 export const AnimationSchema = z.discriminatedUnion("kind", [
@@ -77,6 +78,7 @@ export const AnimationSchema = z.discriminatedUnion("kind", [
   animation("rippleTank"),
   animation("singleSlit"),
   animation("polarisedWave"),
+  animation("chargeBasics"),
 ]);
 
 export type Animation = z.infer<typeof AnimationSchema>;

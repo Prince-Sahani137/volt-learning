@@ -37,6 +37,7 @@ import {
   SingleSlit,
   SpectrumBands,
 } from "./WaveOpticsAnims";
+import { ChargeBasics } from "./IntroAnims";
 
 const ANIMATIONS: Record<AnimationKind, ComponentType> = {
   circuitFlow: CircuitFlow,
@@ -70,6 +71,7 @@ const ANIMATIONS: Record<AnimationKind, ComponentType> = {
   singleSlit: SingleSlit,
   polarisedWave: PolarisedWave,
   polariserFilter: PolariserFilter,
+  chargeBasics: ChargeBasics,
 };
 
 /**

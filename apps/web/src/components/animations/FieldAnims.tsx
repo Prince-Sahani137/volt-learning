@@ -22,15 +22,18 @@ import {
 /* ------------------------------------------------------------------ */
 
 export function CoulombForce() {
-  const DURATION = 7;
+  const DURATION = 28;
   return (
     <ManimStage
       label="Two positive charges repelling each other with force arrows that shrink quickly as they move apart."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Like charges push each other apart. Opposite charges pull together." },
-        { at: 0.34, text: "The push gets weaker very fast as they move apart: F = kq₁q₂/r²." },
-        { at: 0.68, text: "Double the distance and the force drops to one quarter." },
+        { at: 0, text: "Here are two positive charges. They are both red and both marked with a plus sign. Watch what happens: they push each other apart without touching." },
+        { at: 0.17, text: "That invisible push is the electric force. Charges of the same kind repel; charges of opposite kinds attract. This rule explains static cling, lightning and every spark." },
+        { at: 0.34, text: "Coulomb's law says the force is F = kq₁q₂/r². It depends on the size of the two charges, q₁ and q₂, measured in coulombs, C, and on the distance r in metres between them." },
+        { at: 0.5, text: "The force grows when the charges are bigger, and it falls off very quickly as they move apart, because of the r² on the bottom. Double r and the force becomes one quarter." },
+        { at: 0.67, text: "The constant k is about 9 × 10⁹ N m²/C². Because k is so large, a tiny amount of charge can create a surprisingly strong force." },
+        { at: 0.84, text: "Force is measured in newtons, N. Notice the arrows get shorter as the charges move apart: the push is strongest when they are close." },
       ]}
     >
       {(t, _p, uid) => {
@@ -123,15 +126,18 @@ const FIELD_CURVES: Curve[] = [
 ];
 
 export function FieldLines() {
-  const DURATION = 8;
+  const DURATION = 28;
   return (
     <ManimStage
       label="Electric field lines flowing smoothly from a positive charge to a negative charge."
       duration={DURATION}
       beats={[
-        { at: 0, text: "An electric field is a push that fills the space around a charge." },
-        { at: 0.34, text: "Field lines leave a + charge and point towards a − charge." },
-        { at: 0.68, text: "Where the lines bunch closer together, the field is stronger." },
+        { at: 0, text: "Two charges can push or pull each other across empty space. To explain how, we say each charge fills the space around it with an electric field." },
+        { at: 0.17, text: "The electric field E at a point is the force per unit positive charge placed there: E = F/q. Its unit is newtons per coulomb, N/C." },
+        { at: 0.34, text: "Field lines are pictures of that field. They start on the positive charge and end on the negative charge, with little arrowheads showing the direction of the push." },
+        { at: 0.5, text: "Watch the bright markers flow along the lines. Where the lines are packed closely together, the field is strong; where they spread apart, the field is weaker." },
+        { at: 0.67, text: "The lines never cross, because at any point the field can only point one way. Near a point charge they spread out in all directions, so the field falls as 1/r²." },
+        { at: 0.84, text: "Inside the gap between the two charges, the lines run smoothly from + to −. That is why a positive test charge there gets pushed towards the negative charge." },
       ]}
     >
       {(t, _p, uid) => (
@@ -186,15 +192,18 @@ export function FieldLines() {
 /* ------------------------------------------------------------------ */
 
 export function FluxSurface() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="Field lines from an enclosed positive charge crossing a growing and shrinking closed surface, with flux unchanged."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Imagine a balloon around a charge: every field line leaving the charge must cross it." },
-        { at: 0.34, text: "Make the balloon bigger: the field gets weaker, but the surface area grows by the same factor." },
-        { at: 0.68, text: "The two effects cancel. The total flux depends only on the charge inside: Φ = q/ε₀." },
+        { at: 0, text: "Imagine a closed surface, like an invisible balloon, drawn around a positive charge. Field lines leave the charge in every direction and pass straight through the balloon's skin." },
+        { at: 0.17, text: "Electric flux is a measure of how many field lines pass through a surface. It is written Φ, and its unit is N m²/C or V·m." },
+        { at: 0.34, text: "Watch the balloon breathe: it grows larger, then smaller. As it grows, the field at its surface gets weaker, because the field falls as 1/r²." },
+        { at: 0.5, text: "But the surface area grows as r² at the same time. The weakening field and the bigger area cancel out perfectly, so the total flux stays the same." },
+        { at: 0.67, text: "This is Gauss's law: the net flux through any closed surface equals the charge inside divided by ε₀, Φ = q/ε₀. Here ε₀ is the permittivity of free space." },
+        { at: 0.84, text: "Only the charge trapped inside counts; charges outside send lines in and out equally. That is why the total flux is independent of the shape or size of the surface." },
       ]}
     >
       {(t, _p, uid) => {
@@ -284,15 +293,18 @@ function hillPath(): string {
 const HILL_PATH = hillPath();
 
 export function PotentialHill() {
-  const DURATION = 7;
+  const DURATION = 28;
   return (
     <ManimStage
       label="A positive test charge rolling smoothly down a potential hill from high to low potential."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Potential is like height. A positive charge feels pushed downhill, from high V to low V." },
-        { at: 0.34, text: "Pushing it uphill takes work; letting it roll downhill releases energy." },
-        { at: 0.68, text: "The voltage difference tells you the energy per coulomb: V = W/q." },
+        { at: 0, text: "Electric potential is like height in a landscape. We can't see it, but we can draw it as a hill: high potential at the top, low potential at the bottom." },
+        { at: 0.17, text: "A positive charge at the top feels a push downhill, from high potential to low potential. Rolling downhill, it gains kinetic energy without anything touching it." },
+        { at: 0.34, text: "Electric potential V at a point is the work done per unit positive charge to bring it there from infinity. Its unit is the volt, V: one volt equals one joule per coulomb." },
+        { at: 0.5, text: "Watch the charge roll down the hill. As it drops through a potential difference ΔV, it gains energy given by W = qΔV." },
+        { at: 0.67, text: "Potential is a scalar: it has a size and a sign, but no direction. If one point is at 10 V and another at 4 V, the difference is simply 6 V." },
+        { at: 0.84, text: "The electric field points from high potential to low potential, straight down the slope. That is why the arrows on the hill point downhill." },
       ]}
     >
       {(t, _p, uid) => {
@@ -374,15 +386,18 @@ export function PotentialHill() {
 const RING_RADII = [40, 72, 104, 136];
 
 export function Equipotential() {
-  const DURATION = 8;
+  const DURATION = 28;
   return (
     <ManimStage
       label="A positive test charge sliding around an equipotential ring while the field arrows point straight across the rings."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Around a charge, voltage is like height on a hill." },
-        { at: 0.34, text: "Each dashed ring is at one voltage: an equipotential surface." },
-        { at: 0.68, text: "Slide along a ring and you do no work. The field always points straight across the rings." },
+        { at: 0, text: "Around a point charge, electric potential has the same value at every point on a sphere around it. We draw those spheres as equipotential surfaces, the dashed rings here." },
+        { at: 0.17, text: "The numbers +4 V, +3 V, +2 V and +1 V show how the potential drops as we move further from the charge. Like heights on a map, each ring is one level of voltage." },
+        { at: 0.34, text: "Watch the small positive test charge slide along the blue ring. It stays at the same potential the whole time, so no work is done on it: W = qΔV = 0." },
+        { at: 0.5, text: "Now look at the yellow electric field arrows. They always point straight across the rings, from high potential to low potential, never along them." },
+        { at: 0.67, text: "Think of walking around a hill at the same height: your height stays the same even though you keep walking. That is exactly what an equipotential path does." },
+        { at: 0.84, text: "Equipotential surfaces are always perpendicular to field lines. Closely spaced rings mean a strong field and a rapid change of voltage." },
       ]}
     >
       {(t, _p, uid) => {
@@ -494,15 +509,18 @@ const MAG_LOOPS = [
 ];
 
 export function MagneticField() {
-  const DURATION = 9;
+  const DURATION = 28;
   return (
     <ManimStage
       label="A bar magnet with looping field lines flowing from north to south and a compass needle following the field."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Every magnet has a north pole and a south pole." },
-        { at: 0.34, text: "Outside the magnet, field lines loop from N to S." },
-        { at: 0.68, text: "A compass needle simply turns to point along the field line at its tip." },
+        { at: 0, text: "A bar magnet has two ends called poles: a north pole N and a south pole S. Even though they are inside one piece of metal, they always come as a pair." },
+        { at: 0.17, text: "A magnetic field is the invisible influence around a magnet that pushes or pulls other magnets and moving charges. We draw it with field lines, always pointing from N to S outside the magnet." },
+        { at: 0.34, text: "Watch the glowing dots flow along the loops. Outside the magnet the lines come out of N, curve round, and go back into S. Inside the magnet they continue from S to N." },
+        { at: 0.5, text: "The little compass needle on the moving ring always turns to lie along the field line. A compass is just a tiny magnet that shows which way the field points." },
+        { at: 0.67, text: "Magnetic field strength is called B and is measured in tesla, T. One tesla is a strong field; the Earth's field is only about 0.00005 T." },
+        { at: 0.84, text: "Where the lines are close together, near the poles, the field is strongest. The lines never cross, and every loop is complete." },
       ]}
     >
       {(t, _p, uid) => {
@@ -611,15 +629,18 @@ const DIPOLE_LOOPS = [
 ];
 
 export function DipoleField() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="A bar magnet dipole with field lines looping from north to south and flowing markers."
       duration={DURATION}
       beats={[
-        { at: 0, text: "A bar magnet is a tiny dipole: a north pole and a south pole close together." },
-        { at: 0.34, text: "Its field lines loop from N to S, and they crowd together near the poles." },
-        { at: 0.68, text: "Far away the field fades quickly as 1/r³: twice as far means eight times weaker." },
+        { at: 0, text: "A bar magnet is a dipole: 'di' means two, and 'pole' means the two opposite ends, north and south. Its strength and length together give a number called the magnetic dipole moment, m." },
+        { at: 0.17, text: "Look at the field lines. Outside the magnet they run from north to south, looping over the top and underneath. The glowing dots show the field direction." },
+        { at: 0.34, text: "Close to the ends the lines are crowded, so the field is strong. Far away the loops spread out and the field gets weaker very quickly." },
+        { at: 0.5, text: "In fact, far from a dipole the field falls as 1/r³, where r is the distance from its centre. Double the distance and the field becomes eight times weaker." },
+        { at: 0.67, text: "That is faster than the 1/r² of a point charge, because a dipole's two poles nearly cancel each other up close, but not far away." },
+        { at: 0.84, text: "The magnetic dipole moment m is measured in ampere-square-metres, A·m². A small bar magnet in a compass or a fridge magnet is a simple dipole." },
       ]}
     >
       {(t, _p, uid) => {
@@ -697,15 +718,18 @@ export function DipoleField() {
 const DOMAIN_ANGLES = [-35, 25, -15, 40, -25, 10, 65, -55, 20, -40, 50, -10];
 
 export function MagneticDomains() {
-  const DURATION = 8;
+  const DURATION = 28;
   return (
     <ManimStage
       label="Domains of a ferromagnet pointing randomly, then swinging smoothly into line when a magnetic field is switched on."
       duration={DURATION}
       beats={[
-        { at: 0, text: "In iron, tiny regions called domains each act like a little magnet." },
-        { at: 0.34, text: "With no field, they point every which way, so their effects cancel." },
-        { at: 0.68, text: "Turn on a field and the domains swing into line — suddenly the iron is strongly magnetic." },
+        { at: 0, text: "Inside a piece of iron, the atoms line up in small regions called domains. Each domain is like a tiny bar magnet with a north and a south end." },
+        { at: 0.17, text: "When there is no external magnetic field, the arrows point in all directions. They cancel each other out, so the iron has no overall magnetism even though every domain is magnetic." },
+        { at: 0.34, text: "Now a magnetic field is switched on, drawn by the dashed yellow arrows. Watch the domains turn as they swing to line up with the field." },
+        { at: 0.5, text: "Once most domains point the same way, the iron becomes a strong magnet. That is why an iron nail can be turned into a magnet by stroking it with a magnet." },
+        { at: 0.67, text: "Everyday fridge magnets are ferromagnetic materials. The strength of a material's response is measured by its relative permeability, μ_r; iron has a value in the thousands." },
+        { at: 0.84, text: "Heating the iron shakes the domains out of line. Above a temperature called the Curie point, around 770 °C for iron, the magnetism disappears." },
       ]}
     >
       {(t, _p, uid) => {
@@ -788,15 +812,18 @@ function hysteresisPath(): string {
 const HYST_PATH = hysteresisPath();
 
 export function HysteresisLoop() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="A glowing marker tracing a magnetic hysteresis loop on B and H axes, showing retentivity and coercivity."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Raise the field and iron magnetises strongly until it saturates." },
-        { at: 0.34, text: "Lower the field: the magnetisation does NOT retrace the same path." },
-        { at: 0.68, text: "It keeps some magnetism (retentivity) and needs a reverse field (coercivity) to erase it." },
+        { at: 0, text: "The graph shows how the magnetisation B of a ferromagnet changes as we change the applied field H. B is measured in tesla, and H is measured in amperes per metre." },
+        { at: 0.17, text: "Follow the glowing dot. As H increases, B rises quickly and then levels off: the material is saturated, because nearly all its domains are already aligned." },
+        { at: 0.34, text: "Now lower H back to zero. The curve does not go back the same way. Some magnetism stays even with no applied field; that leftover value is called retentivity." },
+        { at: 0.5, text: "To make B zero, we must apply a field in the opposite direction. The size of that reverse field is called coercivity. That is why you need a strong reverse field to demagnetise a magnet." },
+        { at: 0.67, text: "Continuing the cycle gives a closed loop. The loop has two branches: one when H increases and one when H decreases. This lag between cause and effect is called hysteresis." },
+        { at: 0.84, text: "The area inside the loop is the energy lost as heat in each cycle. Soft iron has a narrow loop and is used for transformers; steel has a wide loop and is used for permanent magnets." },
       ]}
     >
       {(t, _p, uid) => {
@@ -865,7 +892,7 @@ export function HysteresisLoop() {
 /* ------------------------------------------------------------------ */
 
 export function ChargeDeflect() {
-  const DURATION = 8;
+  const DURATION = 28;
   const cx = 240;
   const cy = 135;
   const R = 62;
@@ -874,9 +901,12 @@ export function ChargeDeflect() {
       label="A positive charge moving in a circle inside a magnetic field, with velocity tangent and magnetic force pointing to the centre."
       duration={DURATION}
       beats={[
-        { at: 0, text: "A magnetic field into the page pushes a moving positive charge sideways." },
-        { at: 0.34, text: "The push is always perpendicular to the velocity, so it changes direction, not speed." },
-        { at: 0.68, text: "So the charge curls into a perfect circle: qvB = mv²/r gives r = mv/qB." },
+        { at: 0, text: "A positive charge is moving to the right through a magnetic field pointing into the page, shown by the crosses. Watch: the field pushes the charge sideways, not forward." },
+        { at: 0.17, text: "The magnetic force on a moving charge has size F = qvB sin θ. Here q is charge in coulombs, v is speed in m/s, B is field in tesla, and θ is the angle between v and B." },
+        { at: 0.34, text: "The force is always perpendicular to the velocity. A perpendicular force changes only the direction of motion, never the speed. The kinetic energy stays constant." },
+        { at: 0.5, text: "Because the force keeps turning the velocity towards the centre, the path becomes a circle. Watch the yellow velocity arrow and the red force arrow stay at right angles." },
+        { at: 0.67, text: "Setting the magnetic force equal to the centripetal force gives qvB = mv²/r, so the radius is r = mv/qB. A faster or heavier particle makes a bigger circle; a stronger field makes a smaller one." },
+        { at: 0.84, text: "The time for one full circle is T = 2πm/qB. Notice it does not depend on the speed, which is exactly what a cyclotron needs." },
       ]}
     >
       {(t, _p, uid) => {
@@ -967,15 +997,18 @@ const SPIRAL_PATH = (() => {
 })();
 
 export function CyclotronSpiral() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="A charged particle spiralling outwards through two D-shaped dees, getting a kick at the gap every half turn."
       duration={DURATION}
       beats={[
-        { at: 0, text: "A charged particle goes round and round inside two D-shaped boxes." },
-        { at: 0.34, text: "Each time it crosses the gap, the voltage gives it a push and it speeds up." },
-        { at: 0.68, text: "The lap time stays the same, so small pushes every lap make it spiral out faster and faster." },
+        { at: 0, text: "A cyclotron uses a magnetic field and a small voltage to speed up charged particles. It has two D-shaped metal boxes called dees, with a narrow gap between them." },
+        { at: 0.17, text: "Inside the dees, the magnetic field makes the particle travel in a circle. The glowing particle is moving through the dees right now, with the field pointing into the page." },
+        { at: 0.34, text: "Every time the particle crosses the gap between the dees, the voltage gives it a kick of energy, like a swing getting a push at the right moment. You can see the gap flash as it crosses." },
+        { at: 0.5, text: "Each kick makes it move faster, so its radius r = mv/qB grows. That is why the path is a spiral: bigger speed means a bigger circle each half turn." },
+        { at: 0.67, text: "The clever part: the time for one full circle T = 2πm/qB does not depend on speed. So the across-the-gap voltage reverses at just the right rhythm to push it every time." },
+        { at: 0.84, text: "Eventually the particle reaches the outer edge and is extracted as a high-energy beam, used in hospitals for cancer treatment. It gains energy of about qV at each gap crossing." },
       ]}
     >
       {(t, _p, uid) => {
@@ -1053,15 +1086,18 @@ export function CyclotronSpiral() {
 /* ------------------------------------------------------------------ */
 
 export function MagnetCoil() {
-  const DURATION = 8;
+  const DURATION = 28;
   return (
     <ManimStage
       label="A bar magnet moving back and forth near a coil, with induced current arrows and a galvanometer needle swinging."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Move a magnet near a coil and it creates a voltage — no battery needed." },
-        { at: 0.34, text: "Only a changing flux makes voltage: move faster, get more voltage." },
-        { at: 0.68, text: "Stop moving and the voltage disappears. The needle swings back to zero." },
+        { at: 0, text: "Here is a bar magnet near a coil of wire. No battery is connected. Watch the magnet move back and forth: when it moves, the galvanometer needle jumps, showing a current." },
+        { at: 0.17, text: "Magnetic flux Φ is the number of field lines passing through the coil. Its unit is the weber, Wb. Moving the magnet closer changes the flux through the coil." },
+        { at: 0.34, text: "Faraday's law says the induced voltage equals the rate of change of flux: ε = −N ΔΦ/Δt. It is change that matters, not the flux itself." },
+        { at: 0.5, text: "When the magnet stops at the turning point, the flux stops changing, so the needle snaps back to zero. No motion means no induced voltage." },
+        { at: 0.67, text: "Move the magnet faster and more lines cross per second, so the voltage is bigger. Turn the magnet around and the current reverses direction." },
+        { at: 0.84, text: "The minus sign is Lenz's law: the induced current always creates a field that opposes the change. That opposition is why pushing the magnet takes effort." },
       ]}
     >
       {(t, _p, uid) => {

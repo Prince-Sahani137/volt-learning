@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-alternating-current",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "alternating-current",
+  "title": "Introduction to Alternating Current",
+  "tagline": "Current that keeps reversing: RMS values, phasors, reactance and resonance.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "Batteries push current one way, so we call it direct current (DC). Electricity in wall sockets is different: it reverses direction 50 times every second in India. That is alternating current (AC). Its voltage follows a smooth sine curve, v = V₀ sin(ωt), with frequency f = 50 Hz and period T = 0.02 s.",
+    "Because AC voltage constantly changes, quoting a single voltage is tricky. We use the RMS value: the steady voltage that would give the same average power. For a sine wave, V_rms = V₀/√2 ≈ 0.707 V₀. The 230 V mains we talk about is an RMS value; its peak is about 325 V.",
+    "Circuits with capacitors and inductors behave differently in AC. A capacitor opposes voltage changes and an inductor opposes current changes; their opposition is called reactance, measured in ohms (Ω). Because they respond out of step, we use rotating arrows called phasors to add voltages. In a series LCR circuit, a special frequency f₀ = 1/(2π√LC) makes the reactances cancel: that is resonance, the trick inside every radio tuner.",
+    "Why does electricity keep reversing? Think of a swing. If you push a swing once and let go, it swings up and down and slows down. If you give it a small push at exactly the right moment every cycle, it swings higher and higher. AC is like that: the voltage reverses at a steady rhythm, and circuits with inductors and capacitors respond to that rhythm. If the rhythm matches their natural rhythm, we get resonance — a small push produces a big response. That's how your radio tunes in one station: the LCR circuit resonates at that station's frequency and ignores the others. And when we say '230 volts AC', remember that this is an average, not the peak — the voltage actually swings between about +325 V and −325 V fifty times every second."
+  ],
+  "animation": {
+    "kind": "acWave",
+    "caption": "A rotating phasor traces a sine wave: AC voltage rises to +V₀, falls to −V₀ and repeats with frequency f."
+  },
+  "concepts": [
+    {
+      "id": "ac-and-dc",
+      "title": "AC and DC",
+      "body": "Direct current flows one way; alternating current reverses periodically. Mains AC in India has frequency 50 Hz, so one complete cycle lasts 0.02 s.",
+      "unit": "hertz (Hz)",
+      "formula": "T = 1/f"
+    },
+    {
+      "id": "rms-values",
+      "title": "RMS: the effective value",
+      "body": "RMS voltage or current is the steady value that gives the same heating as the AC. For a sine wave, V_rms = V₀/√2 ≈ 0.707 V₀.",
+      "unit": "volt (V) or ampere (A)",
+      "formula": "V_rms = V₀ / √2"
+    },
+    {
+      "id": "phasors",
+      "title": "Phasors: arrows that spin",
+      "body": "A phasor is a rotating arrow whose length is a peak value and whose angle is the phase. Phasors make adding out-of-step AC voltages easy."
+    },
+    {
+      "id": "reactance",
+      "title": "Reactance: AC opposition",
+      "body": "A capacitor has reactance X_C = 1/(ωC) and an inductor has X_L = ωL. Both oppose AC current and are measured in ohms (Ω).",
+      "unit": "ohm (Ω)",
+      "formula": "X_L = ωL, X_C = 1/(ωC)"
+    },
+    {
+      "id": "impedance",
+      "title": "Impedance of an LCR circuit",
+      "body": "Impedance Z is the total opposition in a series LCR circuit, combining resistance R and reactances.",
+      "unit": "ohm (Ω)",
+      "formula": "Z = √(R² + (X_L − X_C)²)"
+    },
+    {
+      "id": "resonance",
+      "title": "Resonance",
+      "body": "In a series LCR circuit, when X_L = X_C the impedance is just R and current is maximum. This happens at f₀ = 1/(2π√LC).",
+      "unit": "hertz (Hz)",
+      "formula": "f₀ = 1 / (2π√(LC))"
+    }
+  ],
+  "terms": [
+    {
+      "term": "alternating current",
+      "meaning": "current that reverses direction periodically",
+      "unit": "ampere (A)"
+    },
+    {
+      "term": "frequency",
+      "meaning": "number of cycles per second",
+      "unit": "hertz (Hz)"
+    },
+    {
+      "term": "rms value",
+      "meaning": "effective value of AC that gives same heating as DC",
+      "unit": "volt (V) or ampere (A)"
+    },
+    {
+      "term": "reactance",
+      "meaning": "opposition of a capacitor or inductor to AC",
+      "unit": "ohm (Ω)"
+    },
+    {
+      "term": "impedance",
+      "meaning": "total opposition to AC in a circuit",
+      "unit": "ohm (Ω)"
+    },
+    {
+      "term": "phasor",
+      "meaning": "rotating arrow representing a sinusoidal quantity"
+    },
+    {
+      "term": "resonance",
+      "meaning": "condition where reactances cancel and current peaks",
+      "unit": "frequency in Hz"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 7: Alternating Current",
+      "url": "https://ncert.nic.in/textbook/pdf/leph107.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

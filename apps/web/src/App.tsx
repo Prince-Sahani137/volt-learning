@@ -6,6 +6,7 @@ import { unlockAudio } from "@/lib/sound";
 import { useSettingsStore } from "@/lib/store";
 import { ChapterPage } from "@/screens/ChapterPage";
 import { HomePage } from "@/screens/HomePage";
+import { IntroPage } from "@/screens/IntroPage";
 import { LessonPage } from "@/screens/LessonPage";
 import { SubjectPage } from "@/screens/SubjectPage";
 import { SyncPage } from "@/screens/SyncPage";
@@ -56,6 +57,7 @@ export function App() {
         <Route path="/class/:classId" element={<ClassRedirect />} />
         <Route path="/class/:classId/:subject" element={<SubjectPage />} />
         <Route path="/class/:classId/:subject/:chapterId" element={<ChapterPage />} />
+        <Route path="/intro/:introId" element={<IntroPage />} />
         <Route path="/lesson/:lessonId" element={<LessonPage />} />
         <Route path="/data" element={<SyncPage />} />
         <Route path="*" element={<NotFoundPage />} />

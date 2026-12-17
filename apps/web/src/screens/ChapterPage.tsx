@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { Breadcrumbs, SiteHeader } from "@/components/SiteHeader";
@@ -6,6 +6,7 @@ import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Volt } from "@/components/Volt";
 import { buildSubjectGroup, parseClassId, parseSubjectId, subjectPath, SUBJECT_INFO } from "@/lib/catalog";
+import { loadIntros, type IntroMeta } from "@/lib/content";
 import { useProgressStore } from "@/lib/store";
 import { useManifest } from "@/lib/useManifest";
 import { cn } from "@/lib/cn";
@@ -16,6 +17,21 @@ export function ChapterPage() {
   const subjectId = parseSubjectId(subjectParam);
   const { lessons, error, reload } = useManifest();
   const progress = useProgressStore((state) => state.lessons);
+  const [intros, setIntros] = useState<IntroMeta[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadIntros()
+      .then((items) => {
+        if (!cancelled) setIntros(items);
+      })
+      .catch(() => {
+        // The chapter still works without an introduction.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const chapter = useMemo(() => {
     if (!lessons || !subjectId) return null;
@@ -24,6 +40,7 @@ export function ChapterPage() {
   }, [lessons, subjectId, classId, chapterId]);
 
   const subjectName = subjectId ? SUBJECT_INFO[subjectId].name : "Subject";
+  const chapterIntro = intros.find((item) => item.class === classId && item.subject === subjectId && item.chapter === chapterId);
 
   if (!classId || !subjectId) {
     return (
@@ -126,6 +143,32 @@ export function ChapterPage() {
             </p>
           </div>
         </section>
+
+        {chapterIntro ? (
+          <section
+            aria-labelledby="intro-heading"
+            className="mt-6 flex flex-col gap-4 rounded-3xl border-2 border-volt/80 bg-volt/15 p-5 sm:flex-row sm:items-center sm:p-6 dark:border-volt/40 dark:bg-volt/10"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink/15 bg-volt text-xl font-black text-ink dark:border-white/15">
+              ★
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-ink/55 dark:text-cream/55">
+                Start here · before Lesson 1
+              </p>
+              <h2 id="intro-heading" className="mt-0.5 text-xl font-black leading-snug">
+                {chapterIntro.title}
+              </h2>
+              <p className="mt-1 text-sm font-bold leading-relaxed text-ink/65 dark:text-cream/65">{chapterIntro.tagline}</p>
+              <p className="mt-1 text-xs font-extrabold text-ink/45 dark:text-cream/45">
+                {chapterIntro.estimatedMinutes} min · animated basics, units and words explained from scratch
+              </p>
+            </div>
+            <ButtonLink to={`/intro/${chapterIntro.id}`} size="lg" className="shrink-0">
+              Read introduction <ArrowRightIcon className="h-5 w-5" />
+            </ButtonLink>
+          </section>
+        ) : null}
 
         <section className="mt-8" aria-labelledby="lessons-heading">
           <div className="mb-4 flex items-end justify-between gap-3">

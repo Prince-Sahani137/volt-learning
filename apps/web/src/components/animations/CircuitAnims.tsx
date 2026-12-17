@@ -23,16 +23,19 @@ import {
 /* ------------------------------------------------------------------ */
 
 export function CircuitFlow() {
-  const DURATION = 8;
+  const DURATION = 28;
   const loop = { x: 96, y: 78, w: 288, h: 126, r: 22 };
   return (
     <ManimStage
       label="Charges circulating smoothly around a circuit and lighting a bulb."
       duration={DURATION}
       beats={[
-        { at: 0, text: "A battery pushes charges around the loop, like a pump pushing water round a pipe." },
-        { at: 0.34, text: "They leave the + terminal, flow around the bulb, and come back to the − terminal." },
-        { at: 0.68, text: "In one loop the current is the same everywhere: what leaves the battery returns to it." },
+        { at: 0, text: "Look at this loop of wire. A battery sits on the left, a bulb on the right, and tiny charges are moving all the way around." },
+        { at: 0.17, text: "The battery acts like a water pump: it pushes charges out of its positive terminal and pulls them back into its negative terminal." },
+        { at: 0.34, text: "As each charge moves round, it carries energy. Inside the bulb it gives up some energy, and that energy shows up as light and heat." },
+        { at: 0.5, text: "Current, written I, tells us how much charge flows past a point each second. Its unit is the ampere, A, and one ampere means one coulomb per second." },
+        { at: 0.67, text: "Notice the loop has only one path, so the same current flows through the battery, the wires and the bulb. What leaves the battery must come back." },
+        { at: 0.84, text: "A closed loop is all a circuit needs. Break the loop anywhere with a switch and the charges stop, so the bulb goes dark." },
       ]}
     >
       {(t, _p, uid) => {
@@ -139,16 +142,19 @@ const BOTTOM_BRANCH: Pt[] = [
 ];
 
 export function ParallelFlow() {
-  const DURATION = 8;
+  const DURATION = 28;
   const toPoints = (pts: Pt[]) => pts.map((p) => `${p.x},${p.y}`).join(" ");
   return (
     <ManimStage
       label="Current splitting at a junction and rejoining after two parallel branches, with more current in the easier branch."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Current reaches a junction and splits into two paths." },
-        { at: 0.34, text: "The easy path (smaller resistance) gets the larger share of the current." },
-        { at: 0.68, text: "The two currents join up again: I = I₁ + I₂." },
+        { at: 0, text: "Here the wire reaches a junction and splits into two paths: an easy top branch with a small resistance, and a harder bottom branch." },
+        { at: 0.17, text: "Electric current is the flow of charge, and it is measured in amperes, A. At a junction, charge cannot pile up or disappear." },
+        { at: 0.34, text: "So the current entering the junction must equal the total current leaving it: I = I₁ + I₂. Every charge that comes in goes out somewhere." },
+        { at: 0.5, text: "The top branch is easier to get through, so it gets the bigger share of the current. Watch the bright charges: more of them travel that way." },
+        { at: 0.67, text: "The harder bottom branch is narrower and carries a smaller current. Both branches feel the same voltage from the cell because they share the same two ends." },
+        { at: 0.84, text: "When the branches meet again, the currents rejoin. Parallel paths share the current, while series paths share the voltage." },
       ]}
     >
       {(t, _p, uid) => {
@@ -231,15 +237,18 @@ function electronAt(i: number, time: number): Pt {
 }
 
 export function DriftVelocity() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="Electrons zigzagging and slowly drifting through a wire while a lamp glows at the end."
       duration={DURATION}
       beats={[
-        { at: 0, text: "In a metal, tiny electrons jiggle all the time — even with no battery." },
-        { at: 0.34, text: "A battery adds a gentle push. The electrons drift slowly to the right, like a crowded queue moving forward." },
-        { at: 0.68, text: "The push itself travels almost at light speed, so the lamp lights up the instant you flip the switch." },
+        { at: 0, text: "Inside a metal wire there are already lots of free electrons. Even with no battery connected, they jiggle and bounce around randomly all the time." },
+        { at: 0.17, text: "When you connect a battery, it creates a push called voltage along the wire. The electrons still zigzag, but now they also drift slowly in one direction." },
+        { at: 0.34, text: "That overall drift is very slow, about a tenth of a millimetre per second, slower than a snail. The bright dots show the drift and the faint dots show the jiggling." },
+        { at: 0.5, text: "Current is not the drift speed itself. It is the charge passing per second, I = Q/t, measured in amperes. A wire can carry a big current even with slow electrons." },
+        { at: 0.67, text: "So why does the lamp light instantly? The battery's push sets up an electric field along the wire almost at the speed of light, so all the electrons start drifting together." },
+        { at: 0.84, text: "The metal ions stay fixed in place; only the free electrons move through them. That is why a wire keeps its shape while current flows." },
       ]}
     >
       {(t, _p, uid) => {
@@ -317,16 +326,19 @@ export function DriftVelocity() {
 /* ------------------------------------------------------------------ */
 
 export function BatteryPump() {
-  const DURATION = 8;
+  const DURATION = 28;
   const loop = { x: 100, y: 64, w: 280, h: 146, r: 22 };
   return (
     <ManimStage
       label="A battery pumping charges up to high potential, which then flow down through a bulb."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Voltage is like height: the battery is a pump that lifts each charge up to a high level." },
-        { at: 0.34, text: "The charges then flow downhill through the bulb and give it energy." },
-        { at: 0.68, text: "One volt means one joule of energy given to each coulomb of charge: V = W/q." },
+        { at: 0, text: "Imagine a water park. A pump lifts water up to the top of a slide, and then the water flows downhill, turning a wheel on the way." },
+        { at: 0.17, text: "A battery does the same job for charge. Its voltage is like the height of the slide: it lifts each charge to a high energy level." },
+        { at: 0.34, text: "The charges then flow through the bulb on the right and lose their energy there, making it glow. They leave the cell at its positive + terminal and return to its negative − terminal." },
+        { at: 0.5, text: "Voltage is measured in volts, written V. One volt means the battery gives one joule of energy to each coulomb of charge that passes through it." },
+        { at: 0.67, text: "In symbols, V = W/q: voltage is energy given per unit charge. Two volts means two joules for every coulomb." },
+        { at: 0.84, text: "A battery does not make charge; it keeps pumping the same charges round and round. When it runs out, its voltage drops and the bulb dims." },
       ]}
     >
       {(t, _p, uid) => {
@@ -400,15 +412,18 @@ export function BatteryPump() {
 /* ------------------------------------------------------------------ */
 
 export function ResistanceWire() {
-  const DURATION = 8;
+  const DURATION = 28;
   return (
     <ManimStage
       label="Charges moving slowly and bumping in a thin wire, and moving smoothly and faster in a thick wire."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Resistance is how hard it is for charges to get through a wire." },
-        { at: 0.34, text: "A thin wire is like a narrow road: charges bump more, so resistance is bigger." },
-        { at: 0.68, text: "A thick, short wire is easy to cross: R = ρL/A." },
+        { at: 0, text: "Both wires get the same push from the battery, but the thin wire on top lets fewer charges through than the thick wire below. That opposition is called resistance." },
+        { at: 0.17, text: "Think of walking down a corridor. A narrow corridor is hard to get through because people bump into each other; a wide corridor lets many more walk easily." },
+        { at: 0.34, text: "In the thin wire, electrons collide more often with the ions of the metal, so the current is small. In the thick wire there is more room, so the current is large." },
+        { at: 0.5, text: "Resistance R is measured in ohms, written Ω. A resistance of one ohm allows one ampere to flow when the voltage across it is one volt." },
+        { at: 0.67, text: "The formula is R = ρL/A: resistance grows with length L and with the material's resistivity ρ, and it shrinks when the cross-section A is larger." },
+        { at: 0.84, text: "That is why long extension cords are thicker, and why a thin filament in a bulb gets hot and glows. Squeeze the path and resistance goes up." },
       ]}
     >
       {(t) => {
@@ -481,16 +496,19 @@ export function ResistanceWire() {
 /* ------------------------------------------------------------------ */
 
 export function PowerBulb() {
-  const DURATION = 8;
+  const DURATION = 28;
   const loop = { x: 76, y: 78, w: 280, h: 120, r: 20 };
   return (
     <ManimStage
       label="A bulb getting brighter as the current increases, with live power readout."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Power tells us how fast electrical energy turns into light and heat." },
-        { at: 0.34, text: "Push more current through the bulb and it glows much brighter: P = VI = I²R." },
-        { at: 0.68, text: "That is why high-power appliances get hot and need thicker wires." },
+        { at: 0, text: "Electrical power tells us how quickly electrical energy is turned into something else, like light or heat. The glowing bulb is doing that right now." },
+        { at: 0.17, text: "Power is measured in watts, written W. One watt means one joule of energy is changed every second." },
+        { at: 0.34, text: "For a bulb, power is P = V × I: multiply the voltage across it by the current through it. If a bulb has 12 volts across it and draws 2 amperes, that is 24 watts." },
+        { at: 0.5, text: "Because V = IR, we can also write P = I²R. Doubling the current makes the power four times bigger, which is why the glow changes so much." },
+        { at: 0.67, text: "Watch the bright charges speed up and the glow grow. More current means more energy delivered each second, so the bulb gets brighter and hotter." },
+        { at: 0.84, text: "That is also why high-power appliances need thicker wires and fuses: too much power makes too much heat. A 100 W lamp uses 100 joules every second." },
       ]}
     >
       {(t, _p, uid) => {
@@ -604,15 +622,18 @@ const RIGHT_WIRE: Pt[] = [
 ];
 
 export function CapacitorCharge() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="Charge flowing onto capacitor plates, building up opposite charges and an electric field between them."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Close the switch and the battery pushes charge onto the plates." },
-        { at: 0.34, text: "One plate becomes +, the other −, and an electric field grows between them." },
-        { at: 0.68, text: "Charging stops when the voltage across the plates equals the battery: q = CV." },
+        { at: 0, text: "A capacitor is two metal plates facing each other with a small gap between them. When we connect a battery, it starts moving charge from one plate to the other." },
+        { at: 0.17, text: "The left plate loses electrons and becomes positive, shown in red. The right plate gains those electrons and becomes negative, shown in blue." },
+        { at: 0.34, text: "As the plates charge, they push back against the battery. The charging current is large at first and slowly falls to zero as the capacitor fills up." },
+        { at: 0.5, text: "An electric field, drawn as yellow arrows, builds up in the gap from the positive plate to the negative plate. The capacitor stores energy in this field." },
+        { at: 0.67, text: "How much charge a capacitor holds for a given voltage is its capacitance, C. The formula is q = CV: charge in coulombs equals capacitance in farads times voltage in volts." },
+        { at: 0.84, text: "Charging stops when the voltage across the plates equals the battery voltage. One farad is huge; everyday capacitors are measured in microfarads, µF." },
       ]}
     >
       {(t) => {
@@ -699,15 +720,18 @@ export function CapacitorCharge() {
 /* ------------------------------------------------------------------ */
 
 export function AcWave() {
-  const DURATION = 8;
+  const DURATION = 30;
   return (
     <ManimStage
       label="A rotating arrow tracing a smooth sine wave with a live voltage readout."
       duration={DURATION}
       beats={[
-        { at: 0, text: "A rotating arrow traces a perfect sine wave as it goes round." },
-        { at: 0.34, text: "The height of the arrow at each moment is the voltage right then." },
-        { at: 0.68, text: "It rises to +V₀, falls to −V₀, and repeats every period T." },
+        { at: 0, text: "A torch cell pushes current one way all the time: that is direct current, DC. Wall sockets are different: they push current one way, then the other, again and again. That is alternating current, AC." },
+        { at: 0.17, text: "In India, the supply reverses 50 times every second, so it completes 50 full cycles per second. The frequency is f = 50 Hz and one cycle takes T = 0.02 seconds." },
+        { at: 0.34, text: "Look at the rotating arrow, called a phasor. As it spins steadily, its height traces out a smooth sine wave: v = V₀ sin(ωt)." },
+        { at: 0.5, text: "V₀ is the peak voltage, the biggest height the wave reaches. The wave goes up to +V₀, down to zero, down to −V₀, and back again." },
+        { at: 0.67, text: "Because the voltage keeps changing, we quote its average effective value, called the RMS voltage. For a sine wave, V_rms = V₀/√2, about 0.707 times the peak." },
+        { at: 0.84, text: "India's 230 V mains means an RMS voltage of 230 V, whose peak is about 325 V. For a resistor, the average power is P = V_rms I_rms = V_rms²/R." },
       ]}
     >
       {(t, _p, uid) => {
@@ -770,16 +794,19 @@ const resonanceX = (r: number) => 62 + ((r - 0.5) / 1.0) * 382;
 const resonanceY = (r: number) => 205 - resonanceAmp(r) * 138;
 
 export function LcrResonance() {
-  const DURATION = 9;
+  const DURATION = 30;
   const curve = sampleResonanceCurve();
   return (
     <ManimStage
       label="A marker sweeping smoothly along a resonance curve that peaks sharply at the resonant frequency."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Every LCR circuit has a favourite frequency where it rings strongly." },
-        { at: 0.34, text: "At that frequency the inductor and capacitor effects cancel, so impedance is just R." },
-        { at: 0.68, text: "The current peaks there: f₀ = 1/(2π√LC). That is how a radio tunes to one station." },
+        { at: 0, text: "This curve shows how a series LCR circuit responds to different frequencies. Follow the glowing marker and watch how the current changes as we sweep the frequency." },
+        { at: 0.17, text: "An inductor opposes changes in current and a capacitor opposes changes in voltage. Both offer opposition called reactance, measured in ohms, just like resistance." },
+        { at: 0.34, text: "At low frequencies the capacitor dominates; at high frequencies the inductor dominates. The current is small at both ends of the curve." },
+        { at: 0.5, text: "At one special frequency the two opposite effects cancel exactly. This is resonance, and the total impedance is just the resistance R, so the current is largest." },
+        { at: 0.67, text: "The resonant frequency is f₀ = 1/(2π√(LC)). Watch the marker at the peak: the circuit rings strongly, like a swing pushed at just the right rhythm." },
+        { at: 0.84, text: "A sharp, narrow peak means a high quality factor Q, which means less energy is lost. That is how a radio tunes into one station and ignores the others." },
       ]}
     >
       {(t, _p, uid) => {
@@ -860,7 +887,7 @@ function sampleResonanceCurve(): string {
 /* ------------------------------------------------------------------ */
 
 export function Phasor() {
-  const DURATION = 8;
+  const DURATION = 30;
   const ox = 240;
   const oy = 140;
   const vr = 96;
@@ -871,9 +898,12 @@ export function Phasor() {
       label="Three voltage phasors spinning together and adding tip to tail to give the total voltage at an angle."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Draw each voltage as an arrow — a phasor. All of them spin together." },
-        { at: 0.34, text: "V_L points 90° ahead of the current, V_C points 90° behind, so they partly cancel." },
-        { at: 0.68, text: "Add the arrows tip to tail. The leftover arrow is the total voltage; its angle is the phase φ." },
+        { at: 0, text: "In a series LCR circuit the voltages across the resistor, inductor and capacitor are not in step with each other. We draw each one as an arrow called a phasor." },
+        { at: 0.17, text: "All the phasors spin together at the same angular frequency ω. The yellow arrow V_R points along the current, because voltage across a resistor is in step with current." },
+        { at: 0.34, text: "The blue arrow V_L points 90° ahead of the current: an inductor's voltage leads because it opposes changes in current. The red arrow V_C points 90° behind, because a capacitor's voltage lags." },
+        { at: 0.5, text: "Since V_L and V_C point in opposite directions, they partly cancel. Their difference, V_L − V_C, is all that remains of the vertical part." },
+        { at: 0.67, text: "Now add the arrows tip to tail. The yellow horizontal arrow plus the vertical difference gives the green arrow: the total voltage V with magnitude V = √(V_R² + (V_L − V_C)²)." },
+        { at: 0.84, text: "The angle between the total voltage and the current is the phase angle φ. Its cosine, cos φ = R/Z, is called the power factor, and it tells us how much of the power is truly used." },
       ]}
     >
       {(t) => {

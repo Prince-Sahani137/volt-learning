@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-current-electricity",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "current-electricity",
+  "title": "Introduction to Current Electricity",
+  "tagline": "Charges on the move: what current, voltage and resistance really mean.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "Until now charges sat still. In this chapter they move. Electric current is the rate at which charge flows past a point: I = Q/t. If 2 coulombs pass a point every second, the current is 2 amperes. The unit of current is the ampere (A), and one ampere means one coulomb flowing each second. Inside a metal wire it is the free electrons that drift along, although surprisingly slowly.",
+    "What makes them move? A cell or battery provides a potential difference, also called voltage, measured in volts (V). It gives energy per coulomb, like a pump lifting water to the top of a slide. One volt supplies one joule of energy to each coulomb. Charges flow round a complete circuit, giving up energy in a bulb or resistor and receiving it again from the battery.",
+    "But wires do not let charge flow perfectly freely. Resistance R is the opposition to current and is measured in ohms (Ω), named after Georg Ohm. For many conductors Ohm's law says V = IR: voltage equals current times resistance. Resistance depends on length, area and material, R = ρL/A. Electrical power P = VI tells how fast energy is changed, and is measured in watts (W).",
+    "Picture the circuit as a set of water pipes. The battery is the pump, pushing water around the loop. Voltage is like the pressure difference the pump creates. Current is how much water flows past a point each second. Resistance is a narrow pipe that makes the flow harder — squeeze the pipe and less water gets through. A bulb is like a little water wheel that takes energy from the flow and turns it into light and heat. That's why a thin, long wire has more resistance, why a thicker wire carries more current more easily, and why adding a second bulb in a series loop makes both bulbs dimmer. Keep this water picture in mind and every formula in this chapter will make sense."
+  ],
+  "animation": {
+    "kind": "circuitFlow",
+    "caption": "A battery pumps charge around a closed loop; the same current flows through every part."
+  },
+  "concepts": [
+    {
+      "id": "electric-current",
+      "title": "Current is flowing charge",
+      "body": "Electric current I is the charge flowing past a point per second: I = Q/t. It is measured in amperes (A). More charge per second means a bigger current.",
+      "unit": "ampere (A)",
+      "formula": "I = Q/t"
+    },
+    {
+      "id": "the-ampere",
+      "title": "The ampere",
+      "body": "One ampere is one coulomb of charge passing a point every second: 1 A = 1 C/s. A torch bulb might use 0.3 A, while a room heater can use 10 A.",
+      "unit": "1 A = 1 C/s"
+    },
+    {
+      "id": "voltage",
+      "title": "Voltage is the push",
+      "body": "Potential difference V is the energy given per coulomb of charge. A battery is like a pump: its voltage, measured in volts (V), tells how much energy each coulomb receives.",
+      "unit": "volt (V)",
+      "formula": "V = W/q"
+    },
+    {
+      "id": "resistance",
+      "title": "Resistance opposes current",
+      "body": "Resistance R is how hard it is for current to flow. It grows with length L and resistivity ρ, and shrinks with a larger area A: R = ρL/A.",
+      "unit": "ohm (Ω)",
+      "formula": "R = ρL/A"
+    },
+    {
+      "id": "ohms-law",
+      "title": "Ohm's law",
+      "body": "For an ohmic conductor at constant temperature, V = IR. More voltage means more current; more resistance means less current.",
+      "formula": "V = IR"
+    },
+    {
+      "id": "electrical-power",
+      "title": "Electrical power",
+      "body": "Power P = VI tells how quickly electrical energy is turned into light, heat or motion. One watt is one joule per second.",
+      "unit": "watt (W)",
+      "formula": "P = V I"
+    }
+  ],
+  "terms": [
+    {
+      "term": "electric current",
+      "meaning": "rate of flow of electric charge",
+      "unit": "ampere (A)"
+    },
+    {
+      "term": "charge",
+      "meaning": "amount of electricity, measured in coulombs",
+      "unit": "coulomb (C)"
+    },
+    {
+      "term": "potential difference (voltage)",
+      "meaning": "energy supplied per unit charge",
+      "unit": "volt (V)"
+    },
+    {
+      "term": "resistance",
+      "meaning": "opposition to electric current",
+      "unit": "ohm (Ω)"
+    },
+    {
+      "term": "resistivity",
+      "meaning": "resistance of a unit cube of a material",
+      "unit": "ohm metre (Ω m)"
+    },
+    {
+      "term": "electrical power",
+      "meaning": "rate at which electrical energy is converted",
+      "unit": "watt (W)"
+    },
+    {
+      "term": "circuit",
+      "meaning": "a complete closed path for current"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 3: Current Electricity",
+      "url": "https://ncert.nic.in/textbook/pdf/leph103.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

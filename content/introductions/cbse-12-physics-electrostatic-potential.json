@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-electrostatic-potential",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatic-potential",
+  "title": "Introduction to Electrostatic Potential and Capacitance",
+  "tagline": "Energy, voltage and how a capacitor stores charge — starting from a hill and a bucket.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "Last chapter you met charge and the electric field. Now ask: what happens when we push a charge against, or along, an electric field? Work is done, and that work is stored as electric potential energy. Electric potential, or just potential, is the electric potential energy per unit positive charge at a point. Its symbol is V and its unit is the volt (V). One volt means one joule of energy per coulomb of charge: 1 V = 1 J/C.",
+    "Potential is a scalar, not a vector. It has a size and a sign, but no direction, so potentials from several charges simply add like ordinary numbers. A positive charge naturally moves from high potential to low potential, like a ball rolling downhill; a negative charge moves the other way, from low potential to high potential. The difference in potential between two points is called potential difference, or voltage, and moving charge q through it transfers energy W = qΔV.",
+    "The second half of this chapter is about a device that stores charge and energy: the capacitor. A capacitor is two conductors separated by a gap. Its capacitance C tells how much charge it holds per volt, q = CV. Capacitance is measured in farads (F); one farad is huge, so most capacitors are in microfarads (µF) or picofarads (pF). Charging a capacitor stores energy in the electric field between its plates.",
+    "Think of water. A tank of water high up on a roof has potential energy because of its height; open a tap and the water rushes down. Electric potential works the same way, except the 'water' is charge and the 'height' is voltage. A 1.5 V pencil cell gives each coulomb of charge 1.5 joules of energy, which is enough to light a tiny bulb. A 230 V mains socket is like a tower a hundred times higher: every coulomb gets 230 joules. And a capacitor? Picture a small water tank in your circuit: it fills up with charge while the supply pushes, stores the energy, and then pours it back out in a quick burst — that's how a camera flash works."
+  ],
+  "animation": {
+    "kind": "potentialHill",
+    "caption": "Electric potential is like height: a positive charge rolls from high potential to low potential."
+  },
+  "concepts": [
+    {
+      "id": "electric-potential",
+      "title": "Electric potential: electric height",
+      "body": "Electric potential V at a point is the work needed per unit positive charge to bring it from infinity. It is like height on a hill: a positive charge rolls naturally from high V to low V.",
+      "unit": "volt (V)",
+      "formula": "V = W/q"
+    },
+    {
+      "id": "the-volt",
+      "title": "The volt",
+      "body": "One volt is one joule of energy per coulomb: 1 V = 1 J/C. A 230 V mains supply gives 230 joules of energy to every coulomb of charge that passes through it.",
+      "unit": "1 V = 1 J/C"
+    },
+    {
+      "id": "equipotential",
+      "title": "Equipotential surfaces",
+      "body": "An equipotential surface is a set of points that all have the same potential. Moving a charge along it needs zero work, and electric field lines always cross it at right angles."
+    },
+    {
+      "id": "capacitor",
+      "title": "Capacitors store charge",
+      "body": "A capacitor is two plates with a gap between them that stores charge and electric-field energy. The charge it holds is q = CV, where C is its capacitance.",
+      "unit": "farad (F)",
+      "formula": "q = C V"
+    },
+    {
+      "id": "dielectrics",
+      "title": "Dielectrics lend a helping hand",
+      "body": "A dielectric is an insulator placed between the plates. It weakens the field inside and increases the capacitance by a factor K, called the dielectric constant."
+    },
+    {
+      "id": "stored-energy",
+      "title": "Energy stored in a capacitor",
+      "body": "A charged capacitor stores energy U = ½CV² and releases it when it discharges. The energy is stored in the electric field between the plates.",
+      "unit": "joule (J)",
+      "formula": "U = ½ C V²"
+    }
+  ],
+  "terms": [
+    {
+      "term": "electric potential",
+      "meaning": "energy per unit positive charge at a point",
+      "unit": "volt (V)"
+    },
+    {
+      "term": "potential difference",
+      "meaning": "difference in potential between two points; also called voltage",
+      "unit": "volt (V)"
+    },
+    {
+      "term": "capacitance",
+      "meaning": "charge stored per unit voltage",
+      "unit": "farad (F)"
+    },
+    {
+      "term": "farad",
+      "meaning": "SI unit of capacitance; one coulomb per volt",
+      "unit": "C/V"
+    },
+    {
+      "term": "capacitor",
+      "meaning": "component that stores charge and electric energy",
+      "unit": "capacitance in F"
+    },
+    {
+      "term": "dielectric",
+      "meaning": "insulating material that increases capacitance"
+    },
+    {
+      "term": "equipotential",
+      "meaning": "surface or line at the same potential everywhere"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 2: Electrostatic Potential and Capacitance",
+      "url": "https://ncert.nic.in/textbook/pdf/leph102.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

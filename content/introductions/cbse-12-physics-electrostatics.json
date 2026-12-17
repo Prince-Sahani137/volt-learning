@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-electrostatics",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electrostatics",
+  "title": "Introduction to Electric Charges and Fields",
+  "tagline": "Before any formula: what charge is, how it is measured, and why it pushes and pulls.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "Before we touch a single formula, let's get one thing crystal clear: what is electric charge? Everything around you — your hand, this screen, the air — is built from tiny atoms. Inside each atom, in a tight central nucleus, sit protons that carry positive charge, while much lighter electrons move around the outside carrying negative charge. Charge is simply a property that these particles have, just like mass is a property that tells how heavy something is. Some particles are born with positive charge, and some with negative charge.",
+    "How do we measure charge? We use the symbol Q and measure it in coulombs, written C. One coulomb is a very large amount of charge: it is the charge carried by about 6.25 × 10¹⁸ electrons. In everyday life we meet much smaller charges, like microcoulombs (µC), nanocoulombs (nC) or picocoulombs (pC). The smallest free packet of charge is the electron's charge, e = 1.6 × 10⁻¹⁹ C. That means every charge is a whole-number multiple of e, written Q = ne.",
+    "There are only two kinds of charge, positive and negative, and they follow one simple rule: like charges repel, opposite charges attract. In a neutral object, positive and negative balance. Rub a balloon on your hair and some electrons move from your hair to the balloon, leaving the hair positive and the balloon negative — but the total charge never changes. In this chapter you'll see how that simple rule leads to Coulomb's law, electric fields, field lines and Gauss's law.",
+    "Here's a picture to keep in your head. When you pull a wool sweater over your head, you sometimes hear crackles and your hair sticks up. Nothing new was created — electrons simply jumped from one surface to the other, leaving one side positive and the other negative, and then the two sides pulled on each other. Lightning is the same story on a gigantic scale: charges build up in clouds until the pull becomes so strong that they leap across the sky. As you read this chapter, keep asking one question: where did the charge come from, and where did it go?"
+  ],
+  "animation": {
+    "kind": "chargeBasics",
+    "caption": "From atoms to coulombs: positive and negative charge, attraction, repulsion, transfer and Q = ne."
+  },
+  "concepts": [
+    {
+      "id": "what-is-charge",
+      "title": "What is electric charge?",
+      "body": "Charge is a basic property of matter carried by protons (+) and electrons (−). In an ordinary atom, positives and negatives balance. An object gets a net charge only when it gains or loses electrons — protons stay locked inside the nucleus.",
+      "unit": "symbol Q · measured in coulombs (C)"
+    },
+    {
+      "id": "unit-coulomb",
+      "title": "The unit of charge: the coulomb",
+      "body": "We measure charge in coulombs, written C, named after the scientist Charles-Augustin de Coulomb. One coulomb equals the charge of about 6.25 × 10¹⁸ electrons. That is why everyday static charges are tiny: a rubbed balloon holds only about 10⁻⁸ C.",
+      "unit": "1 C = 6.25 × 10¹⁸ electron charges",
+      "formula": "Q measured in C"
+    },
+    {
+      "id": "two-kinds",
+      "title": "Two kinds of charge, one rule",
+      "body": "Charges are either positive or negative. Two positives, or two negatives, push each other apart (repel). A positive and a negative pull together (attract). This one rule explains static cling, lightning, and why a charged comb picks up bits of paper."
+    },
+    {
+      "id": "charge-quantised",
+      "title": "Charge comes in whole packets",
+      "body": "Charge is quantised: it can only be a whole-number multiple of the elementary charge e = 1.6 × 10⁻¹⁹ C. So Q = ne, where n is a whole number such as 1, 2 or 3. You can never have half an electron's charge.",
+      "unit": "e = 1.6 × 10⁻¹⁹ C",
+      "formula": "Q = n e"
+    },
+    {
+      "id": "charge-conserved",
+      "title": "Charge is never used up",
+      "body": "Charge is conserved: it is never created or destroyed, only moved from one object to another. When two objects are rubbed, one becomes +q and the other becomes −q, so the total charge stays exactly what it was before.",
+      "formula": "total charge before = total charge after"
+    },
+    {
+      "id": "electric-field",
+      "title": "Charges fill space with a field",
+      "body": "A charge creates an electric field E around it — the force per unit positive charge, E = F/q. Field lines show which way a positive test charge would be pushed: out of a + charge and into a − charge.",
+      "unit": "newton per coulomb (N/C)",
+      "formula": "E = F/q"
+    }
+  ],
+  "terms": [
+    {
+      "term": "charge",
+      "meaning": "a property of matter that attracts or repels other charges",
+      "unit": "coulomb (C)"
+    },
+    {
+      "term": "coulomb",
+      "meaning": "SI unit of charge; the charge of about 6.25 × 10¹⁸ electrons",
+      "unit": "C"
+    },
+    {
+      "term": "proton",
+      "meaning": "tiny positive particle inside the nucleus of an atom",
+      "unit": "charge +e"
+    },
+    {
+      "term": "electron",
+      "meaning": "tiny negative particle moving around the nucleus",
+      "unit": "charge −e"
+    },
+    {
+      "term": "elementary charge",
+      "meaning": "smallest free packet of charge, e = 1.6 × 10⁻¹⁹ C",
+      "unit": "coulomb (C)"
+    },
+    {
+      "term": "electric field",
+      "meaning": "force per unit positive charge at a point",
+      "unit": "newton per coulomb (N/C)"
+    },
+    {
+      "term": "quantisation of charge",
+      "meaning": "rule that charge comes only in whole multiples of e"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 1: Electric Charges and Fields",
+      "url": "https://ncert.nic.in/textbook/pdf/leph101.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

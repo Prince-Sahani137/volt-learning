@@ -19,7 +19,7 @@ import {
 /* ------------------------------------------------------------------ */
 
 export function EmWave() {
-  const DURATION = 8;
+  const DURATION = 28;
   const X0 = 58;
   const X1 = 444;
   const AXIS = 136;
@@ -28,9 +28,12 @@ export function EmWave() {
       label="An electromagnetic wave travelling along x with a vertical electric field and a perpendicular magnetic field, in step."
       duration={DURATION}
       beats={[
-        { at: 0, text: "A changing electric field creates a magnetic field, and a changing magnetic field creates an electric field." },
-        { at: 0.34, text: "The two fields keep leapfrogging each other and travel together as a wave." },
-        { at: 0.68, text: "They are in step, at right angles, and travel at the speed of light c." },
+        { at: 0, text: "An electromagnetic wave is made of two fields travelling together: an electric field E, drawn in yellow, and a magnetic field B, drawn in blue, at right angles to each other." },
+        { at: 0.17, text: "They are not separate waves. A changing electric field creates a magnetic field, and a changing magnetic field creates an electric field. They keep each other going as they travel." },
+        { at: 0.34, text: "Watch the wave move to the right. The two fields rise and fall in step: where E is largest, B is also largest. Both are perpendicular to the direction the wave moves." },
+        { at: 0.5, text: "The ratio of their sizes is fixed: E₀/B₀ = c, where c is the speed of light in vacuum, about 3 × 10⁸ m/s. That is 300 million metres in one second." },
+        { at: 0.67, text: "Unlike sound, electromagnetic waves need no material to travel through. They can cross empty space from the Sun to Earth in about 8 minutes." },
+        { at: 0.84, text: "For any wave, c = fλ, linking frequency f in hertz and wavelength λ in metres. Light, radio, X-rays and gamma rays are all this same kind of wave." },
       ]}
     >
       {(t, _p, uid) => {
@@ -125,15 +128,18 @@ export function EmWave() {
 const SPECTRUM_LABEL_WIDTH = 58;
 
 export function SpectrumBands() {
-  const DURATION = 10;
+  const DURATION = 32;
   return (
     <ManimStage
       label="A marker sweeping smoothly across the seven electromagnetic spectrum bands while the wavelength of the wave changes live."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Radio waves are long and lazy; gamma rays are tiny and super energetic." },
-        { at: 0.34, text: "All of them travel at the same speed of light: c = fλ." },
-        { at: 0.68, text: "Shorter wavelength means higher frequency and higher photon energy: E = hf." },
+        { at: 0, text: "Radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays are all electromagnetic waves. Together they form one family called the electromagnetic spectrum." },
+        { at: 0.17, text: "Follow the marker from left to right. The waves on the far left have long wavelengths and low frequencies; the ones on the right are tiny and vibrate extremely fast." },
+        { at: 0.34, text: "Every band travels at the same speed of light c, about 3 × 10⁸ m/s. The relation is c = fλ, where λ is wavelength in metres and f is frequency in hertz." },
+        { at: 0.5, text: "Wavelength runs from kilometres for radio, down through visible light around 500 nanometres, to smaller than a nucleus for gamma rays. A nanometre is one billionth of a metre." },
+        { at: 0.67, text: "Shorter wavelength means higher frequency, and higher frequency means more energetic photons. The energy of one photon is E = hf, where h is Planck's constant." },
+        { at: 0.84, text: "We use each band for what its wavelength suits: radio for communication, infrared for remote controls, visible light for sight, X-rays for imaging, and gamma rays for treating cancer." },
       ]}
     >
       {(t, _p, uid) => {
@@ -228,16 +234,19 @@ const FOCUS_X = 352;
 const AXIS_Y = 136;
 
 export function LensRays() {
-  const DURATION = 8;
+  const DURATION = 28;
   const rayYs = [66, 100, 172, 206];
   return (
     <ManimStage
       label="Parallel light rays bending through a convex lens and converging at the focal point."
       duration={DURATION}
       beats={[
-        { at: 0, text: "A convex lens is thicker in the middle: it bends light." },
-        { at: 0.34, text: "Rays that arrive parallel all meet at one point: the focus F." },
-        { at: 0.68, text: "The distance from the lens to the focus is the focal length f." },
+        { at: 0, text: "A convex lens is thicker in the middle than at the edges. Look at the glass: it bulges outward. It is made of transparent material such as glass or plastic." },
+        { at: 0.17, text: "Light bends when it passes from air into glass, because it slows down in the glass. A lens is shaped so that different rays bend by just the right amount to meet." },
+        { at: 0.34, text: "Parallel rays arriving from the left enter the lens and bend inwards. Watch them bend and come together at a single point on the right, called the principal focus F." },
+        { at: 0.5, text: "The distance from the centre of the lens to the focus is the focal length f, measured in metres. A fatter, more curved lens bends rays more, so it has a shorter focal length." },
+        { at: 0.67, text: "A lens that brings rays together like this is called a converging or convex lens. A concave lens is thinner in the middle and spreads rays out." },
+        { at: 0.84, text: "The power of a lens is P = 1/f, measured in dioptres (D), where f is in metres. A shorter focal length means a more powerful lens." },
       ]}
     >
       {(t, _p, uid) => {
@@ -337,15 +346,19 @@ const LENS_IMAGE_HO = 34;
 const IMAGE_BOX = { x1: 18, x2: 472, y1: 16, y2: 256 };
 
 export function LensImage() {
-  const DURATION = 12;
+  const DURATION = 42;
   return (
     <ManimStage
       label="An object sliding in front of a convex lens while rays trace the real and then virtual image."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Rays from the top of the object bend through the lens and meet to form the image." },
-        { at: 0.33, text: "Object beyond F: the image is real, upside down, and can be caught on a screen." },
-        { at: 0.66, text: "Object inside F: the rays spread out, so the image is virtual, upright and enlarged." },
+        { at: 0, text: "A convex lens can form an image of an object, like a candle flame. The object is the yellow arrow on the left; the lens is the blue shape in the middle." },
+        { at: 0.14, text: "Watch the yellow and white rays leave the top of the object. One travels parallel to the axis and bends through the right focus F′; another goes straight through the centre of the lens without bending." },
+        { at: 0.29, text: "Here the object is beyond F, more than one focal length from the lens. The bent rays actually meet on the right, making a real image that could be caught on a screen." },
+        { at: 0.43, text: "Notice the red image is upside down and smaller. We call it real and inverted. The thin lens formula is 1/v − 1/u = 1/f, where u and v are distances measured from the lens with sign rules." },
+        { at: 0.57, text: "Now the object moves closer, inside the focus F. Watch what changes: the rays leaving the lens are spreading out and will not meet on the right." },
+        { at: 0.71, text: "Trace them backwards with dashed lines: they appear to come from a point behind the object. This is a virtual image: upright, magnified, and it cannot be caught on a screen." },
+        { at: 0.86, text: "The same formula still works. With the object inside F, v comes out negative, meaning a virtual image on the same side as the object. Magnification m = v/u tells how many times taller the image is." },
       ]}
     >
       {(t, _p, uid) => {
@@ -472,7 +485,7 @@ const FRINGE_CENTERS = [-3, -2, -1, 0, 1, 2, 3].map((k) => ({
 }));
 
 export function DoubleSlit() {
-  const DURATION = 9;
+  const DURATION = 30;
   const slitY1 = 123;
   const slitY2 = 147;
   return (
@@ -480,9 +493,12 @@ export function DoubleSlit() {
       label="Waves spreading from two slits, overlapping to make bright and dark fringes on a screen."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Two slits split one wave into two." },
-        { at: 0.33, text: "The waves overlap and add where they arrive in step, making bright stripes." },
-        { at: 0.66, text: "Where they arrive out of step they cancel, making dark stripes." },
+        { at: 0, text: "When light passes through two very narrow slits placed close together, something surprising happens. Instead of two bright lines, we get a row of many bright and dark stripes on the screen." },
+        { at: 0.17, text: "Each slit spreads light out as a wave, like ripples from two stones dropped in a pond. The two sets of ripples overlap and add together in some places and cancel in others." },
+        { at: 0.34, text: "Where a crest meets a crest, the waves arrive in step and reinforce each other. That is a bright fringe. Where a crest meets a trough, they cancel and make a dark fringe." },
+        { at: 0.5, text: "The path difference Δ is how much further one wave has to travel than the other. For a bright fringe, Δ must be a whole number of wavelengths: Δ = nλ." },
+        { at: 0.67, text: "The pattern on the screen is equally spaced. The fringe width is β = λD/d, where D is the slit-to-screen distance and d is the gap between the slits." },
+        { at: 0.84, text: "Measuring those fringes lets us find the wavelength of light, which is only a few hundred nanometres. That is how Young first showed that light behaves as a wave." },
       ]}
     >
       {(t, _p, uid) => {
@@ -593,15 +609,18 @@ function InterferenceDots() {
 }
 
 export function RippleTank() {
-  const DURATION = 10;
+  const DURATION = 30;
   return (
     <ManimStage
       label="Two point sources sending out ripples and building a stationary pattern of bright and dark interference lines."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Two tiny sources send out ripples, like two stones dropped in a pond." },
-        { at: 0.34, text: "Where crests meet crests, waves add: bright. Where crest meets trough, they cancel: dark." },
-        { at: 0.68, text: "The bright paths have a whole-number path difference: Δ = nλ." },
+        { at: 0, text: "Imagine a shallow tank of water with two small pointers touching the surface. Each pointer makes a tiny circular ripple, just like two stones dropping into a pond at the same time." },
+        { at: 0.17, text: "Look at the overlapping rings. The two sets of waves pass right through each other and add where they meet. This combination is called interference." },
+        { at: 0.34, text: "Along some lines the ripples arrive in step and make a strong up-and-down motion; those are the bright lines. Along other lines they arrive out of step and cancel; those are the dark lines." },
+        { at: 0.5, text: "The difference in the distances from the two sources to a point is called the path difference Δ. If Δ equals 0, λ, 2λ and so on, the waves are in step and give a bright line: Δ = nλ." },
+        { at: 0.67, text: "Halfway between those lines, Δ is λ/2, 3λ/2 and so on; the waves are exactly out of step and cancel, giving a dark line." },
+        { at: 0.84, text: "The bright and dark lines stay in fixed positions as the ripples spread outward. That fixed pattern is why we call it a steady interference pattern." },
       ]}
     >
       {(t, _p, uid) => {
@@ -665,15 +684,18 @@ function slitIntensity(y: number, a: number): number {
 }
 
 export function SingleSlit() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="Waves passing through a slit whose width changes, showing the spreading pattern and the intensity on a screen."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Waves pass through a narrow slit and spread out in a fan." },
-        { at: 0.34, text: "Make the slit narrower, and the bright pattern spreads wider." },
-        { at: 0.68, text: "The dark bands sit where a sin θ = nλ." },
+        { at: 0, text: "Now light passes through just one narrow slit. Instead of a single bright spot, the light spreads out into a broad central band with dimmer bands on either side. That is diffraction." },
+        { at: 0.17, text: "Diffraction happens because the slit acts like a row of tiny wave sources. Whenever the slit width a is about the size of the wavelength λ, the spreading is easy to see." },
+        { at: 0.34, text: "On the right, the graph shows the brightness of the light on the screen. Notice the big central maximum and the dark gaps on either side." },
+        { at: 0.5, text: "The dark bands appear where light from different parts of the slit cancels exactly. That happens when a sin θ = nλ, for n = 1, 2, 3, and so on, with a in metres and λ in metres." },
+        { at: 0.67, text: "Watch the slit width change. Make the slit narrower and the central bright band gets wider, and the dimmer side bands spread further apart." },
+        { at: 0.84, text: "The angle θ is measured from the straight-through direction. That is why fine details are limited by diffraction: apertures must be comparable to the wavelength to spread light." },
       ]}
     >
       {(t, _p, uid) => {
@@ -933,15 +955,18 @@ function PolarScene({ t, uid, variant }: { t: number; uid: string; variant: "int
 }
 
 export function PolarisedWave() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="Unpolarised light with wiggles in every direction becoming plane-polarised, then blocked by a crossed analyser."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Ordinary light wiggles in every direction around its path: it is unpolarised." },
-        { at: 0.34, text: "A polariser lets only up-down wiggles through. The light is now plane-polarised." },
-        { at: 0.68, text: "A second polariser turned sideways blocks it completely — proof that light is a transverse wave." },
+        { at: 0, text: "Light is a transverse wave: it wiggles at right angles to the direction it travels. Ordinary sunlight wiggles in all possible directions, so we call it unpolarised light." },
+        { at: 0.17, text: "A polariser is a special filter, like a picket fence with microscopic slits. Only the wiggles lined up with those slits can pass through; the rest are absorbed." },
+        { at: 0.34, text: "Watch the mess of waves on the left turn into a neat up-and-down wave after the first polariser. This light is now plane-polarised, and its electric field vibrates in one plane only." },
+        { at: 0.5, text: "Now the light meets a second polariser, called the analyser. It is turned by an angle θ relative to the first one." },
+        { at: 0.67, text: "Only the component of the electric field along the analyser's axis gets through: E = E₀ cos θ. So the brightness, which depends on the square of the field, is I = I₀ cos²θ. This is Malus's law." },
+        { at: 0.84, text: "Turn the analyser to 90° and cos 90° = 0, so no light passes: the screen goes dark. Crossed polarisers block light completely, proving light is a transverse wave." },
       ]}
     >
       {(t, _p, uid) => <PolarScene t={t} uid={uid} variant="intro" />}
@@ -950,15 +975,18 @@ export function PolarisedWave() {
 }
 
 export function PolariserFilter() {
-  const DURATION = 9;
+  const DURATION = 30;
   return (
     <ManimStage
       label="Plane-polarised light passing through a rotating analyser, with transmitted intensity following Malus's law."
       duration={DURATION}
       beats={[
-        { at: 0, text: "Unpolarised light loses half its brightness at the first polariser." },
-        { at: 0.34, text: "Turn the analyser to angle θ: only the component along its axis gets through." },
-        { at: 0.68, text: "So the brightness follows Malus's law: I = I₀ cos²θ. Crossed at 90°, it goes dark." },
+        { at: 0, text: "Here the light arriving is already plane-polarised, vibrating up and down after the first polariser. It passes through a second polariser called the analyser, which we can rotate." },
+        { at: 0.17, text: "When the analyser's axis is parallel to the light's vibration, θ = 0, all of the wave gets through and the brightness is at its maximum, I₀." },
+        { at: 0.34, text: "As we turn the analyser by an angle θ, only the part of the electric field along its axis passes. That part has size E₀ cos θ." },
+        { at: 0.5, text: "Brightness, or intensity, is proportional to the square of the electric field, so I = I₀ cos²θ. This is Malus's law. Watch the readout: at θ = 0 it is 1.00, at 45° it is 0.50, and at 60° it is 0.25." },
+        { at: 0.67, text: "At θ = 90° the analyser is crossed with the first polariser, cos 90° = 0, and the light is completely blocked. The output dot goes dark." },
+        { at: 0.84, text: "Remember that unpolarised light loses half its intensity at the first polariser, giving I₀/2; Malus's law then applies after that. Polarisation is used in sunglasses and sunscreen." },
       ]}
     >
       {(t, _p, uid) => <PolarScene t={t} uid={uid} variant="malus" />}

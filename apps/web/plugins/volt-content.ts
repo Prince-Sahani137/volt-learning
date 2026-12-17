@@ -2,6 +2,18 @@ import { createReadStream, existsSync, readdirSync, readFileSync, statSync } fro
 import { join, relative, resolve, sep } from "node:path";
 import type { Plugin } from "vite";
 
+export interface ContentIntroMeta {
+  id: string;
+  board: string;
+  class: number;
+  subject: string;
+  chapter: string;
+  title: string;
+  tagline: string;
+  estimatedMinutes: number;
+  path: string;
+}
+
 export interface ContentLessonMeta {
   id: string;
   board: string;
@@ -26,15 +38,47 @@ function walkJsonFiles(dir: string): string[] {
   return files;
 }
 
-function buildManifest(contentDir: string, options: { publishedOnly?: boolean } = {}): { lessons: ContentLessonMeta[] } {
+function buildManifest(contentDir: string, options: { publishedOnly?: boolean } = {}): {
+  lessons: ContentLessonMeta[];
+  intros: ContentIntroMeta[];
+} {
   const files = walkJsonFiles(contentDir);
   const seen = new Set<string>();
-  const entries = files.map((file) => {
+  const entries = files
+    .filter((file) => relative(contentDir, file).split(sep)[0] !== "introductions")
+    .map((file) => {
+      const raw = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
+      const rel = relative(contentDir, file).split(sep).join("/");
+      const id = String(raw.id);
+      if (seen.has(id)) throw new Error(`Duplicate lesson id '${id}' in content.`);
+      seen.add(id);
+      const review = raw.review as { status?: unknown } | undefined;
+      return {
+        published: review?.status === "published",
+        meta: {
+          id,
+          board: String(raw.board),
+          class: Number(raw.class),
+          subject: String(raw.subject),
+          chapter: String(raw.chapter),
+          title: String(raw.title),
+          language: String(raw.language),
+          estimatedMinutes: Number(raw.estimatedMinutes),
+          screenCount: Array.isArray(raw.screens) ? raw.screens.length : 0,
+          path: `/lessons/${rel}`,
+        },
+      };
+    });
+
+  const introDir = join(contentDir, "introductions");
+  const introFiles = walkJsonFiles(introDir);
+  const introSeen = new Set<string>();
+  const introEntries = introFiles.map((file) => {
     const raw = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
     const rel = relative(contentDir, file).split(sep).join("/");
     const id = String(raw.id);
-    if (seen.has(id)) throw new Error(`Duplicate lesson id '${id}' in content.`);
-    seen.add(id);
+    if (introSeen.has(id)) throw new Error(`Duplicate chapter intro id '${id}' in content.`);
+    introSeen.add(id);
     const review = raw.review as { status?: unknown } | undefined;
     return {
       published: review?.status === "published",
@@ -45,14 +89,17 @@ function buildManifest(contentDir: string, options: { publishedOnly?: boolean } 
         subject: String(raw.subject),
         chapter: String(raw.chapter),
         title: String(raw.title),
-        language: String(raw.language),
+        tagline: String(raw.tagline),
         estimatedMinutes: Number(raw.estimatedMinutes),
-        screenCount: Array.isArray(raw.screens) ? raw.screens.length : 0,
         path: `/lessons/${rel}`,
       },
     };
   });
-  return { lessons: entries.filter((entry) => !options.publishedOnly || entry.published).map((entry) => entry.meta) };
+
+  return {
+    lessons: entries.filter((entry) => !options.publishedOnly || entry.published).map((entry) => entry.meta),
+    intros: introEntries.filter((entry) => !options.publishedOnly || entry.published).map((entry) => entry.meta),
+  };
 }
 
 /**
@@ -91,8 +138,8 @@ export function voltContent(options: { contentDir: string; outDir: string }): Pl
     },
     generateBundle() {
       const manifest = buildManifest(contentRoot, { publishedOnly: true });
-      for (const lesson of manifest.lessons) {
-        const rel = lesson.path.replace(/^\/lessons\//, "");
+      for (const item of [...manifest.lessons, ...manifest.intros]) {
+        const rel = item.path.replace(/^\/lessons\//, "");
         const source = readFileSync(join(contentRoot, rel), "utf8");
         this.emitFile({ type: "asset", fileName: `lessons/${rel}`, source });
       }

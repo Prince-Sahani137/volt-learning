@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-electromagnetic-induction",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electromagnetic-induction",
+  "title": "Introduction to Electromagnetic Induction",
+  "tagline": "Move a magnet near a coil — and electricity appears without a battery.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "Until now electricity came from cells. In 1831 Faraday found something astonishing: move a magnet into a coil of wire and a current flows, even with no battery. It happens only while something is changing. To understand it we need magnetic flux, Φ: the amount of magnetic field passing through a loop of area A. Its unit is the weber (Wb). Flux can change if the magnet moves, the coil moves, or the loop turns.",
+    "Faraday's law gives the size of the induced voltage, or EMF: ε = −N ΔΦ/Δt. The faster the flux changes, the bigger the voltage. The minus sign is Lenz's law: the induced current always creates a magnetic field that opposes the change that made it. That is why pushing a magnet takes effort, and why a magnet falls slowly through a copper pipe.",
+    "Changing current in one coil can induce a voltage in another nearby coil. This is inductance. Self-inductance L measures a coil's opposition to a change in its own current, and mutual inductance M measures the sharing between two coils. Both are measured in henry (H). This is the basis of transformers and most of our electricity generation.",
+    "A bicycle dynamo makes this idea easy to see. When the wheel spins, a little magnet inside the dynamo rotates next to a coil of wire, and the changing magnetic flux makes a current that lights your bike lamp. Stop pedalling, the magnet stops moving, and the lamp goes dark. Power stations do exactly the same thing on a huge scale: they spin magnets inside coils of wire using steam, wind or falling water. And when you push a magnet into a coil and feel it resist you, that resistance is Lenz's law in action — nature is obeying the rule that energy cannot come from nowhere. If electricity appears, something had to do work to push it into being."
+  ],
+  "animation": {
+    "kind": "magnetCoil",
+    "caption": "Only a changing magnetic flux induces a voltage in the coil; stop moving the magnet and the current stops."
+  },
+  "concepts": [
+    {
+      "id": "magnetic-flux",
+      "title": "Magnetic flux",
+      "body": "Magnetic flux Φ counts the field lines passing through a loop: Φ = BA cos θ. It is measured in weber (Wb).",
+      "unit": "weber (Wb)",
+      "formula": "Φ = B A cos θ"
+    },
+    {
+      "id": "faradays-law",
+      "title": "Faraday's law of induction",
+      "body": "The induced EMF equals the rate of change of flux through the coil: ε = −N ΔΦ/Δt. Only a changing flux produces voltage.",
+      "unit": "volt (V)",
+      "formula": "ε = −N ΔΦ/Δt"
+    },
+    {
+      "id": "lenzs-law",
+      "title": "Lenz's law",
+      "body": "The induced current always opposes the change in flux. An approaching magnet is repelled and a retreating magnet is attracted."
+    },
+    {
+      "id": "self-inductance",
+      "title": "Self-inductance",
+      "body": "A coil opposes changes in its own current through self-inductance L. The induced EMF is ε = −L dI/dt.",
+      "unit": "henry (H)",
+      "formula": "ε = −L dI/dt"
+    },
+    {
+      "id": "mutual-inductance",
+      "title": "Mutual inductance",
+      "body": "When current in one coil changes, it induces an EMF in a second coil. The sharing is measured by mutual inductance M.",
+      "unit": "henry (H)"
+    },
+    {
+      "id": "the-weber",
+      "title": "The weber",
+      "body": "One weber is one tesla times one square metre: 1 Wb = 1 T·m². A strong fridge magnet over a large loop might give a few milliwebers.",
+      "unit": "1 Wb = 1 T·m²"
+    }
+  ],
+  "terms": [
+    {
+      "term": "electromagnetic induction",
+      "meaning": "producing voltage by changing magnetic flux"
+    },
+    {
+      "term": "magnetic flux",
+      "meaning": "number of field lines through an area",
+      "unit": "weber (Wb)"
+    },
+    {
+      "term": "induced EMF",
+      "meaning": "voltage produced by changing flux",
+      "unit": "volt (V)"
+    },
+    {
+      "term": "Lenz's law",
+      "meaning": "induced current opposes the change causing it"
+    },
+    {
+      "term": "self-inductance",
+      "meaning": "coil's opposition to change in its own current",
+      "unit": "henry (H)"
+    },
+    {
+      "term": "mutual inductance",
+      "meaning": "shared induction between two coils",
+      "unit": "henry (H)"
+    },
+    {
+      "term": "henry",
+      "meaning": "SI unit of inductance",
+      "unit": "H"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 6: Electromagnetic Induction",
+      "url": "https://ncert.nic.in/textbook/pdf/leph106.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

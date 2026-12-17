@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-ray-optics",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "ray-optics",
+  "title": "Introduction to Ray Optics and Optical Instruments",
+  "tagline": "Light travels in straight lines — until a mirror or a lens bends it.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "Light normally travels in straight lines, which is why you can see sharp shadows. We draw those straight paths as rays. When a ray hits a smooth surface it reflects: the angle of incidence equals the angle of reflection. This is how mirrors make images, and why a plane mirror's image appears behind the mirror, virtual and the same size.",
+    "When light enters glass or water it slows down and bends — refraction. A lens is a carefully curved piece of glass that bends a whole bundle of rays so they meet or spread. A convex lens is fatter in the middle and brings parallel rays together at a point called the focus F. The distance from the lens to the focus is the focal length f, measured in metres (m).",
+    "Lenses form images. The thin lens formula 1/v − 1/u = 1/f relates object distance u, image distance v and focal length f. Image height is given by magnification m = v/u. A lens that bends rays more strongly has more power, P = 1/f, measured in dioptres (D). A magnifying glass works when the object sits inside the focus, making a virtual, upright, enlarged image.",
+    "Put a straw in a glass of water and look at it from the side: it looks bent, as if it snapped at the water surface. The straw is fine; light from it bends as it leaves water and enters air. A lens uses this bending on purpose. Picture a magnifying glass in bright sunlight: parallel rays from the Sun enter the glass, bend inwards, and meet at a tiny bright spot at the focus. If that spot lands on paper, so much energy is concentrated there that the paper smokes — every ray carried a little energy, and the lens gathered it all into one point. Your eye has a lens too, doing this every moment to form a sharp picture on the back of your eye. Learn the lens formula and you can predict every one of these images."
+  ],
+  "animation": {
+    "kind": "lensRays",
+    "caption": "A convex lens bends parallel rays so they meet at the focus F, a distance f from the lens."
+  },
+  "concepts": [
+    {
+      "id": "rays-and-reflection",
+      "title": "Rays, shadows and mirrors",
+      "body": "Light travels in straight lines called rays. Reflection follows angle of incidence = angle of reflection, which is how mirrors form images."
+    },
+    {
+      "id": "refraction",
+      "title": "Refraction: bending of light",
+      "body": "Light bends when it passes between materials of different optical density because its speed changes. Lenses are shaped to use this bending."
+    },
+    {
+      "id": "convex-lens",
+      "title": "The convex lens",
+      "body": "A convex lens is thicker in the middle and converges parallel rays to a focus. Its power P = 1/f is positive.",
+      "unit": "dioptre (D)",
+      "formula": "P = 1/f"
+    },
+    {
+      "id": "focal-length",
+      "title": "Focal length",
+      "body": "The distance from the lens centre to its focus is the focal length f, measured in metres. A shorter focal length means stronger bending.",
+      "unit": "metre (m)"
+    },
+    {
+      "id": "lens-formula",
+      "title": "The thin lens formula",
+      "body": "The thin lens formula connects object distance u, image distance v and focal length f.",
+      "formula": "1/v − 1/u = 1/f"
+    },
+    {
+      "id": "magnification",
+      "title": "Magnification",
+      "body": "Magnification m = v/u tells how many times taller the image is than the object. A negative m means an inverted image.",
+      "unit": "no unit",
+      "formula": "m = v/u"
+    }
+  ],
+  "terms": [
+    {
+      "term": "ray",
+      "meaning": "straight-line path along which light travels"
+    },
+    {
+      "term": "reflection",
+      "meaning": "light bouncing off a surface; angle of incidence equals angle of reflection"
+    },
+    {
+      "term": "refraction",
+      "meaning": "bending of light as it changes speed entering a new medium"
+    },
+    {
+      "term": "focal length",
+      "meaning": "distance from the lens centre to its focus",
+      "unit": "metre (m)"
+    },
+    {
+      "term": "image",
+      "meaning": "picture of an object formed by rays; real or virtual"
+    },
+    {
+      "term": "magnification",
+      "meaning": "ratio of image height to object height",
+      "unit": "no unit"
+    },
+    {
+      "term": "power of a lens",
+      "meaning": "reciprocal of focal length in metres",
+      "unit": "dioptre (D)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 9: Ray Optics and Optical Instruments",
+      "url": "https://ncert.nic.in/textbook/pdf/leph109.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

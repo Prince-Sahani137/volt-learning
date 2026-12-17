@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-magnetism-matter",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "magnetism-matter",
+  "title": "Introduction to Magnetism and Matter",
+  "tagline": "Bar magnets, Earth's magnetism, and why some materials are magnetic and others are not.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "You already know that a bar magnet has a north pole and a south pole. Like poles repel, opposite poles attract, and you can never isolate a single pole: cut a magnet in half and each piece has both N and S again. The invisible push and pull around a magnet is described by its magnetic field, B, drawn with field lines that leave the north pole and enter the south pole outside the magnet. Its unit is the tesla (T).",
+    "How strong and how long a magnet is can be captured by one number called the magnetic dipole moment, m. It points from the south pole to the north pole inside the magnet and is measured in ampere square metres (A·m²). Far from a bar magnet the field weakens fast, as 1/r³.",
+    "Earth itself acts like a giant magnet, which is why a compass needle lines up north-south. Materials respond to magnetic fields in different ways: diamagnetic, paramagnetic and ferromagnetic. In iron, tiny regions called domains line up to make it strongly magnetic. Raising and lowering the field traces a hysteresis loop, whose area shows the energy lost as heat.",
+    "You have probably played with a fridge magnet. Stick it on the fridge and it stays there — but stick it on a wooden table and nothing happens. Why? Iron and a few other materials, called ferromagnetic materials, have tiny atomic magnets inside them called domains. When you bring a magnet close, those domains swivel to line up, and the whole piece of iron becomes a temporary magnet that is pulled towards you. That's also why a paper clip can hang from a magnet and then become slightly magnetic itself. Cut a magnet in half and you don't get a lone north pole and a lone south pole: each piece becomes a complete little magnet with both ends. Keep that picture of lining-up domains in mind and this chapter will feel like common sense."
+  ],
+  "animation": {
+    "kind": "dipoleField",
+    "caption": "A bar magnet is a dipole: its field lines loop from north to south outside, crowding near the poles."
+  },
+  "concepts": [
+    {
+      "id": "bar-magnet-dipole",
+      "title": "A bar magnet is a dipole",
+      "body": "A bar magnet has a north pole N and a south pole S. Cutting it never gives an isolated pole — both poles always come together in a pair."
+    },
+    {
+      "id": "magnetic-field",
+      "title": "Magnetic field lines",
+      "body": "The magnetic field B is the invisible influence around a magnet. Field lines run from N to S outside the magnet and from S to N inside it.",
+      "unit": "tesla (T)"
+    },
+    {
+      "id": "dipole-moment",
+      "title": "Magnetic dipole moment",
+      "body": "The magnetic dipole moment m tells how strong the magnet is and how far apart its poles are. Far away its field falls as 1/r³.",
+      "unit": "ampere square metre (A·m²)",
+      "formula": "B ∝ 1/r³"
+    },
+    {
+      "id": "earth-magnetism",
+      "title": "Earth is a giant magnet",
+      "body": "Earth behaves like a huge bar magnet tilted relative to its rotation axis. A compass needle aligns with Earth's magnetic field, about 5 × 10⁻⁵ T at the surface."
+    },
+    {
+      "id": "magnetic-domains",
+      "title": "Domains make iron magnetic",
+      "body": "In a ferromagnet like iron, small regions called domains behave like tiny magnets. When domains line up, the material becomes strongly magnetic."
+    },
+    {
+      "id": "hysteresis",
+      "title": "Hysteresis: lagging behind",
+      "body": "A ferromagnet's magnetisation lags behind the changing applied field, tracing a loop. The loop's area is the energy lost as heat each cycle."
+    }
+  ],
+  "terms": [
+    {
+      "term": "magnetic dipole",
+      "meaning": "object with two opposite poles close together, like a bar magnet"
+    },
+    {
+      "term": "magnetic field strength",
+      "meaning": "strength of magnetic field, written B",
+      "unit": "tesla (T)"
+    },
+    {
+      "term": "magnetic dipole moment",
+      "meaning": "strength times pole separation of a magnet",
+      "unit": "ampere square metre (A·m²)"
+    },
+    {
+      "term": "ferromagnetic",
+      "meaning": "material like iron that is strongly attracted to magnets"
+    },
+    {
+      "term": "domain",
+      "meaning": "small magnetised region inside a ferromagnetic material"
+    },
+    {
+      "term": "retentivity",
+      "meaning": "magnetism left in a material when the applied field is removed",
+      "unit": "tesla (T)"
+    },
+    {
+      "term": "coercivity",
+      "meaning": "reverse field needed to remove leftover magnetisation",
+      "unit": "ampere per metre (A/m)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part I — Chapter 5: Magnetism and Matter",
+      "url": "https://ncert.nic.in/textbook/pdf/leph105.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

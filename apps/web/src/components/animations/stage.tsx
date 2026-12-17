@@ -202,9 +202,9 @@ export function ManimStage({
         {children(t, progress, uid)}
       </svg>
 
-      <div className="flex min-h-[3rem] items-center justify-center px-4 py-1 text-center text-[13px] font-extrabold leading-snug text-cream/95 sm:text-[15px]">
+      <div className="flex min-h-[6.5rem] items-center justify-center px-4 py-2 text-center text-[13px] font-extrabold leading-snug text-cream/95 sm:min-h-[5.5rem] sm:px-6 sm:text-[15px]">
         {beat ? (
-          <p key={beatIndex} className="anim-fade max-w-[36rem] text-balance">
+          <p key={beatIndex} className="anim-fade max-w-[38rem] text-balance">
             {beat.text}
           </p>
         ) : null}

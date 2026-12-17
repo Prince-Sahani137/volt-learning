@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { LessonSchema, withinTolerance } from "../src/index";
+import { ChapterIntroSchema, LessonSchema, withinTolerance } from "../src/index";
 
 const repoRoot = resolve(import.meta.dirname, "../../..");
 const contentDir = join(repoRoot, "content");
@@ -165,7 +165,7 @@ describe("animation schema", () => {
 
   it("covers every animation kind with a registered component", async () => {
     const { ANIMATION_KINDS } = await import("../src/animations");
-    expect(ANIMATION_KINDS.length).toBe(31);
+    expect(ANIMATION_KINDS.length).toBe(32);
     expect(new Set(ANIMATION_KINDS).size).toBe(ANIMATION_KINDS.length);
   });
 });
@@ -424,7 +424,9 @@ describe("sample content", () => {
     return files;
   }
 
-  const files = findJsonFiles(contentDir);
+  const allFiles = findJsonFiles(contentDir);
+  const files = allFiles.filter((file) => !file.includes("/introductions/"));
+  const introFiles = allFiles.filter((file) => file.includes("/introductions/"));
   const parsed = files.map((file) => {
     const result = LessonSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
     return { file, result };
@@ -498,6 +500,27 @@ describe("sample content", () => {
       expect(result.data.review.lastReviewed).toBeTruthy();
       expect(result.data.review.reviewers.length).toBeGreaterThan(0);
     }
+  });
+
+  it("has a published chapter introduction for each of the ten chapters", () => {
+    expect(introFiles.length).toBe(10);
+    const parsedIntros = introFiles.map((file) => {
+      const result = ChapterIntroSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+      expect(result.success, `${file} should be valid`).toBe(true);
+      return result.success ? result.data : null;
+    });
+    const chapters = parsedIntros.map((intro) => intro?.chapter).sort();
+    expect(new Set(chapters).size).toBe(10);
+    for (const intro of parsedIntros) {
+      if (!intro) continue;
+      expect(intro.review.status).toBe("published");
+      expect(intro.review.lastReviewed).toBeTruthy();
+      expect(intro.narration.join(" ").length).toBeGreaterThan(1200);
+      expect(intro.concepts.length).toBeGreaterThanOrEqual(4);
+      expect(intro.terms.length).toBeGreaterThanOrEqual(4);
+      expect(intro.animation.kind).toBeTruthy();
+    }
+    expect(parsedIntros.some((intro) => intro?.concepts.some((concept) => /coulomb/i.test(concept.body) && /coulomb|\bC\b/i.test(concept.unit ?? "")))).toBe(true);
   });
 
   it("teaches every lesson from scratch before practice", () => {

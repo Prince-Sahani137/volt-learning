@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-12-physics-intro-electromagnetic-waves",
+  "board": "cbse",
+  "class": 12,
+  "subject": "physics",
+  "chapter": "electromagnetic-waves",
+  "title": "Introduction to Electromagnetic Waves",
+  "tagline": "How changing electric and magnetic fields peel away and travel as light.",
+  "estimatedMinutes": 6,
+  "narration": [
+    "A stationary charge makes an electric field, and a moving charge makes a magnetic field. Maxwell realised something deeper: a changing electric field makes a magnetic field, and a changing magnetic field makes an electric field. If the two keep creating each other, they can travel through space as a wave — an electromagnetic wave — with no air or other material needed at all.",
+    "In an electromagnetic wave, the electric field E and magnetic field B are at right angles to each other and to the direction of travel. They rise and fall in step, and their sizes are locked in the ratio E₀/B₀ = c, where c = 3 × 10⁸ m/s is the speed of light. For every wave, c = fλ, linking frequency f in hertz (Hz) and wavelength λ in metres (m).",
+    "This one theory unites light, radio waves, microwaves, infrared, ultraviolet, X-rays and gamma rays. They differ only in wavelength and frequency. Shorter wavelength means higher frequency and more energetic photons, with energy E = hf. This family is the electromagnetic spectrum, and its waves bring us radio, TV, phone signals, X-ray images and sunlight.",
+    "Think of a line of falling dominoes. Push the first one and the topple travels all the way down the line, even though no domino travels along it — each one just knocks the next. An electromagnetic wave is similar, except no dominoes are needed at all. A wiggling electric field creates a wiggling magnetic field, which creates the next bit of electric field, and so on. The wave moves forward while the fields wiggle up and down and side to side at right angles. That's why sunlight can cross 150 million kilometres of empty space and reach your skin in about eight minutes, while sound from a bell needs air and disappears in a vacuum. Radio, Wi-Fi, heat radiation and X-rays all use this same travelling team of fields."
+  ],
+  "animation": {
+    "kind": "emWave",
+    "caption": "Electric and magnetic fields oscillate in step at right angles to each other, travelling at the speed of light."
+  },
+  "concepts": [
+    {
+      "id": "em-wave",
+      "title": "Two fields travelling together",
+      "body": "An electromagnetic wave is a travelling pair of oscillating fields: an electric field E and a magnetic field B. They are perpendicular to each other and to the direction the wave travels."
+    },
+    {
+      "id": "speed-of-light",
+      "title": "The speed of light",
+      "body": "All electromagnetic waves in vacuum travel at c = 3 × 10⁸ m/s. For any wave, speed equals frequency times wavelength.",
+      "unit": "metre per second (m/s)",
+      "formula": "c = f λ"
+    },
+    {
+      "id": "field-ratio",
+      "title": "The fixed ratio E₀/B₀",
+      "body": "In a plane electromagnetic wave, the peak electric and magnetic fields are always in the ratio E₀/B₀ = c. A stronger electric field always comes with a proportionally stronger magnetic field.",
+      "formula": "E₀ / B₀ = c"
+    },
+    {
+      "id": "displacement-current",
+      "title": "Displacement current",
+      "body": "A changing electric field between the plates of a capacitor acts like a current, called displacement current, completing the circuit for AC."
+    },
+    {
+      "id": "em-spectrum",
+      "title": "The electromagnetic spectrum",
+      "body": "The seven bands from long wavelength to short are radio, microwave, infrared, visible, ultraviolet, X-rays and gamma rays. They are the same kind of wave, differing only in λ and f."
+    },
+    {
+      "id": "photon-energy",
+      "title": "Photon energy",
+      "body": "Each wave is made of tiny packets called photons with energy E = hf, where h = 6.63 × 10⁻³⁴ J·s. Shorter wavelength means higher frequency and more energy.",
+      "unit": "joule (J)",
+      "formula": "E = h f"
+    }
+  ],
+  "terms": [
+    {
+      "term": "electromagnetic wave",
+      "meaning": "wave made of oscillating electric and magnetic fields"
+    },
+    {
+      "term": "frequency",
+      "meaning": "number of wave cycles per second",
+      "unit": "hertz (Hz)"
+    },
+    {
+      "term": "wavelength",
+      "meaning": "distance between two consecutive crests",
+      "unit": "metre (m)"
+    },
+    {
+      "term": "speed of light",
+      "meaning": "speed of all electromagnetic waves in vacuum",
+      "unit": "3 × 10⁸ m/s"
+    },
+    {
+      "term": "electric field",
+      "meaning": "force per unit positive charge",
+      "unit": "newton per coulomb (N/C)"
+    },
+    {
+      "term": "magnetic field",
+      "meaning": "magnetic influence on moving charges",
+      "unit": "tesla (T)"
+    },
+    {
+      "term": "electromagnetic spectrum",
+      "meaning": "the complete family of EM waves ordered by wavelength"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NCERT Class 12 Physics, Part II — Chapter 8: Electromagnetic Waves",
+      "url": "https://ncert.nic.in/textbook/pdf/leph108.pdf"
+    }
+  ],
+  "review": {
+    "status": "published",
+    "reviewers": [
+      "Volt content team (AI-assisted self-review)"
+    ],
+    "lastReviewed": "2026-12-17",
+    "notes": "Chapter introduction: explains the basic idea, units and vocabulary in kid-friendly teacher language, with an animated concept demonstration and a long read-aloud narration."
+  }
+}

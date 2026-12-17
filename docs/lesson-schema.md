@@ -226,13 +226,26 @@ Planned widget kinds (`fieldLineExplorer`, `tapDiagram`) will be added to the un
 
 ## Explanatory animations
 
-Each `explain` screen includes an `animation` rendered above the body as a live SVG scene on a dark stage. Motion is driven by `requestAnimationFrame` from the current time, so it stays smooth and can be paused, replayed, scrubbed and slowed (0.5×–2×). Scenes pause offscreen and start paused under `prefers-reduced-motion`. Short narrated beats appear below the scene and change in sync with the motion. The 31 kinds are:
+Each `explain` screen includes an `animation` rendered above the body as a live SVG scene on a dark stage. Motion is driven by `requestAnimationFrame` from the current time, so it stays smooth and can be paused, replayed, scrubbed and slowed (0.5×–2×). Scenes pause offscreen and start paused under `prefers-reduced-motion`. Long, teacher-style narrated beats appear below the scene and change in sync with the motion. The 32 kinds are:
 
 - Electricity and circuits: `circuitFlow`, `parallelFlow`, `driftVelocity`, `batteryPump`, `resistanceWire`, `powerBulb`, `acWave`, `phasor`, `lcrResonance`, `capacitorCharge`
 - Electrostatics and magnetism: `coulombForce`, `fieldLines`, `fluxSurface`, `potentialHill`, `equipotential`, `magneticField`, `dipoleField`, `magneticDomains`, `hysteresisLoop`, `chargeDeflect`, `cyclotronSpiral`, `magnetCoil`
 - Waves and optics: `emWave`, `spectrumBands`, `lensRays`, `lensImage`, `doubleSlit`, `rippleTank`, `singleSlit`, `polarisedWave`, `polariserFilter`
+- Chapter introductions: `chargeBasics`
 
 Animations are narrated concept pictures, not interactive labs; widgets remain the place for exploration and practice. New kinds are additive to schema v1.
+
+## Chapter introductions
+
+Each chapter has a short introduction that sits before Lesson 1 and assumes the reader knows nothing yet. It is a separate JSON file under `content/introductions/<board>-<class>-<subject>-<chapter>.json` and is validated by `ChapterIntroSchema`:
+
+- `narration`: 2–5 long teacher-style paragraphs (read aloud in full on the intro page) that explain the topic from everyday life, name the basic quantities and give their units.
+- `animation`: one of the same animation kinds listed above (`chargeBasics` for electrostatics: protons, electrons, coulomb, attraction/repulsion, transfer and `Q = ne`).
+- `concepts`: 4–6 basic ideas, each with a short explanation and optional `unit` and `formula`.
+- `terms`: 4–8 vocabulary entries with plain meanings and optional units.
+- `sources` and `review` follow the same rules as lessons.
+
+Chapter pages show a "Start here" card linking to `/intro/:introId`, which renders the animated demonstration, narration, concept cards, glossary and a button to start Lesson 1. The manifest exposes these as `intros` alongside `lessons`.
 
 ## Authoring conventions
 
