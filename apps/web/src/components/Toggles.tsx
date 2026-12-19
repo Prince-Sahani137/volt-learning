@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import { useState } from "react";
 import { useSettingsStore } from "@/lib/store";
 import { cn } from "@/lib/cn";
-import { MoonIcon, SunIcon, VolumeOffIcon, VolumeOnIcon } from "./icons";
+import { MoonIcon, SunIcon, VoiceIcon, VolumeOffIcon, VolumeOnIcon } from "./icons";
+import { VoiceSettingsDialog } from "./VoiceSettings";
 
 export function IconToggleButton({
   label,
@@ -73,11 +75,18 @@ export function SoundThemeToggles({ showSound = true }: { showSound?: boolean })
   const setSoundEnabled = useSettingsStore((state) => state.setSoundEnabled);
   const theme = useSettingsStore((state) => state.theme);
   const toggleTheme = useSettingsStore((state) => state.toggleTheme);
+  const [voiceOpen, setVoiceOpen] = useState(false);
 
   return (
-    <div className="flex items-center gap-2">
-      {showSound ? <NarrationLanguageToggle /> : null}
-      {showSound ? (
+    <>
+      <div className="flex items-center gap-2">
+        {showSound ? <NarrationLanguageToggle /> : null}
+        {showSound ? (
+          <IconToggleButton label="Voice settings" onClick={() => setVoiceOpen(true)} pressed={voiceOpen}>
+            <VoiceIcon className="h-5 w-5" />
+          </IconToggleButton>
+        ) : null}
+        {showSound ? (
         <IconToggleButton
           label={soundEnabled ? "Turn sound off" : "Turn sound on"}
           onClick={() => setSoundEnabled(!soundEnabled)}
@@ -93,6 +102,8 @@ export function SoundThemeToggles({ showSound = true }: { showSound?: boolean })
       >
         {theme === "dark" ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
       </IconToggleButton>
-    </div>
+      </div>
+      <VoiceSettingsDialog open={voiceOpen} onClose={() => setVoiceOpen(false)} />
+    </>
   );
 }

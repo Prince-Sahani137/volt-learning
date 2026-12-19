@@ -19,6 +19,17 @@ function Base({ children, ...props }: IconProps) {
   );
 }
 
+export function VoiceIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" />
+      <path d="M5 11a7 7 0 0 0 14 0" />
+      <path d="M12 18v3" />
+      <path d="M8.5 21h7" />
+    </Base>
+  );
+}
+
 export function VolumeOnIcon(props: IconProps) {
   return (
     <Base {...props}>

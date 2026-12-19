@@ -166,6 +166,8 @@ interface SettingsStore {
   voiceEnabled: boolean;
   /** Spoken and on-screen narration language: English or Roman-script Hinglish. */
   narrationLanguage: NarrationLanguage;
+  /** Chosen system voice; null means auto-pick the most natural voice for the language. */
+  voiceURI: string | null;
   theme: Theme;
   /** Teacher mode is session-only (never persisted) so a shared device is not left muted. */
   teacherMode: boolean;
@@ -173,6 +175,7 @@ interface SettingsStore {
   setVoiceEnabled: (enabled: boolean) => void;
   setNarrationLanguage: (language: NarrationLanguage) => void;
   toggleNarrationLanguage: () => void;
+  setVoiceURI: (voiceURI: string | null) => void;
   toggleTheme: () => void;
   setTeacherMode: (enabled: boolean) => void;
   toggleTeacherMode: () => void;
@@ -184,6 +187,7 @@ export const useSettingsStore = create<SettingsStore>()(
       soundEnabled: true,
       voiceEnabled: true,
       narrationLanguage: "en",
+      voiceURI: null,
       theme: "light",
       teacherMode: false,
       setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
@@ -191,6 +195,7 @@ export const useSettingsStore = create<SettingsStore>()(
       setNarrationLanguage: (narrationLanguage) => set({ narrationLanguage }),
       toggleNarrationLanguage: () =>
         set((state) => ({ narrationLanguage: state.narrationLanguage === "en" ? "hinglish" : "en" })),
+      setVoiceURI: (voiceURI) => set({ voiceURI }),
       toggleTheme: () => set((state) => ({ theme: state.theme === "dark" ? "light" : "dark" })),
       setTeacherMode: (teacherMode) => set({ teacherMode }),
       toggleTeacherMode: () => set((state) => ({ teacherMode: !state.teacherMode })),
@@ -202,6 +207,7 @@ export const useSettingsStore = create<SettingsStore>()(
         soundEnabled: state.soundEnabled,
         voiceEnabled: state.voiceEnabled,
         narrationLanguage: state.narrationLanguage,
+        voiceURI: state.voiceURI,
         theme: state.theme,
       }),
     },

@@ -34,7 +34,7 @@ XP, streaks and badges are computed by the player — they are **not** fields in
 
 ## Common screen fields
 
-Every screen has `id` (kebab-case, unique in the lesson), an optional `say` — Volt's speech bubble line in English (max 260 chars) — and an optional `sayHi`, the same line in **Hinglish** (Roman-script Hindi mixed with English physics terms, max 320 chars, never Devanagari). The player has an EN/HI narration toggle: both the speech bubble text and the spoken voice follow it, and the preference is saved locally. Every screen in the corpus ships both `say` and `sayHi`.
+Every screen has `id` (kebab-case, unique in the lesson), an optional `say` — Volt's speech bubble line in English (max 260 chars) — and an optional `sayHi`, the same line in **Hinglish** (Roman-script Hindi mixed with English physics terms, max 320 chars, never Devanagari). The player has an EN/HI narration toggle: both the speech bubble text and the spoken voice follow it, and the preference is saved locally. Every screen in the corpus ships both `say` and `sayHi`. A Voice settings dialog lists the device's installed voices, auto-selects the most natural voice for the active language (ranking Google/Microsoft/neural/online voices above eSpeak-style basic voices), and stores a manual override in `volt.settings.v1`.
 
 ## Screen types
 

@@ -1,4 +1,5 @@
 import { useSettingsStore, type NarrationLanguage } from "./store";
+import { pickBestVoice } from "./voices";
 
 let audioContext: AudioContext | null = null;
 
@@ -83,30 +84,72 @@ export function playComplete(): void {
   tone(1318.51, 0.48, 0.5, "sine", 0.065);
 }
 
-function pickVoice(language: NarrationLanguage): SpeechSynthesisVoice | null {
-  if (!("speechSynthesis" in window)) return null;
-  const voices = window.speechSynthesis.getVoices();
-  if (voices.length === 0) return null;
-  if (language === "hinglish") {
-    return (
-      voices.find((voice) => voice.lang === "hi-IN") ??
-      voices.find((voice) => voice.lang.startsWith("hi")) ??
-      voices.find((voice) => voice.lang === "en-IN") ??
-      voices.find((voice) => voice.lang.startsWith("en")) ??
-      null
-    );
+let voicesWarmed = false;
+
+/** Some browsers only populate getVoices() after the first call or voiceschanged. */
+function warmSpeech(): void {
+  if (voicesWarmed || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  voicesWarmed = true;
+  try {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.addEventListener?.("voiceschanged", () => {
+      window.speechSynthesis.getVoices();
+    });
+  } catch {
+    // Voice is optional.
   }
-  return (
-    voices.find((voice) => voice.lang === "en-IN") ??
-    voices.find((voice) => voice.lang.startsWith("en-IN")) ??
-    voices.find((voice) => voice.lang === "en-GB") ??
-    voices.find((voice) => voice.lang.startsWith("en")) ??
-    null
-  );
 }
+
+export function getSystemVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
+  warmSpeech();
+  try {
+    return window.speechSynthesis.getVoices();
+  } catch {
+    return [];
+  }
+}
+
+if (typeof window !== "undefined") warmSpeech();
 
 function currentLanguage(override?: NarrationLanguage): NarrationLanguage {
   return override ?? useSettingsStore.getState().narrationLanguage;
+}
+
+function pickVoice(language: NarrationLanguage, preferredURI?: string | null): SpeechSynthesisVoice | null {
+  const preferred = preferredURI === undefined ? useSettingsStore.getState().voiceURI : preferredURI;
+  return pickBestVoice(getSystemVoices(), language, preferred);
+}
+
+function configureUtterance(
+  utterance: SpeechSynthesisUtterance,
+  language: NarrationLanguage,
+  voice: SpeechSynthesisVoice | null,
+  rate: number,
+): void {
+  utterance.lang = voice?.lang || (language === "hinglish" ? "hi-IN" : "en-IN");
+  utterance.rate = rate;
+  utterance.pitch = 1.05;
+  utterance.volume = 0.9;
+  if (voice) utterance.voice = voice;
+}
+
+/** Plays a short sample in the chosen voice; used by the Voice settings dialog. */
+export function previewVoice(language: NarrationLanguage, voiceURI: string | null): void {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  warmSpeech();
+  try {
+    window.speechSynthesis.cancel();
+    const sample =
+      language === "hinglish"
+        ? "Namaste! Main Volt hoon. Chalo physics ek-ek idea me samajhte hain."
+        : "Hi! I'm Volt. Let's learn physics one idea at a time.";
+    const utterance = new SpeechSynthesisUtterance(sample);
+    configureUtterance(utterance, language, pickVoice(language, voiceURI), language === "hinglish" ? 0.95 : 1);
+    window.speechSynthesis.speak(utterance);
+  } catch {
+    // Voice is optional; ignore unsupported browsers.
+  }
 }
 
 export function speak(text: string, languageOverride?: NarrationLanguage): void {
@@ -118,12 +161,7 @@ export function speak(text: string, languageOverride?: NarrationLanguage): void 
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(trimmed);
-    utterance.lang = language === "hinglish" ? "hi-IN" : "en-IN";
-    utterance.rate = language === "hinglish" ? 0.95 : 1;
-    utterance.pitch = 1.05;
-    utterance.volume = 0.9;
-    const voice = pickVoice(language);
-    if (voice) utterance.voice = voice;
+    configureUtterance(utterance, language, pickVoice(language), language === "hinglish" ? 0.95 : 1);
     window.speechSynthesis.speak(utterance);
   } catch {
     // Voice is optional; ignore unsupported browsers.
@@ -165,11 +203,7 @@ export function speakLong(paragraphs: string[], languageOverride?: NarrationLang
     const voice = pickVoice(language);
     chunks.forEach((chunk) => {
       const utterance = new SpeechSynthesisUtterance(chunk);
-      utterance.lang = language === "hinglish" ? "hi-IN" : "en-IN";
-      utterance.rate = language === "hinglish" ? 0.93 : 0.98;
-      utterance.pitch = 1.05;
-      utterance.volume = 0.9;
-      if (voice) utterance.voice = voice;
+      configureUtterance(utterance, language, voice, language === "hinglish" ? 0.93 : 0.98);
       window.speechSynthesis.speak(utterance);
     });
   } catch {
